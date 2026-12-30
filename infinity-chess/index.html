@@ -122,7 +122,8 @@ form{display:flex;flex-direction:column;gap:16px;flex:1}
 <label><input type="radio" name="start" id="b1" value="1"><span id="n1">Bot</span></label></div></fieldset>
 <div class="block"><label class="schalter"><span>Zeitlimit<small>Sekunden pro Zug, danach zieht der Zufall</small></span><input type="checkbox" id="mitzeit"></label>
 <div id="sekunden"><button type="button" id="zm" aria-label="Weniger Zeit">−</button><input id="sek" type="number" inputmode="numeric" min="3" max="300" value="10" aria-label="Sekunden pro Zug"><button type="button" id="zp" aria-label="Mehr Zeit">+</button> Sekunden</div></div>
-<div class="block" id="hilfezeile"><label class="schalter"><span>Coach<small>Tipps, Gefahren und Zugfelder des Gegners</small></span><input type="checkbox" id="hilfe"></label></div>
+<div class="block" id="weitzeile"><label class="schalter"><span>Rauszoomen erlauben<small>Zeigt drei Felder über jeden Rand hinaus</small></span><input type="checkbox" id="mitzoom"></label></div>
+<div class="block" id="hilfezeile"><label class="schalter"><span>Coach<small>Tipps, Gefahren, Zugfelder des Gegners und Rauszoomen</small></span><input type="checkbox" id="hilfe"></label></div>
 <div class="unten"><button class="knopf haupt gross" id="los">Los geht’s</button></div>
 </form></section>
 <style>
@@ -316,8 +317,8 @@ form{display:flex;flex-direction:column;gap:16px;flex:1}
 <div>
 <h2>Coach</h2><p>Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.</p>
 <p>Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht, auch wenn schon eine Figur darauf steht. Gegnerische Figuren, die sie schlagen könnte, bekommen einen roten Ring. Tippe ein anderes Feld an, um zu vergleichen. Mit „Hier setzen“ oder einem zweiten Tipp auf das Feld steht sie fest.</p>
-<p>„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.</p>
 <p>Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.</p>
+<h2>Rauszoomen</h2><p>„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.</p><p>Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während der Partie lässt sich das nicht mehr ändern.</p>
 <h2>Zeitlimit</h2><p>Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.</p><p>Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.</p>
 <h2>Rückblick</h2><p>Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen. Ältere Partien findest du unter Statistik, Vergangene Partien.</p>
 <h2>Tagesrätsel</h2><p>Jeden Tag eine neue Stellung, montags bis mittwochs in 2 Zügen, sonst in 3. Jedes Rätsel hat genau einen richtigen ersten Zug.</p>
@@ -741,6 +742,7 @@ function vorschau(g,s,t){
 
 const istBot=()=>S.o.sp===1&&S.g.turn===1;
 const wer=p=>(rb?rb.q:S).o.sp===1?(p?'Bot':'Du'):(p?'Dunkel':'Hell');
+const darfZoom=()=>mitCoach()||!!S.o.zoom; // vor der Partie festgelegt, im Coach immer dabei
 const mitCoach=()=>S.o.sp===1&&!!S.o.hilfe; // nur gegen den Bot und nur, wenn im Dialog aktiviert
 const legal=()=>E.ende(S.g)||istBot()||S.decke||vor!==null?[]:E.zuege(S.g);
 function sichern(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -779,7 +781,7 @@ function zeichne(){
   const droht=new Set();
   if(S.warn&&mitCoach()&&!e&&!istBot()) gz.b.forEach((x,s)=>{if(x&&(x<0?1:0)!==p) E.ziele(gz,s,z=>{if(gz.b[z]&&(gz.b[z]<0?1:0)===p) droht.add(z);});});
   const versteckt=g.blind&&setz&&S.o.sp===2?1-p:null;
-  male(gz,{weit:mitCoach()&&!!S.zoom&&!e,ziel,droht,versteckt,blick,probe:pv,rat,wahl:sel,letzt:S.letzt});
+  male(gz,{weit:darfZoom()&&!!S.zoom&&!e,ziel,droht,versteckt,blick,probe:pv,rat,wahl:sel,letzt:S.letzt});
   for(const q of [0,1]) kasten(q,g,{an:setz&&!istBot()&&!S.decke?p:-1,dran:e?-1:p,weg:S.weg,versteckt});
   let t,u='';
   if(e){
@@ -813,7 +815,7 @@ function zeichne(){
   box.hidden=!zeig; $('status').hidden=zeig||vor!==null;
   box.innerHTML=rat?`<b>${rat.titel}</b>${rat.grund}`:'<b>Der Coach überlegt …</b>';
   $('coach').checked=!!S.coach; $('warn').checked=S.warn; $('coachzeile').hidden=$('warnzeile').hidden=!mitCoach();
-  const zo=mitCoach()&&!e&&['zoom',S.zoom?'Reinzoomen':'Rauszoomen',false];
+  const zo=darfZoom()&&!e&&['zoom',S.zoom?'Reinzoomen':'Rauszoomen',false];
   if(pv) aktionen([zo,['probeweg','Doch nicht',false],['probeja','Hier setzen',false,1]]);
   else aktionen([zo,!S.o.zeit&&['zurueck','Rückgängig',!kannZurueck()],
     setz&&['rest','Rest zufällig',istBot()||!!S.decke],
@@ -1041,6 +1043,7 @@ let art='klassisch', K=null; // K = Einkauf: {o, q Seite, fertig[], h Figuren, g
 function passe(){
   const z=rad('sp')==='2'; $('staerke').hidden=$('hilfezeile').hidden=z;
   $('n0').textContent=z?'Hell':'Du';$('n1').textContent=z?'Dunkel':'Bot'; $('sekunden').hidden=!$('mitzeit').checked;
+  $('weitzeile').hidden=!z&&$('hilfe').checked; // im Coach enthalten
 }
 $('form').addEventListener('change',passe);
 $('zm').onclick=()=>{$('sek').value=Math.max(3,sek()-5);};
@@ -1049,7 +1052,7 @@ $('zp').onclick=()=>{$('sek').value=sek()<5?5:Math.min(300,sek()+5);};
 function fuelle(modus){
   const o=S.o; art=modus;
   for(const i of ['m'+o.sp,'g'+o.n,'l'+o.level,'b'+o.start]) $(i).checked=true;
-  $('hilfe').checked=!!o.hilfe; $('mitzeit').checked=!!o.zeit; $('sek').value=o.zeit||S.sek||10;
+  $('hilfe').checked=!!o.hilfe; $('mitzoom').checked=!!o.zoom; $('mitzeit').checked=!!o.zeit; $('sek').value=o.zeit||S.sek||10;
   $('eintitel').textContent=MODI[art][0]; $('einmodus').innerHTML=bildchen(art)+`<span>${MODI[art][1]}</span>`;
   $('los').textContent=art==='armee'?'Weiter zur Armee':'Los geht’s'; passe();
 }
@@ -1059,7 +1062,7 @@ function erst(fn){if(laeuft()&&S.hist.length>1){danach=fn;$('frage').showModal()
 $('fja').onclick=()=>{$('frage').close();danach?.();}; $('fnein').onclick=()=>$('frage').close();
 $('form').addEventListener('submit',e=>{
   e.preventDefault(); S.sek=sek();
-  const o={sp:+rad('sp'),art,n:+rad('n'),level:+rad('level'),start:+rad('start'),zeit:$('mitzeit').checked?sek():0,hilfe:$('hilfe').checked};
+  const o={sp:+rad('sp'),art,n:+rad('n'),level:+rad('level'),start:+rad('start'),zeit:$('mitzeit').checked?sek():0,hilfe:$('hilfe').checked,zoom:$('mitzoom').checked};
   if(art==='armee') kaufe(o,0,[]); else erst(()=>neuesSpiel(o));
 });
 function neuesSpiel(o,hand2){
