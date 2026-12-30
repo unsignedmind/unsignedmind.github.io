@@ -60,6 +60,7 @@ html,body{height:100%}
 <div class="titel"><h1 tabindex="-1">Infinity Chess</h1><p>Das Brett hat keinen Rand</p></div>
 <div class="band" aria-hidden="true"><div id="lauf"></div></div>
 <nav class="liste" id="mliste"></nav>
+<div id="upd"><span>Version 30.12.2026, 20:33</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
 </section>
 <style>
 .mkarte{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;padding:14px;border:0;border-radius:22px;background:#74204b;text-align:left;box-shadow:0 5px 0 var(--deep)}
@@ -1386,6 +1387,47 @@ if(hot?.ready) hot.ready(start); else start(hot?.data??{});
 
 }
 </script>
-<script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<style>
+#upd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px;margin:22px 16px 0;font-size:14px;font-weight:700;color:var(--soft)}
+#updsuch{min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#neuv{position:fixed;z-index:20;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:536px;margin:auto;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 10px 10px 16px;border-radius:18px;background:#7fe9e4;color:#06343a;box-shadow:0 8px 24px #1d0311aa;font-weight:800;line-height:1.25;animation:neuv .3s ease-out}
+@keyframes neuv{from{transform:translateY(-120%)}}
+#neuv button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#06343a;color:#fff;font-weight:800}#neuv #spaeter{background:none;color:#06343a;padding:0 8px}
+</style>
+<div id="neuv" role="status" hidden><span>Neue Version verfügbar</span><button type="button" id="spaeter">Später</button><button type="button" id="aktual">Aktualisieren</button></div>
+<script>
+// Updates: Der Service Worker lädt eine neue Version im Hintergrund, aktiv wird sie erst mit „Aktualisieren“
+{
+const el=i=>document.getElementById(i), such=el('updsuch'), sw=navigator.serviceWorker;
+let reg=null, geklickt=false, weg=null, zuletzt=0;
+const melde=t=>{such.textContent=t;clearTimeout(melde.t);melde.t=setTimeout(()=>{such.textContent='Nach Updates suchen';},4000);};
+const zeige=()=>{if(reg.waiting&&sw.controller&&weg!==reg.waiting) el('neuv').hidden=false;};
+const folge=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed') zeige();});
+async function pruefe(){zuletzt=Date.now();await reg.update();}
+if(!sw) el('upd').hidden=true;
+else{
+  sw.addEventListener('controllerchange',()=>{if(geklickt) location.reload(); else el('neuv').hidden=true;});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{
+    reg=r; zeige(); folge(r.installing); r.addEventListener('updatefound',()=>folge(r.installing));
+    // Das iPhone weckt die App oft nur auf, statt sie neu zu laden: beim Zurückkommen nachsehen
+    const still=()=>{if(!document.hidden&&Date.now()-zuletzt>60000) pruefe().catch(()=>{});};
+    document.addEventListener('visibilitychange',still); addEventListener('pageshow',still); setInterval(still,900000); still();
+  }).catch(()=>{});
+  such.onclick=async()=>{
+    if(!reg) return melde('Gerade nicht möglich');
+    weg=null; such.textContent='Suche …';
+    try{await pruefe();}catch(e){return melde('Keine Verbindung');}
+    if(reg.waiting){zeige();return melde('Neue Version gefunden');}
+    melde(reg.installing?'Neue Version wird geladen':'Du hast die neueste Version');
+  };
+  el('spaeter').onclick=()=>{weg=reg.waiting;el('neuv').hidden=true;};
+  el('aktual').onclick=()=>{
+    el('aktual').textContent='Moment …'; geklickt=true;
+    if(reg.waiting) reg.waiting.postMessage('aktivieren'); else location.reload();
+    setTimeout(()=>location.reload(),4000);
+  };
+}
+}
+</script>
 </body>
 </html>
