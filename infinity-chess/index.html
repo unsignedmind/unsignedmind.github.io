@@ -61,7 +61,7 @@ html,body{height:100%}
 <div class="titel"><h1 tabindex="-1">Infinity Chess</h1><p>Das Brett hat keinen Rand</p></div>
 <div class="band" aria-hidden="true"><div id="lauf"></div></div>
 <nav class="liste" id="mliste"></nav>
-<div id="upd"><span>Version 30.12.2026, 22:28</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
+<div id="upd"><span>Version 30.12.2026, 23:27</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
 <div id="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" lang="de">Deutsch</button><button type="button" data-lang="en" lang="en">English</button></div>
 </section>
 <style>
@@ -177,6 +177,8 @@ form{display:flex;flex-direction:column;gap:16px;flex:1}
 .innen{position:relative;z-index:2;pointer-events:none;border-radius:4px;box-shadow:0 0 0 3px var(--ink),0 0 14px 4px #35072099}
 .weit .droht .in::before{width:13px;height:13px;font-size:10px;line-height:13px}.weit .probe .in{outline-width:2px;outline-offset:-3px}.weit .ziel.voll .in::after,.weit .trifft .in::after{border-width:3px}
 #brett.raus{animation:raus .22s ease-out}#brett.rein{animation:rein .22s ease-out}@keyframes raus{from{transform:scale(1.12);opacity:.4}}@keyframes rein{from{transform:scale(.86);opacity:.4}}
+.lang .fig:not(.opfer){animation:zug .6s cubic-bezier(.45,.05,.3,1)}.neu.lang .fig:not(.opfer){animation:setz .5s ease-out}
+.fig.opfer{position:absolute;inset:7%;width:86%;height:86%;opacity:0;animation:opfer .6s ease-in}@keyframes opfer{0%,60%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
 .gzug .in::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#5b2bb8}
 .f.zieht{z-index:2}.zieht .fig{animation:zug .28s ease-out}
 .neu .fig{animation:setz .22s ease-out}
@@ -735,8 +737,8 @@ function male(g,o){
     if(o.blick===z.s) k+=' blick'; else if(gegner.schlag.has(z.s)) k+=' reich'; else if(gegner.zug.has(z.s)) k+=' gzug'; else if(gegner.deckt?.has(z.s)) k+=' reich';
     if(o.probe){if(gegner.schlag.has(z.s)&&x) k+=' trifft'; if(o.probe.feld===z.s) k+=' probe';}
     if(droht.has(z.s)&&!z.rand) k+=' droht';
-    if(a&&a.to===z.s&&!z.rand) k+=a.d?' zieht':' neu';
-    const h=x?fig(Math.abs(x),x<0?1:0):'';
+    if(a&&a.to===z.s&&!z.rand) k+=(a.d?' zieht':' neu')+(a.lang?' lang':'');
+    const h=(x?fig(Math.abs(x),x<0?1:0):'')+(a&&a.opfer&&a.to===z.s&&!z.rand?fig(Math.abs(a.opfer),a.opfer<0?1:0).replace('class="fig','class="fig opfer'):'');
     if(h!==z.html||(a&&a.to===z.s)){z.el.firstChild.innerHTML=h;z.html=h;}
     if(a&&a.d&&a.to===z.s){z.el.style.setProperty('--x',-a.d[1]*116+'%');z.el.style.setProperty('--y',-a.d[0]*116+'%');}
     z.el.className=k;
@@ -1135,14 +1137,17 @@ async function rueckblick(q=S,archiv=0){
   let max=.12; ich.ana.forEach((a,i)=>{if((e.sieger<0||pos[i].g.turn!==e.sieger)&&a.minus>max){max=a.minus;ich.wende=i;}});
   const vorn=e.sieger<0?.5:e.sieger?1-ich.hell[0]:ich.hell[0];
   ich.start=vorn>.85&&max<.35; if(ich.start) ich.wende=-1;
-  ich.fertig=true; ich.i=Math.max(0,ich.wende); zeichne();
+  ich.fertig=true; springe(Math.max(0,ich.wende));
 }
 TUN.rueckblick=()=>rueckblick();
 TUN.nochmal=()=>{fuelle(S.o.art);geh('einrichten');};
 function zeichneRueck(){
   const {pos,ana,i,wende,fertig}=rb,p=pos[i],a=fertig?ana[i]:null,m=p.m,t=p.g.turn,letzter=i===pos.length-1;
-  const anders=a&&!a.gleich&&a.minus>=.04, zeig=a?rb.alt??(anders?0:-1):-1; // zeig: welche Alternative türkis markiert ist
-  male(p.g,{letzt:m||(letzter?rb.q.letzt:null),rat:zeig>=0?a.liste[zeig]:null});
+  // Gezeigt wird die Stellung nach dem Zug: dem gespielten (gelb) oder einer angetippten Alternative (türkis)
+  const zeig=a&&rb.alt!=null?rb.alt:-1, mv=zeig>=0?a.liste[zeig]:m;
+  const nach=mv&&!rb.vorher&&!letzter; let g=p.g; if(nach){g=E.kopie(p.g);E.mach(g,mv);}
+  const mark=mv&&(rb.vorher?{from:mv.from,to:-1}:mv);
+  male(g,letzter?{letzt:rb.q.letzt}:zeig>=0?{rat:mark}:{letzt:mark});
   let h;
   if(!fertig) h=`<h2>${L('Einen Moment','One moment')}</h2><p>${L('Der Coach sieht sich die Partie an: Zug ','The coach is looking at the game: move ')}${ana.length} ${L('von','of')} ${pos.length-1}</p>`;
   else{
@@ -1161,15 +1166,38 @@ function zeichneRueck(){
 <p class="leise">${L('Rosa: Chancen für ','Pink: chances for ')}${wer(0)===DU?L('dich','you'):L('Hell','Light')}${L('. Streifen: wer zieht.','. Stripe: whose move.')}</p><p>${txt}</p>`;
     if(a&&m&&a.liste.length>1) h+=`<div class="zuege"><h3>${L("Stärkste Züge","Strongest moves")}</h3>${a.liste.map((x,k)=>{
       const d=chance(a.w)-chance(x.w),g=x.from===m.from&&x.to===m.to,[l,c]=!k?[L('am stärksten',"strongest"),'']:d<.04?[L('gleich gut',"just as good"),'']:d<.12?[L('etwas schwächer',"slightly weaker"),'w1']:[L('deutlich schwächer',"much weaker"),'w2'];
-      return `<button type="button" data-alt="${k}" aria-pressed="${k===zeig}"><b>${k+1}. ${NAME[x.t]}${koordAn()?' '+feldname(p.g.f.n,x.from)+L(' nach ',' to ')+feldname(p.g.f.n,x.to):''}${wegname(p.g,x)}${g?L(' (gespielt)'," (played)"):''}</b><i class="${c}">${l}</i><small>${begruende(p.g,x,true)}</small></button>`;}).join('')}<p class="leise">${L("Antippen zeigt den Zug türkis auf dem Brett.","Tap a move to show it in turquoise on the board.")}</p></div>`;
+      return `<button type="button" data-alt="${k}" aria-pressed="${k===zeig}"><b>${k+1}. ${NAME[x.t]}${koordAn()?' '+feldname(p.g.f.n,x.from)+L(' nach ',' to ')+feldname(p.g.f.n,x.to):''}${wegname(p.g,x)}${g?L(' (gespielt)'," (played)"):''}</b><i class="${c}">${l}</i><small>${begruende(p.g,x,true)}</small></button>`;}).join('')}<p class="leise">${L("Antippen spielt den Zug türkis auf dem Brett. Nochmal antippen zeigt wieder den echten Zug.","Tap a move to play it in turquoise on the board. Tap again to go back to the actual move.")}</p></div>`;
   }
-  aktionen(fertig?[['rbz',L('Zurück','Back'),!i],['rbv',L('Weiter','Next'),letzter],wende>=0&&['rbw',L('Wendepunkt',"Turning point"),i===wende],['abhier',L('Ab hier spielen',"Play from here"),letzter]]:[]);
+  aktionen(fertig?[['rbz',L('Zurück','Back'),!i],['rbv',L('Weiter','Next'),letzter],wende>=0&&['rbw',L('Wendepunkt',"Turning point"),i===wende],['abhier',L('Zug neu spielen',"Replay this move"),letzter]]:[]);
   $('tafel').innerHTML=h;
 }
-const blaettere=i=>{rb.i=i;rb.alt=null;zeichne();};
-$('tafel').addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b&&rb){rb.alt=+b.dataset.alt;zeichne();$('tafel').querySelector(`[data-alt="${rb.alt}"]`)?.focus({preventScroll:true});}});
-$('tafel').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&rb){blaettere(+b.dataset.i);$('kurve').children[rb.i]?.focus({preventScroll:true});}});
-TUN.rbz=()=>blaettere(rb.i-1); TUN.rbv=()=>blaettere(rb.i+1); TUN.rbw=()=>blaettere(rb.wende);
+// Bewegung zum Zug mv in der Stellung g, rueck: dieselbe Bewegung rückwärts
+function bewege(g,mv,rueck){
+  if(!mv||mv.from<0) return null; const d=E.weglauf(g,mv);
+  return rueck?{to:mv.from,d:d&&[-d[0],-d[1]],lang:true}:{to:mv.to,d,lang:true,opfer:g.b[mv.to]};
+}
+let sprungNr=0;
+// Springt zu Zug i: kurz die Stellung davor, dann wird der Zug gespielt
+async function springe(i,alt=null){
+  const ich=rb,nr=++sprungNr; rb.i=i; rb.alt=alt; rb.vorher=i<rb.pos.length-1; zeichne();
+  if(!rb.vorher) return;
+  await warte(450); if(rb!==ich||nr!==sprungNr) return;
+  const p=rb.pos[i]; rb.vorher=false; anim=bewege(p.g,alt===null?p.m:rb.ana[i].liste[alt]); zeichne();
+}
+function blaettere(schritt){
+  const i=rb.i,k=i+schritt,ende=rb.pos.length-1; if(k<0||k>ende) return;
+  if(rb.alt!=null||rb.vorher) return springe(k); // Brett zeigt gerade nicht den gespielten Zug
+  sprungNr++; rb.i=k;
+  if(schritt>0) anim=k<ende?bewege(rb.pos[k].g,rb.pos[k].m):null;
+  else anim=i<ende?bewege(rb.pos[i].g,rb.pos[i].m,true):null;
+  zeichne();
+}
+$('tafel').addEventListener('click',e=>{
+  if(!rb) return; const a=e.target.closest('[data-alt]'),b=e.target.closest('[data-i]');
+  if(a){const k=+a.dataset.alt;springe(rb.i,rb.alt===k?null:k);scrollTo({top:0,behavior:'smooth'});$('tafel').querySelector(`[data-alt="${k}"]`)?.focus({preventScroll:true});}
+  if(b){springe(+b.dataset.i);$('kurve').children[rb.i]?.focus({preventScroll:true});}
+});
+TUN.rbz=()=>blaettere(-1); TUN.rbv=()=>blaettere(1); TUN.rbw=()=>springe(rb.wende);
 // Gegen den Bot geht es ab hier immer mit Coach weiter. wahl merkt sich die eigene Einstellung für die nächste neue Partie.
 TUN.abhier=()=>{
   const {q,archiv,pos,i}=rb,k=pos[i].h,h=q.hist[k];
