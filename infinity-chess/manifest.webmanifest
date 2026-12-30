@@ -1,0 +1,17 @@
+{
+  "name": "Infinity Chess",
+  "short_name": "Infinity Chess",
+  "description": "Schach auf einem Brett ohne Rand",
+  "lang": "de",
+  "id": "/infinity-chess/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4a0d2e",
+  "theme_color": "#4a0d2e",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
