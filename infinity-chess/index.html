@@ -60,7 +60,7 @@ html,body{height:100%}
 <div class="titel"><h1 tabindex="-1">Infinity Chess</h1><p>Das Brett hat keinen Rand</p></div>
 <div class="band" aria-hidden="true"><div id="lauf"></div></div>
 <nav class="liste" id="mliste"></nav>
-<div id="upd"><span>Version 30.12.2026, 20:33</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
+<div id="upd"><span>Version 30.12.2026, 22:17</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
 </section>
 <style>
 .mkarte{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;padding:14px;border:0;border-radius:22px;background:#74204b;text-align:left;box-shadow:0 5px 0 var(--deep)}
@@ -233,7 +233,7 @@ form{display:flex;flex-direction:column;gap:16px;flex:1}
 #aktion button{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;padding:6px 4px;border:0;border-radius:16px;background:#74204b;font-weight:800;font-size:14px;line-height:1.15}
 #aktion button.haupt{background:var(--akz);color:var(--dunkel)}#aktion button:disabled{opacity:.4;cursor:default}
 @media(min-width:700px){.spiel{--bw:min(100%,max(300px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 330px)))}}
-.spiel.rb{--bw:min(100%,max(240px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 460px)))}.spiel.rb .seite{display:none}.spiel.ra{--bw:min(100%,max(250px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 425px)))}
+.spiel.rb{--bw:min(100%,max(240px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 460px)))}.spiel.rb .seite{display:none}.spiel.ra{gap:7px}.spiel.ra #status{min-height:46px}.spiel.ra .tafel{padding-bottom:6px}
 #aktion button{flex:1 1 auto}
 @media(max-width:360px){#aktion{gap:5px}#aktion button{font-size:12px;padding:6px 3px}}
 </style>
