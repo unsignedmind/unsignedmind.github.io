@@ -320,7 +320,7 @@ form{display:flex;flex-direction:column;gap:16px;flex:1}
 <p>Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.</p>
 <h2>Rauszoomen</h2><p>„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.</p><p>Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während der Partie lässt sich das nicht mehr ändern.</p>
 <h2>Zeitlimit</h2><p>Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.</p><p>Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.</p>
-<h2>Rückblick</h2><p>Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen. Ältere Partien findest du unter Statistik, Vergangene Partien.</p>
+<h2>Rückblick</h2><p>Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.</p>
 <h2>Tagesrätsel</h2><p>Jeden Tag eine neue Stellung, montags bis mittwochs in 2 Zügen, sonst in 3. Jedes Rätsel hat genau einen richtigen ersten Zug.</p>
 </div></section>
 <style>
@@ -1052,7 +1052,7 @@ $('zp').onclick=()=>{$('sek').value=sek()<5?5:Math.min(300,sek()+5);};
 function fuelle(modus){
   const o=S.o; art=modus;
   for(const i of ['m'+o.sp,'g'+o.n,'l'+o.level,'b'+o.start]) $(i).checked=true;
-  $('hilfe').checked=!!o.hilfe; $('mitzoom').checked=!!o.zoom; $('mitzeit').checked=!!o.zeit; $('sek').value=o.zeit||S.sek||10;
+  $('hilfe').checked=o.wahl??!!o.hilfe; $('mitzoom').checked=!!o.zoom; $('mitzeit').checked=!!o.zeit; $('sek').value=o.zeit||S.sek||10;
   $('eintitel').textContent=MODI[art][0]; $('einmodus').innerHTML=bildchen(art)+`<span>${MODI[art][1]}</span>`;
   $('los').textContent=art==='armee'?'Weiter zur Armee':'Los geht’s'; passe();
 }
@@ -1148,11 +1148,12 @@ const blaettere=i=>{rb.i=i;rb.alt=null;zeichne();};
 $('tafel').addEventListener('click',e=>{const b=e.target.closest('[data-alt]');if(b&&rb){rb.alt=+b.dataset.alt;zeichne();$('tafel').querySelector(`[data-alt="${rb.alt}"]`)?.focus({preventScroll:true});}});
 $('tafel').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&rb){blaettere(+b.dataset.i);$('kurve').children[rb.i]?.focus({preventScroll:true});}});
 TUN.rbz=()=>blaettere(rb.i-1); TUN.rbv=()=>blaettere(rb.i+1); TUN.rbw=()=>blaettere(rb.wende);
+// Gegen den Bot geht es ab hier immer mit Coach weiter. wahl merkt sich die eigene Einstellung für die nächste neue Partie.
 TUN.abhier=()=>{
   const {q,archiv,pos,i}=rb,k=pos[i].h,h=q.hist[k];
   const los=()=>{
     lauf++; denkt=false; vorAus(); uhrAus(); ratWeg(); sel=null; rb=null;
-    S={...S,o:q.o,g:E.kopie(h.g),letzt:h.letzt,weg:h.weg.map(a=>a.slice()),hist:q.hist.slice(0,k),aus:'',decke:null,bereit:false,da:true,gezaehlt:true,pid:null,variante:true};
+    S={...S,o:{...q.o,hilfe:q.o.sp===1||!!q.o.hilfe,wahl:q.o.wahl??!!q.o.hilfe},g:E.kopie(h.g),letzt:h.letzt,weg:h.weg.map(a=>a.slice()),hist:q.hist.slice(0,k),aus:'',decke:null,bereit:false,da:true,gezaehlt:true,pid:null,variante:true};
     sichern(); geh('partie'); weiter();
   };
   if(archiv) erst(los); else los();
