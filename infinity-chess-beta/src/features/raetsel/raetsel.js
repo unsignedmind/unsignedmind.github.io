@@ -3,6 +3,7 @@ import * as engine from '../../engine/index.js';
 import { RAETSEL } from '../../data/tagesraetsel.js';
 import { RTYP } from '../../i18n/sprache.js';
 import { lies, SCHLUESSEL, schreibe } from '../../state/speicher.js';
+import { belohneRaetsel } from '../shop/konto.js';
 
 // Drei Tagesrätsel pro Tag, für alle Spieler dieselben, und die gelösten auf diesem Gerät
 export const geloesteRaetsel = lies(SCHLUESSEL.raetsel, {}); // je Rätsel {am Tag, hilfe, versuch}
@@ -55,8 +56,11 @@ export function serie() {
   return n;
 }
 
+// Liefert die Kronen dafür, für schon gelöste keine
 export function merkeLoesung({ tag, typ, hilfe, versuch }) {
   const k = raetselSchluessel(tag, typ);
-  if (!geloesteRaetsel[k]) geloesteRaetsel[k] = { am: heute(), hilfe, versuch };
+  if (geloesteRaetsel[k]) return 0;
+  geloesteRaetsel[k] = { am: heute(), hilfe, versuch };
   schreibe(SCHLUESSEL.raetsel, geloesteRaetsel);
+  return belohneRaetsel();
 }

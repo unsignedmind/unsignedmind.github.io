@@ -41,11 +41,11 @@
   padding: 9px 12px;
   border-radius: 12px;
   background: var(--dunkel);
-  color: var(--ink);
+  color: var(--hell);
 }
 .aufg.ok > i {
   background: var(--akz);
-  color: var(--dunkel);
+  color: var(--auf);
 }
 #kal em {
   display: block;
@@ -78,22 +78,23 @@
   padding: 0;
   border: 0;
   border-radius: 12px;
-  background: #74204b;
+  background: var(--karte);
   font-weight: 800;
 }
 #kal button:disabled {
   background: none;
-  color: #a2688a;
+  color: var(--soft);
+  opacity: 0.55;
   cursor: default;
 }
 #kal .ok {
   background: var(--akz);
-  color: var(--dunkel);
+  color: var(--auf);
 }
 #kal .jetzt {
   outline: 3px solid var(--ink);
   outline-offset: -3px;
 }
 #kal .ok.jetzt {
-  outline-color: var(--dunkel);
+  outline-color: var(--auf);
 }

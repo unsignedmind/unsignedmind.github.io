@@ -9,7 +9,7 @@
 }
 #elos {
   border-radius: 20px;
-  background: #74204b;
+  background: var(--karte);
   overflow: hidden;
 }
 .elo {
@@ -52,7 +52,7 @@
   color: var(--akz);
 }
 .elo .ab {
-  color: var(--a);
+  color: var(--soft);
 }
 .elo.nie .mini {
   opacity: 0.45;
@@ -88,5 +88,5 @@
 }
 #elobrett [aria-pressed='true'] {
   background: var(--akz);
-  color: var(--dunkel);
+  color: var(--auf);
 }

@@ -123,6 +123,11 @@ export function zeichneRaetsel() {
     $('austext').textContent =
       (r.n ? L('Gewonnen in ', 'Won in ') + ziel + '.' : L('Partie gewonnen.', 'Game won.')) +
       (s > 1 ? L(` ${s} Tage in Folge!`, ` ${s} days in a row!`) : '');
+    if (r.kronen) {
+      const b = document.createElement('b');
+      b.textContent = `+${r.kronen} ${L('Kronen', 'crowns')}`;
+      $('austext').append(b);
+    }
     konfetti();
     knoepfe([
       [L('Fertig', 'Done'), () => geheZu('raetsel'), 1],

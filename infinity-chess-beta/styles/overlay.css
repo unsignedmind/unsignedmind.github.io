@@ -7,7 +7,7 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: #350720e6;
+  background: var(--schleier);
   animation: auf 0.35s 0.45s both;
 }
 .karte {

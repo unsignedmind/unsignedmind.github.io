@@ -4,7 +4,7 @@ import { SCHLUESSEL, schreibe } from './speicher.js';
 // Gemeinsamer Zustand der Oberfläche. Gespeichert wird nur `partie`, alles andere gilt bis zum Neuladen.
 export const state = {
   // g Stellung, o Einstellungen {sp Spieler, art, n, elo des Bots, gewertet, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
-  // wertung {vor, nach} der eigenen Elo, verloren laut Coach nicht mehr zu gewinnen, weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
+  // wertung {vor, nach} der eigenen Elo, kronen Lohn der Partie (siehe lib/kronen.js), verloren laut Coach nicht mehr zu gewinnen, weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
   partie: {
     g: engine.neu({}),
     o: {

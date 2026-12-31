@@ -1,14 +1,31 @@
-/* Farben, Grundregeln und das Gerüst jedes Bildschirms */
+/* Farben, Grundregeln und das Gerüst jedes Bildschirms. Die Farben gelten ohne gekauftes Design, sonst setzt
+   ui/aussehen.js die Werte aus data/shop.js darüber. */
 :root {
   --bg: #4a0d2e;
   --deep: #350720;
   --ink: #fff1f4;
   --soft: #f3bccd;
-  --a: #ffc2d1;
-  --b: #ee7f9f;
+  --akz: #ffe14d;
+  --auf: #2a0619; /* Text auf --akz */
+  --aufleise: #6a3b1e;
+  --karte: #74204b;
+  --dialog: #5d163b;
+  --schleier: #350720e6; /* über dem Brett am Ende der Partie */
+  --hinweis: #7fe9e4;
+  --warnung: #ff9db0;
   --hell: #fffaf2;
   --dunkel: #2a0619;
-  --akz: #ffe14d;
+  /* Brett: helle und dunkle Felder, dieselben in den kleinen Bildern, Maserung, dunkle Figuren, Markierungen */
+  --a: #ffc2d1;
+  --b: #ee7f9f;
+  --ma: #fff1f4;
+  --mb: #f7a6bb;
+  --muster: none;
+  --figur: #2a0619;
+  --marke: #7a1145;
+  --ring: #b3003f;
+  --reich: #a27bf0;
+  --blick: #5b2bb8;
 }
 * {
   box-sizing: border-box;
@@ -52,7 +69,7 @@ button {
   padding: 8px 16px;
   border: 0;
   border-radius: 12px;
-  background: #74204b;
+  background: var(--karte);
   font-weight: 800;
 }
 .knopf:disabled {
@@ -61,7 +78,7 @@ button {
 }
 .haupt {
   background: var(--akz);
-  color: var(--dunkel);
+  color: var(--auf);
 }
 .fig {
   display: block;
@@ -72,20 +89,20 @@ button {
 }
 .fig.s0 {
   fill: var(--hell);
-  stroke: var(--dunkel);
+  stroke: var(--figur);
 }
 .fig.s1 {
-  fill: var(--dunkel);
+  fill: var(--figur);
   stroke: var(--hell);
 }
 .fig .au {
   stroke: none;
 }
 .s0 .au {
-  fill: var(--dunkel);
+  fill: var(--figur);
 }
 .s1 .au {
-  fill: var(--akz);
+  fill: #ffe14d;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -162,7 +179,7 @@ body {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #74204b;
+  background: var(--karte);
 }
 .ic {
   width: 24px;
