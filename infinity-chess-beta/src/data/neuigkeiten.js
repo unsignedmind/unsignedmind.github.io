@@ -72,6 +72,39 @@ export const NEUIGKEITEN = [
       'Switch between Play, Puzzles, Profile and Settings at the bottom, or by swiping. “Quick play” starts a game with your last settings. Your past games are in your profile.',
     ],
   },
+  {
+    nr: 8,
+    de: [
+      'Deine Elo je Modus und Brett',
+      'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Für jeden Modus und jede Brettgröße beginnst du bei 800, deine Werte findest du im Profil.',
+    ],
+    en: [
+      'Your Elo for each mode and board',
+      'Turn on “Rated” when you set up a game and earn Elo points against the bot. You start at 800 for each mode and board size, and find your ratings in your profile.',
+    ],
+  },
+  {
+    nr: 9,
+    de: [
+      'Mehr Gegner zur Auswahl',
+      'Die Stärke des Bots stellst du jetzt mit einem Regler in Elo-Schritten ein. Zwischen Anfänger, Leicht, Mittel und Schwer gibt es neue Zwischenstufen.',
+    ],
+    en: [
+      'More opponents to choose from',
+      'You now set the strength of the bot with a slider in Elo steps. There are new levels between beginner, easy, medium and hard.',
+    ],
+  },
+  {
+    nr: 10,
+    de: [
+      'Der Coach sieht weiter und ist ehrlich',
+      'Er rechnet tiefer und sagt dir, wenn eine Partie kaum noch zu gewinnen ist. Mit „Zum Fehler“ springst du zurück zu dem Zug, an dem sie noch offen war. Das geht auch in der Partie des Tages.',
+    ],
+    en: [
+      'The coach looks further ahead and is honest',
+      'It thinks deeper and tells you when a game is hardly winnable. “To mistake” takes you back to the move where it was still open. This also works in the game of the day.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

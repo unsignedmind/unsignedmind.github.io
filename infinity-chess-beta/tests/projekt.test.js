@@ -61,3 +61,10 @@ test('Jede Übersetzung gehört zu einem Text der Seite', () => {
       text,
     );
 });
+
+test('Das Manifest verweist auf sich selbst, damit Android die installierte App erkennt', () => {
+  const { id, related_applications: verwandte } = JSON.parse(lies('manifest.webmanifest'));
+  assert.deepEqual(verwandte, [
+    { platform: 'webapp', url: `https://unsignedmind.github.io${id}manifest.webmanifest` },
+  ]);
+});
