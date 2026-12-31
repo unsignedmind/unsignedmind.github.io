@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 13:40';
+const VERSION = '31.12.2026, 14:42';
 const DATEIEN = {
-  './': 'sha256-a9a+3slrxpeBobbwl+x7dbjTLGSYNNX5c0SE75eQnIA=',
+  './': 'sha256-6tWc5BIOrO+nX85PDNaGG+Wa5PlfxdW7JUMUokBBT3E=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -22,6 +22,7 @@ const DATEIEN = {
   'styles/einrichten.css': 'sha256-owyJUo1TcWzPLV+jGAr68mAss76RsAHmZ0SWXus+0aw=',
   'styles/einstellungen.css': 'sha256-nHSWUdPljhnjm+l2LGOaUX5I9nr4Gx0mYJdGJcL+U8I=',
   'styles/grundlage.css': 'sha256-XDty3qRH1N43OYKsOo79R7dM9x8zr9eczC1gPIxsuqg=',
+  'styles/installieren.css': 'sha256-ZA1b0gHlB47vVvYqRF2B4XW9hFJUdDksQ4/8XnYCsR0=',
   'styles/menue.css': 'sha256-gA6ki67TVbeeJxS3O7RpgvohgZ558eThBRKici2VSzc=',
   'styles/overlay.css': 'sha256-4fxExdwLDBBosbhBXn8DHcK2SvyI6jLMD4jGM9LPNrw=',
   'styles/profil.css': 'sha256-MbjRbiY1/g0RQ4h163FxF1nomjGZLdTTTd4hy8s8ee4=',
@@ -57,6 +58,9 @@ const DATEIEN = {
   'src/features/coach/tipp.js': 'sha256-G703e/sVf2ZjeBged+6hEGI4mhRHyulRqnr2s5EZyPQ=',
   'src/features/einrichten/armee.js': 'sha256-bAUMx50sGhGN0HS04GL+NxlcCYpMDnLaewxPg6pLM2s=',
   'src/features/einrichten/einrichten.js': 'sha256-lPHTR3LoYn2bsY1Rx5Nt7/3w2t7CYVabQbJ7H3tUaO4=',
+  'src/features/installieren/bilder.js': 'sha256-78kEJ3SeBIfQYZ2KChkBQGeVg0t12bN9hrcT/i43sPQ=',
+  'src/features/installieren/geraet.js': 'sha256-EfcJWgMp/PRX0N4OvJYx2EKeLusM9kdvUymQzCAFVfI=',
+  'src/features/installieren/popup.js': 'sha256-6qhSkQKarp80M5SOeKWk2fhMsYf7aIcdr0mOsgbKfkY=',
   'src/features/menue/menue.js': 'sha256-LAdxp9cGAwvqntx9Nf8UaQsYi1VmOo3X4OdzLR8BWrI=',
   'src/features/partie/ablauf.js': 'sha256-8Ug8A0SVBdGKxDxFxI6sG5OHCKXe0/9VNT5tjKlPlv8=',
   'src/features/partie/ansicht.js': 'sha256-bfsmEv2fLtwWDJcWS+Cd15FJ/qmxQ9OH/w0tDIGen9U=',
@@ -85,7 +89,7 @@ const DATEIEN = {
   'src/features/statistik/elo.js': 'sha256-YIGr3HDjacWA/LzmM97N+URTMfDYR4S/Gmw+OBb2slo=',
   'src/features/update/neuigkeiten.js': 'sha256-QN4PMasu3B9aQeGbAhQEJU6xUxOwQC89YsAQ3B3DOXI=',
   'src/features/update/update.js': 'sha256-sVqr7Wszvq/b2Gg5ylfgtJjpQ5Ld8JMxWK04AOLXXzw=',
-  'src/i18n/englisch.js': 'sha256-TisuSNnkAlt9tQPplLWt6aUWbpiNh1x8AAyqFOV5TfU=',
+  'src/i18n/englisch.js': 'sha256-b4bk5bamE3X42sdudgNrel3Pm6PX9eYm6wL70urWEKk=',
   'src/i18n/format.js': 'sha256-Tc03f0KpbnwEo0pPR7L4a6O3SNHUXKPMfK0PVuqd+Bo=',
   'src/i18n/seitentexte.js': 'sha256-Y1MLhGGQUU5goVeQOnHJVUWjqJwUOMl2E2cKJCdaxvI=',
   'src/i18n/sprache.js': 'sha256-qQsQZE8Tdo8WWAHmeKTBbkEj0RpOJ8GwaMNjwkDo1ro=',
@@ -94,7 +98,7 @@ const DATEIEN = {
   'src/lib/embla-carousel.js': 'sha256-WCsrFIrVcMscAkgF7VCSN9if5M1Q8nZomIiGZRU+CWw=',
   'src/lib/zeit.js': 'sha256-kwg1kCnVHIKjEZteHzZgrpUDXYOwahxGtWM1fC0/s/4=',
   'src/lib/zufall.js': 'sha256-JQwmFL4uB6OtPZbPXE0aYyuul0m/skmgvadRmWpDK28=',
-  'src/main.js': 'sha256-QBs7vzMzM1B1cyhi7dp9p/TulIJ9si80ihTfOB0eufk=',
+  'src/main.js': 'sha256-UYds1Tf1tLjwiZhBf+EMYe/LVJQuLJIesvELbOjqvBE=',
   'src/router.js': 'sha256-2y7/d4nKrGfPLOqvar9F0QfB0EBIlgns90I1/QdXBYw=',
   'src/state/altbestand.js': 'sha256-2g3msVowFahQCbKEKNFanF6TJgZzL+IjquaeL+vS+hA=',
   'src/state/speicher.js': 'sha256-PLxJLOh2fjGVW4Tc5DIOIh6tJZwwuHwPxTT4OXCUeyk=',

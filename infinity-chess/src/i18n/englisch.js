@@ -100,4 +100,8 @@ export const ENGLISCH = {
   Abbrechen: 'Cancel',
   'Das ist neu': "What's new",
   Schließen: 'Close',
+  'Als App installieren': 'Install as an app',
+  'Kostenlos, ohne App Store': 'Free, no app store needed',
+  'Dein Handy': 'Your phone',
+  'Klappt nicht? Zeig mir, wie es geht': 'Not working? Show me how',
 };
