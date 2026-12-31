@@ -1,6 +1,5 @@
 // Untere Leiste und die vier Bereiche dahinter. Sie liegen nebeneinander auf einer Bahn, die sich verschiebt.
-// Senkrecht scrollt der Browser jeden Bereich selbst, nur das Wischen zur Seite läuft hier: Liegen zwei scrollbare
-// Bereiche ineinander, lässt sich der innere auf dem iPhone nicht scrollen.
+// Senkrecht scrollt der Browser jeden Bereich selbst, nur das Wischen zur Seite läuft hier.
 import { $ } from '../lib/dom.js';
 
 const TABS = ['menue', 'raetsel', 'profil', 'einstellungen'];
