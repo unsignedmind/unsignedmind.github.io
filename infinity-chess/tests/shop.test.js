@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { FIGUREN } from '../src/data/figuren.js';
 import { DABEI, findeWare, schluessel, WAREN } from '../src/data/shop.js';
 import { grundwert, lohn, startguthaben } from '../src/lib/kronen.js';
 
@@ -44,14 +45,23 @@ test('Jede Ware ist eindeutig, benannt und belegt dieselben Farben wie die ander
   for (const w of WAREN) {
     assert.ok(w.de && w.en && w.preis >= 0, schluessel(w));
     const vorbild = findeWare(w.art, DABEI[w.art]);
-    assert.deepEqual(Object.keys(w.farben).sort(), Object.keys(vorbild.farben).sort());
+    assert.deepEqual(Object.keys(w.farben ?? {}).sort(), Object.keys(vorbild.farben ?? {}).sort());
+  }
+});
+
+test('Jedes Figurenset im Shop hat fünf verschiedene Formen, und jedes gezeichnete steht im Shop', () => {
+  const ids = WAREN.filter((w) => w.art === 'figuren').map((w) => w.id);
+  assert.deepEqual(ids, Object.keys(FIGUREN));
+  for (const formen of Object.values(FIGUREN)) {
+    assert.equal(new Set(formen).size, 5);
+    for (const f of formen) assert.doesNotMatch(f, /NaN|undefined/);
   }
 });
 
 test('Ohne Kauf gelten genau die Farben aus dem Stylesheet', () => {
   const css = readFileSync(path.join(import.meta.dirname, '../styles/grundlage.css'), 'utf8');
   for (const [art, id] of Object.entries(DABEI))
-    for (const [name, wert] of Object.entries(findeWare(art, id).farben))
+    for (const [name, wert] of Object.entries(findeWare(art, id).farben ?? {}))
       assert.equal(css.match(new RegExp(`--${name}: ([^;]+);`))?.[1], wert, name);
 });
 

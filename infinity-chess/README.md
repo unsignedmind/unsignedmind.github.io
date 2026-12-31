@@ -65,7 +65,8 @@ npm run elo -- --pruefe klassisch-5 # Abstände benachbarter Bots nachmessen, so
 ## Kronen und Shop
 
 `src/lib/kronen.js` legt fest, was eine Partie oder ein Rätsel bringt, `src/data/shop.js`, was es zu kaufen gibt. Ein neues
-Brett oder App-Design ist dort nur ein weiterer Eintrag mit seinen Farben. Farben gehören deshalb als Variable in die
+Brett oder App-Design ist dort nur ein weiterer Eintrag mit seinen Farben. Die Formen der Figurensets stehen in
+`src/data/figuren.js`. Farben gehören deshalb als Variable in die
 Stylesheets, nicht als fester Wert. `tests/shop.test.js` prüft, ob alles lesbar bleibt.
 
 ## Aufbau
@@ -81,7 +82,7 @@ src/
   ui/           gemeinsame Teile der Oberfläche: Brett, Figuren, untere Leiste, Aktionsleiste, Overlay
   i18n/         Deutsch und Englisch
   state/        gemeinsamer Zustand und einziger Zugang zum localStorage
-  data/         Tagesrätsel, Startstellungen und Waren des Shops
+  data/         Tagesrätsel, Startstellungen, Figuren und Waren des Shops
   engine/       Spielregeln und Bot, ohne DOM, läuft auch im Worker
   lib/          kleine Helfer, dazu Embla Carousel (MIT) für das Wischen zwischen den Bereichen
 tests/          Tests mit node:test

@@ -44,7 +44,7 @@ export function belohneRaetsel() {
 // ---- Shop
 export const gehoert = (w) => !w.preis || konto.gekauft.includes(schluessel(w));
 
-// Das eingestellte Brett oder App-Design. Fehlt es in dieser Version, gilt das von Anfang an.
+// Das eingestellte Brett, App-Design oder Figurenset. Fehlt es in dieser Version, gilt das von Anfang an.
 export const gewaehlt = (art) => findeWare(art, konto[art]) || findeWare(art, DABEI[art]);
 
 export function stelleEin(w) {

@@ -77,6 +77,12 @@ export const WAREN = [
       blick: '#8a3fe0',
     }),
   },
+  // Die Formen stehen in figuren.js, die Farben kommen vom Brett
+  { art: 'figuren', id: 'original', preis: 0, de: 'Original', en: 'Original' },
+  { art: 'figuren', id: 'kanten', preis: 400, de: 'Kanten', en: 'Angular' },
+  { art: 'figuren', id: 'pixel', preis: 500, de: 'Pixel', en: 'Pixel' },
+  { art: 'figuren', id: 'turnier', preis: 600, de: 'Turnier', en: 'Tournament' },
+  { art: 'figuren', id: 'katzen', preis: 800, de: 'Katzen', en: 'Cats' },
   {
     art: 'app',
     id: 'beere',
@@ -185,7 +191,7 @@ export const WAREN = [
   },
 ];
 
-export const ARTEN = ['brett', 'app'];
+export const ARTEN = ['brett', 'figuren', 'app'];
 export const schluessel = (w) => `${w.art}-${w.id}`;
 export const findeWare = (art, id) => WAREN.find((w) => w.art === art && w.id === id);
 
