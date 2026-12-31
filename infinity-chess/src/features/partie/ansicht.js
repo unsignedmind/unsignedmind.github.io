@@ -9,6 +9,7 @@ import {
   istGewertet,
   mitCoach,
   state,
+  zoomAn,
 } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, wer } from '../../ui/beschriftung.js';
@@ -206,11 +207,7 @@ function zeigeCoachOptionen() {
 
 function partieAktionen(e, setz, pv) {
   const zoom = darfZoom() &&
-    !e && [
-      'zoom',
-      state.partie.zoom ? L('Reinzoomen', 'Zoom in') : L('Rauszoomen', 'Zoom out'),
-      false,
-    ];
+    !e && ['zoom', zoomAn() ? L('Reinzoomen', 'Zoom in') : L('Rauszoomen', 'Zoom out'), false];
   if (pv)
     return [
       zoom,
@@ -266,7 +263,7 @@ export function zeichnePartie() {
   const versteckt = g.blind && setz && partie.o.sp === 2 ? 1 - p : null;
 
   maleBrett(gezeigt, {
-    weit: darfZoom() && (!!partie.zoom || state.kneift) && !e,
+    weit: darfZoom() && (zoomAn() || state.kneift) && !e,
     ziel: new Set(ziele.map((m) => m.to)),
     droht,
     versteckt,

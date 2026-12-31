@@ -1,9 +1,10 @@
+import { $ } from '../../lib/dom.js';
 import { heute, warte } from '../../lib/zeit.js';
 import * as engine from '../../engine/index.js';
 import { rechne } from '../../engine/rechner.js';
 import { datum } from '../../i18n/format.js';
 import { L, RTYP } from '../../i18n/sprache.js';
-import { leereAuswahl, sichern, state } from '../../state/zustand.js';
+import { hilfenAn, leereAuswahl, setzeZoom, sichern, state, zoomAn } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
 import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
@@ -11,8 +12,9 @@ import { geheZu, registriereRoute } from '../../router.js';
 import { kommentar, lobImRaetsel, tadelImRaetsel } from '../coach/text.js';
 import { letzteStufe } from '../coach/tipp.js';
 import { verwirfRat } from '../partie/coach.js';
+import { kneifKlasse } from '../partie/kneifen.js';
 import { zeichneRaetsel } from './ansicht.js';
-import { hilfenAn, merkeLoesung, raetselVom } from './raetsel.js';
+import { merkeLoesung, raetselVom } from './raetsel.js';
 
 export function raetselStart(tag, typ) {
   state.rueckblick = null;
@@ -40,8 +42,11 @@ function fuehreRaetselzugAus(m) {
   state.raetsel.letzt = m;
   state.raetsel.rat = null;
   state.raetsel.kommentar = null;
+  state.raetsel.sucht = false; // eine laufende Suche gilt der alten Stellung
   leereAuswahl();
 }
+
+const nurAussetzen = (g) => engine.zuege(g)[0].from === -2;
 
 // Eigener Zug, dann die Antwort von Dunkel
 async function raetselZug(m) {
@@ -65,7 +70,7 @@ async function raetselZug(m) {
     rest: r.rest,
   });
   fuehreRaetselzugAus(m);
-  if (r.n) r.rest--; // bei der ganzen Partie bleibt es bei 0
+  if (r.n) r.rest--; // die ganze Partie hat kein Zuglimit
   const falsch = (w) => {
     r.zustand = 'falsch';
     r.warum = w;
@@ -116,10 +121,9 @@ async function raetselZug(m) {
     );
   r.kommentar = r.n ? (loben ? lobImRaetsel(davor, m, n) : null) : gesagt;
   zeichne();
-  const z = engine.zuege(r.g);
-  if (z[0].from === -2) {
+  if (nurAussetzen(r.g)) {
     await warte(700);
-    if (state.raetsel === r && nr === r.nr) raetselZug(z[0]);
+    if (state.raetsel === r && nr === r.nr) raetselZug(engine.zuege(r.g)[0]);
   } // kein Zug möglich: aussetzen
 }
 
@@ -144,7 +148,7 @@ export function initRaetsel() {
         datum(tag),
       ];
     },
-    klasse: () => 'ra',
+    klasse: () => `ra ${kneifKlasse()}`,
     tippe: raetselTipp,
   });
   registriereRoute('aufgabe', {
@@ -161,7 +165,7 @@ export function initRaetsel() {
   AKTIONEN.rhilf = async () => {
     const r = state.raetsel,
       nr = r.nr;
-    if (r.sucht) return;
+    if (r.sucht || nurAussetzen(r.g)) return;
     if (!r.rat) {
       r.sucht = true;
       zeichne();
@@ -179,6 +183,10 @@ export function initRaetsel() {
     state.auswahl = r.rat.m.from;
     zeichne();
   };
+  $('rzoom').onclick = () => {
+    setzeZoom(!zoomAn());
+    zeichne();
+  };
   AKTIONEN.rauge = () => {
     state.partie.rhilfen = !hilfenAn();
     state.blick = null;
@@ -187,9 +195,11 @@ export function initRaetsel() {
   };
   // Nimmt den letzten eigenen Zug samt Antwort zurück, auch während Dunkel noch antwortet
   AKTIONEN.rzur = () => {
-    const r = state.raetsel,
-      h = r.hist.pop();
+    const r = state.raetsel;
+    let h = r.hist.pop();
     if (!h) return;
+    // Ausgesetzt wird von selbst, dort gibt es nichts zu entscheiden
+    while (nurAussetzen(h.g) && r.hist.length) h = r.hist.pop();
     r.nr++;
     Object.assign(r, h, { zustand: 'spiel', rat: null, kommentar: null, sucht: false });
     r.versuch++;
