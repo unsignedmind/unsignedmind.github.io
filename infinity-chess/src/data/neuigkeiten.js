@@ -12,6 +12,11 @@ export const NEUIGKEITEN = [
       'Pinch the board with two fingers to zoom out and in, instead of using the button. This works with the coach, or if you allow zooming out when you set up the game.',
     ],
   },
+  {
+    nr: 2,
+    de: ['Neues auf einen Blick', 'Nach einem Update siehst du hier, was dazugekommen ist.'],
+    en: ["What's new at a glance", 'After an update, this list shows you what has been added.'],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

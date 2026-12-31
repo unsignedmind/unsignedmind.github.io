@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 10:50';
+const VERSION = '31.12.2026, 10:58';
 const DATEIEN = {
-  './': 'sha256-Z+xdm1hVO2qJEIe2E+0UrG7SeJa3f8SJU9JRlu5WN9k=',
+  './': 'sha256-dtxR1XNh3mTFnXMJiTU06bXZCn3fpgCmaf+75maA6Ks=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -30,7 +30,7 @@ const DATEIEN = {
   'styles/spielfeld.css': 'sha256-nLjXVSsL+NQcCKis08VvWW26kOfpLOXaQSUYVUpgCQA=',
   'styles/statistik.css': 'sha256-Sl5Hh2wvPfDWafj+lYaHK8XLzxHcEkWDG9fNQvqVP08=',
   'styles/update.css': 'sha256-WEJrCIrplhnMy1oAWhvhyUTxy5fpv1/H5JaKGgMW8gQ=',
-  'src/data/neuigkeiten.js': 'sha256-GIuZfuRz+asyj/xfRlVW2qJ2s4Huxo62FtkvO1lCG6o=',
+  'src/data/neuigkeiten.js': 'sha256-pLgfm9YELif7/NiqB2uTghHCZksTr+KGsUJLJW/aILc=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
   'src/data/tagesraetsel.js': 'sha256-GbQ8ukEqVBuIa8DeRcJiW4YwkjCT0ECzMOgfFvoQBxg=',
   'src/engine/analyse.js': 'sha256-8PzGOUukpp+NpNTCFHHwL0F05zML7Gu7EYs3RBjMkxI=',
@@ -76,7 +76,7 @@ const DATEIEN = {
   'src/features/sprachwahl/sprachwahl.js': 'sha256-LYNfJp5Qxz6KWGUeU2xqdq0T3SIAVebQFjeKvUnGgKg=',
   'src/features/statistik/daten.js': 'sha256-3q8ea8pSRdVQSfFxBjIaUn/0t8A060X6WUh5urrO4Ww=',
   'src/features/statistik/statistik.js': 'sha256-lJLlDFL3Du76D+pYqGxVxvbA7OlI2IQlfjwQiesv7sU=',
-  'src/features/update/neuigkeiten.js': 'sha256-dWCHx12W5UX0kLQqM4r0BD7zlyYAF/AYa/pgO+ll6z0=',
+  'src/features/update/neuigkeiten.js': 'sha256-KWR9EuIwzztdedHy279H8DoiZFaweXvv07TjGCDTJjg=',
   'src/features/update/update.js': 'sha256-xw+qRq+NwKxfylcJXSlpwK2aSVUk+1GW/Evtzs59Wvc=',
   'src/i18n/englisch.js': 'sha256-+W7rdRkiyaP/2/iFm1FPO8T8EnHNED0ofNLRvk8Dr60=',
   'src/i18n/format.js': 'sha256-Tc03f0KpbnwEo0pPR7L4a6O3SNHUXKPMfK0PVuqd+Bo=',
@@ -131,6 +131,8 @@ async function installiere() {
 
 async function raeumeAuf() {
   const alte = (await caches.keys()).filter((name) => eigener(name) && name !== SPEICHER);
+  // Für die Liste der Neuigkeiten: Hier wurde eine ältere Version ersetzt, siehe features/update/neuigkeiten.js
+  if (alte.length) await (await caches.open(SPEICHER)).put('aktualisiert', new Response('ja'));
   await Promise.all(alte.map((name) => caches.delete(name)));
   await self.clients.claim();
 }

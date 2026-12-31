@@ -7,11 +7,22 @@ import { lies, liesText, SCHLUESSEL, schreibe } from '../../state/speicher.js';
 // Das läuft bewusst in der neuen Version: Die alte kennt deren Neuigkeiten noch nicht.
 const merke = () => schreibe(SCHLUESSEL.neuigkeiten, NEUESTE);
 
-// Wer zum ersten Mal hier ist, hat nichts verpasst. Wer schon gespielt hat, kommt aus einer Version ohne diese Liste.
 const schonGespielt = () => Object.values(SCHLUESSEL).some((s) => liesText(s) !== null);
 
-export function zeigeNeuigkeiten() {
-  const gesehen = lies(SCHLUESSEL.neuigkeiten) ?? (schonGespielt() ? 0 : NEUESTE);
+// Der Service Worker hinterlässt das, wenn er eine ältere Version ersetzt. Das gilt auch ohne gespeicherte Partie.
+async function istAktualisiert() {
+  try {
+    return !!(await caches.match('aktualisiert'));
+  } catch {
+    return false; // kein Zugriff auf den Zwischenspeicher
+  }
+}
+
+export async function zeigeNeuigkeiten() {
+  let gesehen = lies(SCHLUESSEL.neuigkeiten);
+  // Ohne Vermerk: entweder zum ersten Mal hier und nichts verpasst, oder aus einer Version ohne diese Liste.
+  // Gewartet wird nur ohne Spielstand, eine laufende Uhr sieht das Pop-up also immer sofort.
+  if (gesehen === null) gesehen = schonGespielt() || (await istAktualisiert()) ? 0 : NEUESTE;
   const neu = neuSeit(gesehen);
   if (!neu.length) return merke();
   $('neuliste').innerHTML = neu
