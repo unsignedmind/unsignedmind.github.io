@@ -1,9 +1,9 @@
 import { $ } from '../../lib/dom.js';
 import { L } from '../../i18n/sprache.js';
-import { sichern, state } from '../../state/zustand.js';
+import { hatZuege, sichern, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { zeichne } from '../../ui/ansicht.js';
-import { eloText, wer } from '../../ui/beschriftung.js';
+import { aufgabeText, eloText, wer } from '../../ui/beschriftung.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { knoepfe, konfetti } from '../../ui/overlay.js';
 import { weiter } from './ablauf.js';
@@ -56,22 +56,24 @@ export function zeigeEnde(e) {
           ? L('Gewonnen!', 'You win!')
           : L('Verloren', 'You lose');
   $('austext').textContent =
-    e.grund === 'ruhe'
-      ? art === 'remis'
-        ? L(
-            'Lange nichts geschlagen, und beide haben gleich viel verloren.',
-            'No captures for a while, and both lost the same number of pieces.',
-          )
-        : L(
-            (bot ? (e.sieger ? 'Der Bot hat' : 'Du hast') : wer(e.sieger) + ' hat') +
-              ' weniger Figuren verloren.',
-            (bot ? (e.sieger ? 'The bot' : 'You') : wer(e.sieger)) + ' lost fewer pieces.',
-          )
-      : !bot
-        ? wer(1 - e.sieger) + L(' hat nur noch eine Figur.', ' has only one piece left.')
-        : art === 'sieg'
-          ? L('Der Bot hat nur noch eine Figur.', 'The bot has only one piece left.')
-          : L('Du hast nur noch eine Figur.', 'You have only one piece left.');
+    e.grund === 'aufgabe'
+      ? aufgabeText(1 - e.sieger)
+      : e.grund === 'ruhe'
+        ? art === 'remis'
+          ? L(
+              'Lange nichts geschlagen, und beide haben gleich viel verloren.',
+              'No captures for a while, and both lost the same number of pieces.',
+            )
+          : L(
+              (bot ? (e.sieger ? 'Der Bot hat' : 'Du hast') : wer(e.sieger) + ' hat') +
+                ' weniger Figuren verloren.',
+              (bot ? (e.sieger ? 'The bot' : 'You') : wer(e.sieger)) + ' lost fewer pieces.',
+            )
+        : !bot
+          ? wer(1 - e.sieger) + L(' hat nur noch eine Figur.', ' has only one piece left.')
+          : art === 'sieg'
+            ? L('Der Bot hat nur noch eine Figur.', 'The bot has only one piece left.')
+            : L('Du hast nur noch eine Figur.', 'You have only one piece left.');
   if (state.partie.wertung) {
     const b = document.createElement('b');
     b.textContent = eloText(state.partie.wertung);
@@ -85,17 +87,19 @@ export function zeigeEnde(e) {
         : figurSvg(1, 0);
   if (art === 'sieg') konfetti();
   else $('konfetti').innerHTML = '';
-  knoepfe([
-    [L('Noch eine Runde', 'Play again'), () => AKTIONEN.nochmal(), 1],
-    [L('Rückblick', 'Review'), () => AKTIONEN.rueckblick()],
+  knoepfe(
     [
-      L('Brett ansehen', 'View board'),
-      () => {
-        state.endeZu = true;
-        zeichne();
-      },
-    ],
-  ]);
+      [L('Noch eine Runde', 'Play again'), () => AKTIONEN.nochmal(), 1],
+      hatZuege(state.partie) && [L('Rückblick', 'Review'), () => AKTIONEN.rueckblick()],
+      [
+        L('Brett ansehen', 'View board'),
+        () => {
+          state.endeZu = true;
+          zeichne();
+        },
+      ],
+    ].filter(Boolean),
+  );
   $('aus').className = art;
   $('aus').hidden = false;
 }

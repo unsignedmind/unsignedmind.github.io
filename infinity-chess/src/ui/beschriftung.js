@@ -8,6 +8,12 @@ export const farbe = (p) => (p ? L('Dunkel', 'Dark') : L('Hell', 'Light'));
 export const wer = (p) =>
   (state.rueckblick ? state.rueckblick.q : state.partie).o.sp === 1 ? (p ? 'Bot' : DU) : farbe(p);
 
+// Wer aufgegeben hat, als Satz
+export const aufgabeText = (p) =>
+  wer(p) === DU
+    ? L('Du hast aufgegeben.', 'You resigned.')
+    : wer(p) + L(' hat aufgegeben.', ' resigned.');
+
 // Name der Botstärke. STUFE beginnt mit Leicht, Anfänger steht am Ende.
 export const stufenName = (o) => STUFE[(Math.min(3, Math.round(botStaerke(o))) + 3) % 4];
 

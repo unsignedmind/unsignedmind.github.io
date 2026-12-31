@@ -5,6 +5,7 @@ import { DU, L, NAME } from '../../i18n/sprache.js';
 import {
   darfZoom,
   erlaubteZuege,
+  hatZuege,
   istBot,
   istGewertet,
   mitCoach,
@@ -12,7 +13,7 @@ import {
   zoomAn,
 } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
-import { blickText, wer } from '../../ui/beschriftung.js';
+import { aufgabeText, blickText, wer } from '../../ui/beschriftung.js';
 import { zeigeBlase } from '../../ui/blase.js';
 import { maleBrett } from '../../ui/brett.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
@@ -42,6 +43,7 @@ function vorschau(g, s, t) {
 // Gibt es einen eigenen Zug zum Zurücknehmen? Verdeckt Aufgestelltes bleibt nach dem Aufdecken stehen.
 function kannZurueck() {
   if (state.partie.o.zeit || state.partie.decke || !state.partie.hist.length) return false;
+  if (state.partie.g.auf !== undefined) return true; // nimmt nur die Aufgabe zurück
   let i = state.partie.hist.length - 1;
   if (state.partie.o.sp === 1) while (i >= 0 && state.partie.hist[i].g.turn !== 0) i--;
   if (i < 0) return false;
@@ -75,9 +77,11 @@ function endeText(e) {
           : L('Du gewinnst!', 'You win!')
         : wer(e.sieger) + L(' gewinnt!', ' wins!');
   const u =
-    e.grund === 'ruhe'
-      ? L('10 Züge pro Seite ohne Schlagen', '10 moves each without a capture')
-      : L('Nur noch eine Figur übrig', 'Only one piece left');
+    e.grund === 'aufgabe'
+      ? aufgabeText(1 - e.sieger)
+      : e.grund === 'ruhe'
+        ? L('10 Züge pro Seite ohne Schlagen', '10 moves each without a capture')
+        : L('Nur noch eine Figur übrig', 'Only one piece left');
   return [t, u];
 }
 
@@ -230,7 +234,8 @@ function partieAktionen(e, setz, pv) {
     zoom,
     frei && !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
     frei &&
-      setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
+      setz &&
+      !e && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
     mitCoach() &&
       !e &&
       !state.partie.o.zeit &&
@@ -240,7 +245,7 @@ function partieAktionen(e, setz, pv) {
         istBot() || state.wendeSucht,
       ],
     mitCoach() && !e && ['tipp', tippKnopf(state.rat, L('Tipp', 'Hint')), keinTipp],
-    e && ['rueckblick', L('Rückblick', 'Review'), false],
+    e && hatZuege(state.partie) && ['rueckblick', L('Rückblick', 'Review'), false],
     e && ['nochmal', L('Neue Runde', 'New game'), false, 1],
   ];
 }
@@ -289,7 +294,7 @@ export function zeichnePartie() {
   });
   for (const q of [0, 1])
     zeigeSeite(q, g, {
-      an: setz && !istBot() && !partie.decke ? p : -1,
+      an: setz && !e && !istBot() && !partie.decke ? p : -1,
       dran: e ? -1 : p,
       weg: partie.weg,
       versteckt,

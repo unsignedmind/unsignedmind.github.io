@@ -4,7 +4,7 @@ import * as regeln from './regeln.js';
 
 export { QUIET, WIN, SATZ, PREIS, BUDGET, MAXFIG, KOMP, STAERKE } from './konstanten.js';
 export { feld } from './brett.js';
-export { neu, kopie, stellung, ende, setzen, zahl, rest, leereHaende } from './regeln.js';
+export { neu, kopie, stellung, gibAuf, ende, setzen, zahl, rest, leereHaende } from './regeln.js';
 export { liesFiguren } from './notation.js';
 export { bot, verdeckt } from './bot.js';
 export { beste } from './analyse.js';
