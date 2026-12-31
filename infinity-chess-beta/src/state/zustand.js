@@ -3,20 +3,11 @@ import { SCHLUESSEL, schreibe } from './speicher.js';
 
 // Gemeinsamer Zustand der Oberfläche. Gespeichert wird nur `partie`, alles andere gilt bis zum Neuladen.
 export const state = {
-  // g Stellung, o Einstellungen {sp Spieler, art, n, elo des Bots, gewertet, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
-  // wertung {vor, nach} der eigenen Elo, verloren laut Coach nicht mehr zu gewinnen, weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
+  // g Stellung, o Einstellungen {sp Spieler, art, n, level, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
+  // weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
   partie: {
     g: engine.neu({}),
-    o: {
-      sp: 1,
-      art: 'klassisch',
-      n: 5,
-      elo: 800,
-      gewertet: false,
-      start: 0,
-      zeit: 0,
-      hilfe: false,
-    },
+    o: { sp: 1, art: 'klassisch', n: 5, level: 1, start: 0, zeit: 0, hilfe: false },
     hist: [],
     letzt: null,
     weg: [[], []],
@@ -39,7 +30,6 @@ export const state = {
   rat: null, // Coach: aktueller Vorschlag {m Zug, statt Vergleichszug, stufe 1 bis 3}
   kommentar: null, // Coach: {titel, text} zum letzten eigenen Zug
   ratSucht: false,
-  wendeSucht: false, // Coach sucht den entscheidenden Zug
   botDenkt: false,
   lauf: 0, // steigt bei jedem Abbruch, damit verspätete Antworten verfallen
   vorbereitung: null, // Vorbereitung vor dem ersten Zug: restliche ms, sonst null
@@ -74,9 +64,6 @@ export function setzeZoom(an) {
   state.partie[zoomFeld()] = an;
   sichern();
 }
-
-// Ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“, das Ergebnis ändert die Elo
-export const istGewertet = () => state.partie.o.sp === 1 && !!state.partie.o.gewertet;
 
 export const partieLaeuft = () => !!state.partie.da && !engine.ende(state.partie.g);
 

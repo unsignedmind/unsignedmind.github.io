@@ -50,28 +50,8 @@ form {
 .seg input:focus-visible + span {
   outline: 3px solid #fff;
 }
-.regler output {
-  display: block;
-  text-align: center;
-  font:
-    400 25px/1.2 'Lilita One',
-    Nunito,
-    sans-serif;
-}
-.regler input {
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  accent-color: var(--akz);
-  cursor: pointer;
-}
-.regler .enden {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--soft);
+#staerke span {
+  font-size: 15px;
 }
 #sekunden {
   display: flex;

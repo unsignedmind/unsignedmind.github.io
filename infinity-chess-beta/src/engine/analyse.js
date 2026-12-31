@@ -1,18 +1,15 @@
 import { aktiviereFeld } from './brett.js';
 import { WIN } from './konstanten.js';
 import { erzeugeZuege, kopie } from './regeln.js';
-import { bisFristende, setzeFrist, sortiere } from './suche.js';
-import { bereiteVor, bewerteTief } from './tiefensuche.js';
+import { bewerteZug, bisFristende, setzeFrist, sortiere } from './suche.js';
 
-// Für die Analyse: die k stärksten Züge und der gespielte, alle in derselben Suchtiefe genau bewertet.
-// Nur für fertig aufgestellte Bretter.
+// Für die Analyse: die k stärksten Züge und der gespielte, alle in derselben Suchtiefe genau bewertet
 export function beste(g0, k, m0, ms) {
   aktiviereFeld(g0.f);
   const g = kopie(g0),
     ist = (m) => !!m0 && m.from === m0.from && m.to === m0.to;
   let zs = sortiere(g, erzeugeZuege(g)),
     erg = null;
-  bereiteVor(g);
   setzeFrist(Infinity); // die erste Tiefe wird immer fertig
   bisFristende(() => {
     for (let d = 0; d < 30; d++) {
@@ -20,7 +17,7 @@ export function beste(g0, k, m0, ms) {
       let ges = null;
       for (const m of zs) {
         const al = l.length < k ? -Infinity : l[k - 1].w,
-          v = bewerteTief(g, m, d, ist(m) ? -Infinity : al);
+          v = bewerteZug(g, m, d, ist(m) ? -Infinity : al, Infinity, 1);
         if (ist(m)) ges = v;
         if (v > al) {
           l.push({ from: m.from, to: m.to, t: m.t, w: v });

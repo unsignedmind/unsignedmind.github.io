@@ -58,12 +58,12 @@ test('Nach 20 ruhigen Halbzügen entscheiden die Verluste', () => {
   assert.equal(engine.ende(g).sieger, 0);
 });
 
-test('Der Bot liefert in jeder Stärke einen erlaubten Zug und lässt die Stellung unverändert', () => {
+test('Der Bot liefert auf jeder Stufe einen erlaubten Zug und lässt die Stellung unverändert', () => {
   const g = stelle({ 20: 4, 21: 1, 22: 2, 2: -4, 3: -1, 4: -2 });
   const vorher = structuredClone(g);
   const erlaubt = engine.zuege(g).map((m) => `${m.from}-${m.to}`);
-  for (const staerke of [0, 0.5, 1, 2, 3.5, engine.STAERKE.voll]) {
-    const m = engine.bot(g, staerke, 50);
+  for (const stufe of [3, 0, 1, 2]) {
+    const m = engine.bot(g, stufe, 50);
     assert.ok(erlaubt.includes(`${m.from}-${m.to}`));
   }
   assert.deepEqual(g, vorher);

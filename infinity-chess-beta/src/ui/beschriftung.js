@@ -1,4 +1,3 @@
-import { botStaerke } from '../data/botelo.js';
 import { DU, L, NAME, STUFE } from '../i18n/sprache.js';
 import { state } from '../state/zustand.js';
 
@@ -8,26 +7,11 @@ export const farbe = (p) => (p ? L('Dunkel', 'Dark') : L('Hell', 'Light'));
 export const wer = (p) =>
   (state.rueckblick ? state.rueckblick.q : state.partie).o.sp === 1 ? (p ? 'Bot' : DU) : farbe(p);
 
-// Name der Botstärke. STUFE beginnt mit Leicht, Anfänger steht am Ende.
-export const stufenName = (o) => STUFE[(Math.min(3, Math.round(botStaerke(o))) + 3) % 4];
-
 // Einstellungen einer Partie in Kurzform
 export const beschreibe = (o) =>
   o.sp === 2
     ? L('Zu zweit, ', 'Two players, ') + o.n + ' × ' + o.n
-    : 'Bot: ' +
-      (o.elo ? o.elo + ' · ' : '') +
-      stufenName(o) +
-      ', ' +
-      o.n +
-      ' × ' +
-      o.n +
-      (o.gewertet ? L(', gewertet', ', rated') : '');
-
-// 24 als +24, -24 mit echtem Minuszeichen
-export const mitVorzeichen = (x) => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x);
-
-export const eloText = ({ vor, nach }) => `Elo ${vor} → ${nach} (${mitVorzeichen(nach - vor)})`;
+    : 'Bot: ' + STUFE[o.level] + ', ' + o.n + ' × ' + o.n;
 
 // Meldung zur betrachteten gegnerischen Figur
 export function blickText(g) {
