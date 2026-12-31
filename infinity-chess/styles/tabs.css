@@ -4,29 +4,33 @@
 }
 #tabs {
   position: fixed;
-  inset: 0 0 0;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  inset: 0;
+  overflow: hidden;
 }
-#tabs::-webkit-scrollbar {
-  display: none;
+#bahn {
+  display: flex;
+  height: 100%;
+}
+.gleitet,
+.gleitet > i {
+  transition: transform 0.28s ease-out;
 }
 .tab {
   flex: 0 0 100%;
   height: 100%;
   overflow: hidden auto;
   overscroll-behavior-y: contain; /* sonst zieht das Scrollen am Ende die ganze Seite mit */
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+  -webkit-overflow-scrolling: touch;
   padding: calc(22px + env(safe-area-inset-top, 0px)) max(16px, calc(50% - 264px))
     calc(var(--nav) + 24px);
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+/* Zur Seite wischt ui/tabs.js */
+.tab,
+.tab button {
+  touch-action: pan-y pinch-zoom;
 }
 .tab > * {
   flex: none;

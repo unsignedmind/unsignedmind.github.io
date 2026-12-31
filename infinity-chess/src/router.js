@@ -2,7 +2,7 @@
 import { $ } from './lib/dom.js';
 import { leereAuswahl, state } from './state/zustand.js';
 import { zeichne } from './ui/ansicht.js';
-import { aktiverTab, istTab, zeigeNav, zeigeTab } from './ui/tabs.js';
+import { initTabs, istTab, zeigeNav, zeigeTab } from './ui/tabs.js';
 
 // Je Route die übergeordnete
 const ELTERN = {
@@ -131,11 +131,7 @@ export function initRouter() {
     const route = location.hash.slice(1) || 'menue';
     if (route !== state.bildschirm) geheZu(route);
   });
-  // Nach dem Wischen den neuen Bereich übernehmen
-  $('tabs').addEventListener('scrollend', () => {
-    const tab = aktiverTab();
-    if (istTab(state.bildschirm) && tab !== state.bildschirm) geheZu(tab);
-  });
+  initTabs(geheZu);
   $('nav').addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]')?.dataset.tab;
     if (!tab) return;
