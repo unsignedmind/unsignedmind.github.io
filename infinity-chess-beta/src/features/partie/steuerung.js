@@ -16,8 +16,7 @@ import { beschreibe } from '../../ui/beschriftung.js';
 import { registriereRoute } from '../../router.js';
 import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
 import { zeichnePartie } from './ansicht.js';
-import { holeRat, verwirfRat } from './coach.js';
-import { initKneifen, kneifKlasse } from './kneifen.js';
+import { holeRat, naechsterTipp, verwirfRat } from './coach.js';
 
 // Tipp auf ein Feld: aufstellen, auswählen, ziehen oder mit Coach eine Figur ansehen
 function tippePartie(s) {
@@ -41,23 +40,21 @@ export function initPartie() {
   registriereAnsicht('partie', {
     zeichne: zeichnePartie,
     titel: () => [MODI[state.partie.o.art][0], beschreibe(state.partie.o)],
-    klasse: () => `${state.vorbereitung !== null ? 'vorlauf ' : ''}${kneifKlasse()}`,
+    klasse: () => (state.vorbereitung !== null ? 'vorlauf' : ''),
     tippe: tippePartie,
   });
   registriereRoute('partie', {
     pruefe: () => (state.partie.da ? null : 'menue'),
     danach() {
-      if (state.rat && state.rat.from >= 0) {
-        state.auswahl = state.rat.from;
+      if (state.rat && state.rat.m.from >= 0) {
+        state.auswahl = state.rat.m.from;
         zeichne();
       }
       if (state.partie.coach && !istBot()) holeRat();
     },
   });
 
-  initKneifen();
-
-  AKTIONEN.tipp = holeRat;
+  AKTIONEN.tipp = naechsterTipp;
   AKTIONEN.probeja = () => {
     const m = erlaubteZuege().find((m) => m.t === state.hand && m.to === state.probe);
     if (m) ziehe(m);

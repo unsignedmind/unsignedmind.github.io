@@ -12,7 +12,10 @@ export function initOptionen() {
     if (!state.partie.coach) verwirfRat();
     sichern();
     zeichne();
-    if (state.partie.coach) holeRat();
+    if (state.partie.coach && state.rat) {
+      state.rat.stufe = Math.max(2, state.rat.stufe);
+      zeichne();
+    } else if (state.partie.coach) holeRat();
   };
   $('warn').onchange = (e) => {
     state.partie.warn = e.target.checked;
@@ -27,10 +30,6 @@ export function initOptionen() {
     state.partie.koord = e.target.checked;
     sichern();
     zeichne();
-    if (state.partie.coach && state.rat) {
-      verwirfRat();
-      holeRat();
-    }
   };
   $('ozu').onclick = () => $('opt').close();
   $('oneu').onclick = () => {
