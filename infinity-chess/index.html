@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="styles/dialog.css" />
     <link rel="stylesheet" href="styles/update.css" />
     <!-- modulepreload:start -->
+    <link rel="modulepreload" href="src/data/neuigkeiten.js" />
     <link rel="modulepreload" href="src/data/startstellungen.js" />
     <link rel="modulepreload" href="src/data/tagesraetsel.js" />
     <link rel="modulepreload" href="src/engine/analyse.js" />
@@ -81,6 +82,7 @@
     <link rel="modulepreload" href="src/features/sprachwahl/sprachwahl.js" />
     <link rel="modulepreload" href="src/features/statistik/daten.js" />
     <link rel="modulepreload" href="src/features/statistik/statistik.js" />
+    <link rel="modulepreload" href="src/features/update/neuigkeiten.js" />
     <link rel="modulepreload" href="src/features/update/update.js" />
     <link rel="modulepreload" href="src/i18n/englisch.js" />
     <link rel="modulepreload" href="src/i18n/format.js" />
@@ -117,7 +119,7 @@
       <div class="band" aria-hidden="true"><div id="lauf"></div></div>
       <nav class="liste" id="mliste"></nav>
       <div id="upd">
-        <span id="version">Version 31.12.2026, 10:41</span>
+        <span id="version">Version 31.12.2026, 10:50</span>
         <button type="button" id="updsuch">Nach Updates suchen</button>
       </div>
       <div id="lang" role="group" aria-label="Sprache / Language">
@@ -458,6 +460,18 @@
       <div class="stapel">
         <button class="knopf haupt" id="fja">Neue Partie starten</button
         ><button class="knopf" id="fnein">Abbrechen</button>
+      </div>
+    </dialog>
+    <dialog id="neues" aria-labelledby="neut">
+      <header>
+        <h2 id="neut">Das ist neu</h2>
+        <button type="button" class="rund" id="neux" aria-label="Schließen">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <ul id="neuliste"></ul>
+      <div class="stapel">
+        <button type="button" class="knopf haupt" id="neuzu" autofocus>Schließen</button>
       </div>
     </dialog>
 
