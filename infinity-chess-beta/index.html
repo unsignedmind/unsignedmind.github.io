@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="styles/schriften.css?v=a2f350b8ec" />
     <link rel="stylesheet" href="styles/grundlage.css?v=5c3b72dea4" />
     <link rel="stylesheet" href="styles/bausteine.css?v=43e34c0e63" />
-    <link rel="stylesheet" href="styles/tabs.css?v=87386c09c0" />
+    <link rel="stylesheet" href="styles/tabs.css?v=5a2d58e7d1" />
     <link rel="stylesheet" href="styles/menue.css?v=800ea48bae" />
     <link rel="stylesheet" href="styles/profil.css?v=b392afcd5e" />
     <link rel="stylesheet" href="styles/einstellungen.css?v=9c749651d3" />
@@ -100,7 +100,7 @@
           "./src/lib/zeit.js": "./src/lib/zeit.js?v=9308359029",
           "./src/lib/zufall.js": "./src/lib/zufall.js?v=250c2614be",
           "./src/main.js": "./src/main.js?v=2d5f56c482",
-          "./src/router.js": "./src/router.js?v=82e1154573",
+          "./src/router.js": "./src/router.js?v=db2eff7789",
           "./src/state/altbestand.js": "./src/state/altbestand.js?v=da0de6b15a",
           "./src/state/speicher.js": "./src/state/speicher.js?v=d977d12693",
           "./src/state/zustand.js": "./src/state/zustand.js?v=31b27975d3",
@@ -117,7 +117,7 @@
           "./src/ui/messwerte.js": "./src/ui/messwerte.js?v=1f717cda0d",
           "./src/ui/overlay.js": "./src/ui/overlay.js?v=ef875249db",
           "./src/ui/seiten.js": "./src/ui/seiten.js?v=b9ce7c133e",
-          "./src/ui/tabs.js": "./src/ui/tabs.js?v=c9b681d2c4"
+          "./src/ui/tabs.js": "./src/ui/tabs.js?v=d9bc8fc61d"
         }
       }
     </script>
@@ -180,7 +180,7 @@
     <link rel="modulepreload" href="src/lib/zeit.js?v=9308359029" />
     <link rel="modulepreload" href="src/lib/zufall.js?v=250c2614be" />
     <link rel="modulepreload" href="src/main.js?v=2d5f56c482" />
-    <link rel="modulepreload" href="src/router.js?v=82e1154573" />
+    <link rel="modulepreload" href="src/router.js?v=db2eff7789" />
     <link rel="modulepreload" href="src/state/altbestand.js?v=da0de6b15a" />
     <link rel="modulepreload" href="src/state/speicher.js?v=d977d12693" />
     <link rel="modulepreload" href="src/state/zustand.js?v=31b27975d3" />
@@ -197,62 +197,64 @@
     <link rel="modulepreload" href="src/ui/messwerte.js?v=1f717cda0d" />
     <link rel="modulepreload" href="src/ui/overlay.js?v=ef875249db" />
     <link rel="modulepreload" href="src/ui/seiten.js?v=b9ce7c133e" />
-    <link rel="modulepreload" href="src/ui/tabs.js?v=c9b681d2c4" />
+    <link rel="modulepreload" href="src/ui/tabs.js?v=d9bc8fc61d" />
     <!-- modulepreload:end -->
     <script type="module" src="src/main.js?v=2d5f56c482"></script>
   </head>
   <body>
     <main id="tabs" hidden>
-      <section class="tab" id="s-menue">
-        <h1 tabindex="-1">Infinity Chess</h1>
-        <div class="band" aria-hidden="true"><div id="lauf"></div></div>
-        <div id="mliste"></div>
-        <h2>Modus wählen</h2>
-        <div id="modi"></div>
-      </section>
-      <section class="tab" id="s-raetsel">
-        <h1 tabindex="-1">Tagesrätsel</h1>
-        <div class="heute" id="heute"></div>
-        <dl class="zahlen" id="rzahl"></dl>
-        <div class="monat">
-          <button class="rund" id="mz" aria-label="Voriger Monat">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <h2 id="mname"></h2>
-          <button class="rund" id="mv" aria-label="Nächster Monat">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-        </div>
-        <div id="kal"></div>
-        <p class="leise">
-          Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am
-          selben Tag.
-        </p>
-      </section>
-      <section class="tab" id="s-profil">
-        <h1 tabindex="-1">Profil</h1>
-        <dl class="zahlen" id="szahl"></dl>
-        <div class="reihe">
-          <h2>Verlauf</h2>
-          <button type="button" class="mehrlink" data-geh="partien" id="alle"></button>
-        </div>
-        <div id="letzte"></div>
-        <p class="leise">Oben zählen nur Partien gegen den Bot. Alles liegt auf diesem Gerät.</p>
-      </section>
-      <section class="tab" id="s-einstellungen">
-        <h1 tabindex="-1">Einstellungen</h1>
-        <h2>Sprache</h2>
-        <div id="lang" role="group" aria-label="Sprache / Language">
-          <button type="button" data-lang="de" lang="de">Deutsch</button
-          ><button type="button" data-lang="en" lang="en">English</button>
-        </div>
-        <h2>Version</h2>
-        <div class="block" id="upd">
-          <span id="version">Beta 31.12.2026, 13:09</span>
-          <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
-          <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
-        </div>
-      </section>
+      <div id="bahn">
+        <section class="tab" id="s-menue">
+          <h1 tabindex="-1">Infinity Chess</h1>
+          <div class="band" aria-hidden="true"><div id="lauf"></div></div>
+          <div id="mliste"></div>
+          <h2>Modus wählen</h2>
+          <div id="modi"></div>
+        </section>
+        <section class="tab" id="s-raetsel">
+          <h1 tabindex="-1">Tagesrätsel</h1>
+          <div class="heute" id="heute"></div>
+          <dl class="zahlen" id="rzahl"></dl>
+          <div class="monat">
+            <button class="rund" id="mz" aria-label="Voriger Monat">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <h2 id="mname"></h2>
+            <button class="rund" id="mv" aria-label="Nächster Monat">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+          <div id="kal"></div>
+          <p class="leise">
+            Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am
+            selben Tag.
+          </p>
+        </section>
+        <section class="tab" id="s-profil">
+          <h1 tabindex="-1">Profil</h1>
+          <dl class="zahlen" id="szahl"></dl>
+          <div class="reihe">
+            <h2>Verlauf</h2>
+            <button type="button" class="mehrlink" data-geh="partien" id="alle"></button>
+          </div>
+          <div id="letzte"></div>
+          <p class="leise">Oben zählen nur Partien gegen den Bot. Alles liegt auf diesem Gerät.</p>
+        </section>
+        <section class="tab" id="s-einstellungen">
+          <h1 tabindex="-1">Einstellungen</h1>
+          <h2>Sprache</h2>
+          <div id="lang" role="group" aria-label="Sprache / Language">
+            <button type="button" data-lang="de" lang="de">Deutsch</button
+            ><button type="button" data-lang="en" lang="en">English</button>
+          </div>
+          <h2>Version</h2>
+          <div class="block" id="upd">
+            <span id="version">Beta 31.12.2026, 13:14</span>
+            <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
+            <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
+          </div>
+        </section>
+      </div>
     </main>
     <section class="bild" id="s-einrichten" hidden>
       <header class="kopf">
