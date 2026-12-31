@@ -65,7 +65,7 @@ async function raetselZug(m) {
     rest: r.rest,
   });
   fuehreRaetselzugAus(m);
-  r.rest--;
+  if (r.n) r.rest--; // bei der ganzen Partie bleibt es bei 0
   const falsch = (w) => {
     r.zustand = 'falsch';
     r.warum = w;
