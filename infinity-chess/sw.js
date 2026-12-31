@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 10:36';
+const VERSION = '31.12.2026, 10:41';
 const DATEIEN = {
-  './': 'sha256-fwjLCI3kwF0BFiNFx1F2KLTK4K+AajzUJqlueer/dmA=',
+  './': 'sha256-0/O2C/dUy22bqzGC/9i1zE4fmxrvUHvzmx2GeXtqTR4=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -17,7 +17,7 @@ const DATEIEN = {
   'styles/archiv.css': 'sha256-92ApZ+up8rxPhBavWRKQwhN/3VNQE8ZMAhdAMBWamgQ=',
   'styles/armee.css': 'sha256-LGQ/vmVJ59Q5Q39zxrlQknAFiD8DVOwVObYOeK3iVsI=',
   'styles/bausteine.css': 'sha256-uh+LzokZNyK1cGtZQh/mlYI7mJs+1hG34F83BpIeB+E=',
-  'styles/brett.css': 'sha256-G1i+ytIci/9txHtM0K2Bh3CtJwMmKsXhqOEN9tMZ8nY=',
+  'styles/brett.css': 'sha256-U0H1Y6sFBrEiO+VP8ezew7R2wFRd69DMXt5HICzDKtk=',
   'styles/dialog.css': 'sha256-79zISJbS3eQEkkNdD8O9UoR5fPp+BonrthhoKKElBGM=',
   'styles/einrichten.css': 'sha256-hd62Xy1jS467jQQx5ofRoZXqw1fCZfkttlhdOEpKPdQ=',
   'styles/grundlage.css': 'sha256-6AuWEUQe5cTLVyrFU8Snpy/RF7cFmbOfaAhA1gT+eSQ=',
@@ -56,7 +56,7 @@ const DATEIEN = {
   'src/features/partie/ansicht.js': 'sha256-N+y0otB9+F/NheX+fR75nMqIdcW86E9EPTwjAurTOIc=',
   'src/features/partie/coach.js': 'sha256-WgA0/wIdj+K4k0zIAg2E9VQXnuBWLNXGgKWy7/xfvYg=',
   'src/features/partie/ende.js': 'sha256-si4f2eWBf4UeP3dn2yazLsJr9J+gVXMboVEvlaSdN9M=',
-  'src/features/partie/kneifen.js': 'sha256-60COSZi+YpF0n4tTtjm3hHFDjm7MsgCECEYSYjA9tXM=',
+  'src/features/partie/kneifen.js': 'sha256-pUaXEZn2mX4GchQx/NSfLKBo/USmuJtRe2B/2m3HZjM=',
   'src/features/partie/neu.js': 'sha256-/89Swiolw5JtStwGxcjD34fUU4dJ4ce7Kd+iUUc1S9M=',
   'src/features/partie/optionen.js': 'sha256-RMGLb23x89wTkScUBUdfCyY92zcEpRSvAj/sRaemOC0=',
   'src/features/partie/rueckfrage.js': 'sha256-6tBiFAnArg3rzzYX8oGT5PcrKgI3Y0XeDjUiA/KBO+g=',

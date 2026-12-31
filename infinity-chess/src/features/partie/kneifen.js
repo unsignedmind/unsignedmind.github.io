@@ -2,24 +2,28 @@
 // Während der Geste ist immer die Übersicht aufgebaut. Passend vergrößert sieht sie genauso aus wie die Nahansicht.
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
+import { L } from '../../i18n/sprache.js';
 import { darfZoom, sichern, state } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
 import { nahFaktor } from '../../ui/brett.js';
+import { zeigeMeldung } from '../../ui/seiten.js';
 
 const SCHWELLE = 0.25; // Anteil des Wegs, ab dem die Ansicht wechselt
 const DAUER = 160; // Einrasten in ms
 
 let geste = null; // {ids, ziele, abstand, start, nah, faktor}, beim Einrasten ohne ids
 
-const moeglich = () =>
-  darfZoom() && !state.raetsel && !state.rueckblick && !engine.ende(state.partie.g);
+const laeuft = () => !state.raetsel && !state.rueckblick && !engine.ende(state.partie.g);
+const moeglich = () => darfZoom() && laeuft();
 
 // Ist die ganze Seite vergrößert, gehören zwei Finger dem Browser, sonst käme man schlecht wieder heraus
 const seiteVergroessert = () => (window.visualViewport?.scale ?? 1) > 1.01;
 
+// Auf dem Spielfeld einer laufenden Partie soll nie die ganze Seite zoomen
+const gehoertUns = () => laeuft() && !seiteVergroessert();
+
 // Klassen des Spielfelds. Der Browser liest schon vor der Berührung, ob er selbst zoomen darf.
-export const kneifKlasse = () =>
-  (moeglich() && !seiteVergroessert() ? 'kneifbar' : '') + (state.kneift ? ' kneift' : '');
+export const kneifKlasse = () => (gehoertUns() ? 'kneifbar' : '') + (state.kneift ? ' kneift' : '');
 
 const finger = (e) => geste.ids.map((id) => [...e.touches].find((t) => t.identifier === id));
 const abstand = ([a, b]) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
@@ -46,10 +50,18 @@ function zeige(faktor) {
 
 function beginne(e) {
   if (geste) return e.preventDefault();
-  if (e.touches.length !== 2 || !moeglich() || seiteVergroessert()) return;
+  if (e.touches.length !== 2 || !gehoertUns()) return;
   const beide = [...e.touches];
-  if (!beide.every((t) => $('brett').contains(t.target))) return;
+  if (!beide.every((t) => $('spiel').contains(t.target))) return;
   e.preventDefault(); // weder Seitenzoom noch Tipp auf ein Feld
+  if (!moeglich())
+    return zeigeMeldung(
+      L('Rauszoomen ist hier aus', 'Zooming out is off here'),
+      L(
+        'Einschalten kannst du es beim Einrichten der nächsten Partie',
+        'You can allow it when you set up the next game',
+      ),
+    );
   const nah = nahFaktor(state.partie.g.f.n);
   geste = {
     ids: beide.map((t) => t.identifier),
@@ -126,8 +138,17 @@ function raeumeAuf() {
 }
 
 export function initKneifen() {
-  $('brett').addEventListener('touchstart', beginne, { passive: false });
+  $('spiel').addEventListener('touchstart', beginne, { passive: false });
+  // Safari meldet den Seitenzoom zusätzlich über eigene Ereignisse
+  for (const art of ['gesturestart', 'gesturechange'])
+    document.addEventListener(
+      art,
+      (e) => {
+        if (geste || ($('spiel').contains(e.target) && gehoertUns())) e.preventDefault();
+      },
+      { passive: false },
+    );
   window.visualViewport?.addEventListener('resize', () => {
-    $('spiel').classList.toggle('kneifbar', moeglich() && !seiteVergroessert());
+    $('spiel').classList.toggle('kneifbar', gehoertUns());
   });
 }

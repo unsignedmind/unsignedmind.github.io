@@ -289,7 +289,7 @@
   inherits: true;
   initial-value: 0;
 }
-.kneifbar #brett {
+.spiel.kneifbar {
   touch-action: pan-y;
 }
 .kneift .feld {
