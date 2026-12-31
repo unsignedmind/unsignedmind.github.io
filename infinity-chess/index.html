@@ -1,1588 +1,467 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Infinity Chess</title>
-<meta name="description" content="Schach auf einem Brett ohne Rand: Wer rechts hinauszieht, kommt links wieder herein. Mit Bot, Coach, Rückblick und Tagesrätsel.">
-<meta property="og:title" content="Infinity Chess"><meta property="og:description" content="Schach auf einem Brett ohne Rand"><meta property="og:image" content="https://unsignedmind.github.io/infinity-chess/icon-512.png">
-<meta name="theme-color" content="#4a0d2e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Infinity Chess"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<style>@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Nunito;font-weight:500;src:url(fonts/nunito-500.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Nunito;font-weight:700;src:url(fonts/nunito-700.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-800.woff2) format("woff2");font-display:swap}</style>
-<style>
-:root{--bg:#4a0d2e;--deep:#350720;--ink:#fff1f4;--soft:#f3bccd;--a:#ffc2d1;--b:#ee7f9f;--hell:#fffaf2;--dunkel:#2a0619;--akz:#ffe14d}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--akz);outline-offset:2px}
-.knopf{white-space:nowrap;min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:#74204b;font-weight:800}
-.knopf:disabled{opacity:.4;cursor:default}
-.haupt{background:var(--akz);color:var(--dunkel)}
-.fig{display:block;width:100%;height:100%;stroke-width:2.2;stroke-linejoin:round}
-.fig.s0{fill:var(--hell);stroke:var(--dunkel)}.fig.s1{fill:var(--dunkel);stroke:var(--hell)}
-.fig .au{stroke:none}.s0 .au{fill:var(--dunkel)}.s1 .au{fill:var(--akz)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-html,body{height:100%}
-.bild{max-width:560px;min-height:100%;margin:auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
-.vor{animation:vor .24s ease-out}.rueck{animation:zurueck .24s ease-out}
-@keyframes vor{from{opacity:0;transform:translateX(36px)}}@keyframes zurueck{from{opacity:0;transform:translateX(-36px)}}
-.kopf{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;min-height:48px;text-align:center}
-.kopf h1{font-size:25px;outline:none}.kopf small{display:block;font:700 14px/1.3 Nunito,sans-serif;color:var(--soft)}
-.rund{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#74204b}
-.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
-</style>
-</head>
-<body>
-<style>
-#s-menue{max-width:none;padding:env(safe-area-inset-top,0px) 0 calc(28px + env(safe-area-inset-bottom,0px));gap:0}
-.titel{text-align:center;padding:26px 16px 20px}.titel h1{font-size:clamp(44px,14vw,76px);outline:none}
-.titel p{margin:8px 0 0;font-weight:700;color:var(--soft)}
-.band{overflow:hidden;box-shadow:0 14px 0 var(--deep)}
-.band div{display:grid;grid-template-rows:repeat(2,1fr);grid-auto-flow:column;grid-auto-columns:calc(100%/20);width:max(1440px,200vw);animation:band 40s linear infinite}
-.band i{aspect-ratio:1;padding:9%;background:var(--a)}.band i.d{background:var(--b)}
-@keyframes band{from{transform:translateX(-50%)}to{transform:none}}
-.liste{display:grid;gap:12px;width:100%;max-width:560px;margin:34px auto 0;padding:0 16px}
-.karte2{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;width:100%;min-height:92px;padding:14px 18px;border:0;border-radius:22px;background:#74204b;text-align:left;box-shadow:0 5px 0 var(--deep)}
-.karte2:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
-.karte2 b{display:block;font:400 25px/1.1 "Lilita One",Nunito,sans-serif}.karte2 small{display:block;margin-top:4px;font-size:15px;line-height:1.3;font-weight:700;color:var(--soft)}
-.karte2 .fig{width:64px;height:64px}
-.karte2.gelb{background:var(--akz);color:var(--dunkel)}.karte2.gelb small{color:#6a3b1e}
-.karte2.rosa{background:var(--b);color:var(--dunkel)}.karte2.rosa small{color:#4a0d2e}
-#lang{display:flex;gap:4px;width:min(260px,calc(100% - 32px));margin:20px auto 0;padding:4px;border-radius:14px;background:var(--deep)}#lang button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:800}#lang button[aria-pressed=true]{background:#74204b;color:var(--akz)}
-.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}.zwei .karte2{min-height:64px;grid-template-columns:1fr}.zwei .karte2 b{font-size:21px;text-align:center}
-</style>
-<section class="bild" id="s-menue">
-<div class="titel"><h1 tabindex="-1">Infinity Chess</h1><p>Das Brett hat keinen Rand</p></div>
-<div class="band" aria-hidden="true"><div id="lauf"></div></div>
-<nav class="liste" id="mliste"></nav>
-<div id="upd"><span>Version 31.12.2026, 03:57</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
-<div id="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" lang="de">Deutsch</button><button type="button" data-lang="en" lang="en">English</button></div>
-</section>
-<style>
-.mkarte{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;width:100%;padding:14px;border:0;border-radius:22px;background:#74204b;text-align:left;box-shadow:0 5px 0 var(--deep)}
-.mkarte:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
-.mkarte b{display:block;font:400 24px/1.1 "Lilita One",Nunito,sans-serif}.mkarte small{display:block;margin-top:5px;font-size:15px;line-height:1.35;font-weight:700;color:var(--soft)}
-.mini{display:grid;grid-template:repeat(var(--n,5),minmax(0,1fr))/repeat(var(--n,5),minmax(0,1fr));aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff1f4}
-.mini i{position:relative;min-height:0;padding:4%}.mini i:nth-child(odd){background:#f7a6bb}
-.mini .fig{width:100%;height:100%}
-.mini .z::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#7a1145}
-.mini .s::after{content:"";position:absolute;inset:18%;border-radius:50%;border:3px solid #b3003f}
-.mini .lo::after{content:"";position:absolute;inset:10%;border-radius:50%;background:#12020a}
-.mini .po::after{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle closest-side,#fffaf2 25%,#b3003f 27% 55%,#fffaf2 57% 80%,#b3003f 82%)}
-.mini .q{display:grid;place-items:center;background:var(--dunkel)!important;color:var(--akz);font:400 20px/1 "Lilita One",sans-serif}
-</style>
-<section class="bild" id="s-modus" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Modus wählen</h1><span></span></header>
-<div id="modi" style="display:grid;gap:12px"></div>
-</section>
-<style>
-fieldset{border:0;padding:0;margin:0}legend{font-weight:800;padding:0;margin-bottom:6px}
-form{display:flex;flex-direction:column;gap:16px;flex:1}
-.seg{display:flex;gap:4px;background:var(--deep);padding:4px;border-radius:14px}
-.seg label{flex:1;position:relative;text-align:center}
-.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:44px;border-radius:10px;font-weight:800}
-.seg input:checked+span{background:var(--akz);color:var(--dunkel)}
-.seg input:focus-visible+span{outline:3px solid #fff}
-#staerke span{font-size:15px}
-.block{background:#74204b;border-radius:16px;padding:10px 14px}
-.schalter{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;font-weight:800;line-height:1.3;cursor:pointer}
-.schalter small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
-.schalter input{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;margin:0;border-radius:16px;background:var(--deep);position:relative;cursor:pointer;transition:background .15s}
-.schalter input::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--soft);transition:transform .15s}
-.schalter input:checked{background:var(--akz)}.schalter input:checked::after{background:var(--dunkel);transform:translateX(22px)}
-#sekunden{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700}
-#sekunden button,#kauf button{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--deep);font-weight:800;font-size:22px;line-height:1}
-#sekunden input{width:76px;height:44px;border:0;border-radius:12px;background:var(--ink);color:var(--dunkel);font:800 18px Nunito,sans-serif;text-align:center}
-.unten{position:sticky;bottom:0;margin:auto 0 calc(-20px - env(safe-area-inset-bottom,0px));padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:2}
-.gross{width:100%;min-height:56px;font-size:19px;border-radius:18px}
-#einmodus{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;font-size:15px;line-height:1.35;color:var(--soft);font-weight:700}
-</style>
-<section class="bild" id="s-einrichten" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1" id="eintitel"></h1><span></span></header>
-<div id="einmodus"></div>
-<form id="form">
-<fieldset><legend>Gegner</legend><div class="seg">
-<label><input type="radio" name="sp" id="m1" value="1" checked><span>Bot</span></label>
-<label><input type="radio" name="sp" id="m2" value="2"><span>Zu zweit</span></label></div></fieldset>
-<fieldset><legend>Brett</legend><div class="seg">
-<label><input type="radio" name="n" id="g5" value="5" checked><span>5 × 5</span></label>
-<label><input type="radio" name="n" id="g6" value="6"><span>6 × 6</span></label>
-<label><input type="radio" name="n" id="g7" value="7"><span>7 × 7</span></label></div></fieldset>
-<fieldset id="staerke"><legend>Stärke des Bots</legend><div class="seg">
-<label><input type="radio" name="level" id="l3" value="3"><span>Anfänger</span></label>
-<label><input type="radio" name="level" id="l0" value="0"><span>Leicht</span></label>
-<label><input type="radio" name="level" id="l1" value="1" checked><span>Mittel</span></label>
-<label><input type="radio" name="level" id="l2" value="2"><span>Schwer</span></label></div></fieldset>
-<fieldset><legend>Wer zieht zuerst?</legend><div class="seg">
-<label><input type="radio" name="start" id="b0" value="0" checked><span id="n0">Du</span></label>
-<label><input type="radio" name="start" id="b1" value="1"><span id="n1">Bot</span></label></div></fieldset>
-<div class="block"><label class="schalter"><span>Zeitlimit<small>Sekunden pro Zug, danach zieht der Zufall</small></span><input type="checkbox" id="mitzeit"></label>
-<div id="sekunden"><button type="button" id="zm" aria-label="Weniger Zeit">−</button><input id="sek" type="number" inputmode="numeric" min="3" max="300" value="10" aria-label="Sekunden pro Zug"><button type="button" id="zp" aria-label="Mehr Zeit">+</button> Sekunden</div></div>
-<div class="block" id="weitzeile"><label class="schalter"><span>Rauszoomen erlauben<small>Zeigt drei Felder über jeden Rand hinaus</small></span><input type="checkbox" id="mitzoom"></label></div>
-<div class="block" id="hilfezeile"><label class="schalter"><span>Coach<small>Tipps, Gefahren, Zugfelder des Gegners und Rauszoomen</small></span><input type="checkbox" id="hilfe"></label></div>
-<div class="unten"><button class="knopf haupt gross" id="los">Los geht’s</button></div>
-</form></section>
-<style>
-#kauf{display:grid;gap:10px}#kauf div{display:grid;grid-template-columns:48px 1fr auto auto auto;gap:8px;align-items:center;font-weight:800;background:#74204b;border-radius:16px;padding:8px 10px}
-#kauf .fig{width:48px;height:48px}#kauf small{display:block;color:var(--soft);font-size:14px;line-height:1.2}#kauf output{min-width:22px;text-align:center;font-size:20px}#kauf button:disabled{opacity:.35}
-#punkte{font:400 30px/1.1 "Lilita One",Nunito,sans-serif;margin:0;text-align:center;color:var(--akz)}#punkte small{display:block;margin-top:4px;font:700 15px/1.3 Nunito,sans-serif;color:var(--soft)}
-</style>
-<section class="bild" id="s-armee" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1" id="at"></h1><span></span></header>
-<p id="punkte" role="status"></p><div id="kauf"></div>
-<button type="button" class="knopf" id="azuf">Zufällige Armee</button>
-<div class="unten"><button type="button" class="knopf haupt gross" id="afertig">Fertig</button></div>
-</section>
-<style>
-#s-feld{gap:8px;padding-bottom:0}
-.spiel{--bw:min(100%,max(270px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 340px)));display:flex;flex-direction:column;gap:8px;flex:1}
-.seite,.feld,#uhr,#status,#rat{width:100%;max-width:560px}
-.feld{width:var(--bw);margin:auto;margin-block:0}
-.seite{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:4px 10px 4px 14px;border-radius:16px;background:var(--deep);border:2px solid transparent}
-.seite.dran{border-color:var(--akz)}
-.seite b{flex:none;font-weight:800;line-height:1.2;white-space:nowrap}.seite small{display:block;color:var(--soft);font-size:14px;font-weight:700}
-.hand{display:flex;flex:none}
-.hand button,.hand span{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:none}
-.hand .fig{width:36px;height:36px}.hand em{position:absolute;right:0;bottom:0;min-width:20px;border-radius:10px;background:#b3003f;color:#fff;font:800 13px/20px Nunito,sans-serif;text-align:center}
-.hand button[aria-pressed=true]{background:var(--akz)}
-.hand .weg{width:22px;opacity:.55}.hand .weg .fig{width:24px;height:24px}.hand.eng .weg{width:15px}
-@media(max-width:350px){.hand button,.hand span:not(.weg){width:38px}.hand .weg{width:17px}.hand.eng .weg{width:13px}}
-#brett{display:grid;aspect-ratio:1;overflow:hidden;border-radius:20px;background:var(--deep)}
-.f{position:relative;border:0;padding:0;margin:0;background:var(--a);border-radius:0}
-.f.d{background:var(--b)}
-.f:focus-visible{z-index:3;outline-offset:-3px}
-.g{opacity:.42;overflow:hidden;cursor:pointer}
-.in{position:absolute;inset:0;padding:7%}
-.g .in{inset:auto}
-.g.o .in{height:200%;bottom:0;left:0;right:0}.g.u .in{height:200%;top:0;left:0;right:0}
-.g.l .in{width:200%;right:0;left:auto;top:0;bottom:0}.g.r .in{width:200%;left:0;right:auto;top:0;bottom:0}
-.g.o.l .in,.g.o.r .in{top:auto}.g.u.l .in,.g.u.r .in{bottom:auto}
-.letzt{box-shadow:inset 0 0 0 100px #ffe14d66}
-.wahl{box-shadow:inset 0 0 0 100px #ffe14dcc}
-.ziel .in::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#7a1145}
-.ziel.voll .in::after{inset:3%;background:none;border:5px solid #b3003f}
-.droht .in::before{content:"!";position:absolute;right:3%;top:3%;width:20px;height:20px;border-radius:50%;background:#b3003f;color:#fff;font:800 14px/20px Nunito,sans-serif;text-align:center;z-index:1}
-.f.reich .in,.f.blick .in{background-color:#a27bf0;background-clip:content-box;border-radius:26%}
-.f.blick .in{background-color:#5b2bb8}
-.trifft .in::after{content:"";position:absolute;inset:3%;border-radius:50%;border:5px solid #b3003f}
-.probe .fig{opacity:.9}.probe .in{outline:3px dashed #2a0619;outline-offset:-5px;border-radius:12px}
-.g.ganz .in{inset:0;width:auto;height:auto}.g.ganz{opacity:.5}.g.ganz.reich,.g.ganz.ziel,.g.ganz.gzug{opacity:.85}
-.innen{position:relative;z-index:2;pointer-events:none;border-radius:4px;box-shadow:0 0 0 3px var(--ink),0 0 14px 4px #35072099}
-.weit .droht .in::before{width:13px;height:13px;font-size:10px;line-height:13px}.weit .probe .in{outline-width:2px;outline-offset:-3px}.weit .ziel.voll .in::after,.weit .trifft .in::after{border-width:3px}
-#brett.raus{animation:raus .22s ease-out}#brett.rein{animation:rein .22s ease-out}@keyframes raus{from{transform:scale(1.12);opacity:.4}}@keyframes rein{from{transform:scale(.86);opacity:.4}}
-.lang .fig:not(.opfer){animation:zug .6s cubic-bezier(.45,.05,.3,1)}.neu.lang .fig:not(.opfer){animation:setz .5s ease-out}
-.fig.opfer{position:absolute;inset:7%;width:86%;height:86%;opacity:0;animation:opfer .6s ease-in}@keyframes opfer{0%,60%{opacity:1;transform:none}100%{opacity:0;transform:scale(.5)}}
-.gzug .in::after{content:"";position:absolute;inset:34%;border-radius:50%;background:#5b2bb8}
-.f.zieht{z-index:2}.zieht .fig{animation:zug .28s ease-out}
-.neu .fig{animation:setz .22s ease-out}
-@keyframes zug{from{transform:translate(var(--x),var(--y))}}
-@keyframes setz{from{transform:scale(.3)}}
-#status{min-height:68px;display:grid;align-content:center;text-align:center;font-weight:800;font-size:18px;line-height:1.25}
-#status small{font-size:14px;font-weight:700;color:var(--soft)}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Infinity Chess</title>
+    <meta
+      name="description"
+      content="Schach auf einem Brett ohne Rand: Wer rechts hinauszieht, kommt links wieder herein. Mit Bot, Coach, Rückblick und Tagesrätsel."
+    />
+    <meta property="og:title" content="Infinity Chess" />
+    <meta property="og:description" content="Schach auf einem Brett ohne Rand" />
+    <meta property="og:image" content="https://unsignedmind.github.io/infinity-chess/icon-512.png" />
+    <meta name="theme-color" content="#4a0d2e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Infinity Chess" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="stylesheet" href="styles/schriften.css" />
+    <link rel="stylesheet" href="styles/grundlage.css" />
+    <link rel="stylesheet" href="styles/bausteine.css" />
+    <link rel="stylesheet" href="styles/menue.css" />
+    <link rel="stylesheet" href="styles/modus.css" />
+    <link rel="stylesheet" href="styles/einrichten.css" />
+    <link rel="stylesheet" href="styles/armee.css" />
+    <link rel="stylesheet" href="styles/spielfeld.css" />
+    <link rel="stylesheet" href="styles/brett.css" />
+    <link rel="stylesheet" href="styles/overlay.css" />
+    <link rel="stylesheet" href="styles/rueckblick.css" />
+    <link rel="stylesheet" href="styles/raetsel.css" />
+    <link rel="stylesheet" href="styles/statistik.css" />
+    <link rel="stylesheet" href="styles/archiv.css" />
+    <link rel="stylesheet" href="styles/anleitung.css" />
+    <link rel="stylesheet" href="styles/dialog.css" />
+    <link rel="stylesheet" href="styles/update.css" />
+    <!-- modulepreload:start -->
+    <link rel="modulepreload" href="src/data/startstellungen.js" />
+    <link rel="modulepreload" href="src/data/tagesraetsel.js" />
+    <link rel="modulepreload" href="src/engine/analyse.js" />
+    <link rel="modulepreload" href="src/engine/armee.js" />
+    <link rel="modulepreload" href="src/engine/bewertung.js" />
+    <link rel="modulepreload" href="src/engine/bot.js" />
+    <link rel="modulepreload" href="src/engine/brett.js" />
+    <link rel="modulepreload" href="src/engine/index.js" />
+    <link rel="modulepreload" href="src/engine/konstanten.js" />
+    <link rel="modulepreload" href="src/engine/notation.js" />
+    <link rel="modulepreload" href="src/engine/raetsel.js" />
+    <link rel="modulepreload" href="src/engine/rechner.js" />
+    <link rel="modulepreload" href="src/engine/regeln.js" />
+    <link rel="modulepreload" href="src/engine/suche.js" />
+    <link rel="modulepreload" href="src/engine/wege.js" />
+    <link rel="modulepreload" href="src/features/anleitung/anleitung.js" />
+    <link rel="modulepreload" href="src/features/archiv/archiv.js" />
+    <link rel="modulepreload" href="src/features/archiv/daten.js" />
+    <link rel="modulepreload" href="src/features/einrichten/armee.js" />
+    <link rel="modulepreload" href="src/features/einrichten/einrichten.js" />
+    <link rel="modulepreload" href="src/features/menue/menue.js" />
+    <link rel="modulepreload" href="src/features/partie/ablauf.js" />
+    <link rel="modulepreload" href="src/features/partie/ansicht.js" />
+    <link rel="modulepreload" href="src/features/partie/coach.js" />
+    <link rel="modulepreload" href="src/features/partie/ende.js" />
+    <link rel="modulepreload" href="src/features/partie/neu.js" />
+    <link rel="modulepreload" href="src/features/partie/optionen.js" />
+    <link rel="modulepreload" href="src/features/partie/rueckfrage.js" />
+    <link rel="modulepreload" href="src/features/partie/steuerung.js" />
+    <link rel="modulepreload" href="src/features/partie/uhr.js" />
+    <link rel="modulepreload" href="src/features/partie/zufallsstart.js" />
+    <link rel="modulepreload" href="src/features/raetsel/ansicht.js" />
+    <link rel="modulepreload" href="src/features/raetsel/kalender.js" />
+    <link rel="modulepreload" href="src/features/raetsel/raetsel.js" />
+    <link rel="modulepreload" href="src/features/raetsel/steuerung.js" />
+    <link rel="modulepreload" href="src/features/rueckblick/analyse.js" />
+    <link rel="modulepreload" href="src/features/rueckblick/ansicht.js" />
+    <link rel="modulepreload" href="src/features/rueckblick/blaettern.js" />
+    <link rel="modulepreload" href="src/features/rueckblick/chance.js" />
+    <link rel="modulepreload" href="src/features/rueckblick/steuerung.js" />
+    <link rel="modulepreload" href="src/features/sprachwahl/sprachwahl.js" />
+    <link rel="modulepreload" href="src/features/statistik/daten.js" />
+    <link rel="modulepreload" href="src/features/statistik/statistik.js" />
+    <link rel="modulepreload" href="src/features/update/update.js" />
+    <link rel="modulepreload" href="src/i18n/englisch.js" />
+    <link rel="modulepreload" href="src/i18n/format.js" />
+    <link rel="modulepreload" href="src/i18n/seitentexte.js" />
+    <link rel="modulepreload" href="src/i18n/sprache.js" />
+    <link rel="modulepreload" href="src/lib/dom.js" />
+    <link rel="modulepreload" href="src/lib/zeit.js" />
+    <link rel="modulepreload" href="src/lib/zufall.js" />
+    <link rel="modulepreload" href="src/main.js" />
+    <link rel="modulepreload" href="src/router.js" />
+    <link rel="modulepreload" href="src/state/altbestand.js" />
+    <link rel="modulepreload" href="src/state/speicher.js" />
+    <link rel="modulepreload" href="src/state/zustand.js" />
+    <link rel="modulepreload" href="src/ui/aktionsleiste.js" />
+    <link rel="modulepreload" href="src/ui/ansicht.js" />
+    <link rel="modulepreload" href="src/ui/auswahl.js" />
+    <link rel="modulepreload" href="src/ui/beschriftung.js" />
+    <link rel="modulepreload" href="src/ui/brett.js" />
+    <link rel="modulepreload" href="src/ui/dialog.js" />
+    <link rel="modulepreload" href="src/ui/feldnamen.js" />
+    <link rel="modulepreload" href="src/ui/figuren.js" />
+    <link rel="modulepreload" href="src/ui/kennzahlen.js" />
+    <link rel="modulepreload" href="src/ui/overlay.js" />
+    <link rel="modulepreload" href="src/ui/seiten.js" />
+    <!-- modulepreload:end -->
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <section class="bild" id="s-menue">
+      <div class="titel">
+        <h1 tabindex="-1">Infinity Chess</h1>
+        <p>Das Brett hat keinen Rand</p>
+      </div>
+      <div class="band" aria-hidden="true"><div id="lauf"></div></div>
+      <nav class="liste" id="mliste"></nav>
+      <div id="upd">
+        <span id="version">Version 31.12.2026, 04:20</span
+        ><button type="button" id="updsuch">Nach Updates suchen</button>
+      </div>
+      <div id="lang" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" lang="de">Deutsch</button
+        ><button type="button" data-lang="en" lang="en">English</button>
+      </div>
+    </section>
+    <section class="bild" id="s-modus" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Modus wählen</h1>
+        <span></span>
+      </header>
+      <div id="modi"></div>
+    </section>
+    <section class="bild" id="s-einrichten" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1" id="eintitel"></h1>
+        <span></span>
+      </header>
+      <div id="einmodus"></div>
+      <form id="form">
+        <fieldset>
+          <legend>Gegner</legend>
+          <div class="seg">
+            <label><input type="radio" name="sp" id="m1" value="1" checked /><span>Bot</span></label>
+            <label><input type="radio" name="sp" id="m2" value="2" /><span>Zu zweit</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Brett</legend>
+          <div class="seg">
+            <label><input type="radio" name="n" id="g5" value="5" checked /><span>5 × 5</span></label>
+            <label><input type="radio" name="n" id="g6" value="6" /><span>6 × 6</span></label>
+            <label><input type="radio" name="n" id="g7" value="7" /><span>7 × 7</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="staerke">
+          <legend>Stärke des Bots</legend>
+          <div class="seg">
+            <label><input type="radio" name="level" id="l3" value="3" /><span>Anfänger</span></label>
+            <label><input type="radio" name="level" id="l0" value="0" /><span>Leicht</span></label>
+            <label><input type="radio" name="level" id="l1" value="1" checked /><span>Mittel</span></label>
+            <label><input type="radio" name="level" id="l2" value="2" /><span>Schwer</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Wer zieht zuerst?</legend>
+          <div class="seg">
+            <label><input type="radio" name="start" id="b0" value="0" checked /><span id="n0">Du</span></label>
+            <label><input type="radio" name="start" id="b1" value="1" /><span id="n1">Bot</span></label>
+          </div>
+        </fieldset>
+        <div class="block">
+          <label class="schalter"
+            ><span>Zeitlimit<small>Sekunden pro Zug, danach zieht der Zufall</small></span
+            ><input type="checkbox" id="mitzeit"
+          /></label>
+          <div id="sekunden">
+            <button type="button" id="zm" aria-label="Weniger Zeit">−</button
+            ><input
+              id="sek"
+              type="number"
+              inputmode="numeric"
+              min="3"
+              max="300"
+              value="10"
+              aria-label="Sekunden pro Zug"
+            /><button type="button" id="zp" aria-label="Mehr Zeit">+</button> Sekunden
+          </div>
+        </div>
+        <div class="block" id="weitzeile">
+          <label class="schalter"
+            ><span>Rauszoomen erlauben<small>Zeigt drei Felder über jeden Rand hinaus</small></span
+            ><input type="checkbox" id="mitzoom"
+          /></label>
+        </div>
+        <div class="block" id="hilfezeile">
+          <label class="schalter"
+            ><span>Coach<small>Tipps, Gefahren, Zugfelder des Gegners und Rauszoomen</small></span
+            ><input type="checkbox" id="hilfe"
+          /></label>
+        </div>
+        <div class="unten"><button class="knopf haupt gross" id="los">Los geht’s</button></div>
+      </form>
+    </section>
+    <section class="bild" id="s-armee" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1" id="at"></h1>
+        <span></span>
+      </header>
+      <p id="punkte" role="status"></p>
+      <div id="kauf"></div>
+      <button type="button" class="knopf" id="azuf">Zufällige Armee</button>
+      <div class="unten"><button type="button" class="knopf haupt gross" id="afertig">Fertig</button></div>
+    </section>
+    <section class="bild" id="s-feld" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1" id="feldtitel"></h1>
+        <button class="rund" id="mehr" aria-label="Optionen">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+            <circle cx="16" cy="7" r="2.6" />
+            <circle cx="8" cy="17" r="2.6" />
+          </svg>
+        </button>
+      </header>
+      <div class="spiel" id="spiel">
+        <div class="seite" id="s1"></div>
+        <div class="feld">
+          <div id="brett"></div>
+          <div id="aus" hidden>
+            <div id="konfetti" aria-hidden="true"></div>
+            <div class="karte">
+              <div id="ausbild"></div>
+              <h2 id="austitel"></h2>
+              <p id="austext"></p>
+              <div class="kn" id="ausknopf"></div>
+            </div>
+          </div>
+        </div>
+        <div class="seite" id="s0"></div>
+        <div id="vorb" hidden>
+          <i aria-hidden="true"></i>
+          <div role="status"><b></b><span></span></div>
+        </div>
+        <div id="uhr" hidden>
+          <i><b></b></i><span></span>
+        </div>
+        <div id="status" role="status"></div>
+        <div id="rat" role="status" hidden></div>
+        <div class="tafel" id="tafel" hidden></div>
+        <div id="aktion"></div>
+      </div>
+    </section>
+    <section class="bild" id="s-raetsel" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Tagesrätsel</h1>
+        <span></span>
+      </header>
+      <div class="heute" id="heute"></div>
+      <dl class="zahlen" id="rzahl"></dl>
+      <div class="monat">
+        <button class="rund" id="mz" aria-label="Voriger Monat">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h2 id="mname"></h2>
+        <button class="rund" id="mv" aria-label="Nächster Monat">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+      <div id="kal"></div>
+      <p class="leise">
+        Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am
+        selben Tag.
+      </p>
+    </section>
+    <section class="bild" id="s-statistik" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Statistik</h1>
+        <span></span>
+      </header>
+      <dl class="zahlen" id="szahl"></dl>
+      <button class="karte2 rosa" data-geh="partien">
+        <span><b>Vergangene Partien</b><small id="panzahl"></small></span
+        ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+      <div id="stufen"></div>
+      <p class="leise">Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.</p>
+    </section>
+    <section class="bild" id="s-partien" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Vergangene Partien</h1>
+        <span></span>
+      </header>
+      <p class="leise mittig">Tippe eine Partie an, um sie zu analysieren.</p>
+      <div id="pliste"></div>
+      <p class="leise">Gespeichert werden die letzten 60 Partien auf diesem Gerät.</p>
+    </section>
+    <section class="bild" id="s-regeln" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Anleitung</h1>
+        <span></span>
+      </header>
+      <div id="kapitel"></div>
+    </section>
+    <section class="bild text" id="s-regeln-basis" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Grundregeln</h1>
+        <span></span>
+      </header>
+      <ol>
+        <li>
+          <b>Offene Ränder:</b> Alle vier Seiten sind verbunden. Der blasse Rahmen zeigt, was jenseits des Randes liegt.
+          Du kannst auch dort hintippen.
+        </li>
+        <li>
+          <b>Aufstellen:</b> Ihr setzt abwechselnd je eine Figur auf ein freies Feld. Wer nicht zuerst zieht, setzt
+          zuerst. Bauern dürfen nicht in die hinterste gegnerische Reihe.
+        </li>
+        <li><b>Ausgleich:</b> Wer nicht zuerst zieht, bekommt einen Bauern mehr, im Armee-Modus 2 Punkte mehr.</li>
+        <li>
+          <b>Ziehen:</b> Hell spielt nach oben, Dunkel nach unten. Auf ein Feld mit einer gegnerischen Figur ziehen
+          heißt schlagen.
+        </li>
+        <li><b>Sieg:</b> Wer nur noch eine Figur hat, verliert.</li>
+        <li>
+          <b>Kein Weglaufen:</b> Nach 10 Zügen pro Seite ohne Schlagen gewinnt, wer weniger Figuren verloren hat. Bei
+          Gleichstand ist es remis.
+        </li>
+        <li><b>Kein Zug möglich:</b> Dann wird ausgesetzt.</li>
+      </ol>
+    </section>
+    <section class="bild text" id="s-regeln-figuren" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Figuren</h1>
+        <span></span>
+      </header>
+      <div id="arten"></div>
+    </section>
+    <section class="bild text" id="s-regeln-modi" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Modi</h1>
+        <span></span>
+      </header>
+      <div id="rmodi"></div>
+    </section>
+    <section class="bild text" id="s-regeln-hilfen" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Coach und Zeit</h1>
+        <span></span>
+      </header>
+      <div>
+        <h2>Coach</h2>
+        <p>
+          Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.
+        </p>
+        <p>
+          Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht,
+          auch wenn schon eine Figur darauf steht. Gegnerische Figuren, die sie schlagen könnte, bekommen einen roten
+          Ring. Tippe ein anderes Feld an, um zu vergleichen. Mit „Hier setzen“ oder einem zweiten Tipp auf das Feld
+          steht sie fest.
+        </p>
+        <p>
+          Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen,
+          welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann
+          zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du
+          stattdessen.
+        </p>
+        <h2>Rauszoomen</h2>
+        <p>
+          „Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst
+          du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.
+        </p>
+        <p>
+          Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während
+          der Partie lässt sich das nicht mehr ändern.
+        </p>
+        <h2>Zeitlimit</h2>
+        <p>
+          Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um
+          euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.
+        </p>
+        <p>Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.</p>
+        <h2>Rückblick</h2>
+        <p>
+          Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter
+          Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot
+          dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.
+        </p>
+        <h2>Tagesrätsel</h2>
+        <p>
+          Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau
+          einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf
+          Mittel.
+        </p>
+        <p>Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert.</p>
+      </div>
+    </section>
+    <dialog id="opt" aria-labelledby="ot">
+      <h2 id="ot">Optionen</h2>
+      <div class="stapel">
+        <div class="block" id="coachzeile">
+          <label class="schalter"><span>Besten Zug immer zeigen</span><input type="checkbox" id="coach" /></label>
+        </div>
+        <div class="block" id="warnzeile">
+          <label class="schalter"
+            ><span>Bedrohte Figuren markieren</span><input type="checkbox" id="warn" checked
+          /></label>
+        </div>
+        <div class="block">
+          <label class="schalter"><span>Koordinaten am Brett</span><input type="checkbox" id="koord" /></label>
+        </div>
+        <button class="knopf" id="oneu">Neue Partie einrichten</button
+        ><button class="knopf" id="oregeln">Anleitung</button><button class="knopf" id="omenue">Zum Startmenü</button>
+        <button class="knopf haupt" id="ozu">Weiterspielen</button>
+      </div>
+    </dialog>
+    <dialog id="frage" aria-labelledby="ft">
+      <h2 id="ft">Laufende Partie ersetzen?</h2>
+      <p>Deine angefangene Partie geht dabei verloren.</p>
+      <div class="stapel">
+        <button class="knopf haupt" id="fja">Neue Partie starten</button
+        ><button class="knopf" id="fnein">Abbrechen</button>
+      </div>
+    </dialog>
 
-.feld{position:relative}
-#aus{position:absolute;inset:0;z-index:5;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:#350720e6;animation:auf .35s .45s both}
-.karte{position:relative;display:grid;gap:6px;justify-items:center;text-align:center;padding:12px;width:100%;animation:karte .5s .5s cubic-bezier(.2,1.5,.4,1) both}
-.karte h2{font-size:clamp(38px,11vw,54px);color:var(--akz)}#aus.verloren h2,#aus.remis h2{color:var(--ink)}
-.karte p{margin:0 0 6px;font-weight:700}
-.karte .kn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.karte .knopf{padding:8px 12px}
-#ausbild{display:flex;height:clamp(54px,17vw,110px)}#ausbild .fig{width:auto;height:100%;aspect-ratio:1}
-#aus.sieg #ausbild{animation:huepf 1.5s 1s ease-in-out infinite}
-#aus.verloren #ausbild .fig{transform:rotate(-78deg);animation:kipp .8s 1s ease-in both}
-#konfetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 3.4s linear 2 both}
-@keyframes auf{from{opacity:0}}
-@keyframes karte{from{opacity:0;transform:scale(.6)}}
-@keyframes huepf{0%,60%,100%{transform:none}30%{transform:translateY(-12px)}}
-@keyframes kipp{from{transform:none}}
-@keyframes fall{to{transform:translate(var(--w),620px) rotate(var(--d))}}
-@media (prefers-reduced-motion:reduce){#konfetti{display:none}}
-#rat{background:#fff1f4;color:var(--dunkel);border-radius:16px;padding:9px 14px;min-height:68px;font-weight:700;font-size:15px;line-height:1.35}
-#rat b{display:block;font-weight:800;font-size:16px}
-.rat{box-shadow:inset 0 0 0 5px #0a7f86}.rat.nach{box-shadow:inset 0 0 0 5px #0a7f86,inset 0 0 0 100px #7fe9e4}
-.leiste label+label{margin-top:-8px}
-.n7 .droht .in::before{width:15px;height:15px;font-size:11px;line-height:15px}
-.f.loch{background:radial-gradient(circle closest-side,#12020a 82%,transparent 84%) var(--a)}.f.loch.d{background-color:var(--b)}
-.portal .in{background:radial-gradient(circle closest-side,#fffaf2 18%,#b3003f 19% 36%,#fffaf2 37% 54%,#b3003f 55% 72%,#fffaf2 73% 88%,transparent 89%)}
-#aus.decke{background:var(--deep);animation:none}#aus.decke .karte{animation:none}#aus.decke h2{font-size:clamp(28px,8vw,40px);color:var(--ink)}
-#uhr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-weight:800}
-#uhr i{height:10px;border-radius:5px;background:var(--deep);overflow:hidden}#uhr i b{display:block;height:100%;background:var(--akz);border-radius:5px}
-#uhr.knapp b{background:#ff5c7a}#uhr.knapp{color:#ffb3c2}
-.tafel{display:grid;gap:10px}.tafel h2{font-size:24px}.tafel p{margin:0;line-height:1.4}
-#kurve{display:flex;gap:2px;height:72px}
-#kurve button{flex:1;padding:0;border:0;border-radius:4px;background:var(--deep);position:relative;overflow:hidden}
-#kurve span{position:absolute;inset:auto 0 0;background:#ee7f9f}
-#kurve .jetzt{outline:3px solid #7fe9e4;outline-offset:1px;z-index:1}#kurve .wende::after{content:"!";position:absolute;inset:2px 0 auto;font:800 15px/18px Nunito,sans-serif;color:var(--dunkel);background:var(--akz)}
-#vorb{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;min-height:76px;padding:8px 14px;border-radius:18px;background:#7fe9e4;color:#06343a;line-height:1.25}
-#vorb b{display:block;font:400 22px/1.1 "Lilita One",Nunito,sans-serif}#vorb span{font-size:15px;font-weight:700}
-#vorb i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle closest-side,#06343a 80%,transparent 82%),conic-gradient(#06343a var(--p),#fff8 0);color:#7fe9e4;font:400 32px/1 "Lilita One",Nunito,sans-serif}
-.vorlauf #brett{box-shadow:0 0 0 4px #7fe9e4}
-.werzug{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:4px 12px 4px 6px;border-radius:16px;border:2px solid var(--hell);background:var(--hell);color:var(--dunkel)}
-.werzug.s1{background:var(--dunkel);color:var(--hell)}
-.werzug .fig{width:42px;height:42px}.werzug b{display:block;font:400 21px/1.1 "Lilita One",Nunito,sans-serif}.werzug small{font-size:14px;font-weight:700;line-height:1.2;display:block}
-#kurve button::before{content:"";position:absolute;inset:auto 0 0;height:8px;background:var(--hell);z-index:1;border-top:2px solid var(--bg)}#kurve button.d::before{background:var(--dunkel)}#kurve button.schluss::before{display:none}
-.ko{display:grid;place-items:center;z-index:3;pointer-events:none;font:800 15px/1 Nunito,system-ui,sans-serif;color:var(--ink);text-shadow:0 0 4px #35072a,0 0 4px #35072a,0 0 5px #35072a,0 0 6px #35072a}.n7 .ko,.weit .ko{font-size:13px}
-.zuege{display:grid;gap:6px}.zuege h3{font-size:18px}
-.zuege button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;min-height:48px;padding:7px 12px;border:2px solid transparent;border-radius:14px;background:#74204b;text-align:left;line-height:1.25}
-.zuege button[aria-pressed=true]{border-color:#7fe9e4}.zuege b{font-weight:800}.zuege i{font-style:normal;font-size:14px;font-weight:700;color:#7fe9e4}.zuege i.w1{color:var(--akz)}.zuege i.w2{color:#ff9db0}.zuege small{grid-column:1/-1;font-size:14px;color:var(--soft)}
-.leise{font-size:14px;color:var(--soft);font-weight:700}
-.note{display:inline-block;padding:1px 9px;border-radius:9px;background:#0a7f86;color:#fff;font-weight:800;font-size:14px}.note.f1{background:#8a5a00}.note.f2{background:#b3003f}
-#aktion{display:flex;gap:8px;margin-top:auto;position:sticky;bottom:0;padding:6px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:3}
-#aktion button{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;min-height:58px;padding:6px 4px;border:0;border-radius:16px;background:#74204b;font-weight:800;font-size:14px;line-height:1.15}
-#aktion button.haupt{background:var(--akz);color:var(--dunkel)}#aktion button:disabled{opacity:.4;cursor:default}
-@media(min-width:700px){.spiel{--bw:min(100%,max(300px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 330px)))}}
-.spiel.rb{--bw:min(100%,max(240px,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 460px)))}.spiel.rb .seite{display:none}.spiel.ra{gap:7px}.spiel.ra #status{min-height:46px}.spiel.ra .tafel{padding-bottom:6px}
-#aktion button{flex:1 1 auto}
-@media(max-width:360px){#aktion{gap:5px}#aktion button{font-size:12px;padding:6px 3px}}
-</style>
-<section class="bild" id="s-feld" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1" id="feldtitel"></h1><button class="rund" id="mehr" aria-label="Optionen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></header>
-<div class="spiel" id="spiel">
-<div class="seite" id="s1"></div>
-<div class="feld"><div id="brett"></div>
-<div id="aus" hidden><div id="konfetti" aria-hidden="true"></div>
-<div class="karte"><div id="ausbild"></div><h2 id="austitel"></h2><p id="austext"></p><div class="kn" id="ausknopf"></div></div></div></div>
-<div class="seite" id="s0"></div>
-<div id="vorb" hidden><i aria-hidden="true"></i><div role="status"><b></b><span></span></div></div>
-<div id="uhr" hidden><i><b></b></i><span></span></div>
-<div id="status" role="status"></div>
-<div id="rat" role="status" hidden></div>
-<div class="tafel" id="tafel" hidden></div>
-<div id="aktion"></div>
-</div>
-</section>
-<style>
-.heute{display:grid;gap:10px}.heute h2{font-size:25px;text-align:center}
-.aufg{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;width:100%;padding:10px 14px 10px 10px;border:0;border-radius:20px;background:var(--a);color:var(--dunkel);text-align:left}
-.aufg b{display:block;font:400 22px/1.1 "Lilita One",Nunito,sans-serif}.aufg small{display:block;margin-top:3px;font-size:14px;font-weight:700;line-height:1.3}
-.aufg>i{font-style:normal;font-weight:800;font-size:15px;padding:9px 12px;border-radius:12px;background:var(--dunkel);color:var(--ink)}.aufg.ok>i{background:var(--akz);color:var(--dunkel)}
-#kal em{display:block;font:800 13px/6px sans-serif;height:6px;letter-spacing:1px}
-.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
-.zahlen div{background:var(--deep);border-radius:16px;padding:10px 6px;text-align:center}
-.zahlen dt{font-size:14px;font-weight:700;color:var(--soft);line-height:1.2}.zahlen dd{margin:0;font:400 30px/1.2 "Lilita One",sans-serif}
-.monat{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}.monat h2{font-size:22px}
-#kal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-#kal span{font-size:14px;font-weight:700;color:var(--soft)}
-#kal button{min-height:44px;padding:0;border:0;border-radius:12px;background:#74204b;font-weight:800}
-#kal button:disabled{background:none;color:#a2688a;cursor:default}#kal .ok{background:var(--akz);color:var(--dunkel)}#kal .jetzt{outline:3px solid var(--ink);outline-offset:-3px}#kal .ok.jetzt{outline-color:var(--dunkel)}
-</style>
-<section class="bild" id="s-raetsel" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Tagesrätsel</h1><span></span></header>
-<div class="heute" id="heute"></div><dl class="zahlen" id="rzahl"></dl>
-<div class="monat"><button class="rund" id="mz" aria-label="Voriger Monat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="mname"></h2><button class="rund" id="mv" aria-label="Nächster Monat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<div id="kal"></div><p class="leise" style="margin:0">Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.</p>
-</section>
-<style>
-.stufe{background:#74204b;border-radius:16px;padding:12px 14px}.stufe b{display:flex;justify-content:space-between}
-.balken{display:flex;height:14px;margin:8px 0;border-radius:7px;overflow:hidden;background:var(--deep)}.balken i{background:var(--akz)}.balken i+i{background:var(--b)}
-.stufe p{margin:0}
-</style>
-<section class="bild" id="s-statistik" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Statistik</h1><span></span></header>
-<dl class="zahlen" id="szahl"></dl><button class="karte2 rosa" data-geh="partien"><span><b>Vergangene Partien</b><small id="panzahl"></small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<div id="stufen" style="display:grid;gap:10px"></div>
-<p class="leise" style="margin:0">Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.</p>
-</section>
-<style>.partie{grid-template-columns:76px 1fr;padding:12px 14px}.partie small{font-size:14px}.partie.s{border-left:8px solid var(--akz)}.partie.n{border-left:8px solid var(--b)}</style>
-<section class="bild" id="s-partien" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Vergangene Partien</h1><span></span></header>
-<p class="leise" style="margin:0;text-align:center">Tippe eine Partie an, um sie zu analysieren.</p>
-<div id="pliste" style="display:grid;gap:12px"></div>
-<p class="leise" style="margin:0">Gespeichert werden die letzten 60 Partien auf diesem Gerät.</p>
-</section>
-<style>
-.text ol{margin:0;padding-left:22px}.text li{margin-bottom:12px}.text h2{font-size:22px;margin:8px 0 4px}.text p{margin:0 0 10px}
-#arten{display:grid;gap:16px}#arten div.art{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center}#arten h2{font-size:23px;margin:0 0 4px}
-</style>
-<section class="bild" id="s-regeln" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Anleitung</h1><span></span></header>
-<div id="kapitel" style="display:grid;gap:12px"></div></section>
-<section class="bild text" id="s-regeln-basis" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Grundregeln</h1><span></span></header>
-<ol>
-<li><b>Offene Ränder:</b> Alle vier Seiten sind verbunden. Der blasse Rahmen zeigt, was jenseits des Randes liegt. Du kannst auch dort hintippen.</li>
-<li><b>Aufstellen:</b> Ihr setzt abwechselnd je eine Figur auf ein freies Feld. Wer nicht zuerst zieht, setzt zuerst. Bauern dürfen nicht in die hinterste gegnerische Reihe.</li>
-<li><b>Ausgleich:</b> Wer nicht zuerst zieht, bekommt einen Bauern mehr, im Armee-Modus 2 Punkte mehr.</li>
-<li><b>Ziehen:</b> Hell spielt nach oben, Dunkel nach unten. Auf ein Feld mit einer gegnerischen Figur ziehen heißt schlagen.</li>
-<li><b>Sieg:</b> Wer nur noch eine Figur hat, verliert.</li>
-<li><b>Kein Weglaufen:</b> Nach 10 Zügen pro Seite ohne Schlagen gewinnt, wer weniger Figuren verloren hat. Bei Gleichstand ist es remis.</li>
-<li><b>Kein Zug möglich:</b> Dann wird ausgesetzt.</li>
-</ol></section>
-<section class="bild text" id="s-regeln-figuren" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Figuren</h1><span></span></header>
-<div id="arten"></div></section>
-<section class="bild text" id="s-regeln-modi" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Modi</h1><span></span></header>
-<div id="rmodi" style="display:grid;gap:18px"></div></section>
-<section class="bild text" id="s-regeln-hilfen" hidden>
-<header class="kopf"><button class="rund" data-zu aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1">Coach und Zeit</h1><span></span></header>
-<div>
-<h2>Coach</h2><p>Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.</p>
-<p>Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht, auch wenn schon eine Figur darauf steht. Gegnerische Figuren, die sie schlagen könnte, bekommen einen roten Ring. Tippe ein anderes Feld an, um zu vergleichen. Mit „Hier setzen“ oder einem zweiten Tipp auf das Feld steht sie fest.</p>
-<p>Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.</p>
-<h2>Rauszoomen</h2><p>„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.</p><p>Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während der Partie lässt sich das nicht mehr ändern.</p>
-<h2>Zeitlimit</h2><p>Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.</p><p>Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.</p>
-<h2>Rückblick</h2><p>Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.</p>
-<h2>Tagesrätsel</h2><p>Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf Mittel.</p><p>Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert.</p>
-</div></section>
-<style>
-dialog{width:min(560px,100%);max-width:none;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom,0px));background:#5d163b;color:var(--ink)}
-dialog[open]{animation:hoch .22s ease-out}@keyframes hoch{from{transform:translateY(60px);opacity:0}}
-dialog::backdrop{background:#1d0311b3}
-dialog h2{font-size:26px;margin-bottom:12px}dialog p{margin:0 0 16px}
-.stapel{display:grid;gap:10px}.stapel .knopf{min-height:52px}
-</style>
-<dialog id="opt" aria-labelledby="ot"><h2 id="ot">Optionen</h2><div class="stapel">
-<div class="block" id="coachzeile"><label class="schalter"><span>Besten Zug immer zeigen</span><input type="checkbox" id="coach"></label></div>
-<div class="block" id="warnzeile"><label class="schalter"><span>Bedrohte Figuren markieren</span><input type="checkbox" id="warn" checked></label></div>
-<div class="block"><label class="schalter"><span>Koordinaten am Brett</span><input type="checkbox" id="koord"></label></div>
-<button class="knopf" id="oneu">Neue Partie einrichten</button><button class="knopf" id="oregeln">Anleitung</button><button class="knopf" id="omenue">Zum Startmenü</button>
-<button class="knopf haupt" id="ozu">Weiterspielen</button></div></dialog>
-<dialog id="frage" aria-labelledby="ft"><h2 id="ft">Laufende Partie ersetzen?</h2><p>Deine angefangene Partie geht dabei verloren.</p><div class="stapel">
-<button class="knopf haupt" id="fja">Neue Partie starten</button><button class="knopf" id="fnein">Abbrechen</button></div></dialog>
-
-<script>
-// ---------- Spiellogik und Bot. Läuft auf der Seite und im Worker. ----------
-// Figuren: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame. Hell (Seite 0) positiv, Dunkel (Seite 1) negativ.
-// Feld f: {n: Größe, l: Löcher, p: Portalpaar, k: Schlüssel}. Partie g: {f,b,turn,start,hand,max,quiet,blind}.
-function engine(){
-  const QUIET=20, WIN=100000, VAL=[0,120,230,230,240,400];
-  const ART=[0,1,2,3,4,5];
-  const SATZ={5:[0,2,1,1,1,0],6:[0,3,1,2,1,0],7:[0,3,2,2,2,0]};
-  const PREIS=[0,2,3,3,3,4], BUDGET={5:13,6:18,7:24}, MAXFIG={5:7,6:9,7:12};
-  const KOMP={klassisch:{5:1,6:1,7:1},sonder:{5:1,6:1,7:1},blind:{5:1,6:1,7:1},armee:{5:2,6:2,7:2}};
-  let N=0,NN=0,key='',RAY,HOP,PZ,PS,FREI,cnt,low,marke,mk=0;
-  const DIR={4:[[1,0],[-1,0],[0,1],[0,-1]],3:[[1,1],[-1,-1],[1,-1],[-1,1]]}; DIR[5]=DIR[4].concat(DIR[3]);
-  const SPR=[[1,2],[1,-2],[-1,2],[-1,-2],[2,1],[2,-1],[-2,1],[-2,-1]];
-  const at=(r,c)=>((r%N+N)%N)*N+(c%N+N)%N;
-  const feld=(n,l=[],p=[])=>({n,l,p,k:n+'|'+l+'|'+p});
-  // Tabellen für ein Brett. Wer ein Portal betritt, landet auf dem anderen; Löcher beenden jeden Weg.
-  function nimm(f){
-    if(f.k===key) return; key=f.k; N=f.n; NN=N*N;
-    const loch=new Set(f.l), por=new Map(f.p.length?[[f.p[0],f.p[1]],[f.p[1],f.p[0]]]:[]);
-    const land=(z,s)=>{if(loch.has(z)) return -1; const q=por.has(z)?por.get(z):z; return q===s?-1:q;};
-    RAY={3:[],4:[],5:[]};HOP=[];PZ=[[],[]];PS=[[],[]];FREI=[];
-    for(let s=0;s<NN;s++){
-      const r=s/N|0,c=s%N; FREI[s]=!loch.has(s)&&!por.has(s);
-      for(const t of [3,4,5]) RAY[t][s]=DIR[t].map(([a,b])=>{
-        const w=[]; for(let k=1;k<N;k++){const z=at(r+a*k,c+b*k); if(loch.has(z)) break; const q=land(z,s); if(q>=0) w.push(q); if(por.has(z)) break;}
-        return w;});
-      HOP[s]=SPR.map(([a,b])=>land(at(r+a,c+b),s)).filter(z=>z>=0);
-      for(const p of [0,1]){const v=p?1:-1; PZ[p][s]=land(at(r+v,c),s); PS[p][s]=[land(at(r+v,c-1),s),land(at(r+v,c+1),s)].filter(z=>z>=0);}
-    }
-    cnt=[new Int8Array(NN),new Int8Array(NN)];low=[new Int16Array(NN),new Int16Array(NN)];marke=new Int32Array(NN);
-  }
-  // Zufällige Sonderfelder: ein Portalpaar und n-3 Löcher, nie direkt nebeneinander
-  function sonderfeld(n){
-    for(;;){
-      const s=[]; while(s.length<n-1){const z=Math.random()*n*n|0; if(!s.includes(z)) s.push(z);}
-      const d=(a,b)=>{let r=Math.abs((a/n|0)-(b/n|0)),c=Math.abs(a%n-b%n);r=Math.min(r,n-r);c=Math.min(c,n-c);return Math.max(r,c);};
-      if(s.every((a,i)=>s.every((b,j)=>i>=j||d(a,b)>1))||(n===5&&d(s[0],s[1])>1&&(s[0]/n|0)!==(s[1]/n|0)&&s[0]%n!==s[1]%n)) return feld(n,s.slice(2),s.slice(0,2));
-    }
-  }
-  const rest=h=>h[1]+h[2]+h[3]+h[4]+h[5];
-  // start zieht zuerst. Die andere Seite bekommt zum Ausgleich Bauern (im Armee-Modus Punkte) dazu und setzt als Erste.
-  function neu(o){
-    const n=o.n||5, modus=o.modus||'klassisch', start=o.start||0;
-    const hand=o.hand?o.hand.map(h=>h.slice()):[SATZ[n].slice(),SATZ[n].slice()];
-    if(!o.hand) hand[1-start][1]+=KOMP[modus][n];
-    const f=o.f||(modus==='sonder'?sonderfeld(n):feld(n)), blind=modus==='blind';
-    return {f,b:Array(n*n).fill(0),turn:blind?0:1-start,start,hand,max:hand.map(rest),quiet:0,blind};
-  }
-  const kopie=g=>({f:g.f,b:g.b.slice(),turn:g.turn,start:g.start,hand:g.hand.map(h=>h.slice()),max:g.max,quiet:g.quiet,blind:g.blind});
-  const setzen=g=>rest(g.hand[0])+rest(g.hand[1])>0;
-  const zahl=(g,p)=>{let n=0;for(const x of g.b) if(p?x<0:x>0) n++; return n;};
-  const quert=(p,from)=>p?from>=NN-N:from<N;
-  const zone=p=>{const h=(N-1>>1)*N; return p?s=>s<h:s=>s>=NN-h;}; // blind: nur eigene Hälfte
-
-  function zieleX(b,s,cb){
-    const x=b[s],t=Math.abs(x),p=x<0?1:0;
-    if(t===1) for(const z of PS[p][s]) cb(z);
-    else if(t===2) for(const z of HOP[s]) cb(z);
-    else for(const ray of RAY[t][s]) for(const z of ray){cb(z); if(b[z]) break;}
-  }
-  function zuegeX(g,nurSchlag){
-    const m=[],b=g.b,p=g.turn,sg=p?-1:1;
-    if(setzen(g)){
-      if(nurSchlag) return m;
-      const ok=g.blind?zone(p):()=>true;
-      for(let t=5;t>0;t--) if(g.hand[p][t]) for(let s=0;s<NN;s++)
-        if(!b[s]&&FREI[s]&&ok(s)&&(t>1||(p?s<NN-N:s>=N))) m.push({from:-1,to:s,t});
-      return m;
-    }
-    for(let s=0;s<NN;s++){
-      if(b[s]*sg<=0) continue;
-      const t=b[s]*sg,k=++mk;
-      if(t===1&&!nurSchlag&&PZ[p][s]>=0&&!b[PZ[p][s]]){m.push({from:s,to:PZ[p][s],t});marke[PZ[p][s]]=k;}
-      zieleX(b,s,z=>{
-        if(marke[z]===k) return; marke[z]=k;
-        const v=b[z]*sg;
-        if(v<0||(v===0&&t>1&&!nurSchlag)) m.push({from:s,to:z,t});
-      });
-    }
-    if(!m.length&&!nurSchlag) m.push({from:-2,to:-2,t:0});
-    return m;
-  }
-  function machX(g,m){
-    const p=g.turn,q=1-p,sg=p?-1:1,u={cap:0,quiet:g.quiet,turn:p};
-    if(m.from===-1){
-      g.b[m.to]=m.t*sg;g.hand[p][m.t]--;
-      const a=rest(g.hand[p]),b=rest(g.hand[q]);
-      g.turn=!a&&!b?g.start:g.blind?(a?p:q):(b?q:p);
-      return u;
-    }
-    g.quiet++;
-    if(m.from>=0){
-      u.cap=g.b[m.to]; if(u.cap) g.quiet=0;
-      g.b[m.to]=(m.t===1&&quert(p,m.from)?5:m.t)*sg; g.b[m.from]=0;
-    }
-    g.turn=q; return u;
-  }
-  function wegX(g,m,u){
-    const p=g.turn=u.turn;
-    if(m.from===-1){g.b[m.to]=0;g.hand[p][m.t]++;}
-    else if(m.from>=0){g.b[m.from]=m.t*(p?-1:1);g.b[m.to]=u.cap;}
-    g.quiet=u.quiet;
-  }
-  // null = läuft noch, sonst {sieger:0|1|-1, grund}
-  function ende(g){
-    if(setzen(g)) return null;
-    const a=zahl(g,0),b=zahl(g,1);
-    if(b<=1) return {sieger:0,grund:'figuren'};
-    if(a<=1) return {sieger:1,grund:'figuren'};
-    const va=g.max[0]-a, vb=g.max[1]-b; // Verluste
-    if(g.quiet>=QUIET) return {sieger:va<vb?0:vb<va?1:-1,grund:'ruhe'};
-    return null;
-  }
-  // Bewertung aus Sicht der Seite am Zug: Material, Beweglichkeit, Bauernweg, hängende Figuren
-  function wert(g){
-    const b=g.b,sc=[0,0];
-    for(const p of [0,1]){cnt[p].fill(0);low[p].fill(999);}
-    for(let s=0;s<NN;s++){
-      const x=b[s]; if(!x) continue;
-      const p=x<0?1:0,t=Math.abs(x),v=VAL[t]; let mob=0;
-      zieleX(b,s,z=>{mob++;cnt[p][z]++;if(v<low[p][z])low[p][z]=v;});
-      sc[p]+=v+mob*3;
-      if(t===1) sc[p]+=Math.max(0,4-(p?N-1-(s/N|0):(s/N|0)))*14;
-    }
-    const zuerst=setzen(g)?g.start:g.turn;
-    for(let s=0;s<NN;s++){
-      const x=b[s]; if(!x) continue;
-      const p=x<0?1:0,q=1-p,v=VAL[Math.abs(x)];
-      if(!cnt[q][s]) continue;
-      const verlust=cnt[p][s]?Math.max(0,v-low[q][s]):v;
-      sc[p]-=verlust*(q===zuerst?.5:.15);
-    }
-    return sc[g.turn]-sc[1-g.turn];
-  }
-  let bis=0,knoten=0;
-  const ordne=(g,ms)=>{for(const m of ms){const c=m.from>=0?Math.abs(g.b[m.to]):0;m.o=c?VAL[c]*10-VAL[m.t]:m.t===1&&m.from>=0&&quert(g.turn,m.from)?900:0;} return ms.sort((a,b)=>b.o-a.o);};
-  function schluss(g,ply){
-    const e=ende(g); if(!e) return null;
-    return e.sieger<0?0:(e.sieger===g.turn?1:-1)*(WIN-ply);
-  }
-  function takt(){if((++knoten&511)===0&&Date.now()>bis) throw 'zeit';}
-  function ruhig(g,al,be,ply,d){
-    takt();
-    const e=schluss(g,ply); if(e!==null) return e;
-    const w=wert(g); if(w>=be||d<=0) return w; if(w>al) al=w;
-    for(const m of ordne(g,zuegeX(g,true))){
-      const u=machX(g,m); let v; try{v=-ruhig(g,-be,-al,ply+1,d-1);}finally{wegX(g,m,u);}
-      if(v>=be) return v; if(v>al) al=v;
-    }
-    return al;
-  }
-  // Wert eines Zuges für die Seite, die ihn macht. Beim Aufstellen kann dieselbe Seite zweimal dran sein.
-  function nach(g,m,d,al,be,ply){
-    const p=g.turn,u=machX(g,m);
-    try{return g.turn===p?suche(g,d,al,be,ply):-suche(g,d,-be,-al,ply);}finally{wegX(g,m,u);}
-  }
-  function suche(g,d,al,be,ply){
-    if(d<=0) return ruhig(g,al,be,ply,6);
-    takt();
-    const e=schluss(g,ply); if(e!==null) return e;
-    for(const m of ordne(g,zuegeX(g))){
-      const v=nach(g,m,d-1,al,be,ply+1);
-      if(v>=be) return v; if(v>al) al=v;
-    }
-    return al;
-  }
-  const mische=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a;};
-  // stufe 3 Anfänger, 0 leicht, 1 mittel, 2 schwer. Ergebnis: Zug, w = Bewertung für die Seite am Zug
-  function bot(g0,stufe,ms=1100){
-    nimm(g0.f); const g=kopie(g0);
-    if(g.blind&&setzen(g)) return verdeckt(g,stufe)[0];
-    let zs=mische(zuegeX(g)); if(zs.length===1) return zs[0];
-    if(stufe===3){ // sieht nur das Brett direkt nach dem eigenen Zug und zieht oft irgendwas
-      if(Math.random()<.4) return zs[0];
-      let top=null,al=-Infinity; const p=g.turn;
-      for(const m of zs){const u=machX(g,m), v=(g.turn===p?1:-1)*wert(g)+(Math.random()-.5)*200; wegX(g,m,u); if(v>al){al=v;top=m;}}
-      return top;
-    }
-    bis=Date.now()+ms; knoten=0;
-    const rausch=[140,14,0][stufe], max=[0,1,30][stufe];
-    let best=ordne(g,zs)[0];
-    try{
-      for(let d=0;d<=max;d++){
-        let al=-Infinity,top=null;
-        for(const m of zs){
-          let v=nach(g,m,d,rausch?-Infinity:al,Infinity,1);
-          if(rausch) v+=(Math.random()-.5)*2*rausch;
-          if(v>al){al=v;top=m;}
-        }
-        best=top; best.w=al; best.d=d; zs=[top,...zs.filter(m=>m!==top)];
-        if(Math.abs(al)>WIN-100) break;
-      }
-    }catch(e){if(e!=='zeit') throw e;}
-    return best;
-  }
-  // Für die Analyse: die k stärksten Züge und der gespielte, alle in derselben Suchtiefe genau bewertet
-  function beste(g0,k,m0,ms){
-    nimm(g0.f); const g=kopie(g0), ist=m=>!!m0&&m.from===m0.from&&m.to===m0.to;
-    let zs=ordne(g,zuegeX(g)), erg=null; knoten=0; bis=Infinity;
-    try{
-      for(let d=0;d<30;d++){
-        const l=[]; let ges=null;
-        for(const m of zs){
-          const al=l.length<k?-Infinity:l[k-1].w, v=nach(g,m,d,ist(m)?-Infinity:al,Infinity,1);
-          if(ist(m)) ges=v;
-          if(v>al){l.push({from:m.from,to:m.to,t:m.t,w:v});l.sort((a,b)=>b.w-a.w);l.length=Math.min(l.length,k);}
-        }
-        erg={liste:l,ges,d}; const v=new Map(l.map(m=>[m.from+'-'+m.to,m.w]));
-        zs=zs.slice().sort((a,b)=>(v.get(b.from+'-'+b.to)??-Infinity)-(v.get(a.from+'-'+a.to)??-Infinity)||0);
-        if(l[0].w>WIN-100&&l.every(m=>m.w>WIN-100)||l[0].w<-WIN+100) break;
-        if(!d) bis=Date.now()+ms;
-      }
-    }catch(e){if(e!=='zeit') throw e;}
-    return erg;
-  }
-  // Blind aufstellen, ohne den Gegner zu sehen: viele eigene Aufstellungen gegen zufällige fremde vergleichen
-  function verdeckt(g0,stufe){
-    nimm(g0.f); const g=kopie(g0),p=g.turn,q=1-p,sg=p?-1:1;
-    for(let s=0;s<NN;s++) if(g.b[s]*sg<0) g.b[s]=0;
-    const zufall=(b,h,p)=>{const ok=zone(p),m=[],pl=mische([...Array(NN).keys()].filter(s=>!b[s]&&FREI[s]&&ok(s)));
-      for(const t of ART) for(let i=0;i<(t?h[t]:0);i++){const s=pl.pop();b[s]=t*(p?-1:1);m.push({from:-1,to:s,t});} return m;};
-    const voll=SATZ[N].slice(); if(g.start!==q) voll[1]+=KOMP.blind[N];
-    const feinde=Array.from({length:14},()=>{const b=Array(NN).fill(0);zufall(b,voll,q);return b;});
-    let best=null,al=-Infinity; const K={3:1,0:6,1:25,2:90}[stufe];
-    bis=Date.now()+1100; knoten=0;
-    const leer=[[0,0,0,0,0,0],[0,0,0,0,0,0]];
-    for(let i=0;i<K;i++){
-      const b=g.b.slice(),m=zufall(b,g.hand[p],p); let w=0;
-      try{for(const f of feinde) w+=Math.max(-900,Math.min(900,ruhig({...g,hand:leer,turn:g.start,b:b.map((x,s)=>x||f[s])},-Infinity,Infinity,0,3)))*(g.start===p?1:-1);}
-      catch(e){if(e!=='zeit') throw e; if(best) break;}
-      if(w>al){al=w;best=m;}
-    }
-    return mische(best);
-  }
-  // Armee für den Bot: zufällig einkaufen, höhere Stufen lassen keine Punkte liegen
-  function armee(n,budget,stufe){
-    for(let i=0;;i++){
-      const h=[0,0,0,0,0,0]; let p=budget,k=0;
-      while(k<MAXFIG[n]){const w=[1,1,2,2,3,3,4,4,5].filter(t=>PREIS[t]<=p); if(!w.length) break; const t=w[Math.random()*w.length|0]; h[t]++;p-=PREIS[t];k++;}
-      if(i>200||(k>=4&&(p===0||stufe===3||(stufe===0&&p<3)))) return h;
-    }
-  }
-  // Weg einer Figur in Schritten [dr, dc], null bei einem Sprung durchs Portal
-  function weglauf(g,m){
-    nimm(g.f); const r=m.from/N|0,c=m.from%N,v=g.b[m.from]<0?1:-1,P=g.f.p,L=g.f.l; let best=null;
-    if(m.t<3){for(const [a,d] of m.t===1?[[v,0],[v,1],[v,-1]]:SPR) if(at(r+a,c+d)===m.to&&!P.includes(m.to)) return [a,d];}
-    else for(const [a,d] of DIR[m.t]) for(let k=1;k<N;k++){
-      const z=at(r+a*k,c+d*k); if(L.includes(z)||P.includes(z)) break;
-      if(z===m.to){if(!best||k<best[2]) best=[a*k,d*k,k];break;}
-      if(g.b[z]) break;
-    }
-    return best;
-  }
-  // Felder, die eine Figur geradewegs erreicht, als [Zeile, Spalte] ohne Umlauf: Werte unter 0 oder ab n liegen jenseits des Randes
-  function wege(g,s){
-    nimm(g.f); const x=g.b[s],t=Math.abs(x),v=x<0?1:-1,r=s/N|0,c=s%N,w=[];
-    if(t<3){for(const [a,d] of t===1?[[v,0],[v,-1],[v,1]]:SPR) if(!g.f.l.includes(at(r+a,c+d))) w.push([r+a,c+d]);}
-    else for(const [a,d] of DIR[t]) for(let k=1;k<N;k++){
-      const z=at(r+a*k,c+d*k); if(g.f.l.includes(z)) break;
-      w.push([r+a*k,c+d*k]); if(g.b[z]||g.f.p.includes(z)) break;
-    }
-    return w;
-  }
-  // ---- Rätsel: erzwungener Sieg in höchstens n eigenen Zügen
-  function siegX(g,n){
-    const p=g.turn,nötig=zahl(g,1-p)-1; if(nötig>n) return false;
-    for(const m of zuegeX(g,nötig===n)){
-      const u=machX(g,m),e=ende(g),ok=e?e.sieger===p:n>1&&alleX(g,n-1); wegX(g,m,u); if(ok) return true;
-    }
-    return false;
-  }
-  function alleX(g,n){
-    const v=g.turn;
-    for(const m of ordne(g,zuegeX(g))){
-      const u=machX(g,m),e=ende(g),ok=e?e.sieger===1-v:siegX(g,n); wegX(g,m,u); if(!ok) return false;
-    }
-    return true;
-  }
-  const loesungen=(g0,n)=>{nimm(g0.f);const g=kopie(g0),p=g.turn;return zuegeX(g).filter(m=>{const u=machX(g,m),e=ende(g),ok=e?e.sieger===p:n>1&&alleX(g,n-1);wegX(g,m,u);return ok;});};
-  // Antwort des Gegners im Rätsel, wenn noch n eigene Züge übrig sind: Widerlegung oder längster Widerstand
-  function raetselantwort(g0,n){
-    nimm(g0.f); const g=kopie(g0),v=g.turn,zs=ordne(g,zuegeX(g)); let best=zs[0],bl=-1;
-    for(const m of zs){
-      const u=machX(g,m),e=ende(g); let l=1;
-      if(e?e.sieger!==1-v:!siegX(g,n)){wegX(g,m,u);return {m,ok:false};}
-      if(!e) while(l<n&&!siegX(g,l)) l++;
-      wegX(g,m,u); if(l>bl){bl=l;best=m;}
-    }
-    return {m:best,ok:true};
-  }
-  const mit=fn=>(g,...a)=>{nimm(g.f);return fn(g,...a);};
-  return {beste,wege,neu,feld,sonderfeld,kopie,zuege:mit(zuegeX),mach:mit(machX),weg:mit(wegX),ende,setzen,zahl,bot,verdeckt,armee,weglauf,rest,loesungen,raetselantwort,
-    siegIn:mit((g,n)=>siegX(kopie(g),n)), ziele:(g,s,cb)=>{nimm(g.f);zieleX(g.b,s,cb);}, vor:(g,s)=>{nimm(g.f);return PZ[g.b[s]<0?1:0][s];},
-    quert:(g,p,s)=>{nimm(g.f);return quert(p,s);}, QUIET,WIN,SATZ,PREIS,BUDGET,MAXFIG,KOMP};
-}
-</script>
-<script>
-{
-const E=engine(), $=i=>document.getElementById(i), KEY='infinity-schach-2', RKEY='infinity-raetsel', SKEY='infinity-statistik';
-// ---- Sprache: L(deutsch, englisch) liefert den Text der gewählten Sprache
-const LKEY='infinity-sprache';
-let sprache=''; try{sprache=localStorage.getItem(LKEY)||'';}catch(e){}
-if(sprache!=='de'&&sprache!=='en') sprache=/^de/i.test(navigator.language||'')?'de':'en';
-const L=(de,en)=>sprache==='en'?en:de;
-let NAME,AKK,MODI,STUFE,RTYP,DU,LOC;
-function tabellen(){
-  NAME=L(['','Bauer','Springer','Läufer','Turm','Dame'],['','Pawn','Knight','Bishop','Rook','Queen']);
-  AKK=L(['','den Bauern','den Springer','den Läufer','den Turm','die Dame'],['','the pawn','the knight','the bishop','the rook','the queen']);
-  STUFE=L(['Leicht','Mittel','Schwer','Anfänger'],['Easy','Medium','Hard','Beginner']);
-  RTYP=L({kurz:'Kurz',lang:'Lang',partie:'Ganze Partie'},{kurz:'Short',lang:'Long',partie:'Full game'});
-  DU=L('Du','You'); LOC=L('de-DE','en-GB');
-  MODI=L({klassisch:['Klassisch','Beide haben dieselben Figuren und stellen abwechselnd auf.'],
-    zufall:['Zufallsstart','Ohne Aufstellen: Jede Partie beginnt sofort mit einer neuen, ausgeglichenen Stellung.'],
-    armee:['Armee','Kauft euch vorher Figuren mit Punkten: lieber viele Bauern oder wenige starke Figuren?'],
-    blind:['Blind','Jeder stellt verdeckt in der eigenen Hälfte auf. Erst wenn alle stehen, wird aufgedeckt.'],
-    sonder:['Sonderfelder','Löcher stoppen jeden Weg, nur Springer hüpfen darüber. Wer ein Portal betritt, kommt am anderen heraus und schlägt, was dort steht.']},
-   {klassisch:['Classic','Both sides have the same pieces and take turns placing them.'],
-    zufall:['Random start','No setup: every game starts right away from a new, balanced position.'],
-    armee:['Army','Buy your pieces with points first: many pawns or a few strong pieces?'],
-    blind:['Blind','Each side sets up in secret in its own half. The board is revealed once everyone is ready.'],
-    sonder:['Special squares','Holes stop every path, only knights jump over them. Step into one portal and you come out of the other, capturing whatever stands there.']});
-}
-tabellen();
-const auge=(...p)=>p.map(([x,y])=>`<circle class="au" cx="${x}" cy="${y}" r="2.1"/>`).join('');
-const FUSS='<path d="M10 43h28v-3q0-4-4-4H14q-4 0-4 4z"/>';
-const FORM=['',
- '<path d="M16 36q6-6 4-12h8q-2 6 4 12z"/><circle cx="24" cy="17" r="9"/>'+auge([21,17],[27,17]),
- '<path d="M14 36q0-9 8-14l-7 3q-4 1-5-3l8-11 1-6 5 4q13 2 13 18 0 5-3 9z"/><path d="M27 14q5 4 5 13" fill="none"/>'+auge([20,15.5]),
- '<path d="M16 36q4-4 3-7-6-4-6-10 0-8 11-15 11 7 11 15 0 6-6 10-1 3 3 7z"/><path d="M29 9l-5 7" fill="none"/>'+auge([20,22],[27,22]),
- '<path d="M14 36l2-17h-3V8h5v4h4V8h4v4h4V8h5v11h-3l2 17z"/><path d="M16 19h16" fill="none"/>'+auge([21,25],[27,25]),
- '<path d="M13 36L9 14l8 8 7-12 7 12 8-8-4 22z"/><circle cx="9" cy="12" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="39" cy="12" r="3"/>'+auge([21,29],[27,29])];
-const fig=(t,p)=>`<svg class="fig s${p}" viewBox="0 0 48 48" aria-hidden="true">${FORM[t]}${FUSS}</svg>`;
-
-// Partie: g Stellung, o Einstellungen {sp, art, n, level, start, zeit, hilfe}, hist Verlauf
-let S={g:E.neu({}),o:{sp:1,art:'klassisch',n:5,level:1,start:0,zeit:0,hilfe:false},hist:[],letzt:null,weg:[[],[]],warn:true,armeen:{}};
-let sel=null, hand=4, denkt=false, lauf=0, anim=null, endeZu=false, blick=null;
-let rat=null, ratNr=0, sucht=false; // Coach: aktueller Vorschlag
-let vor=null; // Vorbereitung vor dem ersten Zug: restliche ms, sonst null
-let probe=null; // Coach-Modus: Feld, auf dem eine Figur zur Ansicht steht, noch nicht gesetzt
-let rb=null;  // Rückblick: {pos:[{g,m,h}], ana:[], i, wende, fertig}
-let R=null;   // Tagesrätsel, läuft neben der Partie her
-const LEER=new Set();
-
-// ---- Brett: Felder plus blasser Rahmen mit der jeweils gegenüberliegenden Seite
-let zellen=[],brettKey='',brettZoom='';
-const koordAn=()=>S.koord!==false;
-const feldname=(n,s)=>'abcdefg'[s%n]+(n-(s/n|0));
-const WEIT=3; // so viele Felder jenseits des Randes zeigt die Übersicht
-function baue(f,weit){
-  const ko=koordAn(), key=f.k+(weit?'w':'')+(ko?'k':''); if(key===brettKey) return;
-  const gleich=brettZoom===f.k+!weit; brettKey=key; brettZoom=f.k+weit; const n=f.n, u=weit?WEIT:1;
-  $('brett').replaceChildren(); $('brett').className='n'+n+(weit?' weit':'')+(gleich?weit?' raus':' rein':''); zellen=[];
-  $('brett').style.gridTemplate=weit?`repeat(${n+2*u},minmax(0,1fr))/repeat(${n+2*u},minmax(0,1fr))`:`.5fr repeat(${n},minmax(0,1fr)) .5fr/.5fr repeat(${n},minmax(0,1fr)) .5fr`;
-  for(let r=-u;r<n+u;r++) for(let c=-u;c<n+u;c++){
-    const rand=r<0||r>=n||c<0||c>=n, y=(r+n)%n, x=(c+n)%n, s=y*n+x;
-    const el=document.createElement(rand?'div':'button');
-    const grund='f'+((x+y)%2?' d':'')+(f.l.includes(s)?' loch':f.p.includes(s)?' portal':'')+(!rand?'':weit?' g ganz':' g'+(r<0?' o':r>=n?' u':'')+(c<0?' l':c>=n?' r':''));
-    if(rand) el.setAttribute('aria-hidden','true'); else el.type='button';
-    el.innerHTML='<div class="in"></div>'; el.style.gridArea=(r+u+1)+'/'+(c+u+1);
-    el.addEventListener('click',()=>tippe(s));
-    $('brett').append(el); zellen.push({el,s,rand,grund,html:'',ort:r+','+c});
-  }
-  if(ko) for(let i=0;i<n;i++) for(const [t,a] of [[n-i,`${i+u+1}/${u}`],['abcdefg'[i],`${n+u+1}/${i+u+1}`]]){
-    const e=document.createElement('span');e.className='ko';e.textContent=t;e.style.gridArea=a;e.setAttribute('aria-hidden','true');$('brett').append(e);
-  }
-  if(weit){const i=document.createElement('i');i.className='innen';i.style.gridArea=`${u+1}/${u+1}/span ${n}/span ${n}`;$('brett').append(i);}
-}
-// Zeichnet eine Stellung samt Markierungen, unabhängig davon, ob Partie, Rückblick oder Rätsel
-function male(g,o){
-  baue(g.f,!!o.weit); const n=g.f.n, ziel=o.ziel||LEER, droht=o.droht||LEER, gegner=o.probe??gegnerfelder(g,o.blick??null), l=o.letzt, a=anim;
-  // In der Übersicht zeigt der Bereich außen nur den direkten Weg der betrachteten Figur, sonst stünde jede Markierung mehrfach da
-  const von=o.probe?o.probe.feld:o.blick??o.wahl??null, weg=o.weit&&von!==null?new Set(E.wege(g,von).map(w=>w.join())):LEER;
-  for(const z of zellen){
-    let x=g.b[z.s]; if(x&&o.versteckt===(x<0?1:0)) x=0;
-    let k=z.grund;
-    if(o.weit&&z.rand){
-      if(weg.has(z.ort)){
-        if(ziel.has(z.s)) k+=' ziel'+(x?' voll':'');
-        else if(gegner.zug.has(z.s)) k+=' gzug';
-        else if(gegner.schlag.has(z.s)||gegner.deckt?.has(z.s)||(g.f.p.includes(z.s)&&(o.probe||o.blick!==null))) k+=' reich';
-        if(o.probe&&gegner.schlag.has(z.s)&&x) k+=' trifft';
-      }
-      const h=x?fig(Math.abs(x),x<0?1:0):''; if(h!==z.html){z.el.firstChild.innerHTML=h;z.html=h;}
-      z.el.className=k; continue;
-    }
-    if(l&&(l.to===z.s||l.from===z.s)) k+=' letzt';
-    if(o.rat&&!z.rand){if(o.rat.from===z.s) k+=' rat'; if(o.rat.to===z.s) k+=' rat nach';}
-    if(o.wahl===z.s) k+=' wahl';
-    if(ziel.has(z.s)) k+=' ziel'+(x?' voll':'');
-    if(o.blick===z.s) k+=' blick'; else if(gegner.schlag.has(z.s)) k+=' reich'; else if(gegner.zug.has(z.s)) k+=' gzug'; else if(gegner.deckt?.has(z.s)) k+=' reich';
-    if(o.probe){if(gegner.schlag.has(z.s)&&x) k+=' trifft'; if(o.probe.feld===z.s) k+=' probe';}
-    if(droht.has(z.s)&&!z.rand) k+=' droht';
-    if(a&&a.to===z.s&&!z.rand) k+=(a.d?' zieht':' neu')+(a.lang?' lang':'');
-    const h=(x?fig(Math.abs(x),x<0?1:0):'')+(a&&a.opfer&&a.to===z.s&&!z.rand?fig(Math.abs(a.opfer),a.opfer<0?1:0).replace('class="fig','class="fig opfer'):'');
-    if(h!==z.html||(a&&a.to===z.s)){z.el.firstChild.innerHTML=h;z.html=h;}
-    if(a&&a.d&&a.to===z.s){z.el.style.setProperty('--x',-a.d[1]*116+'%');z.el.style.setProperty('--y',-a.d[0]*116+'%');}
-    z.el.className=k;
-    if(!z.rand) z.el.setAttribute('aria-label','abcdefg'[z.s%n]+(n-(z.s/n|0))+', '+(g.f.l.includes(z.s)?L('Loch','hole'):(g.f.p.includes(z.s)?'Portal, ':'')+(x?NAME[Math.abs(x)]+(x<0?L(' dunkel',' dark'):L(' hell',' light')):L('leer','empty')))+(ziel.has(z.s)?L(', mögliches Ziel',", possible target"):'')+(droht.has(z.s)?L(', bedroht',", threatened"):'')+(gegner.schlag.has(z.s)||gegner.zug.has(z.s)?o.probe?L(', für deine Figur erreichbar',", within reach of your piece"):L(', für die gegnerische Figur erreichbar',", within reach of the opponent's piece"):gegner.deckt?.has(z.s)?L(', gedeckt',", protected"):'')+(o.probe?.feld===z.s?L(', Vorschau, nochmal tippen zum Setzen',", preview, tap again to place"):''));
-  }
-  anim=null;
-}
-// Felder einer gegnerischen Figur: schlag = dort kann sie schlagen, zug = nur ziehen (Bauer geradeaus)
-function gegnerfelder(g,s){
-  const schlag=new Set(),zug=new Set();
-  if(s!==null){
-    E.ziele(g,s,z=>{if(z!==s) schlag.add(z);}); // auch eigene Figuren: dort könnte sie zurückschlagen
-    if(g.b[s]===-1){const v=E.vor(g,s); if(v>=0&&!g.b[v]) zug.add(v);}
-  }
-  return {schlag,zug};
-}
-
-// Vorschau beim Aufstellen: Brett mit der Figur darauf und alle Felder, die sie von dort angreift oder deckt
-function vorschau(g,s,t){
-  const p=g.turn,h=E.kopie(g); h.b[s]=p?-t:t;
-  const v={g:h,feld:s,schlag:new Set(),zug:new Set(),deckt:new Set()};
-  E.ziele(h,s,z=>{const x=h.b[z]; if(z!==s) (x&&(x<0?1:0)===p?v.deckt:v.schlag).add(z);});
-  if(t===1){const z=E.vor(h,s); if(z>=0&&!h.b[z]&&!v.schlag.has(z)) v.zug.add(z);}
-  return v;
-}
-
-const istBot=()=>S.o.sp===1&&S.g.turn===1;
-const wer=p=>(rb?rb.q:S).o.sp===1?(p?'Bot':DU):(p?L('Dunkel','Dark'):L('Hell','Light'));
-const darfZoom=()=>mitCoach()||!!S.o.zoom; // vor der Partie festgelegt, im Coach immer dabei
-const mitCoach=()=>S.o.sp===1&&!!S.o.hilfe; // nur gegen den Bot und nur, wenn im Dialog aktiviert
-const legal=()=>E.ende(S.g)||istBot()||S.decke||vor!==null?[]:E.zuege(S.g);
-function sichern(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function kannZurueck(){
-  if(S.o.zeit||S.decke||!S.hist.length) return false;
-  let i=S.hist.length-1; if(S.o.sp===1) while(i>=0&&S.hist[i].g.turn!==0) i--;
-  if(i<0) return false; const h=S.hist[i].g;
-  return !(h.blind&&E.setzen(h))||(E.setzen(S.g)&&h.turn===S.g.turn);
-}
-
-function kasten(q,g,o={}){
-  const n=E.zahl(g,q), box=$('s'+q); let h='';
-  if(E.rest(g.hand[q])){for(const t of [5,4,3,2,1]) if(g.hand[q][t]){
-    const an=o.an===q, m=g.hand[q][t], bild=fig(t,q)+(m>1?`<em>${m}</em>`:'');
-    h+=an?`<button type="button" data-t="${t}" aria-label="${L(NAME[t]+" setzen, noch "+m,"Place "+NAME[t]+", "+m+" left")}" aria-pressed="${t===hand}">${bild}</button>`:`<span>${bild}</span>`;
-  }}else for(const t of o.weg?.[q]||[]) h+=`<span class="weg">${fig(t,q)}</span>`;
-  const viele=(o.weg?.[q]||[]).length>7;
-  box.className='seite'+(o.dran===q?' dran':'');
-  box.innerHTML=`<b>${o.name?o.name[q]:wer(q)}<small>${E.rest(g.hand[q])?L('stellt auf',"setting up"):o.versteckt===q?L('steht bereit',"ready"):n+(n===1?L(' Figur',' piece'):L(' Figuren',' pieces'))}</small></b><div class="hand${viele?' eng':''}">${h}</div>`;
-}
-const meldung=(t,u)=>{$('status').innerHTML=`<span>${t}</span>${u?`<small>${u}</small>`:''}`;};
-
-function zeichne(){
-  const extra=!!(rb||R);
-  $('tafel').hidden=!extra; $('status').hidden=!!rb; if(extra){$('rat').hidden=$('uhr').hidden=$('vorb').hidden=true;$('aus').hidden=true;}
-  $('spiel').className='spiel'+(R?' ra':rb?' rb':vor!==null?' vorlauf':'');
-  $('mehr').style.visibility=extra?'hidden':''; feldtitel();
-  if(R) return zeichneRaetsel();
-  if(rb) return zeichneRueck();
-  const g=S.g,e=E.ende(g),setz=E.setzen(g),zs=legal(),p=g.turn;
-  if(setz&&!g.hand[p][hand]) hand=[4,3,2,5,1].find(t=>g.hand[p][t])||0;
-  if(blick!==null&&(!mitCoach()||g.b[blick]>=0)) blick=null;
-  if(probe!==null&&!(setz&&mitCoach()&&zs.some(m=>m.t===hand&&m.to===probe))) probe=null;
-  const pv=probe!==null&&blick===null?vorschau(g,probe,hand):null, gz=pv?pv.g:g; // gz: Brett, wie es gezeigt wird
-  const ziel=new Set((blick!==null||pv?[]:zs).filter(m=>setz?m.t===hand:m.from===sel).map(m=>m.to));
-  const droht=new Set();
-  if(S.warn&&mitCoach()&&!e&&!istBot()) gz.b.forEach((x,s)=>{if(x&&(x<0?1:0)!==p) E.ziele(gz,s,z=>{if(gz.b[z]&&(gz.b[z]<0?1:0)===p) droht.add(z);});});
-  const versteckt=g.blind&&setz&&S.o.sp===2?1-p:null;
-  male(gz,{weit:darfZoom()&&!!S.zoom&&!e,ziel,droht,versteckt,blick,probe:pv,rat,wahl:sel,letzt:S.letzt});
-  for(const q of [0,1]) kasten(q,g,{an:setz&&!istBot()&&!S.decke?p:-1,dran:e?-1:p,weg:S.weg,versteckt});
-  let t,u='';
-  if(e){
-    t=e.sieger<0?L('Remis','Draw'):S.o.sp===1?(e.sieger?L('Der Bot gewinnt','The bot wins'):L('Du gewinnst!','You win!')):wer(e.sieger)+L(' gewinnt!',' wins!');
-    u=e.grund==='ruhe'?L('10 Züge pro Seite ohne Schlagen',"10 moves each without a capture"):L('Nur noch eine Figur übrig',"Only one piece left");
-  }else{
-    const du=S.o.sp===1;
-    if(istBot()) t=setz?L('Der Bot stellt auf …',"The bot is setting up …"):L('Der Bot überlegt …',"The bot is thinking …");
-    else if(setz) t=(du?L('Setze: ','Place: '):wer(p)+L(' setzt: ',' places: '))+NAME[hand];
-    else t=du?L('Du bist am Zug','Your move'):L(wer(p)+' ist am Zug',wer(p)+' to move');
-    if(setz) u=g.blind?L(`Nur in deine ${g.f.n===7?'drei':'zwei'} hinteren Reihen, verdeckt`,`Only in your back ${g.f.n===7?'three':'two'} rows, hidden`):hand===1&&!istBot()?L('Bauern überall, nur nicht in die hinterste gegnerische Reihe',"Pawns go anywhere except the opponent's back row"):wer(g.start)===DU?L('Danach ziehst du zuerst',"You move first after that"):L('Danach zieht '+(du?'der Bot':wer(g.start))+' zuerst',(du?'The bot':wer(g.start))+' moves first after that');
-    else if(g.quiet>=8){const r=Math.ceil((E.QUIET-g.quiet)/2);u=L(`Noch ${r} ${r===1?'Zug':'Züge'} pro Seite ohne Schlagen, dann wird gezählt`,`${r} more ${r===1?'move':'moves'} each without a capture, then pieces are counted`);}
-    if(wartet()&&!(hand===1&&!g.blind)) u=g.blind?u:L('Die Zeit läuft ab deiner ersten Figur',"The clock starts with your first piece");
-    if(S.aus) u=S.aus;
-  }
-  if(pv){
-    const n=[...pv.schlag].filter(z=>gz.b[z]).length,d=pv.deckt.size,l=[];
-    if(n) l.push(L(`greift ${n===1?'eine Figur':n+' Figuren'} an`,`attacks ${n===1?'one piece':n+' pieces'}`)); if(d) l.push(L(`deckt ${d===1?'eine eigene':d+' eigene'}`,`protects ${d===1?'one of yours':d+' of yours'}`)); if(droht.has(probe)) l.push(L('ist selbst bedroht',"is under attack itself"));
-    t=L(NAME[hand]+' hier setzen?','Place '+NAME[hand].toLowerCase()+' here?'); u=l.length?L(hand===5?'Sie ':'Er ','It ')+(l.length>1?l.slice(0,-1).join(', ')+L(' und ',' and '):'')+l[l.length-1]:hand===1?L('Violett: dort schlägt er. Punkt: dorthin zieht er.',"Purple: it captures there. Dot: it moves there."):L('Violett: Felder, die '+(hand===5?'sie':'er')+' erreicht','Purple: squares it can reach');
-  }
-  if(blick!==null) [t,u]=blickText(g);
-  $('vorb').hidden=vor===null;
-  if(vor!==null){const [a,b]=blick!==null?[t,u]:[L('Schau dir das Brett an',"Take a look at the board"),wer(g.turn)===DU?L('Gleich ziehst du zuerst',"You move first in a moment"):L('Gleich zieht '+(S.o.sp===1?'der Bot':wer(g.turn))+' zuerst',(S.o.sp===1?'The bot':wer(g.turn))+' moves first in a moment')];
-    $('vorb').querySelector('b').textContent=a;$('vorb').querySelector('span').textContent=b;zeigeVor();}
-  meldung(t,u);
-  if(!e) endeZu=false;
-  if(S.decke) zeigeDecke();
-  else if(e&&!endeZu){if($('aus').hidden||$('aus').className==='decke') zeigeEnde(e);}
-  else $('aus').hidden=true;
-  const box=$('rat'), frei=!e&&!istBot(), zeig=mitCoach()&&!e&&blick===null&&!pv&&!!(rat||sucht);
-  box.hidden=!zeig; $('status').hidden=zeig||vor!==null;
-  box.innerHTML=rat?`<b>${rat.titel}</b>${rat.grund}`:`<b>${L('Der Coach überlegt …','The coach is thinking …')}</b>`;
-  $('coach').checked=!!S.coach; $('warn').checked=S.warn; $('coachzeile').hidden=$('warnzeile').hidden=!mitCoach();
-  const zo=darfZoom()&&!e&&['zoom',S.zoom?L('Reinzoomen',"Zoom in"):L('Rauszoomen',"Zoom out"),false];
-  if(pv) aktionen([zo,['probeweg',L('Doch nicht',"Cancel"),false],['probeja',L('Hier setzen',"Place here"),false,1]]);
-  else aktionen([zo,!S.o.zeit&&['zurueck',L('Rückgängig',"Undo"),!kannZurueck()],
-    setz&&['rest',L('Rest zufällig',"Place the rest"),istBot()||!!S.decke],
-    mitCoach()&&!e&&['tipp',L('Tipp',"Hint"),!frei||!!rat||sucht||vor!==null],
-    e&&['rueckblick',L('Rückblick',"Review"),false],e&&['nochmal',L('Neue Runde',"New game"),false,1]]);
-  zeigeUhr();
-}
-// Aktionsleiste unten: [id, Beschriftung, gesperrt, hervorgehoben]
-const IC={zoom:'M15.5 15.5L21 21M17 10a7 7 0 11-14 0 7 7 0 0114 0zM7 10h6',zoomrein:'M15.5 15.5L21 21M17 10a7 7 0 11-14 0 7 7 0 0114 0zM7 10h6M10 7v6',probeweg:'M6 6l12 12M18 6L6 18',probeja:'M4 13l5 5L20 7',zurueck:'M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2',rest:'M4 4h16v16H4zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',tipp:'M9 18h6M10 21h4M8 14a6 6 0 118 0q-1 1-1 2H9q0-1-1-2',rueckblick:'M4 20V10M10 20V4M16 20v-8M21 20H3',nochmal:'M12 5v14M5 12h14',
-  rbz:'M15 5l-7 7 7 7',rbv:'M9 5l7 7-7 7',rbw:'M12 4v10M12 19h.01',abhier:'M7 4l12 8-12 8z',rhilf:'M9 18h6M10 21h4M8 14a6 6 0 118 0q-1 1-1 2H9q0-1-1-2',rauge:'M2 12q10-14 20 0q-10 14-20 0zM12 9a3 3 0 100 6 3 3 0 000-6',rzur:'M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2',rneu:'M4 4v6h6M4.5 10a8 8 0 111 7'};
-const TUN={};
-function aktionen(l){
-  const a=$('aktion'),f=a.contains(document.activeElement)&&document.activeElement.id; l=l.filter(Boolean);
-  a.hidden=!l.length; a.innerHTML=l.map(([id,t,zu,h])=>`<button type="button" id="${id}"${h?' class="haupt"':''}${zu?' disabled':''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[id==='zoom'&&S.zoom?'zoomrein':id]}"/></svg>${t}</button>`).join('');
-  if(f) $(f)?.focus({preventScroll:true});
-}
-$('aktion').addEventListener('click',e=>{const b=e.target.closest('button');if(b) TUN[b.id]();});
-const beschreibe=o=>o.sp===2?L('Zu zweit, ','Two players, ')+o.n+' × '+o.n:'Bot: '+STUFE[o.level]+', '+o.n+' × '+o.n;
-function feldtitel(){
-  const [t,u]=R?[R.typ==='partie'?L('Partie des Tages',"Game of the day"):RTYP[R.typ]+L('es Rätsel',' puzzle'),datum(R.tag)]:rb?[L('Rückblick',"Review"),MODI[rb.q.o.art][0]+', '+(rb.archiv?wann(rb.archiv):beschreibe(rb.q.o))]:[MODI[S.o.art][0],beschreibe(S.o)];
-  $('feldtitel').innerHTML=t+`<small>${u}</small>`;
-}
-function blickText(g){
-  const f=Math.abs(g.b[blick]);
-  return [L((f===5?'Gegnerische ':'Gegnerischer ')+NAME[f],"Opponent's "+NAME[f].toLowerCase()),f===1?L('Violett: dort schlägt er. Punkt: dorthin zieht er.',"Purple: it captures there. Dot: it moves there."):L(`Violett: Felder, die ${f===5?'sie':'er'} erreicht`,'Purple: squares it can reach')];
-}
-
-// ---- Züge
-const merke=()=>S.hist.push({g:E.kopie(S.g),letzt:S.letzt,weg:S.weg.map(a=>a.slice())});
-function ziehe(m,hinweis){
-  ratWeg(); blick=null; probe=null; sel=null; merke();
-  const g=S.g,p=g.turn,vorher=E.setzen(g);
-  if(hinweis) S.aus=hinweis; else if(S.o.sp===2||!p) S.aus='';
-  if(m.from===-2) S.aus=S.o.sp===2?wer(p)+L(' musste aussetzen',' had to pass'):p?L('Der Bot musste aussetzen',"The bot had to pass"):L('Du musstest aussetzen',"You had to pass");
-  else anim={to:m.to,d:m.from>=0?E.weglauf(g,m):null};
-  const alt=m.to>=0?g.b[m.to]:0; if(alt) S.weg[alt<0?1:0].push(Math.abs(alt));
-  E.mach(g,m); S.letzt=m.from===-2?null:{from:m.from,to:m.to,t:m.t};
-  if(g.blind&&vorher&&S.o.sp===2){
-    if(!E.setzen(g)){S.decke='auf';S.letzt=null;} else if(g.turn!==p){S.decke='gib';S.letzt=null;}
-  }
-  zaehle(); ablegen(); sichern(); zeichne(); weiter();
-}
-// Rechnet im Hintergrund-Worker, sonst direkt auf der Seite
-let arb=null,nr=0; const offen=new Map();
-const direkt=a=>setTimeout(()=>a.res(E[a.fn](...a.args)),60);
-try{
-  arb=new Worker(URL.createObjectURL(new Blob([`const E=(${engine})();onmessage=e=>postMessage({nr:e.data.nr,r:E[e.data.fn](...e.data.args)})`],{type:'text/javascript'})));
-  arb.onmessage=e=>{offen.get(e.data.nr)?.res(e.data.r);offen.delete(e.data.nr);};
-  arb.onerror=()=>{arb=null;for(const a of offen.values()) direkt(a);offen.clear();};
-}catch(e){arb=null;}
-const ruf=(fn,...args)=>new Promise(res=>{const a={res,fn,args};if(arb){offen.set(++nr,a);arb.postMessage({nr,fn,args});}else direkt(a);});
-const warte=ms=>new Promise(r=>setTimeout(r,ms));
-
-async function weiter(){
-  if(E.ende(S.g)||S.decke){uhrAus();return;}
-  if(S.o.zeit&&!S.bereit&&!E.setzen(S.g)){uhrAus();if(vor===null) vorbereiten();return;}
-  if(istBot()){
-    uhrAus(); if(denkt) return;
-    denkt=true; const id=++lauf, seit=Date.now(), blind=S.g.blind&&E.setzen(S.g);
-    const r=await ruf(blind?'verdeckt':'bot',S.g,S.o.level);
-    await warte(Math.max(0,550-(Date.now()-seit)));
-    if(id!==lauf) return; denkt=false;
-    if(!blind) return ziehe(r);
-    for(const m of r){merke();E.mach(S.g,m);} S.letzt=null; S.aus=L('Aufgedeckt!',"Revealed!"); sichern(); zeichne(); return weiter();
-  }
-  const zs=E.zuege(S.g);
-  if(zs.length===1&&zs[0].from===-2){const id=++lauf; await warte(700); if(id===lauf) ziehe(zs[0]); return;}
-  uhrAn();
-  if(S.coach) holeRat();
-}
-
-// ---- Zeitlimit: läuft nur, wenn ein Mensch am Zug ist und nichts davor liegt
-let uhr=null,restMs=0,tick=0;
-// Beim Aufstellen läuft die Zeit erst, wenn die erste eigene Figur steht (zu zweit offen: die erste überhaupt)
-function wartet(){
-  const g=S.g; if(!S.o.zeit||!E.setzen(g)||istBot()) return false;
-  return S.o.sp===1||g.blind?!E.zahl(g,g.turn):!E.zahl(g,0)&&!E.zahl(g,1);
-}
-const pause=()=>wo!=='partie'||document.hidden||$('opt').open||S.decke;
-// Vorbereitung: 5 Sekunden aufs fertige Brett schauen, gilt für beide Seiten, gezogen wird erst danach
-const VORMS=5000; let vorTakt=null,vorTick=0;
-function vorbereiten(){
-  vor=VORMS; vorTick=Date.now(); clearInterval(vorTakt); zeichne();
-  vorTakt=setInterval(()=>{
-    const j=Date.now(),d=j-vorTick; vorTick=j; if(pause()) return;
-    vor-=d; if(vor>0) return zeigeVor();
-    vorAus(); S.bereit=true; blick=null; sichern(); zeichne(); weiter();
-  },100);
-}
-function vorAus(){clearInterval(vorTakt);vorTakt=null;vor=null;}
-function zeigeVor(){const i=$('vorb').querySelector('i');i.textContent=Math.ceil(vor/1000);i.style.setProperty('--p',vor/VORMS*100+'%');}
-function uhrAn(){if(!S.o.zeit) return; if(wartet()) return uhrAus(); restMs=S.o.zeit*1000;tick=Date.now();if(!uhr) uhr=setInterval(uhrTick,200);zeigeUhr();}
-function uhrAus(){clearInterval(uhr);uhr=null;zeigeUhr();}
-function uhrTick(){
-  const j=Date.now(),d=j-tick; tick=j;
-  if(pause()) return;
-  restMs-=d; zeigeUhr();
-  if(restMs<=0){uhrAus();const zs=legal(),pm=probe!==null&&zs.find(m=>m.t===hand&&m.to===probe);if(pm) return ziehe(pm,L('Zeit abgelaufen, deine Vorschau wurde gesetzt',"Time's up, your preview was placed"));if(zs.length) ziehe(zs[Math.random()*zs.length|0],L('Zeit abgelaufen, der Zufall hat '+(S.o.sp===1?'für dich ':'')+(E.setzen(S.g)?'gesetzt':'gezogen'),"Time's up, "+(E.setzen(S.g)?'a random piece was placed':'a random move was played')));}
-}
-function zeigeUhr(){
-  const u=$('uhr'); u.hidden=!S.o.zeit||vor!==null||!!R||!!rb||!!E.ende(S.g); if(u.hidden) return;
-  const ms=uhr?Math.max(0,restMs):S.o.zeit*1000;
-  u.querySelector('b').style.width=ms/S.o.zeit/10+'%'; u.querySelector('span').textContent=Math.ceil(ms/1000)+' s';
-  u.className=uhr&&ms<=3000?'knapp':'';
-}
-
-// ---- Overlay über dem Brett: Partieende und Übergabe im Blind-Modus
-const knoepfe=l=>{$('ausknopf').replaceChildren(...l.map(([t,fn,h])=>{const b=document.createElement('button');b.className='knopf'+(h?' haupt':'');b.textContent=t;b.onclick=fn;return b;}));};
-function zeigeDecke(){
-  const auf=S.decke==='auf'; if($('aus').className==='decke'&&!$('aus').hidden&&$('aus').dataset.d===S.decke) return;
-  $('aus').dataset.d=S.decke; $('konfetti').innerHTML='';
-  $('ausbild').innerHTML=auf?fig(4,0)+fig(4,1):fig(4,1);
-  $('austitel').textContent=auf?L('Alle stehen bereit',"Everyone is ready"):L('Dunkel ist dran',"Dark's turn");
-  $('austext').textContent=auf?wer(S.g.start)+L(' zieht nach dem Aufdecken zuerst.',' moves first after the reveal.'):L('Gib das Gerät weiter. Hell schaut weg.',"Pass the device on. Light looks away.");
-  knoepfe([[auf?L('Aufdecken','Reveal'):L('Weiter','Continue'),()=>{S.decke=null;sichern();zeichne();weiter();},1]]);
-  $('aus').className='decke'; $('aus').hidden=false;
-}
-const konfetti=()=>{$('konfetti').innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffe14d','#7fe9e4','#ffc2d1','#fffaf2'][i%4]};--w:${Math.random()*80-40}px;--d:${Math.random()*900-450}deg;animation-delay:${.6+Math.random()*3.2}s"></i>`).join('');};
-function zeigeEnde(e){
-  const bot=S.o.sp===1, art=e.sieger<0?'remis':bot&&e.sieger?'verloren':'sieg';
-  $('austitel').textContent=art==='remis'?L('Remis','Draw'):!bot?wer(e.sieger)+L(' gewinnt!',' wins!'):art==='sieg'?L('Gewonnen!','You win!'):L('Verloren','You lose');
-  $('austext').textContent=e.grund==='ruhe'?(art==='remis'?L('Lange nichts geschlagen, und beide haben gleich viel verloren.',"No captures for a while, and both lost the same number of pieces."):L((bot?(e.sieger?'Der Bot hat':'Du hast'):wer(e.sieger)+' hat')+' weniger Figuren verloren.',(bot?(e.sieger?'The bot':'You'):wer(e.sieger))+' lost fewer pieces.'))
-    :!bot?wer(1-e.sieger)+L(' hat nur noch eine Figur.',' has only one piece left.'):art==='sieg'?L('Der Bot hat nur noch eine Figur.',"The bot has only one piece left."):L('Du hast nur noch eine Figur.',"You have only one piece left.");
-  $('ausbild').innerHTML=art==='remis'?fig(4,0)+fig(4,1):art==='sieg'?fig(5,e.sieger):fig(1,0);
-  if(art==='sieg') konfetti(); else $('konfetti').innerHTML='';
-  knoepfe([[L('Noch eine Runde',"Play again"),()=>TUN.nochmal(),1],[L('Rückblick',"Review"),()=>rueckblick()],[L('Brett ansehen',"View board"),()=>{endeZu=true;zeichne();}]]);
-  $('aus').className=art; $('aus').hidden=false;
-}
-
-// ---- Coach: sucht mit voller Stärke und begründet den Zug aus der Stellung davor und danach
-function angriffe(g,p){const z=new Set();g.b.forEach((x,s)=>{if(x&&(x<0?1:0)===p) E.ziele(g,s,q=>z.add(q));});return z;}
-function begruende(g,m,ohneAusblick){
-  const p=g.turn,q=1-p,setz=m.from<0,b=g.b,h=E.kopie(g);
-  if(setz&&g.blind) return L('Bewährt sich gegen viele mögliche Aufstellungen des Gegners.',"Holds up well against many possible enemy setups.");
-  E.mach(h,m);
-  const eigen=(b,s)=>b[s]&&(b[s]<0?1:0)===p, neuT=Math.abs(h.b[m.to]);
-  const vor=angriffe(g,q),nach=angriffe(h,q),deckVor=angriffe(g,p),deckNach=angriffe(h,p),g1=[];
-  if(!setz&&b[m.to]) g1.push(L('schlägt ','captures ')+AKK[Math.abs(b[m.to])]);
-  if(neuT!==m.t) g1.push(L('wird zur Dame',"promotes to a queen"));
-  if(!setz&&vor.has(m.from)&&!nach.has(m.to)) g1.push(L('bringt sich in Sicherheit',"moves to safety"));
-  const ziel=[];E.ziele(h,m.to,z=>{if(h.b[z]&&!eigen(h.b,z)&&!ziel.includes(z)) ziel.push(z);});
-  if(ziel.length>1) g1.push(L(`greift ${ziel.length} Figuren zugleich an`,`attacks ${ziel.length} pieces at once`));
-  else if(ziel.length) g1.push(L('greift '+AKK[Math.abs(h.b[ziel[0]])]+' an','attacks '+AKK[Math.abs(h.b[ziel[0]])]));
-  const deckt=h.b.findIndex((x,s)=>s!==m.to&&eigen(h.b,s)&&nach.has(s)&&deckNach.has(s)&&!deckVor.has(s));
-  if(deckt>=0) g1.push(L('deckt ','protects ')+AKK[Math.abs(h.b[deckt])]);
-  if(setz&&!nach.has(m.to)) g1.push(L('steht dort sicher',"is safe there"));
-  let t=g1.slice(0,3); t=t.length>1?t.slice(0,-1).join(', ')+L(' und ',' and ')+t[t.length-1]:t[0]||L('hält die Stellung am besten zusammen',"holds the position together best");
-  t=t[0].toUpperCase()+t.slice(1)+'.';
-  const w=m.w||0,rest=E.WIN-Math.abs(w);
-  if(rest<100&&!E.setzen(g)&&!ohneAusblick) t+=w>0?(rest<=1?L(' Damit ist die Partie gewonnen.'," That wins the game."):L(' Von hier aus kannst du den Sieg erzwingen.'," From here you can force a win.")):L(' Gegen gutes Spiel ist die Partie verloren, das hält am längsten durch.'," Against good play the game is lost, this holds out longest.");
-  return t;
-}
-function wegname(g,m){
-  if(m.from<0) return ''; const d=E.weglauf(g,m),n=g.f.n; if(!d) return L(', durchs Portal',", through the portal");
-  const r=(m.from/n|0)+d[0],c=m.from%n+d[1]; return r<0||r>=n||c<0||c>=n?L(', über den Rand',", across the edge"):'';
-}
-function ratWeg(){rat=null;sucht=false;ratNr++;}
-async function holeRat(){
-  if(!mitCoach()||rat||sucht||wo!=='partie') return;
-  const zs=legal(); if(!zs.length||zs[0].from===-2) return;
-  sucht=true; const id=++ratNr; zeichne();
-  const m=await ruf('bot',S.g,2); if(id!==ratNr) return;
-  sucht=false; const setz=m.from<0;
-  rat={from:m.from,to:m.to,titel:(setz?L('Setze: ','Place: '):L('Ziehe: ','Move: '))+NAME[m.t]+(koordAn()?(setz?L(' auf ',' on '):' '+feldname(S.g.f.n,m.from)+L(' nach ',' to '))+feldname(S.g.f.n,m.to)+wegname(S.g,m):wegname(S.g,m)+L(' auf das türkise Feld'," to the turquoise square")),grund:begruende(S.g,m)};
-  if(setz) hand=m.t; else if(blick===null) sel=m.from;
-  zeichne();
-}
-TUN.tipp=holeRat;
-$('coach').onchange=e=>{S.coach=e.target.checked;if(!S.coach) ratWeg();sichern();zeichne();if(S.coach) holeRat();};
-$('warn').onchange=e=>{S.warn=e.target.checked;sichern();zeichne();};
-
-// ---- Tippen
-// Gegnerische Figur ansehen. Liefert true, wenn der Tipp damit erledigt ist. Schlagen hat Vorrang.
-function schau(g,s,zs,setz){
-  if(blick===null&&sel!==null&&zs.some(m=>m.from===sel&&m.to===s)) return false;
-  if(g.b[s]<0&&blick!==s){blick=s;sel=null;return true;}
-  if(blick===null) return false;
-  blick=null; if(!R&&rat&&rat.from>=0) sel=rat.from;
-  if(!(g.b[s]>0&&!setz)) return true;
-  sel=null; return false;
-}
-function waehle(g,s,zs){
-  const m=sel!==null&&zs.find(m=>m.from===sel&&m.to===s); if(m) return m;
-  const x=g.b[s]; sel=x&&(x<0?1:0)===g.turn&&sel!==s?s:null; return null;
-}
-function tippe(s){
-  if(rb) return; if(R) return raetselTipp(s);
-  const zs=legal(),setz=E.setzen(S.g);
-  if(mitCoach()&&schau(S.g,s,zs,setz)) return zeichne();
-  if(!zs.length) return zeichne();
-  const m=setz?zs.find(m=>m.t===hand&&m.to===s):waehle(S.g,s,zs);
-  if(m&&setz&&mitCoach()&&probe!==s){probe=s;anim={to:s,d:null};return zeichne();}
-  if(m) ziehe(m); else zeichne();
-}
-TUN.probeja=()=>{const m=legal().find(m=>m.t===hand&&m.to===probe);if(m) ziehe(m);};
-TUN.zoom=()=>{S.zoom=!S.zoom;sichern();zeichne();};
-TUN.probeweg=()=>{probe=null;zeichne();};
-for(const q of [0,1]) $('s'+q).addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  hand=+b.dataset.t; zeichne(); $('s'+q).querySelector('[aria-pressed=true]')?.focus();
-});
-TUN.zurueck=()=>{
-  ratWeg(); blick=null; probe=null; lauf++; denkt=false;
-  do{const h=S.hist.pop(); S.g=h.g;S.letzt=h.letzt;S.weg=h.weg;}while(S.hist.length&&istBot());
-  S.aus=''; sel=null; sichern(); zeichne(); weiter();
-};
-// Setzt die restlichen Figuren; Bot oder andere Seite setzen dazwischen mit, außer im Blind-Modus.
-TUN.rest=()=>{
-  ratWeg(); blick=null; probe=null; sel=null; const p=S.g.turn;
-  while(E.setzen(S.g)&&!(S.g.blind&&S.g.turn!==p)){
-    merke();
-    const zs=E.zuege(S.g), m=istBot()?E.bot(S.g,S.o.level===2?1:S.o.level,80):zs[Math.random()*zs.length|0];
-    E.mach(S.g,m); S.letzt=null;
-  }
-  if(S.g.blind&&S.o.sp===2) S.decke=E.setzen(S.g)?'gib':'auf';
-  S.aus=''; sichern(); zeichne(); weiter();
-};
-
-// ---- Einrichten und Einkauf im Armee-Modus
-const rad=n=>document.querySelector(`input[name=${n}]:checked`).value;
-const sek=()=>Math.min(300,Math.max(3,Math.round(+$('sek').value)||10));
-let art='klassisch', K=null; // K = Einkauf: {o, q Seite, fertig[], h Figuren, geld}
-function passe(){
-  const z=rad('sp')==='2'; $('staerke').hidden=$('hilfezeile').hidden=z;
-  $('n0').textContent=z?L('Hell','Light'):DU;$('n1').textContent=z?L('Dunkel','Dark'):'Bot'; $('sekunden').hidden=!$('mitzeit').checked;
-  $('weitzeile').hidden=!z&&$('hilfe').checked; // im Coach enthalten
-}
-$('form').addEventListener('change',passe);
-$('zm').onclick=()=>{$('sek').value=Math.max(3,sek()-5);};
-$('zp').onclick=()=>{$('sek').value=sek()<5?5:Math.min(300,sek()+5);};
-// Zeigt die zuletzt gewählten Einstellungen, der Modus kommt aus der Auswahl davor
-function fuelle(modus){
-  const o=S.o; art=modus;
-  for(const i of ['m'+o.sp,'g'+o.n,'l'+o.level,'b'+o.start]) $(i).checked=true;
-  $('hilfe').checked=o.wahl??!!o.hilfe; $('mitzoom').checked=!!o.zoom; $('mitzeit').checked=!!o.zeit; $('sek').value=o.zeit||S.sek||10;
-  $('eintitel').textContent=MODI[art][0]; $('einmodus').innerHTML=bildchen(art)+`<span>${MODI[art][1]}</span>`;
-  $('los').textContent=art==='armee'?L('Weiter zur Armee',"Choose your army"):L('Los geht’s',"Start"); passe();
-}
-const laeuft=()=>!!S.da&&!E.ende(S.g);
-let danach=null;
-function erst(fn){if(laeuft()&&S.hist.length>1){danach=fn;$('frage').showModal();} else fn();}
-$('fja').onclick=()=>{$('frage').close();danach?.();}; $('fnein').onclick=()=>$('frage').close();
-$('form').addEventListener('submit',e=>{
-  e.preventDefault(); S.sek=sek();
-  const o={sp:+rad('sp'),art,n:+rad('n'),level:+rad('level'),start:+rad('start'),zeit:$('mitzeit').checked?sek():0,hilfe:$('hilfe').checked,zoom:$('mitzoom').checked};
-  if(art==='armee') kaufe(o,0,[]); else erst(()=>neuesSpiel(o));
-});
-// Zufallsstart: geprüfte Stellungen aus Sicht von Hell am Zug. In zwei Runden mit je 12 bis 24 Testpartien gewann keine Seite deutlich öfter.
-// Spalten verschieben und spiegeln ändert auf einem Brett ohne Rand nichts an der Stärke, ergibt aber viele verschiedene Bretter.
-const STARTS={"5":["9pRpPPrbp1B2n1N1","1p4PrBp1P1p2b2RN3n","1Nnp3pb1P1B2R2p1r1P2","1B2pN2R5pPp1P1rn1b1","1R1rp5p3Pp2b2nNPB","3p5pPNRp2P2B1rnb1","p3p3rR1Pp4P1NB1nb1","1N1pr1P6pP1RpnbB4","r1p1NR1p3p1bP1B2P4n","N1pb6pPrnp2P4RB1","1N4pRP2Pbp1r1p2B3n","3p1rbn2p1B2p1NP2PR2","r2n6Bp2PRbp1p1PN2","5p1pbp1P2N1Rrn2P1B1","2pn1Nb2pPr1Bp2PR6","pRr3pN3Bp1b3P1n2P1","r2N1PB2bRp1pp4P3n1","5B1p5pR2P1pnPrbN","3N5pBRPp1Pp3bn2r","N3p2r1B2p1pb2P2n1PR","2nNB1p1pr4R1Pp3P1b1","B1p3b1pRr1P1p4Nn1P2","2p2p3PpB2P1R1Nr3nb","R1N1Bp1p5rPpP2b1n3","1pN2pr3bPp4n3R1PB","2NbB3p1pP1r2p1R3nP1","B3p1p1P2Rp2rN1b2n1P1","r1N3Pp3Bp3pR2n1b1P","1p3B2RNp1p1P1P1n1r3b","p1nN2pp2r1R4BP1bP3","1p1rNppRB3P2P3n1b3","r1RN1b1Pp6p1pnP2B2","1p1r2pnpPb1B5N4PR","1R4Ppr3P1p1bp3NBn1","1p2NP5pRp6PbnrB","3r4pR1N1PB1pp1b2Pn1","4p1P3bpR1B1p2N1Pnr1","R2pN4p4P3pPn1Bbr","2b1prp2P2Np4Rn1B2P","nN1R7PrbpP1pp3B2","2rN4ppPn1pb1RBP6","R4P4rbPpBpp4n2N","pR3B1r1pNp3bP1P2n3","1R2BP2rpp4p5PNbn","2NBR3p2pr1bPP1p5n","pRNB1p1Pb4p2P2r3n1","1p1p3p1R6BPNrn2bP","2p3pbn2PBr1Pp2RN4","1p5p1pB1RNP3P1nb2r","r1p1N1R1p5P1bpnP2B2","2RbN2B3Pp1P3ppn1r2","1p2N2Pp2rB3P1p1nR1b1","2RNB1Pp1p6p1r1n1bP1"],"6":["1p3B1RpPp1Bb1P2p4nP5N2b1r","N4bpBR6P7rpp1nBpP3bP","1prb1N2B5p1pp4P3PR1Bb2Pn1","Np1b3p2PP1BrR1b8p1p1PB1n2","2rNp4ppBp7b2P1b1RP1Bn2P1","1N2p2pb1pR3BP5r1PB2pn4bP","pBNB1n7b7pbP1RPpp5Pr","2rb1N3pp5pPBb2p5RP2PnB1","p1N1BpP2Pb1Pp3R1B1p7rb1n3","4Bp3PpRN2P2pb1P2p1r2B3bn1","B1N1rb1B1R2p9pp2bP1pn1P1P1","1pp3P1p1r1BR3p1b2P1N2P1n3B1b","p3B2r2RB2p5ppN1nbb1PP1P4","1p4B1PrpN1p1B8pb1R2b1nP1P","p1p2N6rb1Bp3R1P1P1p2Pn2Bb1","NBr3P2P2p1pp2P2pBR4b1b3n1","12pp2NB1rp1pPPRn1Pb1B3b","N1B1bppp1R2B3P2b1P2r4pP3n1","1B1N1B2p1b1p2rb2p1p2PRn4P3P","3n4pr4N2R1p1PBp2pB1b1bP2P","4Rpb1pN1bpPr3B3nB5p1PP3","1N1p4p1b2Ppp2B1R2r3PB1n1b1P1","4Np1BPp1R2bnP1rpPbB3p9","2NRp2b1B5PbpP2P1pr3p1B3n1"],"7":["2NN1rp3R1r1p2b2b2P3p1P6PpR1B4B1nn","N1b2p1r5B2RrPRbBpp3P2p7P2Nn3n2","ppR2b2np7NPN1P4rb1RB1B1r3p1P4n3","N1N3p2Pp1b2P4PBrB3nb1p4R2p1R2r1n3","2pb2B5b2P3Pp2r4R4n1B3rpp1NRNnP1","r1n6P1p1ppp4N3P5b2Pn2rbN1BR1BR3","RN1N1B1pPR2pp1Pr1B1b10P1n6pn4rb1","pb9RBN1p1rB1PnP2p2r4p2b1R2N5nP","RN3p2pppnP4n5bP1bNP3R4rr7BB1","p3NN4bRb1B2B2pr1n3R5Ppnr1p5P2P1","2nbRR6b1Pr1NB1P3p4pPN4p1B1p6nr","1b3R3p2B1r3R1NpN1pB1p3P1r8PP2nnb","5b1NbRBrN3p4r3p1B2p2P3Pnp4P1Rn1","1p1bN3p4RBrn3Ppr7B3Rp1Nn1P1P4b1","2n1B1p1p1B1R6PPp1Nn4r1b1pb1r5R1N2P1","pN5pp2nP3N2BB6R1R3r2p1b1bP3nPr1","13R2b2N1pn2rp1r1P2pp1BP1b2Rn1NBP1","1NR2b3R3p2P4nrPpp4n2B3BPbp2r4N","1N1n1Bb8pPR3n4P1p1NR2P4ppb3r1Br","8p2B1PpP1R1prrR7p3b1B4N1Pb1nnN","4b4Npb1B2p3P1p1P1B2rR3P1N2pr2R3nn","B8R1pNb1PB1R1p3P1r1P2p1n2b1rN1p4n2","2p4N2b2nB2p1p1r1p1R2Br1b3P1N1P3n1P1R1","N1N2pB3p3PR4R4p1Pbb2B4pr2r1nnP3","1B3r1Np1n4p5P4p1PbBb1p3RrN3Pn1R2","4N1NR3rnP3B1r1p2P1n2B1p1Rp1b2bPp7","1pR1b1pb8r4Ppn1B1nB1r2P1NR2p1N4P2","Rrn1N4B1Pp4PpRr1N1b4p2b7p4nPB1","pn1p3R2BPpb3rP2NNbr4B7p1R2Pn5","2n4P1pB1r1pN1r2p5P3RpB1P4b1R1bN1n2","6p3B1r1R3RPr2N1b1p2Bp1n2nb2Np1PP4","4B2N3R1N1b8Pnpp2Pbp3p2R1nPr1r2B","1Nr3N4Pp3b3p2b2B1pr1P1n2P1pB4n2RR","3r2R1p1Rp2nB1b2N2r9p1PpPN4PB1bn1","bn1N2B1PNr4P3p4r1pRP1p2p1R5Bn3b2","1N4bp2rP6pPB1R2pNpPRr4B7nn2b1","1bp5N1B2p3B1p2b4n2Pn1r2pRP3R2PN1r","1b2NRpp1p2N3bn4P3r2Pp3B1r5nP1B1R1","1B7PrN2B1N2pRrp4ppn1b6PR2bP2n2","2rB1Br4nRp2nb4N1R1Nb1p2pp9P1P1P1","1NBnpbR1R1Np5p3nP2P7r2rBP2p3b3"]};
-function zufallsstart(n,start){
-  const l=STARTS[n],q=[],b=Array(n*n).fill(0),k=Math.random()*n|0,sp=Math.random()<.5;
-  for(const [x] of l[Math.random()*l.length|0].matchAll(/\d+|[A-Z]/gi)){if(+x) for(let i=0;i<+x;i++) q.push(0); else{const t='.PNBRQ'.indexOf(x.toUpperCase());q.push(x===x.toUpperCase()?t:-t);}}
-  q.forEach((x,i)=>{let z=i/n|0,c=(i%n+k)%n; if(sp) c=n-1-c; if(start) z=n-1-z; b[z*n+c]=start?-x||0:x;}); // zieht Dunkel zuerst: Seiten tauschen
-  const g={f:E.feld(n),b,turn:start,start,hand:[[0,0,0,0,0,0],[0,0,0,0,0,0]],quiet:0,blind:false}; g.max=[E.zahl(g,0),E.zahl(g,1)];
-  return g;
-}
-function neuesSpiel(o,hand2){
-  ratWeg(); blick=null; probe=null; rb=null; R=null; lauf++; denkt=false; sel=null; hand=4; vorAus(); uhrAus();
-  S={...S,g:o.art==='zufall'?zufallsstart(o.n,o.start):E.neu({n:o.n,modus:o.art,start:o.start,hand:hand2}),o,hist:[],letzt:null,weg:[[],[]],aus:'',decke:null,da:true,gezaehlt:false,bereit:false,pid:null,variante:false};
-  K=null; sichern(); geh('partie'); weiter();
-}
-function kaufe(o,q,fertig){
-  const geld=E.BUDGET[o.n]+(q!==o.start?E.KOMP.armee[o.n]:0), alt=S.armeen?.[o.n+'-'+q];
-  let h=alt?alt.slice():E.SATZ[o.n].slice(); if(preis(h)>geld) h=E.SATZ[o.n].slice();
-  K={o,q,fertig,h,geld}; zeigeKauf(); geh('armee'); scrollTo(0,0);
-}
-const wer2=q=>q?L('Dunkel','Dark'):L('Hell','Light');
-const preis=h=>h.reduce((s,x,i)=>s+x*E.PREIS[i],0);
-function zeigeKauf(){
-  const {o,q,h,geld}=K, frei=geld-preis(h), k=E.rest(h), max=E.MAXFIG[o.n];
-  $('at').textContent=o.sp===1?L('Deine Armee','Your army'):L('Armee für ','Army for ')+wer2(q);
-  $('punkte').innerHTML=`${L(`Noch ${frei} von ${geld} Punkten`,`${frei} of ${geld} points left`)}<small>${k<3?L('Mindestens 3 Figuren','At least 3 pieces'):k>=max?L(`Höchstens ${max} Figuren erreicht`,`Limit of ${max} pieces reached`):k+L(' Figuren, höchstens ',' pieces, at most ')+max}</small>`;
-  $('kauf').innerHTML=[5,4,3,2,1].map(t=>`<div>${fig(t,q)}<span>${NAME[t]}<small>${E.PREIS[t]} ${L('Punkte','points')}</small></span><button type="button" data-t="${t}" data-d="-1" aria-label="${L(NAME[t]+" weniger","Fewer: "+NAME[t])}" ${h[t]?'':'disabled'}>−</button><output>${h[t]}</output><button type="button" data-t="${t}" data-d="1" aria-label="${L(NAME[t]+" mehr","More: "+NAME[t])}" ${frei>=E.PREIS[t]&&k<max?'':'disabled'}>+</button></div>`).join('');
-  $('afertig').disabled=k<3; $('afertig').textContent=o.sp===2&&!q?L('Weiter: Dunkel wählt',"Next: Dark chooses"):L('Los geht’s',"Start");
-}
-$('kauf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;const {t,d}=b.dataset;K.h[t]+=+d;zeigeKauf();
-  const w=$('kauf').querySelector(`[data-t="${t}"][data-d="${d}"]`);(w.disabled?$('kauf').querySelector(`[data-t="${t}"]:not(:disabled)`):w)?.focus();});
-$('azuf').onclick=()=>{K.h=E.armee(K.o.n,K.geld,2);zeigeKauf();};
-$('afertig').onclick=()=>{
-  const {o,q,h,geld}=K; S.armeen={...S.armeen,[o.n+'-'+q]:h.slice()}; const fertig=[...K.fertig,h];
-  if(!q&&o.sp===2) return kaufe(o,1,fertig);
-  if(!q) fertig.push(E.armee(o.n,E.BUDGET[o.n]+(o.start===0?E.KOMP.armee[o.n]:0),o.level));
-  erst(()=>neuesSpiel(o,fertig));
-};
-
-// ---- Rückblick: bewertet jede Stellung nach dem Aufstellen und sucht den Zug, an dem die Partie kippt
-const chance=w=>1/(1+Math.exp(-Math.max(-4000,Math.min(4000,w))/220));
-// q: die laufende Partie S oder eine aus dem Archiv, archiv: deren Kennung
-async function rueckblick(q=S,archiv=0){
-  if(!E.ende(q.g)) return;
-  const alle=[...q.hist.map((h,i)=>({g:h.g,h:i})),{g:q.g,h:q.hist.length}], letzte=i=>i<q.hist.length?q.hist[i].letzt:q.letzt;
-  const pos=alle.filter(p=>!E.setzen(p.g)); pos.forEach((p,i)=>{p.m=i<pos.length-1?letzte(p.h+1):null;});
-  const e=E.ende(q.g), ich=rb={q,archiv,pos,ana:[],i:pos.length-1,wende:-1,fertig:false,sieger:e.sieger}; geh('rueckblick');
-  for(let i=0;i<pos.length-1;i++){
-    const x=await ruf('beste',pos[i].g,3,pos[i].m||{from:-2,to:-2},420); if(rb!==ich) return;
-    ich.ana[i]={best:x.liste[0],w:x.liste[0].w,liste:x.liste,ges:x.ges}; zeichne();
-  }
-  // Chance für Hell je Stellung. Wie gut ein Zug war, misst der Abstand zum stärksten Zug in derselben Suche
-  ich.hell=[]; ich.hell[pos.length-1]=e.sieger<0?.5:e.sieger?0:1;
-  for(let i=pos.length-2;i>=0;i--){const w=ich.ana[i].w; ich.hell[i]=chance(pos[i].g.turn?-w:w);}
-  ich.ana.forEach((a,i)=>{const m=pos[i].m;
-    a.gleich=!!m&&m.from===a.best.from&&m.to===a.best.to; a.minus=!m||a.gleich||a.ges===null?0:Math.max(0,chance(a.w)-chance(a.ges));});
-  let max=.12; ich.ana.forEach((a,i)=>{if((e.sieger<0||pos[i].g.turn!==e.sieger)&&a.minus>max){max=a.minus;ich.wende=i;}});
-  const vorn=e.sieger<0?.5:e.sieger?1-ich.hell[0]:ich.hell[0];
-  ich.start=vorn>.85&&max<.35&&q.o.art!=='zufall'; if(ich.start) ich.wende=-1;
-  ich.fertig=true; springe(Math.max(0,ich.wende));
-}
-TUN.rueckblick=()=>rueckblick();
-TUN.nochmal=()=>{fuelle(S.o.art);geh('einrichten');};
-function zeichneRueck(){
-  const {pos,ana,i,wende,fertig}=rb,p=pos[i],a=fertig?ana[i]:null,m=p.m,t=p.g.turn,letzter=i===pos.length-1;
-  // Gezeigt wird die Stellung nach dem Zug: dem gespielten (gelb) oder einer angetippten Alternative (türkis)
-  const zeig=a&&rb.alt!=null?rb.alt:-1, mv=zeig>=0?a.liste[zeig]:m;
-  const nach=mv&&!rb.vorher&&!letzter; let g=p.g; if(nach){g=E.kopie(p.g);E.mach(g,mv);}
-  const mark=mv&&(rb.vorher?{from:mv.from,to:-1}:mv);
-  male(g,letzter?{letzt:rb.q.letzt}:zeig>=0?{rat:mark}:{letzt:mark});
-  let h;
-  if(!fertig) h=`<h2>${L('Einen Moment','One moment')}</h2><p>${L('Der Coach sieht sich die Partie an: Zug ','The coach is looking at the game: move ')}${ana.length} ${L('von','of')} ${pos.length-1}</p>`;
-  else{
-    const w=wer(t), note=a?(a.liste.length<2?[L('Einziger Zug',"Only move"),'']:a.gleich?[L('Bester Zug',"Best move"),'']:a.minus<.04?[L('Guter Zug',"Good move"),'']:a.minus<.12?[L('Ungenau',"Inaccurate"),'f1']:a.minus<.3?[L('Fehler',"Mistake"),'f2']:[L('Grober Fehler',"Blunder"),'f2']):null;
-    let txt;
-    if(letzter) txt=rb.start?L('Die Partie war schon mit dem Aufstellen fast entschieden. Achte beim nächsten Mal darauf, welche Figuren am Anfang angegriffen werden können.',"The game was almost decided by the setup. Next time, watch which pieces can be attacked right at the start."):wende<0?L('Es gab keinen einzelnen großen Fehler, die Partie hat sich langsam entschieden.',"There was no single big mistake, the game was decided gradually."):L('Schlussstellung.',"Final position.");
-    else{
-      txt=m?`${w===DU?L('Du ziehst','You move'):w==='Bot'?L('Der Bot zieht','The bot moves'):w+L(' zieht',' moves')} ${AKK[m.t]}${koordAn()?' '+feldname(p.g.f.n,m.from)+L(' nach ',' to ')+feldname(p.g.f.n,m.to):''}${wegname(p.g,m)} (${L('gelb','yellow')}).`:L('Kein Zug möglich, ausgesetzt.',"No move possible, passed.");
-      if(a.liste.length>1&&a.minus>=.04) txt+=a.liste.filter(x=>chance(a.w)-chance(x.w)<.04).length>1?L(' Es gab mehrere bessere Züge.'," There were several better moves."):L(' Es gab einen besseren Zug.'," There was a better move.");
-      if(i===0&&rb.start) txt+=L(' Schon nach dem Aufstellen war die Partie fast entschieden.'," The game was almost decided right after the setup.");
-    }
-    const kopf=letzter?`<h2>${rb.sieger<0?L('Remis','Draw'):wer(rb.sieger)===DU?L('Du hast gewonnen','You won'):wer(rb.sieger)==='Bot'?L('Der Bot hat gewonnen','The bot won'):wer(rb.sieger)+L(' hat gewonnen',' won')}</h2>`
-      :`<div class="werzug s${t}">${fig(m?m.t:1,t)}<span><b>${w===DU?L('Dein Zug','Your move'):w==='Bot'?L('Zug des Bots',"Bot's move"):L('Zug von '+w,w+"'s move")}</b><small>${i+1} ${L('von','of')} ${pos.length-1}${i===wende?L(', hier kippt die Partie',", turning point"):''}</small></span>${note?`<span class="note ${note[1]}">${note[0]}</span>`:''}</div>`;
-    h=kopf+`
-<div id="kurve" role="group" aria-label="${L('Verlauf, je höher das Rosa, desto besser für ','Course of the game, the higher the pink, the better for ')}${wer(0)===DU?L('dich','you'):L('Hell','Light')}">${rb.hell.map((x,k)=>`<button type="button" data-i="${k}" class="${k===i?'jetzt':''}${k===wende?' wende':''}${k===pos.length-1?' schluss':pos[k].g.turn?' d':''}" aria-label="${k<pos.length-1?L('Zug ','Move ')+(k+1)+', '+wer(pos[k].g.turn):L('Ende','End')}, ${Math.round(x*100)} ${L('Prozent','percent')}"><span style="height:${Math.max(14,x*100)}%"></span></button>`).join('')}</div>
-<p class="leise">${L('Rosa: Chancen für ','Pink: chances for ')}${wer(0)===DU?L('dich','you'):L('Hell','Light')}${L('. Streifen: wer zieht.','. Stripe: whose move.')}</p><p>${txt}</p>`;
-    if(a&&m&&a.liste.length>1) h+=`<div class="zuege"><h3>${L("Stärkste Züge","Strongest moves")}</h3>${a.liste.map((x,k)=>{
-      const d=chance(a.w)-chance(x.w),g=x.from===m.from&&x.to===m.to,[l,c]=!k?[L('am stärksten',"strongest"),'']:d<.04?[L('gleich gut',"just as good"),'']:d<.12?[L('etwas schwächer',"slightly weaker"),'w1']:[L('deutlich schwächer',"much weaker"),'w2'];
-      return `<button type="button" data-alt="${k}" aria-pressed="${k===zeig}"><b>${k+1}. ${NAME[x.t]}${koordAn()?' '+feldname(p.g.f.n,x.from)+L(' nach ',' to ')+feldname(p.g.f.n,x.to):''}${wegname(p.g,x)}${g?L(' (gespielt)'," (played)"):''}</b><i class="${c}">${l}</i><small>${begruende(p.g,x,true)}</small></button>`;}).join('')}<p class="leise">${L("Antippen spielt den Zug türkis auf dem Brett. Nochmal antippen zeigt wieder den echten Zug.","Tap a move to play it in turquoise on the board. Tap again to go back to the actual move.")}</p></div>`;
-  }
-  aktionen(fertig?[['rbz',L('Zurück','Back'),!i],['rbv',L('Weiter','Next'),letzter],wende>=0&&['rbw',L('Wendepunkt',"Turning point"),i===wende],['abhier',L('Zug neu spielen',"Replay this move"),letzter]]:[]);
-  $('tafel').innerHTML=h;
-}
-// Bewegung zum Zug mv in der Stellung g, rueck: dieselbe Bewegung rückwärts
-function bewege(g,mv,rueck){
-  if(!mv||mv.from<0) return null; const d=E.weglauf(g,mv);
-  return rueck?{to:mv.from,d:d&&[-d[0],-d[1]],lang:true}:{to:mv.to,d,lang:true,opfer:g.b[mv.to]};
-}
-let sprungNr=0;
-// Springt zu Zug i: kurz die Stellung davor, dann wird der Zug gespielt
-async function springe(i,alt=null){
-  const ich=rb,nr=++sprungNr; rb.i=i; rb.alt=alt; rb.vorher=i<rb.pos.length-1; zeichne();
-  if(!rb.vorher) return;
-  await warte(450); if(rb!==ich||nr!==sprungNr) return;
-  const p=rb.pos[i]; rb.vorher=false; anim=bewege(p.g,alt===null?p.m:rb.ana[i].liste[alt]); zeichne();
-}
-function blaettere(schritt){
-  const i=rb.i,k=i+schritt,ende=rb.pos.length-1; if(k<0||k>ende) return;
-  if(rb.alt!=null||rb.vorher) return springe(k); // Brett zeigt gerade nicht den gespielten Zug
-  sprungNr++; rb.i=k;
-  if(schritt>0) anim=k<ende?bewege(rb.pos[k].g,rb.pos[k].m):null;
-  else anim=i<ende?bewege(rb.pos[i].g,rb.pos[i].m,true):null;
-  zeichne();
-}
-$('tafel').addEventListener('click',e=>{
-  if(!rb) return; const a=e.target.closest('[data-alt]'),b=e.target.closest('[data-i]');
-  if(a){const k=+a.dataset.alt;springe(rb.i,rb.alt===k?null:k);scrollTo({top:0,behavior:'smooth'});$('tafel').querySelector(`[data-alt="${k}"]`)?.focus({preventScroll:true});}
-  if(b){springe(+b.dataset.i);$('kurve').children[rb.i]?.focus({preventScroll:true});}
-});
-TUN.rbz=()=>blaettere(-1); TUN.rbv=()=>blaettere(1); TUN.rbw=()=>springe(rb.wende);
-// Gegen den Bot geht es ab hier immer mit Coach weiter. wahl merkt sich die eigene Einstellung für die nächste neue Partie.
-TUN.abhier=()=>{
-  const {q,archiv,pos,i}=rb,k=pos[i].h,h=q.hist[k];
-  const los=()=>{
-    lauf++; denkt=false; vorAus(); uhrAus(); ratWeg(); sel=null; rb=null;
-    S={...S,o:{...q.o,hilfe:q.o.sp===1||!!q.o.hilfe,wahl:q.o.wahl??!!q.o.hilfe},g:E.kopie(h.g),letzt:h.letzt,weg:h.weg.map(a=>a.slice()),hist:q.hist.slice(0,k),aus:'',decke:null,bereit:false,da:true,gezaehlt:true,pid:null,variante:true};
-    sichern(); geh('partie'); weiter();
-  };
-  if(archiv) erst(los); else los();
-};
-
-// ---- Archiv: jede beendete Partie, gespeichert als Stellung nach dem Aufstellen plus Züge
-const PKEY='infinity-partien', PMAX=60;
-let PARTIEN=[]; try{PARTIEN=JSON.parse(localStorage.getItem(PKEY))||[];}catch(e){}
-const wann=t=>new Date(t).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-function ablegen(){
-  const e=E.ende(S.g); if(!e||!S.da) return; const i0=S.hist.findIndex(h=>!E.setzen(h.g)); if(i0<0) return;
-  if(!S.pid) S.pid=Date.now(); // nach „Rückgängig“ ersetzt der neue Ausgang den alten
-  const g=S.hist[i0].g, z=[...S.hist.slice(i0+1),S].map(h=>h.letzt?[h.letzt.from,h.letzt.to]:0);
-  PARTIEN=[{id:S.pid,o:S.o,g:{f:g.f,b:g.b,turn:g.turn,start:g.start,max:g.max},z,s:e.sieger,v:!!S.variante},...PARTIEN.filter(p=>p.id!==S.pid)].slice(0,PMAX);
-  try{localStorage.setItem(PKEY,JSON.stringify(PARTIEN));}catch(x){}
-}
-// Spielt eine gespeicherte Partie nach und liefert sie wie S
-function aufbauen(p){
-  const g={...p.g,b:p.g.b.slice(),hand:[[0,0,0,0,0,0],[0,0,0,0,0,0]],quiet:0,blind:false}, q={g,o:p.o,hist:[],letzt:null,weg:[[],[]]};
-  for(const z of p.z){
-    q.hist.push({g:E.kopie(g),letzt:q.letzt,weg:q.weg.map(a=>a.slice())});
-    const m=z?{from:z[0],to:z[1],t:Math.abs(g.b[z[0]])}:{from:-2,to:-2,t:0}, alt=z?g.b[z[1]]:0;
-    if(alt) q.weg[alt<0?1:0].push(Math.abs(alt)); E.mach(g,m); q.letzt=z?m:null;
-  }
-  return q;
-}
-function zeigePartien(){
-  $('pliste').innerHTML=PARTIEN.length?PARTIEN.map(p=>{
-    const bot=p.o.sp===1, erg=p.s<0?L('Remis','Draw'):bot?(p.s?L('Verloren','Lost'):L('Gewonnen','Won')):wer2(p.s)+L(' gewinnt',' wins'), k=p.s<0?'':bot?(p.s?'n':'s'):'';
-    return `<button class="karte2 partie ${k}" data-partie="${p.id}">${brettchen(p.g.f.n,Object.fromEntries(p.g.b.map((x,i)=>[i,x]).filter(([,x])=>x)))}<span><b>${erg}</b><small>${MODI[p.o.art][0]}, ${beschreibe(p.o)}<br>${wann(p.id)}, ${mz(p.z.length,L('Zug','move'),L('Züge','moves'))}${p.v?L(', neu gespielt ab Rückblick',", replayed from review"):''}</small></span></button>`;}).join('')
-    :`<p style="text-align:center;margin:40px 0">${L('Noch keine beendete Partie. Sobald du eine zu Ende spielst, findest du sie hier.','No finished games yet. Once you finish one, you will find it here.')}</p>`;
-}
-$('pliste').addEventListener('click',e=>{const b=e.target.closest('[data-partie]'),p=b&&PARTIEN.find(p=>p.id===+b.dataset.partie);if(p) rueckblick(aufbauen(p),p.id);});
-
-// ---- Tagesrätsel, drei Aufgaben pro Tag. kurz: Mo bis Mi in 2 Zügen, sonst 3. lang: Mo bis Do in 4, sonst 5.
-// Beide haben genau einen richtigen ersten Zug. partie: volles Brett gegen den Bot auf Mittel.
-const RAETSEL={2:["7Qbn1P12n","3b2N10Bpr3NB","3b2B3rR6P4b1","9RrQ4Pn2n4","5r7b1BN2p5","B4r2p2P4N4b2R","4B4b6PBBnn4","1b4rN4b3R5P1N","n5nB1PB7p2P3","4N4Q1R4rb2b4","b3r1P4RN8b3","n7rB3PB1r8","3N1b10pBn6","B1B5n1r10n2P","1B6Q6Nr2n1b3","r5N9N1Ppb4","1rNq2r1R1N14","p3n8P7B1bR","2p10b3N1N2Qb1","1N1p2rB5B3r7","2B7n3p6n2R","N1Rb5pR5B2n5","p4b10p2PR3R","3B3n7p5NPb1","2R4Q4r7Pbr2","5b5bpR2P1P5B","3b4PN2b1P1P4r3","2R3n1r3p11B","N2pN1qN3nB12","3bBB1p7p5N3","3R2pq9QpR5","4p4NBrn2B9","3N2P6Q1bn2b1B3","3b5r1PN3R4b3","1n8p3BNQn7","4bpP3n9RB3","b1p3P1NB2p12","4Nr6rp2R6N1","4R1r2N1p4n3N4","R1p11B2R1n4n","4nbp7R3R3N2","1n1Q2n3P1P7r4","5pn5nN1R3RR4","2b2bB5R9Rr1","b6Br5B3R2r3","b7NB1p3p1P5P1","N1pQ1b13b2P2","2R7Q3n4qr4","1n1nB7R2n5P1R1","2br1P1N7B7b1","1NNN3p6P5b1r2","Q4P3pr4N3n5","6pPn5R4B3n1","1N3Bn3pBP7b4","4n3bP2Pn3RR6","3R2nBq4N5r1P3","p2pn6N8R4","1bRp11R3n5","3n2B4R1B2r3B1b2","6B11p1q1bR1","1p2N4P2R4b2B2b1","5q1B9B2P1nn1","1p1B7b2R4b5","11bQ1qB1P1q5","n5rb2PR1N6B4","6R2p4P6b1Nn","8p2pP8nNBB","9N3r1b4R1P1r","1N2pPb7r8N1","b2b2P6n9R1","5N2R1n1r5B5b","5P1P2R3pn2b4N1","4r1Nr7p3R5","4b10pp1R5B","5n9pp2N3N1","n3N5r1n7R1N2","1r10N4Pp2Nn2","1n1r1N2Q6PB6r1","1NR4Bq1n10r2B","Bp9pb5P6","4B1p6Rn2p3N2N","1N5N4r3r2p4B","1r1n5Pp2P1B9","1R3r2r10bQ4","1p1RpN8N2P6r","r2p8P3N3N1b2","10B1p1b2Nq3BR1","4n2Rp3N9qR1","3R3Br2p12r","3n2b1BB3B3p7","12Q1nr1R4b2","1R1B3bR8p6n","1p2B8Np3r5Q","bp5B8b4Q3","2r1RB1pB4p8P2","2R2Nb6r4P3r2","N2q4N1b1N3r8","B9b9b2bR","4B2pN11N1nrB","1r2b3N3b2R1B3R3","1r6R1b1Bb7R3","6n2R4B3p1Bn2N","5r3Q3B4nr5","3R1pB3pN9Pr2","2N2B2q5N3p1r3B","1N3n6N5p3R1r","3b1n3P4BR7r1","n4R1Bb8B4P1n","1QN5r6nr8","3Br7P4pp1B3N","B11n6Bnn3","1BB11p1p4q3","4n3R5nn1RP2P3","1n1bR8n8R1R","4Nn6n2RR1r4R1","1N1N5N1n4r1N5q","2R3r1N1P9b1r2","1R2Qn3q5Pb2B5","1N5pNRr5r8","2b1Q6r4N2p5","5n1R1R3pR5n4","1N2n1n2N2r7N4","6n5NR2p2B1N1b1","12b4R1bB1n2","N1R2r2p2B6r6","Rp1Bp2R5b11","1N1p1n4p1P2R9","qn2n2Q6B2P7","6P2N4b2np3R2","5R6qp3R3r2B","5rNB7Q2b3Pn1","4n1Np9B4Bn1","Rr9bN8b3","4p3n8N2qN3","5R2N6rn2p5","r3B1P1r7B1N3n2","1N10r5Pp1bB2","2rp4B7r6B1","1q7BR8PnbR2","b2Q3N4r4b1P3P1","3N1r5B9b2b","4N2r1N4np7P1","2r5N2p3Np3B4","1Bn5N1p5R3n4","3Nn3b3p1N9B","Rn3P3N6pp4N2","7pP2NP4rb5B","nRB6B10r2n1","2N2b2R1n2n11","n5b6B4N1Q1r2","6r1N1R6n1b1N3","5P3R1pR6P2b1b","8nb2p2NN1B6","1B3n3Rb4nP8","2N2R5bb3P7r","B7Bp7Np5n","8n6bNb2Q4","2nR9B4bq1R3","3r3p4bN2B3NB3","N6p3b7r3B1"],3:["2R2B4p2bn4b2N1R","4b3Rn5b2p2R1NR","15Qp1pR1B1rn","4bR3Rpr3R4r4","2b2N2P3N1q8n1","2pq4p1n2QP1R8","2b2qn2p1N5P1RN4","p3N2rr1bP1B8N2","4rp8p2B4rQ1","B1b3p2b4R3n2NN2","4N3B2pp4R1b1r2P","10q1BP1P1p4R1n","1prp6Br6Q5P","9rb2R3Rp6","4b2BP2p4r2Nb1B2","1N2r1r10rQ6","6p1Rr10rQ3","2b8b1N3bb3RQ1","3pb5n7QBr2B1","2R2B6b3n1nR2bR1","6Np4n1r1r2N2BB1","6p1R4n3bBR4n","4p4ppp1B3P4B2","1r1n2p3P5N3N2nB","2b4p3P1B3r2P4","r4p2nR7Nb1R4","Bpr1B1N5p6r2N2","2RBN6npp3b4P2","5n1n6r1Q3nB2Q","bpb5R2QR5Rb5","3BN2Bp2p3b4N2r1","2p1R2b5b2N4Rn2","7N3b4r2rN1P2","R4p6BrbR1Rn6","Bb7pB3p6B1n1","6Bb5Q1b2r6","1pR2P1p9b3nR2","R1pN9bR3Nb2n2","Nb7p3b4B3rN1","1B2B8B6r2nr","3B1p5npN1Br7P","1b7P2N4B4br1","p1N5p1n7N2r1Q1","1Rp5B3b2p2B5r","1br1n4R9p2R1P","2rr5R3Nr4R5","n1B7n6pB1NBq2","3B2r7Qpr2RP2r1","2R3P1B3bRp3rn5","1n2rr1B3p1N2P7R","3bN2QB2b1p2n2P5","3p6BP2b4pP4","8r2RR1n7R1b","1R5N3Br3qb7","R3rr5p8B4","b1RnB2r8R3n2N1","b7pp1B3Q1b4R2","5b4p1p5PRrR1N1","r1qr3R5B1p1R5B1","1n1R6B2rpN1N2b4","1rRR4Rnn3p2B7","8NB3bn1RPr6","2N1N4n4b2pBp4R","1Q5bR4PN2r4qr1","2R1b2p6B1N3n4","r1n4PN2p1r5BR4","7N2p3n3Pp5","1r2r3NpP3q5N1N2","2p1b1N2pR1B1P1p8","1b3NpRP5B4nb4","1r1Q1R2b1pB10n2","3pB1b2P5B1p2r3N","p1pR2p8B1b1B5","B1rR2p3r7bNN4","bR2bp1R2p7R2B3","bp6QP4rP3n5","NpB1n4N8n1B2r1","1R1r1r2p2Pp2R7N1","pB1p5p6r4B2N","3p1R1b2pP1N1Nq8","2B4b6NpNNpb5","2R4P7p1r3P1r1","1Rb4R4B2p1nb4R1","bR1n1N2N1P2b2r8","n4Qr3NQn7b2P1","2BR1P2bR1b5p7","p4p2B1Rp10rB1","1r1BR4pp2Rb10","2n2nR2p5p4R3Q","1n3b6N2N4b2B1","3N5p1n1B1Pp4R1n1","4Qnp2b4R3p6","2n1NrnNR5r9N","4pR1N1n4nRr6P1","4B2NrR4p1r1N5n","1Br6QB1nb1p6R2","rr1N8N3N7n","3rB4p3N2Rn4R2","5Q5r6q2rNP1","3NB4r2b3nR2N1r2","7n1rNpBP4n2R3","n7rB1pQ5b2N3","1N8rp2p1R2rP4","3B1BPpp8Bb2q3","6r4Rrp1P9","1N5p2nB9Nn2","3B1R4r1BR2p2rb4","4N1Nb2N1R5p4rr","1b6p1B2Rnq7NP","1p1B1B3b4NN2b4b1","2RR2N1pn14r","3R1p3P4Nq2p2R3","p4rp2N7N3P3","1p1B8N1b2B1p5","2B5p1P2bN9b","8B1n2R4p1B2b1","5B1np5BP3n2P2","N1p2n3BB7p6","4pp6N4p5R1","2r1N3p1NnNP11","Np3N9N1Bb1b4","7r2p6N1PPP1b1","p5p2Rp7P6","1r2p8pRB9","3p5BP3bN1b1P5","1p7Bn1BBr10","6p2N2RP2b1b5R","2p2r3Nr11RR1","2R4p1B5p8r","1rR2p6Q1N6r3","1r7n2R6r1QRR1","2p11Bnr1P2N3","1Np6pb7Q6","1p5R1P2RB4r5n","2p1r4P1RR2r2B6","n2r2nP1P6B5B2","p2B11p5b1R1","1R5pR4p10r","2R5p2r4b2B3R1","5B2Pp7p2n3B","2p2pn4R7Q5","13nBp2Pp2B2","n4rB3b2P5R1R3","p2N7np7R4","3B2n4Rn1B4p5","2N1r1p5p8Q3","2r2p4N6n1B3N1","1B1B13r2R1Pnb","1p4r6nB4N2B2","BN3n3pb1P7P4","5pn6B2p4N3","1N2pR5b3N3p5","1n7N3R1p2Nb5","3p7Np2R2p6","2Rp4r7rB6P","2Rp1N5r2P5rN3","4rN2b2Q2p2P3P3","3BRp1nn13P2","p1R6bp6R3R3","7npp3N6B4","2p5N2bPN3N3n3","1B2Q3pP2n11n","Np2b5B10b1N1","3QB3P5bb4P3r","9R5p1N1pb4","b1rrN11B4RR2","5r3p8p3NN1","3n5p1N6B2b2N","6p1n2B4R3n2P1","1p6N1P1R7Bn1r1","14pN1N1p4b","1p2N4r1R11r1","3p5pp11PB1","1r4p7p1PB4N2","3nN2R5p3R3b3","3p4P5p1R1p6","2B1Rqpn6R4R5","2n2b4N4BrN3P3","3n1R9P2p4bB","2pn1P6Br2R5R2","2nN10N1p1p6","p1BR7n2B1p8","6P2p4r4p2RP1","1p6N1p5R5b2","R1B1p1Pb1n10R4","2Qr1BP2n9P4b","2bN12RB1p4b","4R3p1R6NP3nn1","R5R4p7B2b1r","4N2N4p1B1p7r","n3pP4B3PP5r3","1Np5b3p10B1","R6P5p2pPb6","2Q5r8p5Nr","6p1N1pP4b1B6","4ppB2n2R11N","p4p11R4PNn","3br1B1p2PR10R1","Bp8r4P1PBr5","4R3p1n4p6N2","5P5B1np4Q1b2P","1B5p2p3P3b3N2","2N1b1p4R3r5R3","5N2N4R1bp4r3","R2R3P1pp10r3","1p4B1p13n1N","2p3R3q1p2N8P","1B3p8nb1PNB5","7q5p1PBnR2R3","B1b1b2p5P7R3","6R4B4pB1n2r1B","2q5r4B3BQB2b2","1N8pb1b4BR5","3p2R3p5r6R1","3Bbrp1N15B","4pPr1N4B1p9","p1R5bPB2n1R9","6pB7p4B2r1","9pn1R4pB6","p2p4n5R1N8"],4:["1N2p1rP1NQ2p2pr3P3","4R1PPN2pnpn1Q3n4","b1R3p2PBPb2r1p2Q4","r3p2n1B3P3pQ3b2","bR1p6BrrQ2P1P1r4","1Qb1N5b2QP3rb1r1P1","N4r2p1nN3Bb5Qr1","2b1p1B1B1Rp1r1B4Nb3","n2n1R1NBBB1r2r2P3r2","nN2Bn2bQ1n3P2bB2B2","8b1N1Ppp1n2Q2rRN","p2Q1p2b1N1n4B1p5","3BppRPPpP3r3p5R","4B2Bp1P1Nr1PR2nr1r2","p1bb1P1Pp5B1P1p2B1P1","2n1B2RP1pr3rRp7","1p1Bb2p1p1Q5n1PB1P2","pNBn7pPr1n1R1P2Q2","R3rR2p3p1pRn3N1P2","N6Q1np2pp4b3P1","p2bR2prb4N8Q1","QpbN3bN4Q1npB5P1","1Bpn2b2p1n4N4Q2B","5pN1n1r1b1PPQ1n3RN1","1pNp1r3b2Q4p3QN2","BpN3B5P1pp2p4rP","B2n1PPb1nRR4pQ1r5","4R1b1QP2pp3pNbR4","p1pnB1P6p1BNb4P2","1B2p1Np1r6nP1Q2RbP","3n1p1pB2pQp1N2N3P1P","2pbN4pP2Pn1p2BN4","3nBp2NB1p3n2n1R1PP1","pQ2n1r3RP1bP1pR1P5","Qb4B1n1p1P1p1N1PP1r3","b1N1p5p1p1BB6Q1n","1B1RpBrb1p2R1P6b2B","7N1p2p3Bp1pbB2N","B1p5P2Pn2P1pbnP3Q","2br1Qpr7p1NR3P2","2R5n1p2bQPp2p1B3","B2NpP1p1p1N1p4P5r","p4R1Q3pr5Bp1b3","p2p1P6P1BN1rpQr2N1","3Np3n5BnrB1PnR1R1","pbN2n6n1P1P2p3NR","RR2p3r1NR3rpp7","1NR5pNp1p3nn7","6Qrpb2p5rN1N2P","1p5n1N4nN2pn3QN","1Q3PB2p1B1B4R1nrn1b","2n4p3Brp1R1pQ3B2","1p1pr3pn1B5P1BR3B","5P1R3Pp1rnNP2Q1bb1","pB3n2r4p1P2R1b3R","1b2Q3B3Q1bbPr1nP4","pp3bRp13nQ1B","p1N1N3N3r1Pr2b2Q1n1","9nQ1rrN1r1RRP2bN","p2p3bB1N1n1bB3PR2P1","pb6QPp1pP2N3n2BP","3B2p3p2N2p1n4rQ","B1nR4p2pBp3R4b2","rp4p1R1RR5p5bB","1N5p2rb5BpbN3Q","p1R2p2p2p4N3P2n1","3n1N3Npp4p1p1P4","2pNN4R2pB3rp2nP2","1p2pp6p2nQ3NPP2","1Nr2nn5P2pb1QR5","2B2Pp1nRR8Qn2nr","2B1ppr2nb3P1P4Q3","n2b5Npp1B4B3Q1n","1BQ1N2b4Prp2Pb3r2","2p2rN4p1p4pQ3B1","2pn3nQ7Pb1b1PRP1","2rr1Q3P1PPpn2PQ3b2","10nbpN1Q2r1Q1bP1","p2B4pPNP1n2p6Bn","3r3b2P2P2Q2p1QbBr","2r1p4N2B2p2p2rQ2","1p1r1P1PN1p1p4n2BP2P","1rp2p3Q2P2Rp3Rr3","3pNP3r1p1n1Pb5NBQ","2p3n2P2RnRp1p2Q4","3bRRN4p1n1p4Q1r2","4pp2pN2N2p5b1B1","p3N2r1pP2P1pp2B2R2","n1BQ3P3r3p2b1n1R2","2RBn2P1n1bRpn3P2R3","nRN2P4rbP1B1p1p4B1","6b1Pp3PNpBN1Rrr3","Qp4NpP4p3n2r2B1","6npB1n2Q3b1B1Q2n","1pnp1N2n2P2RNPb5Q1","1r1n1p1Q6nBp2B4R","3Q1P2p3ppp1b4PP1P","1nN5p1Q1B1Bp1p6n","1p3PN2n3Bnp1n3PPB1","2B3p1p2nR2Rp3b4","1p1p2BPpp1r2R2B7","3pnn3P2p1R6QPb1","1r5P4Qp2p2rP1nN1","1Bp1Nbn1Bb2R4Bp6","1b1p3P1RB1bn2rB4Q2","4RpB1R1pp3p1n6B","N1QR4bP2p1rn1p7","1B1p2p1rp2Q2n4RN3","2bp3RP2BP1np1R1p5","3N6rQrR1brB1B3b1","R2r1bb2B2b1pQ3B3B1","pr1r4Q3P1r2bB4N1","Rp2n1pR1p2B7nN3","r3b3p1RR5p1n1N2Q","b6BN1RP3p1p1b1n1NB","1p1B1Q1b9PBp1Br1r","Q1p2P2pp5BbPPp3P1","4p1Pp1PnR1b2rQ1B5","pNb2N7p1Pp1pP1P3","b2RN2Bpp8PpbP1R1","7rp1R1pNPnP2n3N1","1n3B1n1p3BQpB4b3","NrpB1p1P7pPBR5b","3pB1p3b2P2Q2prR3","3B3ppb1n3p2P2RRBP","1B4R2pb3p2Qp3bP1","1p2ppP3P4n2rN1Q1N1","4p2r7rpNRpNPR1B","2p1p2p1B3R2NN1p3Pb","3p4QR1bp2b1rNB2R2","1p6p1p1B2n1P1R2bQ1","4pPP1N1pRp1r2B6b","1BrNR1bB4p2n1p1N2P2","p2r3p1P1Pb1p2QN5P","4BBrp7nP1pnRR1R1","n5r2prQ3RPp1P3B1","p3r2pn1PRQ3Q1b6","3NpPN2np1P1b6b1Q1","Nb1rQb1r3p4N2P5","6N1n1pQnr2p1P1P3N","pB5b1Q1r3B1np1B4","4p3Rr3Np2RpRr2P1","1p1pN3pN2p9NnP","2r2bQPbnN1Q2n8N","Q4p4pP4r3n1PBn","3Q1n4p2N3Np2r1n1","p1pbp2N1R7B3R1r1","3p1B1r1Q1RN1pP2Ppn4","1p2b1B1n3pQ1B2p6","2p9Rr1brQBp3B1","b5r1R2b1Bp3B1NBb2","nNR1NN6Pb1p2p1r3P","1Q4B1pbr2p2N1n1R4","6bQp1P2BbbR3n2PN","B2Bb2R3pb4Q1pPr2N","B1b2pR2nR3Bp1P2P1r2","4r1ppBR3pb3BP1R3","p4pB3nB4R3rnPNN","p2pQbn1B4Pn1PP5B1","rbpnB1Nb5Q2PQ7","2N1b1R4pR4p1p2Nr1","R4R1p4p4pRbPb3","1p5NpBp3P1PR1b2bB1","1p1bpb2P2P1N3p1N2N2","Q2B5b1pb1b2RQ1rP3","2N2n1b1R1B3N2B2nbrR","r1B4Qn1B1r2ppPP6","1pB3N1P3p2n2n1n1QBP","2RBb1NP2p1P1p4pr1P2","b2BrRR1b5pQn1R1P4","R2Nb3p1NrN2pR2n3P1","1Np6N1N4pr3N1bn","1B3r2R1r5rpp3QNP","NQ1p1p3p1n1b2P5N2","1p5b2pr5Qp4BB","rbpb8rR1R6Q1B","3p4Bpb2pBR3Q2P1n","R1N5P2B1pp1brn1NB3","pR1br1b1n1B11RBN","3pB1rRB2NPpp1p8","NbRQ1p1nr3B5P1n3B","npNr2BB3pNp5P5","4BPbpN2b2Pp1p3Q3","pp7B2pn1R1Qn6","2b3Bb1PPN2Q2npr5","ppr6PP1R1pN1RP4r1","2N1R2p1b1pQ1pn9","3R1R1n2pp1bB3p4R1","ppB1BNnBb5bQ9","1pB1b3B2r1p2pQ4N2","2p2pp1N3pBQ3b4N1","1Bnp2r1N1p3RP1b2Q1P2","n2pN1PQR7p2pN1b2","1np2PR3b3NRNr2r3N","N1p4p3r4Bp2R1r2","n3r1N2p3Pr3p2QP2","n5N4N1bR1N1rpb1N2","3p1p2B1N1p3p1PB3b1","1pnp1b3B2N3n5B1N","4r2Q2NN2p1r3r1Nb1","1B1p1rBRb1B1P6rn4","4Qpr1pP1pb1BP1R6P","Rp2B2br2b1P1N3RBn3","1p2Q1Pp2bBPnBB3p5","rn3NB7N1b2rP1BNn","1N2Q1n1r1n1PP1Brp1N5","4Q4pb2b1R3pr2BQ","2Q2P3rR1QBr3n2n1r1","1nQ4NNp5p2B1bn2P","1n1Q4p1Pn3P1Rp3n2","1ppBR7p1Q2PP2b1b1","Bn2BQ1p1n2b3PP2r2P1","2pBN1pNn1N3r1Rr1P5","2Q2R2n4nQ1p2p1n3","1QBN1B1b3bb2N3r4r","pr2pQ5Q5rP3R1n","1n2b2p1B5pQ1R1R3n","1rB1pN3r1pPr4B1N2P1","2nN3nP2rp4P1B1QrP1","Bpp2nRrQ1b1N12","3B4Bp1p3n3RBb2b","3p3Q3P1BpN1nPp3b1","Q3r1bn4R1nQp1PB5","1p1p3rbn1Q1B4R1R2B1","R2p2rN2NR1P2n1r3b1B","Q2Rnp1p4P2R1r1r5","2p1r2pr4N1R2r3RPN","2B1Bp5R1r1p2r1r2Q1","bNb1r2PQ1p1n1P2N7","p1nb3p5Rn3P3BQN","2Q1p1bNp1R3r2p6P","1Bp4pp3B1R1p1P1nP3","BbN2p2Rp3N6R1n1n","nNRp3P4NR1r1r1p2P2","pb1b4N1b1RQn8N1","1np1r1b9RQ1BBP2r","Bpn1Rp4R4p1Pp6","B3B2N1n1bp2p1b5N1","1pb2rp6PQ1Rb3N3","1b1np1QB3n4P3nP1NB","1p4B2pQbP1Q6P1rb","1Rb2R2P2Q2NBrbr4b1","2B5bp4Nn1Q1Rr3b","Qn3PBB6rpb1n6","3R4PQ4p1pPn2RbbB","8bB1PnRQR1p2bN2b","RnnBN3p1RBN2r4b4","1r1Rp1P1B6pr2PQ1Pr1","r1N3rB3rQ3Pn2Nn1P1","1p1bN2B3P2b1rNb4N1","Bp4Np1r3P2P1pr3N1","2bp2p1P2Qp5N3bB1","1rbp10pNB3BnQP1","1N3Bp1R1bn1R1np1N6","2Np1p3Nr2r1r2N3N1P","3b2bn1n1B1pN4BNP1N1","N4p2rPNp3R2p1n4","2R3N1r2p3r2NpbN1Q1","3pQ1b4B3Qp2P2bn1","Bp2n1b1B1P2Qn1B5Pr1"],5:["p2p1p1Q3p2B1NbB2n3","1pp1p3P5Pn1NrpPN2N","3B1R2P1npb3P1pNQ1br1","Np1pb3PR1b2p1b4N1N1","1Q2r1p1pB5pp1nNB4","pbQ1rP2Q2P1np1p6B1","R1p8b2rrpQN1n1NN1","4N2r3bpppp1PB1Q4","3pp2PQ1pp4pp4RP1","pb4P1p2Np1P1Qrp4P1","p1p3NNpP4pn1n4R1Q","R3r1N2PnQ4pnpp1PR2","2pBrQnPQ4N1n1n1p5","1BR3RpQ1pPr3n4r1Rr","p1n2p3P2P2rR2p1Q1Rn","2B1p3ppp1p3N1NnP3B","1Qp2bPpp1N4b1pP3PN1","r3Rn1p2RB2p3Q2nR1r","QNp1pP2Q5P4nbb1rB","p3p3RpQnr1R2P1R4b","1bpnn1R1NP1nQ5p3R1P","rRR1p5bn3R1p1pP1NN1","1Qpp2b1B2n3B1p1pP4","1bRB2p3pPrpBr3Q5","1R1Q2npp1BN5rR1r1r2","1brp2pBBp2R4nB2B3","Rprn1r1B1Qr2p1N1B4P2","R1b1B1b3Bpp1rp2Q3PP1","p1p1B5P1p2p1p1r4Q","pp2r1N1pP3p4P1QR1r1","1r2pb4RNNNp1r1PpP4","RB3r3p1n1Q2npNB2r2","4npRp1QP5R3b1rBn","Q4RBbp2R2npNp3b3","1N1n1ppPn4PN1p4Q1b1","R4p5Pp2p1pBpB1b2","ppp3NP1QPbp3n3Q2R1","Q2p2pR2N3p1P1B2n1bn","R3pr3nPp2pP3p2Q2","pp2Br3b3pR4QN2bP","2r1ppP3Pp2P1p1Q2B1r1","1p6bBpQP1p2r1Nb1R2","1p1r1R2p1p1rB1p3P4Q","1br1p4BpRP2p3pP2Q1","2pBrRbP1r2P2pp1NN5","2N1p1Q2Bn2p1PnRb4r1","2Bp1n2PQp1rQ4b1Rr3","3QQpn1p4P3QN1r1nNr","Np3pP5P1b1rN3nQBn","r1R2Bp1pN2NP1pN2nr4","3nr3B1Q1pQp2r2P3r","bR2pb2b1Qb1NPP5rQ2","5pNbQp5p1bP1NPb2","4N1R2pQn1p3NN1r2nn","1N1B1R2rQ1B1p1pPr1n1n3","pbB3Qn1p1NN1Rbn8","p2B6Bn1rPp1np2Q3","b7bQ2rQBBp1rr1P1R1","1r4B2pQpp3P3nb1PQ","rN2nRpP1p4p1PbP4Q1","p3R1R1p2pb1R1p5n1Q","R1B1NR2p1rpN1n4p2rN1","1npp2b1Q1R1N4P1pn2RR","3B2n1r2br1bpQ2PQ3R","p1RRbn2pp3PQn6R2","p3b1Q1p1p1Pr2R2R1r1BB","rnBp5QB1N1p2pp6","1B5QpN1Ppb1b3pnN3","npN1p3P1b5pr3RN1N","1p1N1Nr2B1p3N1pb1r3B","5NpN1p1R1P1N1nbp1b1P1","BrrNn2p2P1p1b3B2N2B","4BP2bpQ1prB1bp3R2B","2N4nr1n2np1Pp1R2QQ1","1N4Qn1rpBr1pp5B3","p1p1R2B1p3B3Bnpn2N1","1ppRN3NpP1r5nrN3P","bnBp5QnB2Pnp1NP5","Br2p2B5NrR2NRnnn2","3NR2r1rb1p2Q1nB2Q2b","3nB2npr4pQ1NB4nQ","2nrnP2B1N2pp1P3Nb2Q","1Q1pRB2bn1b6p2nP1Q","1NnNn1r1p1B3p2B1Nr4","R3p5P2NRrp1Q1n2nb","1p1r1P1R3pNr1npR2NB3","2r1Q3ppB4rb2nB1RR1","pbRpp2p3p2P1B4PP2","Bp1Qpp3n1n4Pr4B1P","r3p2r1QRB4p1bb1N3","p4Qb2n1B1PrRRb4n2","bR2pp2p2BB1p1P2P1n1B1","4Q2PbR1Bnn1R1prp1N3","1n2pQp2N1p1p1b3P2R2","NN2n3N4pnp1p2RnPB1","pp4PPrnr1RR5P2b1Q","1Qp1n3br1R2N1pR3N1n1","rR2Rp2pN2n1p1Rp4R2","p2b1p5Pp3pQ1pN4","1nr4RB1Q1Np2ppP2bP2","2ppR2r1N1Brr1Bp3P3R","4N2p1Pp3nNpr2N1NrR","1pQ5RRbpb1B4p1r3","6QpQ1pPr1r1b1rR2B2","p6Qbn1P2BBQn2n1B1b","2prpB2RB1b2Rpb6R1","p1prQ6p3p1B1nR4","bnpppPr3PQ4R5N2","R2ppR4N2NrBbbP5b","4p2pr1NRQnN5nr2R","n1pp1BB1p2QnP3p3P1B1","1Bn3NN2p1B2Rn2pbbB2","Q1bQ2N2P1n1p1p1B2n2b1","1r3BQn1PpQ2rb3Rr4","3R1pp2p1p1n1Q2n4B1","1N1p1R4B1BrR3ppn3r","2Q1bPP3ppNnQ1P1bp5","3p1P1p1ppN2N2bRr2PN1","5bR2ppB4bB1r1nQ1N","R1RrpP2p5NpN1Rr3r1","b1np2n1B1pr2P4PQR1B1","p2B1PnRn4Brb4Rr1Q1","p3r4p2n1N3ppNPQRP","p4p1N4bB1Q1pb4Rb","2Q1pp2Bp3p3B1n2rR1","pRn1r1p1rp3B7B2Q","2pnN3bnp2P3B1p2PRQ","2R1bPNpQbp2r2B4Bn2","rp2Qr1P3Qp2P1r1n1P2N","pQ7p1r5bQbR2nN","3Np1bnNp6p4R1rQ","3Rbpn1np2p3R1R4Q1","N1p3p4p3pP1Q1rr2Q","2r3rbQ1p2p1Bp3NPP1P","p1B5R1pp2r2p1Q1rPP1","4N4rn3nB1pp1QBn1R","1b4pBP2R1BBpbR3rn2","2Q1R1pp2P1p2n2nb2R1N","pp2pPp6Q5RN1rb1","pRBN2pBR5R1b1n4bb","B1pQ1ppBr2N5n3P2b","1B4Bp2Q3PBr1nnn1r2","p1pN4p1r1B1pP1P1NR2r1","bR1pB5R1B1R3p1bNbb1","4Qppn1prR1B8Rr1","b1pNn1N2p2N2p1Qr5P","QB3QB2r1rb1np1n1B5","1N1R2pR1pP1p3Prp1R3b","1pp1B2pr1r1RQ1Q7Pr","1B1B1r3r4R1Q1bp2nnN","1r1Bpr2nN1B2pp6BR1","n1p1p4r3NBQn2p2NP1","NQ1N2nN1r1b2B1p2r1P1n1","3p1pp1ppN3R6B2r","3Qpp3rb2PN2pBp3PP","4Br1pP1p1bb2BPb2N1Q1","4br2QpBBnp3B2b1P1N","N1np4Nr6pn1QQ2n1","4pBQrpPp6p1RN1rP1","3B3QN1ppnn1PnP4r1B","5p1RRPb1pp1n2Qb5","1rp1RQ3r1b3Nr2PNb2Q","R1p2r2R1Pp2p1pn2N2Q1","p3QnPN1Ppn5P1pn2R1","N3bRn1PrQ5p4nNnN","2n1QRbrB2p1r1r4Q1P1P","4bPppp5p4pQ1R1P","pQ1n2p1P1N1pbp2P5BP","1p1B2bp2p2P2N1npNN2P","nnB1pp1NBp2b1N8N1","1r1n4p1pp2p1Q2PP1B2","Npp4RB1bR2rPb1r3R2","4bB4QnBbrnQB1n5","3bN1N1P1p1b2p1bB1B1R1n","1BQRnrQbb1p4nR1P6","1pbp1n6P1PpNp1QP4","B3bQ5Rpp2pNP2b2r","nN1QN4p2p3p2bbNP2","2N1BbN1rR1b4p1pp3R1","Bpp1nQ3n2P1r1b3P3Q","2NQ3ppPrp1P2Pp2r1P2","2p2n1pR1n2p1r2P4QQ","3p1bpPpp2B5r1Q2N1","Bp1p3r1rp2B3pPP1N2B","nppr2R5N2B1p1R2Nb1","p1BbB3N3n1PBpp1p2P2","4n1R1pN1p1p3Qr1n3N","b1nQ1PP1Q2P1pp6r2n","1rpp2NQ1P1p1Q1R5B1nn","2b1r1QB3BN2B1brp1b3","n2br1R1QB1b3rPp5QB","5b3BRpP1nP1rpp2QB1","1p1B2QnR5p1p2b2rBP","p1pp4BrR7pp1P1QP","1pr2pp1p3PNp2R2R4","1N1p4pr1b2PnNB3PQn1","4Nr1N2B2nQp1prNB3r","bR2nRpP3p2N4rb1N2","Q1r2NN2NPnr4p1R2r1n","pR2p1b2NB1QBbp3n2P2","1RN1r2r4B1pp1b1Q2PNn","3N1pppp3BP2PbNp3R1","2pppp2NB2b1R4p4B","p2N1b1Pp1pp4p1PR3BP"],partie:["1r2NB1P1P1b2pRpnp6","4R1b1Npr1ppP1P2Bn4","3B1b1N1r1n2PP1pppR4","4Br5bPp1Ppp1Nn2R1","1p2bPpn2pPNBR2r7","2R1pN5rb1PPppn5B","1Np1Rp2n2B4pr1P1P1b1","1B3rp1n3NRP1pb1p3P1","1nr2R1PP4pBpp5Nb1","1p1n1p1RpBP2r5Nb2P1","5b1B1R1Pn1rpP1ppN4","3B3Rn1rpp1PbPNp6","RNn4rPP1p3B1pp1b4","1p3RpB3pNn2r2PPb3","1b2pP1rN3nPpB1p1R5","1r2N2P1Rp1n2pb2pP1B2","2n2NP1br3pppBP1R5","4rP2pp1NB1bp2P2nR2","1RbB1nPP3N3rppp6","5p3Npb3rBpn1R1P1P","5N1p1B3pnp2Prb2PR","2R1np2pr1pNPP2B4b2","N3bp2PPpB4r2p1n1R1","1b1BRP1r1p1P1N3p1p1n3","1n2rPP1b1p2p2RN1pB4","4Rp5b1r1npBpPNP3","p1N2p2BR2rb2Pp1nP4","2B2p7Ppnp1NR1P1rb","1BR3P2p3N1n1ppr3bP","3r3Pp3Np2Bp1n1RbP1","2B1np2P3N1Rrb1ppP4","4nP1BP1p1p3Npb4Rr","RN2p1n1r3p1PB1p2b2P1","1bp1rPRpN1Pp1n3B7","2N1RB2Pnbr1P1p1pp6","2N1r1R1p2P2bP1p1p1n1B1","N1B3P4n1prP1Rpp2b2","n1p1N1R2PP3p1rpb3B2","4nN1pP1p2rPp1B1R3b1","p3br2P2Pp2nN2pB2R1","2np1N1rPR3BP1pp6b","n5N1pP2BpR1rpb3P2","3b2PP2p3npNp2R1B1r","rN5PpPb1RB3p1p2n2","1n1r1N1ppp1PR1P7B1b","3pbPpnB1NP2r1p3R4","2pRbPp1r1B2n1p1P1N5","rn3PP2bp1N3ppB4R1","N5n1P1b1p1rpRp1P2B2","bp4P1nr1pPRN4pB4","4bPpn2pP4BrRpN4","2R2nBPp2Pp3p2N3br","1RN2P4p2B1pprb4Pn","b4B3pR1pp1n2rP3NP","n3NpB2P5p1pb3PrR","Rp2bB1nP1pP2r4p3N1","1n3b1Pp1pRp1Br2N5P","pb1R3P1B4nprpN3P2","4rb2p2Pp2p1RNnPB3","4N1p1P3n1Rpb2p1rP1B","R4n1B3P1p2pPpN3br","4p1P3n1pp1rP1BR2N1b","2B2p2bP2rNR1P1pp2n2","B2p1Ppp1rn2b1N3P1R3","p3bpN1PB3pRn1r2P4","N4pB1PR4nPppb4r1","1p2bN2pR2PBP4pr1n2","pRb3P1pNP1r3B2p3n1","N1r4BP1pn3p1b1pR2P1","1R4p3P1N3Bppbrn1P1","2b1B1PNr1p1P3Rpnp5","r3bPPpp3RB2np1N5","3ppn1p1PBPbrR1N8","b1p2pPPNn3BR1p3r4","1N3Pb2Rr1pp2Pp1Bn4","2B2rn2PpP1p1R1b1p3N1","4pp2BNb3R1r1np2P1P","2pr2RP1Bp2bpN1n3P3","1B2NPP5ppR2pb3n1r","BR3P1b1N1P1rp1pp5n1","3Rr2PPB2b1ppp1Nn5","1pR1bP1NBpn1p1P2r7","1r1n1P1pP1N3pp2B1bR3","5bp4PnPrBRppN5","1R3P1Nn2pP1Bp2rp2b2","6P2p1b1BRNprnp4P","3pbB1nPP4pRp3r2N1","1b4pPNPr3pn2Rp2B2","4nP1RNprBP3p1p1b4","6bp1rPpnB2PRpN5","6PP1NpRp3Bpn1b1r2","4bP3B3p2rNpp1nP1R","1nN5P1pp3BRbp4Pr","4nP2b1p1PrRp2pN1B3","2rn2PBpN2R4ppb3P1","2r1bnP1ppBP2R4pN4","n2RN1p2PB5pp1r1b1P1","4rP1p1p1BbR2PpN2n3","1rp2P1pn1N1PB5pR1b2","2B3P1N1pp2bP1p1r1Rn2","5p2P1RB1rn2ppPb3N","rN1p4nP1R2Pb1pp5B","4NBP6p1Rn1ppb1Pr1","1b2rP4pp2pR2n1B2NP","1R1b1p1P4n1BNpP1p2r2","3NB5p2nRPrppbP4","R1b3P2p1n1B1P1Npp1r3","2r1p1P1bpB2pn2NPR5","B10Rppbpn1rNP1P2","p5pr1N1PnB1bPR1p5","r2Np3b3P1n1pBPp3R1","4R5pp2bN1nrp2PPB","1B3pb2P1R1n2pprP2N2","1rb1pBPP3N2R1p2p3n1","3nN1R1PP1pp1rp2B5b","5r1npP1BRPbNp2p5","2RBN1pP4brp1n1Pp5","r1R2b3P4nPppp2BN2","N1pn2BPRbP1p3p2r5","1RbB2n1p3P1pNP1p3r2","Bb1N1R1n3pPP1p1p3r3","2rnB1P2P1pp2NpR1b5","1nB4Pp1RPp2r2pbN4","1pb1rPPpB1nN3p2R6","3br1p2PpBR3PNp3n2","R2BbP2P3p2nr1pp4N","1pb3pBPnN2R3p1r3P1","1R1N1rP1n1pb2Pp2pB5","2np1pPr1PRp1b1B4N4","2b2R2PBpPr4pp2n2N","1b2pR1Ppn1p1Br1N1P6","2n1rbP1RN1P1p2pp2B4","2R2p1B2pN1rn1pbPP5","N1p1R2Prb3P1B1p1p2n2","1n1p1P1Bp4R3p1bP2Nr","rn1N1R2pP2b3ppP1B4","1n1B1P2bpp1PRNpr8","2pN1Rb1P1P1rn2p1p1B4","b3r1PpB3RnPpp5N2","2R2N2brPpn1Pp1Bp6","1Br1RPP2pp2Nb1p3n4","n3NPP4p3ppb1r1R1B1","n1N1pRb1BPp1P1p1r8","1r3b1P3p1BPp1N1pRn3","n1p2PP1rb2NRpp5B3","1n3P3p1Pb1pRrBp4N1","4n1R1P1p1bN1pP1pB2r2","1R2pPnp2P4p1N2rB2b","Rn4PPBpN4ppr6b","n3R1PPp3p1br1pN5B","3r3pp2B1pnPbNP2R3","1n2BbpP3pr4pP2N1R1","1n2R2P1pr2N2PppBb4","4R1pb2rPppB2Pn2N3","1p1RN2B3b1r1Ppp1P4n","6p2rNpRPbn2Pp4B","3pR2b1PNP1p2Bn1pr4","1n3P1P1BppNp1b1R3r3","1b1NpR1rnP3pP4pB4","r2p1pPn2Rp1PN2b5B1","BbRp1P1N3P1p1p1nr6","B1N8pprbn1RpP1P3","pp3N1P3nB2Prp1Rb4","2pBpbn3P2Np3R3r1P","p3pRb1PNPB6p1n3r","rppNn1R2Bp7bP4P","1ppRbNP1P3n1p3Br5","1b3p1P1p1pnBR1Pr6N","1b3PNr1pP1pRpn4B4","1p3bRN2BP3pp1P2nr2","7NrnRppP1b1p2BP3","3B2pn2rbpPpR1P1N5","4B2pR3pr1p1Pn2bN1P","1p3bp4PN1PBp5nrR","rN1Rb1P2P1np4pp5B","3b2n2P2B2NrpppR1P2","3N1b1P1R3nrpp1pP1B3","pp3N1R3brp1PP2n4B","1b3P1P1pp2B1np2rR1N2","2b3PP1ppp1B1N1Rn4r1","1p2rP1N3B1npp1PRb5","1BbR2P1pn1p2N3pr3P1","RB3b1p3rn1P1p1Pp2N2","N2R3B1Pbp2prPp5n1","n1p1rRN1bP1p3p1B5P1","R1r2np1P1NP6pp1Bb2","R2Nn2pP2pBr3bp4P1","4Bp3pNb3rpPn1R3P","1b3PBp2p2R1N2pr3Pn","1rn4PP2B1p2ppbN1R3","2p4pBr3b2pP1PnRN2","N4pBRnPr1b1P1pp7"]};
-const heute=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;};
-let RS={}; try{RS=JSON.parse(localStorage.getItem(RKEY))||{};}catch(e){}
-const rkey=(tag,typ)=>typ==='kurz'?tag:tag+'-'+typ, geloest=tag=>Object.keys(RTYP).filter(t=>RS[rkey(tag,t)]).length;
-function raetselVom(tag,typ='kurz'){
-  const w=Math.floor((tag+3)/7), wt=(tag+3)-w*7, b=[];
-  const [n,i]=typ==='kurz'?(wt<3?[2,w*3+wt]:[3,w*4+wt-3]):typ==='lang'?(wt<4?[4,w*4+wt]:[5,w*3+wt-4]):[0,tag], l=RAETSEL[n||'partie'], str=l[i%l.length];
-  for(const [x] of str.matchAll(/\d+|[A-Z]/gi)){if(+x) for(let i=0;i<+x;i++) b.push(0); else{const t='.PNBRQ'.indexOf(x.toUpperCase());b.push(x===x.toUpperCase()?t:-t);}}
-  const g={f:E.feld(5),b,turn:0,start:0,hand:[[0,0,0,0,0,0],[0,0,0,0,0,0]],quiet:0,blind:false}; g.max=[E.zahl(g,0),E.zahl(g,1)];
-  return {tag,typ,n,rest:n,g,anfang:E.kopie(g),weg:[[],[]],letzt:null,zustand:'spiel',hilfe:0,versuch:1,nr:0,hist:[]};
-}
-function serie(){const t=heute(),ok=x=>Object.keys(RTYP).some(y=>RS[rkey(x,y)]?.am===x);let x=ok(t)?t:t-1,n=0;while(ok(x)){n++;x--;}return n;}
-const datum=(t,o)=>new Date(t*864e5).toLocaleDateString(LOC,{timeZone:'UTC',...(o||{weekday:'long',day:'numeric',month:'long'})});
-function raetselStart(tag,typ){rb=null;ratWeg();blick=null;sel=null;R=raetselVom(tag,typ);geh('aufgabe');}
-const rHilfen=()=>S.rhilfen!==false; // Zugfelder, schlagbare Figuren und Felder des Gegners anzeigen
-function raetselTipp(s){
-  const zs=R.zustand==='spiel'&&!R.g.turn?E.zuege(R.g):[];
-  if(rHilfen()&&schau(R.g,s,zs,false)) return zeichne();
-  if(!zs.length) return zeichne();
-  const m=waehle(R.g,s,zs); if(m) raetselZug(m); else zeichne();
-}
-function fuehre(m){
-  anim=m.from>=0?{to:m.to,d:E.weglauf(R.g,m)}:null; const alt=m.to>=0?R.g.b[m.to]:0; if(alt) R.weg[alt<0?1:0].push(Math.abs(alt));
-  E.mach(R.g,m); R.letzt=m; R.rat=null; R.loes=null; sel=null; blick=null;
-}
-async function raetselZug(m){
-  const r=R,nr=++r.nr, noch=()=>{const k=E.zahl(r.g,1);return L(`Dunkel hat noch ${k} ${k===1?'Figur':'Figuren'}.`,`Dark still has ${k} ${k===1?'piece':'pieces'}.`);};
-  r.hist.push({g:E.kopie(r.g),weg:r.weg.map(a=>a.slice()),letzt:r.letzt,rest:r.rest});
-  fuehre(m); r.rest--;
-  const falsch=w=>{r.zustand='falsch';r.warum=w;zeichne();};
-  const e=E.ende(r.g);
-  if(e){
-    if(e.sieger!==0) return falsch(L('10 Züge ohne Schlagen, das reicht nicht.',"10 moves without a capture, that is not enough."));
-    r.zustand='geloest'; const h=heute(),k=rkey(r.tag,r.typ); if(!RS[k]) RS[k]={am:h,hilfe:r.hilfe,versuch:r.versuch}; try{localStorage.setItem(RKEY,JSON.stringify(RS));}catch(x){}
-    return zeichne();
-  }
-  if(r.n&&!r.rest) return falsch(noch());
-  zeichne();
-  const [a]=await Promise.all([r.n?ruf('raetselantwort',r.g,r.rest):ruf('bot',r.g,1).then(m=>({m,ok:true})),warte(700)]);
-  if(R!==r||nr!==r.nr) return;
-  fuehre(a.m); const f=E.ende(r.g);
-  if(f) return falsch(f.sieger===1?r.n?L('Dunkel gewinnt sogar.',"Dark even wins."):L('Dunkel hat gewonnen.',"Dark has won."):L('10 Züge ohne Schlagen, das reicht nicht.',"10 moves without a capture, that is not enough."));
-  if(!a.ok) return falsch(L('Nach dieser Antwort reicht es nicht mehr.',"After this reply it is no longer enough."));
-  zeichne();
-  const z=E.zuege(r.g); if(z[0].from===-2){await warte(700); if(R===r&&nr===r.nr) raetselZug(z[0]);} // kein Zug möglich: aussetzen
-}
-TUN.rhilf=async()=>{
-  const r=R,nr=r.nr; if(r.sucht) return;
-  if(!r.loes){r.sucht=true;zeichne();const x=r.n?(await ruf('loesungen',r.g,r.rest))[0]:await ruf('bot',r.g,2);r.sucht=false;if(R!==r||nr!==r.nr) return;r.loes=x;if(!x) return zeichne();}
-  const zwei=r.rat; r.hilfe++; r.rat={from:r.loes.from,to:zwei?r.loes.to:-1}; blick=null; sel=r.loes.from; zeichne();
-};
-TUN.rauge=()=>{S.rhilfen=!rHilfen();blick=null;sichern();zeichne();};
-// Nimmt den letzten eigenen Zug samt Antwort zurück, auch während Dunkel noch antwortet
-TUN.rzur=()=>{
-  const r=R,h=r.hist.pop(); if(!h) return; r.nr++;
-  Object.assign(r,h,{zustand:'spiel',rat:null,loes:null,sucht:false}); r.versuch++; blick=null; sel=null; anim=null; zeichne();
-};
-TUN.rneu=()=>{const {hilfe,versuch,tag,typ}=R; R=raetselVom(tag,typ); R.hilfe=hilfe; R.versuch=versuch+1; blick=null; sel=null; zeichne();};
-function zeichneRaetsel(){
-  const r=R,g=r.g,frei=r.zustand==='spiel'&&!g.turn,zs=frei?E.zuege(g):[];
-  if(blick!==null&&(g.b[blick]>=0||!rHilfen())) blick=null;
-  male(g,{letzt:r.letzt,rat:r.rat,wahl:sel,blick,ziel:new Set((blick!==null||!rHilfen()?[]:zs).filter(m=>m.from===sel).map(m=>m.to))});
-  for(const q of [0,1]) kasten(q,g,{dran:r.zustand==='spiel'?g.turn:-1,weg:r.weg,name:[DU,wer2(1)]});
-  const ziel=r.n+L(' Zügen',' moves');
-  if(blick!==null) meldung(...blickText(g));
-  else if(r.zustand==='geloest') meldung(L('Gelöst!','Solved!'),r.hilfe?L('Mit Hinweis geschafft','Solved with a hint'):r.versuch===1?L('Im ersten Versuch, stark!','First try, impressive!'):L(r.versuch+'. Versuch','Attempt '+r.versuch));
-  else if(r.zustand==='falsch') meldung(r.n?L('Das war es noch nicht','Not quite'):L('Nicht geschafft','Not this time'),r.warum);
-  else meldung(g.turn?L('Dunkel antwortet …','Dark is replying …'):L('Du bist am Zug','Your move'),r.n?L(`Noch ${r.rest} ${r.rest===1?'Zug':'Züge'}`,`${r.rest} ${r.rest===1?'move':'moves'} left`):L(`Dunkel hat noch ${E.zahl(g,1)} Figuren`,`Dark still has ${E.zahl(g,1)} pieces`));
-  const s=serie();
-  $('tafel').innerHTML=`<p style="text-align:center">${r.n?L(`<b>Gewinne in ${ziel}.</b> Danach darf Dunkel nur noch eine Figur haben.`,`<b>Win in ${ziel}.</b> Dark may have only one piece left by then.`):L('<b>Gewinne die ganze Partie.</b> Dunkel spielt wie der Bot auf Mittel.','<b>Win the whole game.</b> Dark plays like the medium bot.')}<br><span class="leise">${rHilfen()?L('Tippe dunkle Figuren an, um ihre Felder zu sehen.',"Tap dark pieces to see their squares."):L('Zughilfen sind aus.',"Move hints are off.")}</span></p>`;
-  aktionen([r.zustand!=='geloest'&&['rzur',L('Zug zurück','Undo move'),!r.hist.length,r.zustand==='falsch'],['rneu',L('Von vorn','Restart'),r.zustand==='spiel'&&!r.letzt],r.zustand==='spiel'&&['rhilf',r.sucht?L('Moment …',"One moment …"):r.rat?.to===-1?L('Zug zeigen',"Show move"):L('Hinweis',"Hint"),!frei||!!r.sucht],['rauge',rHilfen()?L('Hilfen aus',"Markers off"):L('Hilfen an',"Markers on"),false]]);
-  if(r.zustand==='geloest'&&!r.gefeiert){r.gefeiert=true;$('ausbild').innerHTML=fig(5,0);$('austitel').textContent=L('Gelöst!','Solved!');$('austext').textContent=(r.n?L('Gewonnen in ','Won in ')+ziel+'.':L('Partie gewonnen.','Game won.'))+(s>1?L(` ${s} Tage in Folge!`,` ${s} days in a row!`):'');konfetti();
-    knoepfe([[L('Fertig',"Done"),()=>geh('raetsel'),1],[L('Brett ansehen',"View board"),()=>{r.zu=true;$('aus').hidden=true;}]]);$('aus').className='sieg';}
-  $('aus').hidden=r.zustand!=='geloest'||!!r.zu;
-}
-
-// ---- Statistik: jede Partie gegen den Bot zählt einmal, auch wenn danach zurückgenommen wird
-let ST={}; try{ST=JSON.parse(localStorage.getItem(SKEY))||{};}catch(e){}
-function zaehle(){
-  const e=E.ende(S.g); if(!e||S.gezaehlt||S.o.sp!==1) return; S.gezaehlt=true;
-  const l=ST[S.o.level]=ST[S.o.level]||{s:0,n:0,r:0,c:0}, sieg=e.sieger===0;
-  l[sieg?'s':e.sieger<0?'r':'n']++; if(sieg&&S.o.hilfe) l.c++;
-  ST.serie=sieg?(ST.serie||0)+1:0; ST.best=Math.max(ST.best||0,ST.serie);
-  try{localStorage.setItem(SKEY,JSON.stringify(ST));}catch(x){}
-}
-const zahlen=l=>l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''), mz=(n,a,b)=>n+' '+(n===1?a:b);
-
-// ---- Bildschirme
-// Kleine Brettbilder: Figuren als {Feld: Art}, dunkel negativ; k sind Klassen je Feld
-const brettchen=(n,b,k={})=>`<div class="mini" style="--n:${n}" aria-hidden="true">${Array.from({length:n*n},(_,i)=>`<i class="${k[i]||''}">${b[i]?fig(Math.abs(b[i]),b[i]<0?1:0):k[i]==='q'?'?':''}</i>`).join('')}</div>`;
-const bildchen=m=>m==='klassisch'?brettchen(3,{1:-4,3:-1,5:2,7:3}):m==='zufall'?brettchen(3,{0:-2,2:4,4:1,5:-1,6:3}):m==='armee'?brettchen(3,{0:1,1:1,2:1,4:5,6:2,7:4,8:3}):m==='blind'?brettchen(3,{6:4,7:1,8:3},{0:'q',1:'q',2:'q'}):brettchen(3,{3:4,8:-2},{0:'po',4:'lo',7:'po'});
-const ELTERN={menue:null,modus:'menue',einrichten:'modus',armee:'einrichten',partie:'menue',rueckblick:'partie',raetsel:'menue',aufgabe:'raetsel',statistik:'menue',partien:'statistik',regeln:'menue','regeln-basis':'regeln','regeln-figuren':'regeln','regeln-modi':'regeln','regeln-hilfen':'regeln'};
-const FELD=['partie','rueckblick','aufgabe'], tiefe=r=>{let n=0;while(r=ELTERN[r]) n++;return n;};
-let wo='', herkunft=null; // herkunft: von wo die Anleitung geöffnet wurde
-function geh(z,sofort){
-  if(!(z in ELTERN)) z='menue';
-  if(z==='partie'&&!S.da) z='menue'; if(z==='armee'&&!K) z='einrichten';
-  if(z==='rueckblick'&&!rb) return E.ende(S.g)&&S.da?rueckblick():geh('menue',sofort);
-  if(z==='aufgabe'&&!R) return raetselStart(heute());
-  const vorher=wo; wo=z;
-  if(z!=='rueckblick'&&rb){if(!rb.archiv) endeZu=true;rb=null;}
-  if(z!=='aufgabe'&&R) R=null;
-  if(z!==vorher){blick=null;sel=null;probe=null;}
-  if(z==='menue') zeigeMenue(); else if(z==='raetsel'){if(vorher!=='aufgabe'){monat=null;hubTag=null;}zeigeHub();} else if(z==='statistik') zeigeStatistik(); else if(z==='partien') zeigePartien(); else if(z==='einrichten'&&!vorher) fuelle(S.o.art);
-  for(const el of document.querySelectorAll('.bild')) el.hidden=el.id!=='s-'+(FELD.includes(z)?'feld':z);
-  const el=$('s-'+(FELD.includes(z)?'feld':z));
-  el.classList.remove('vor','rueck'); if(!sofort&&z!==vorher){void el.offsetWidth;el.classList.add(tiefe(z)<tiefe(vorher)||(z==='partien'&&vorher==='rueckblick')?'rueck':'vor');}
-  if(FELD.includes(z)) zeichne();
-  if(z==='partie'){if(rat&&rat.from>=0){sel=rat.from;zeichne();} if(S.coach&&!istBot()) holeRat();}
-  if(z!==vorher){scrollTo(0,0); if(!sofort) el.querySelector('h1').focus({preventScroll:true});}
-  if(location.hash.slice(1)!==z) location.hash=z;
-}
-// Animationen auf dem Bildschirm würden das Overlay und klebende Leisten stören: Klasse danach entfernen
-for(const el of document.querySelectorAll('.bild')) el.addEventListener('animationend',e=>{if(e.target===el) el.classList.remove('vor','rueck');});
-addEventListener('hashchange',()=>{const z=location.hash.slice(1)||'menue';if(z!==wo) geh(z);});
-document.addEventListener('click',e=>{
-  if(e.target.closest('[data-zu]')){if(wo==='regeln'&&herkunft){const h=herkunft;herkunft=null;return geh(h);} geh(wo==='rueckblick'&&rb?.archiv?'partien':ELTERN[wo]||'menue');}
-  const b=e.target.closest('[data-geh]'); if(b){herkunft=null;geh(b.dataset.geh);}
-});
-function zeigeMenue(){
-  const t=heute(),g=geloest(t),s=serie(),l=laeuft();
-  $('mliste').innerHTML=(l?`<button class="karte2 gelb" data-geh="partie"><span>${L("<b>Weiterspielen</b>","<b>Continue</b>")}<small>${MODI[S.o.art][0]}, ${beschreibe(S.o)}</small></span>${fig(4,0)}</button>`:'')
-    +`<button class="karte2${l?'':' gelb'}" data-geh="modus"><span><b>${l?L('Neue Partie','New game'):L('Spielen','Play')}</b><small>${L("Gegen den Bot oder zu zweit","Against the bot or a friend")}</small></span>${fig(5,0)}</button>
-<button class="karte2 rosa" data-geh="raetsel"><span>${L("<b>Tagesrätsel</b>","<b>Daily puzzles</b>")}<small>${g===3?L('Heute alles gelöst','All solved today'):g?g+L(' von 3 heute gelöst',' of 3 solved today'):L('Drei neue Aufgaben','Three new challenges')}${s?L(', Serie ',', streak ')+mz(s,L('Tag','day'),L('Tage','days')):''}</small></span>${fig(2,1)}</button>
-<div class="zwei"><button class="karte2" data-geh="regeln">${L("<b>Anleitung</b>","<b>How to play</b>")}</button><button class="karte2" data-geh="statistik">${L("<b>Statistik</b>","<b>Statistics</b>")}</button></div>`;
-}
-$('lauf').innerHTML=Array.from({length:40},(_,i)=>{const c=i>>1,r=i%2,x={1:-4,4:1,7:3,10:-2,13:5,16:-1,18:4}[i%20];return `<i${(c+r)%2?' class="d"':''}>${x?fig(Math.abs(x),x<0?1:0):''}</i>`;}).join('');
-$('modi').addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(b){fuelle(b.dataset.art);geh('einrichten');}});
-
-let monat=null; // erster Tag des gezeigten Monats
-let hubTag=null; // gewählter Tag, sonst heute
-function zeigeHub(){
-  const t=heute(),h=hubTag??t,d=new Date((monat??h)*864e5),j=d.getUTCFullYear(),m=d.getUTCMonth(); monat=Date.UTC(j,m,1)/864e5;
-  $('heute').innerHTML=`<h2>${(h===t?L('Heute, ','Today, '):'')+datum(h,{day:'numeric',month:'long'})}</h2>`+Object.keys(RTYP).map(y=>{
-    const r=raetselVom(h,y),x=RS[rkey(h,y)];
-    return `<button class="aufg${x?' ok':''}" data-typ="${y}">${brettchen(5,Object.fromEntries(r.g.b.map((v,i)=>[i,v]).filter(([,v])=>v)))}<span><b>${RTYP[y]}</b><small>${r.n?L(`Gewinne in ${r.n} Zügen`,`Win in ${r.n} moves`):L('Volles Brett gegen den Bot auf Mittel','Full board against the medium bot')}</small></span><i>${x?L('Gelöst','Solved'):L('Spielen','Play')}</i></button>`;}).join('');
-  $('rzahl').innerHTML=zahlen([[L('Serie','Streak'),serie()],[L('Gelöst','Solved'),Object.keys(RS).length],[L('Ohne Hinweis',"No hints"),Object.values(RS).filter(x=>!x.hilfe).length]]);
-  $('mname').textContent=datum(monat,{month:'long',year:'numeric'});
-  const tage=new Date(Date.UTC(j,m+1,0)).getUTCDate(), leer=((monat+3)%7+7)%7;
-  $('kal').innerHTML=L(['Mo','Di','Mi','Do','Fr','Sa','So'],['Mo','Tu','We','Th','Fr','Sa','Su']).map(x=>`<span>${x}</span>`).join('')+'<i></i>'.repeat(leer)+Array.from({length:tage},(_,i)=>{const x=monat+i;return `<button data-tag="${x}" class="${geloest(x)?'ok':''}${x===h?' jetzt':''}" ${x===h?'aria-current="date"':''} ${x>t?'disabled':''} aria-label="${datum(x)}${geloest(x)?`, ${geloest(x)} ${L('von 3 gelöst','of 3 solved')}`:''}">${i+1}<em>${'•'.repeat(geloest(x))}</em></button>`;}).join('');
-  $('mv').disabled=monat+tage>t; $('mv').style.opacity=$('mv').disabled?.35:1;
-}
-$('mz').onclick=()=>{monat-=1;zeigeHub();}; $('mv').onclick=()=>{monat+=31;zeigeHub();};
-$('s-raetsel').addEventListener('click',e=>{const b=e.target.closest('[data-tag]'),a=e.target.closest('[data-typ]');if(a) raetselStart(hubTag??heute(),a.dataset.typ);if(b){hubTag=+b.dataset.tag;zeigeHub();scrollTo(0,0);}});
-
-function zeigeStatistik(){
-  const l=[3,0,1,2].map(i=>[STUFE[i],ST[i]||{s:0,n:0,r:0,c:0}]), sum=k=>l.reduce((a,[,x])=>a+x[k],0);
-  $('szahl').innerHTML=zahlen([[L('Partien','Games'),sum('s')+sum('n')+sum('r')],[L('Siege','Wins'),sum('s')],[L('Beste Siegesserie',"Best win streak"),ST.best||0]]);
-  $('panzahl').textContent=PARTIEN.length?mz(PARTIEN.length,L('Partie','game'),L('Partien','games'))+L(' zum Analysieren',' to review'):L('Noch keine gespeichert','None saved yet');
-  $('stufen').innerHTML=l.map(([n,x])=>{const g=x.s+x.n+x.r;return `<div class="stufe"><b><span>${n}</span><span>${g?Math.round(x.s/g*100)+' %':''}</span></b><div class="balken" aria-hidden="true"><i style="width:${g?x.s/g*100:0}%"></i><i style="width:${g?x.r/g*100:0}%"></i></div><p class="leise">${g?mz(x.s,L('Sieg','win'),L('Siege','wins'))+(x.c?` (${x.c} ${L('mit Coach','with coach')})`:'')+', '+mz(x.n,L('Niederlage','loss'),L('Niederlagen','losses'))+(x.r?', '+mz(x.r,L('remis','draw'),L('remis','draws')):''):L('Noch keine Partie',"No games yet")}</p></div>`;}).join('');
-}
-
-// ---- Optionen in der Partie
-$('mehr').onclick=()=>{$('koord').checked=koordAn();$('opt').showModal();};
-$('koord').onchange=e=>{S.koord=e.target.checked;sichern();zeichne();if(S.coach&&rat){ratWeg();holeRat();}}; $('ozu').onclick=()=>$('opt').close();
-$('oneu').onclick=()=>{$('opt').close();TUN.nochmal();};
-$('oregeln').onclick=()=>{$('opt').close();geh('regeln');herkunft='partie';};
-$('omenue').onclick=()=>{$('opt').close();geh('menue');};
-for(const d of document.querySelectorAll('dialog')) d.addEventListener('click',e=>{if(e.target===d) d.close();});
-
-// ---- Anleitung, Bilder aus der Spiellogik berechnet
-$('kapitel').addEventListener('click',e=>{const b=e.target.closest('[data-kap]');if(b) geh(b.dataset.kap);});
-
-// ---- Sprache anwenden: feste Texte der Seite, Bilderlisten und der gezeigte Bildschirm
-const EN={
- "Das Brett hat keinen Rand": "The board has no edge",
- "Zurück": "Back",
- "Modus wählen": "Choose a mode",
- "Gegner": "Opponent",
- "Zu zweit": "Two players",
- "Brett": "Board",
- "Stärke des Bots": "Bot strength",
- "Anfänger": "Beginner",
- "Leicht": "Easy",
- "Mittel": "Medium",
- "Schwer": "Hard",
- "Wer zieht zuerst?": "Who moves first?",
- "Zeitlimit": "Time limit",
- "Sekunden pro Zug, danach zieht der Zufall": "Seconds per move, then a random move is played",
- "Weniger Zeit": "Less time",
- "Mehr Zeit": "More time",
- "Sekunden pro Zug": "Seconds per move",
- "Sekunden": "seconds",
- "Rauszoomen erlauben": "Allow zooming out",
- "Zeigt drei Felder über jeden Rand hinaus": "Shows three squares beyond every edge",
- "Tipps, Gefahren, Zugfelder des Gegners und Rauszoomen": "Hints, dangers, the opponent's squares and zooming out",
- "Zufällige Armee": "Random army",
- "Optionen": "Options",
- "Tagesrätsel": "Daily puzzles",
- "Voriger Monat": "Previous month",
- "Nächster Monat": "Next month",
- "Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.": "Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.",
- "Statistik": "Statistics",
- "Vergangene Partien": "Past games",
- "Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.": "Only games against the bot count. Statistics are stored on this device.",
- "Tippe eine Partie an, um sie zu analysieren.": "Tap a game to review it.",
- "Gespeichert werden die letzten 60 Partien auf diesem Gerät.": "The last 60 games are stored on this device.",
- "Anleitung": "How to play",
- "Grundregeln": "Basics",
- "Figuren": "Pieces",
- "Modi": "Modes",
- "Coach und Zeit": "Coach and clock",
- "Offene Ränder:": "Open edges:",
- "Alle vier Seiten sind verbunden. Der blasse Rahmen zeigt, was jenseits des Randes liegt. Du kannst auch dort hintippen.": "All four sides are connected. The pale frame shows what lies beyond the edge. You can tap there too.",
- "Aufstellen:": "Setting up:",
- "Ihr setzt abwechselnd je eine Figur auf ein freies Feld. Wer nicht zuerst zieht, setzt zuerst. Bauern dürfen nicht in die hinterste gegnerische Reihe.": "Take turns placing one piece on an empty square. Whoever does not move first places first. Pawns may not go on the opponent's back row.",
- "Ausgleich:": "Balance:",
- "Wer nicht zuerst zieht, bekommt einen Bauern mehr, im Armee-Modus 2 Punkte mehr.": "Whoever does not move first gets an extra pawn, or 2 extra points in Army mode.",
- "Ziehen:": "Moving:",
- "Hell spielt nach oben, Dunkel nach unten. Auf ein Feld mit einer gegnerischen Figur ziehen heißt schlagen.": "Light plays upwards, Dark downwards. Moving onto a square with an enemy piece captures it.",
- "Sieg:": "Winning:",
- "Wer nur noch eine Figur hat, verliert.": "Whoever has only one piece left loses.",
- "Kein Weglaufen:": "No running away:",
- "Nach 10 Zügen pro Seite ohne Schlagen gewinnt, wer weniger Figuren verloren hat. Bei Gleichstand ist es remis.": "After 10 moves each without a capture, whoever has lost fewer pieces wins. If it is equal, the game is a draw.",
- "Kein Zug möglich:": "No move possible:",
- "Dann wird ausgesetzt.": "You pass.",
- "Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.": "You can turn it on for games against the bot. “Hint” shows you the best move and why it is good.",
- "Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht, auch wenn schon eine Figur darauf steht. Gegnerische Figuren, die sie schlagen könnte, bekommen einen roten Ring. Tippe ein anderes Feld an, um zu vergleichen. Mit „Hier setzen“ oder einem zweiten Tipp auf das Feld steht sie fest.": "While setting up, you first see each piece as a preview: purple marks every square it can reach from there, even if a piece is already on it. Enemy pieces it could capture get a red ring. Tap another square to compare. “Place here” or a second tap on the square confirms it.",
- "Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.": "An exclamation mark shows which of your pieces are threatened. Tap an enemy piece to see in purple which squares it can reach. If another enemy piece stands there, it is protected: capture it and you can be captured back. If you have selected a piece of yours that can capture it, you capture instead.",
- "Rauszoomen": "Zooming out",
- "„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.": "“Zoom out” shows three squares beyond every edge. The actual board has a white outline. Outside it you see the direct path of the piece, inside it where the piece ends up on the board.",
- "Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während der Partie lässt sich das nicht mehr ändern.": "It is always included with the coach. For other games, allow it when you set up the game, also for two players. It cannot be changed during the game.",
- "Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.": "While setting up, the clock starts once your first piece is placed. When everything is set, both sides have 5 seconds to look at the board. Nobody moves during that time.",
- "Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.": "If time runs out, a random move is played for you. Undo is not available with a time limit.",
- "Rückblick": "Review",
- "Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.": "After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are under Statistics, Past games.",
- "Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf Mittel.": "Three challenges every day. Short: win in 2 or 3 moves. Long: win in 4 or 5 moves. Both have exactly one correct first move. In the full game you play from a full board against the medium bot.",
- "Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert.": "“Markers off” stops highlighting moves and pieces you can capture.",
- "Besten Zug immer zeigen": "Always show the best move",
- "Bedrohte Figuren markieren": "Mark threatened pieces",
- "Koordinaten am Brett": "Board coordinates",
- "Neue Partie einrichten": "Set up a new game",
- "Zum Startmenü": "Main menu",
- "Weiterspielen": "Continue",
- "Laufende Partie ersetzen?": "Replace the current game?",
- "Deine angefangene Partie geht dabei verloren.": "Your unfinished game will be lost.",
- "Neue Partie starten": "Start new game",
- "Abbrechen": "Cancel"
-};
-const FEST=[];
-{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n,x=k.nodeValue.trim();if(x in EN) FEST.push([v=>{k.nodeValue=v;},k.nodeValue,k.nodeValue.replace(x,()=>EN[x])]);}}
-for(const e of document.querySelectorAll('[aria-label]')){const x=e.getAttribute('aria-label');if(x in EN) FEST.push([v=>e.setAttribute('aria-label',v),x,EN[x]]);}
-function setzeSprache(x){
-  sprache=x; tabellen(); document.documentElement.lang=x;
-  for(const [setze,de,en] of FEST) setze(L(de,en));
-  for(const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed',b.dataset.lang===x);
-  $('modi').innerHTML=Object.entries(MODI).map(([k,[a,b]])=>`<button class="mkarte" data-art="${k}">${bildchen(k)}<span><b>${a}</b><small>${b}</small></span></button>`).join('');
-  $('kapitel').innerHTML=[['basis',L('Grundregeln','Basics'),L('Aufstellen, ziehen, gewinnen','Setting up, moving, winning'),5],['figuren',L('Figuren','Pieces'),L('Wie sie ziehen und schlagen','How they move and capture'),2],['modi',L('Modi','Modes'),L('Fünf Spielarten im Überblick','Five ways to play'),4],['hilfen',L('Coach und Zeit','Coach and clock'),L('Tipps, Zeitlimit, Rückblick, Rätsel','Hints, time limit, review, puzzles'),3]].map(([k,a,b,f])=>`<button class="karte2" data-kap="regeln-${k}"><span><b>${a}</b><small>${b}</small></span>${fig(f,0)}</button>`).join('');
-  $('arten').innerHTML=[[4,L('Gerade, beliebig weit. Eine Figur im Weg stoppt ihn.',"Straight, any distance. A piece in the way stops it.")],[3,L('Schräg, beliebig weit, auch über den Rand. Eine Figur im Weg stoppt ihn.',"Diagonally, any distance, across the edge too. A piece in the way stops it.")],[2,L('Zwei vor, eins zur Seite. Springt über alles hinweg.',"Two ahead, one to the side. Jumps over everything.")],[1,L('Ein Feld vor, schlägt schräg (Ringe). Über den gegnerischen Rand wird er zur Dame.',"One square ahead, captures diagonally (rings). Crossing the opponent's edge turns it into a queen.")],[5,L('Wie Turm und Läufer zusammen. Entsteht aus einem Bauern oder wird im Armee-Modus gekauft.',"Rook and bishop combined. Comes from a pawn or is bought in Army mode.")]].map(([t,txt])=>{
-  const b=Array(25).fill(0),s=t===1?1:16,k={}; b[s]=t; E.ziele({f:E.feld(5),b},s,q=>k[q]=t===1?'s':'z'); if(t===1) k[21]='z';
-  return `<div class="art">${brettchen(5,b,k)}<div><h2>${NAME[t]}</h2><p>${txt}</p></div></div>`;
-}).join('');
-  $('rmodi').innerHTML=Object.entries(MODI).map(([k,[a,b]])=>`<div style="display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center">${bildchen(k)}<div><h2 style="margin-top:0">${a}</h2><p style="margin:0">${b}</p></div></div>`).join('');
-  ratWeg();
-}
-$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===sprache) return;
-  try{localStorage.setItem(LKEY,b.dataset.lang);}catch(x){} S.aus=''; setzeSprache(b.dataset.lang); zeigeMenue(); if($('aus').className) $('aus').className='',$('aus').hidden=true;});
-setzeSprache(sprache);
-
-// ---- Start: Spielstand übernehmen
-// Spielstände der ersten Fassung (nur Klassisch, 5x5) in das heutige Format umwandeln
-function ausAlt(a){
-  try{
-    if(!a) a=JSON.parse(localStorage.getItem('rundum-schach-1'));
-    if(!a||!a.g||a.g.b.length!==25) return null;
-    const g=x=>({f:E.feld(5),b:x.b,turn:x.turn,start:x.start,hand:x.hand.map(h=>[0,h[1],h[2],h[3],h[4],0]),max:x.start?[6,5]:[5,6],quiet:x.quiet,blind:false});
-    const hist=(a.hist||[]).map(h=>({g:g(h.g),letzt:h.letzt,weg:h.weg||[[],[]]})), neu={...S,g:g(a.g),hist,letzt:a.letzt,weg:a.weg||[[],[]],warn:a.warn!==false,coach:!!a.coach,
-      o:{sp:a.modus===2?2:1,art:'klassisch',n:5,level:a.level??1,start:a.g.start,zeit:0,hilfe:!!a.hilfe}};
-    [...hist,neu].forEach((h,i)=>{const l=h.letzt;if(l) h.letzt={...l,t:Math.abs(l.from>=0&&i?hist[i-1].g.b[l.from]:h.g.b[l.to])};});
-    return neu;
-  }catch(e){return null;}
-}
-function start(d){
-  let alt=d&&d.S; if(!alt) try{alt=JSON.parse(localStorage.getItem(KEY));}catch(e){}
-  if(!alt||!alt.o) alt=ausAlt(alt&&alt.g?alt:null)||alt;
-  const ok=alt&&alt.g&&alt.g.f&&alt.o&&Array.isArray(alt.g.b)&&alt.g.b.length===alt.g.f.n**2; if(ok) S=alt;
-  if(S.da===undefined){S.da=S.hist.length>0;S.gezaehlt=!!E.ende(S.g);}
-  if(d&&d.tag) R=raetselVom(d.tag,d.typ);
-  if(!S.pid&&E.ende(S.g)){ablegen();sichern();} // zuletzt beendete Partie aus der Zeit vor dem Archiv
-  geh(location.hash.slice(1)||'menue',true); if(S.da) weiter();
-}
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({S,tag:R?.tag,typ:R?.typ}));
-if(hot?.ready) hot.ready(start); else start(hot?.data??{});
-
-}
-</script>
-<style>
-#upd{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px;margin:22px 16px 0;font-size:14px;font-weight:700;color:var(--soft)}
-#updsuch{min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:3px}
-#neuv{position:fixed;z-index:20;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;max-width:536px;margin:auto;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:10px 10px 10px 16px;border-radius:18px;background:#7fe9e4;color:#06343a;box-shadow:0 8px 24px #1d0311aa;font-weight:800;line-height:1.25;animation:neuv .3s ease-out}
-@keyframes neuv{from{transform:translateY(-120%)}}
-#neuv button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#06343a;color:#fff;font-weight:800}#neuv #spaeter{background:none;color:#06343a;padding:0 8px}
-</style>
-<div id="neuv" role="status" hidden><span>Neue Version verfügbar</span><button type="button" id="spaeter">Später</button><button type="button" id="aktual">Aktualisieren</button></div>
-<script>
-// Updates: Der Service Worker lädt eine neue Version im Hintergrund, aktiv wird sie erst mit „Aktualisieren“
-{
-const T=(de,en)=>document.documentElement.lang==='en'?en:de; // Sprache des Spiels
-const el=i=>document.getElementById(i), such=el('updsuch'), sw=navigator.serviceWorker;
-let reg=null, geklickt=false, weg=null, zuletzt=0;
-const melde=t=>{such.textContent=t;clearTimeout(melde.t);melde.t=setTimeout(()=>{such.textContent=T('Nach Updates suchen','Check for updates');},4000);};
-const texte=()=>{such.textContent=T('Nach Updates suchen','Check for updates');el('neuv').querySelector('span').textContent=T('Neue Version verfügbar','New version available');el('spaeter').textContent=T('Später','Later');el('aktual').textContent=T('Aktualisieren','Update');};
-texte(); new MutationObserver(texte).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const zeige=()=>{if(reg.waiting&&sw.controller&&weg!==reg.waiting) el('neuv').hidden=false;};
-const folge=w=>w&&w.addEventListener('statechange',()=>{if(w.state==='installed') zeige();});
-async function pruefe(){zuletzt=Date.now();await reg.update();}
-if(!sw) el('upd').hidden=true;
-else{
-  sw.addEventListener('controllerchange',()=>{if(geklickt) location.reload(); else el('neuv').hidden=true;});
-  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{
-    reg=r; zeige(); folge(r.installing); r.addEventListener('updatefound',()=>folge(r.installing));
-    // Das iPhone weckt die App oft nur auf, statt sie neu zu laden: beim Zurückkommen nachsehen
-    const still=()=>{if(!document.hidden&&Date.now()-zuletzt>60000) pruefe().catch(()=>{});};
-    document.addEventListener('visibilitychange',still); addEventListener('pageshow',still); setInterval(still,900000); still();
-  }).catch(()=>{});
-  such.onclick=async()=>{
-    if(!reg) return melde(T('Gerade nicht möglich','Not possible right now'));
-    weg=null; such.textContent=T('Suche …','Checking …');
-    try{await pruefe();}catch(e){return melde(T('Keine Verbindung','No connection'));}
-    if(reg.waiting){zeige();return melde(T('Neue Version gefunden','New version found'));}
-    melde(reg.installing?T('Neue Version wird geladen','Downloading new version'):T('Du hast die neueste Version','You have the latest version'));
-  };
-  el('spaeter').onclick=()=>{weg=reg.waiting;el('neuv').hidden=true;};
-  el('aktual').onclick=()=>{
-    el('aktual').textContent=T('Moment …','One moment …'); geklickt=true;
-    if(reg.waiting) reg.waiting.postMessage('aktivieren'); else location.reload();
-    setTimeout(()=>location.reload(),4000);
-  };
-}
-}
-</script>
-</body>
+    <div id="neuv" role="status" hidden>
+      <span>Neue Version verfügbar</span><button type="button" id="spaeter">Später</button
+      ><button type="button" id="aktual">Aktualisieren</button>
+    </div>
+  </body>
 </html>

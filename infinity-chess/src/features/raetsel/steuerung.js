@@ -1,0 +1,187 @@
+import { heute, warte } from '../../lib/zeit.js';
+import * as engine from '../../engine/index.js';
+import { rechne } from '../../engine/rechner.js';
+import { datum } from '../../i18n/format.js';
+import { L, RTYP } from '../../i18n/sprache.js';
+import { leereAuswahl, sichern, state } from '../../state/zustand.js';
+import { AKTIONEN } from '../../ui/aktionsleiste.js';
+import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
+import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
+import { geheZu, registriereRoute } from '../../router.js';
+import { verwirfRat } from '../partie/coach.js';
+import { zeichneRaetsel } from './ansicht.js';
+import { hilfenAn, merkeLoesung, raetselVom } from './raetsel.js';
+
+export function raetselStart(tag, typ) {
+  state.rueckblick = null;
+  verwirfRat();
+  leereAuswahl();
+  state.raetsel = raetselVom(tag, typ);
+  geheZu('aufgabe');
+}
+
+function raetselTipp(s) {
+  const zs =
+    state.raetsel.zustand === 'spiel' && !state.raetsel.g.turn ? engine.zuege(state.raetsel.g) : [];
+  if (hilfenAn() && betrachteGegner(state.raetsel.g, s, zs, false)) return zeichne();
+  if (!zs.length) return zeichne();
+  const m = waehleFigur(state.raetsel.g, s, zs);
+  if (m) raetselZug(m);
+  else zeichne();
+}
+
+function fuehreRaetselzugAus(m) {
+  state.animation = m.from >= 0 ? { to: m.to, d: engine.weglauf(state.raetsel.g, m) } : null;
+  const alt = m.to >= 0 ? state.raetsel.g.b[m.to] : 0;
+  if (alt) state.raetsel.weg[alt < 0 ? 1 : 0].push(Math.abs(alt));
+  engine.mach(state.raetsel.g, m);
+  state.raetsel.letzt = m;
+  state.raetsel.rat = null;
+  state.raetsel.loes = null;
+  leereAuswahl();
+}
+
+// Eigener Zug, dann die Antwort von Dunkel
+async function raetselZug(m) {
+  const r = state.raetsel,
+    nr = ++r.nr,
+    noch = () => {
+      const k = engine.zahl(r.g, 1);
+      return L(
+        `Dunkel hat noch ${k} ${k === 1 ? 'Figur' : 'Figuren'}.`,
+        `Dark still has ${k} ${k === 1 ? 'piece' : 'pieces'}.`,
+      );
+    };
+  r.hist.push({
+    g: engine.kopie(r.g),
+    weg: r.weg.map((a) => a.slice()),
+    letzt: r.letzt,
+    rest: r.rest,
+  });
+  fuehreRaetselzugAus(m);
+  r.rest--;
+  const falsch = (w) => {
+    r.zustand = 'falsch';
+    r.warum = w;
+    zeichne();
+  };
+  const e = engine.ende(r.g);
+  if (e) {
+    if (e.sieger !== 0)
+      return falsch(
+        L(
+          '10 Züge ohne Schlagen, das reicht nicht.',
+          '10 moves without a capture, that is not enough.',
+        ),
+      );
+    r.zustand = 'geloest';
+    merkeLoesung(r);
+    return zeichne();
+  }
+  if (r.n && !r.rest) return falsch(noch());
+  zeichne();
+  const [a] = await Promise.all([
+    r.n
+      ? rechne('raetselantwort', r.g, r.rest)
+      : rechne('bot', r.g, 1).then((m) => ({ m, ok: true })),
+    warte(700),
+  ]);
+  if (state.raetsel !== r || nr !== r.nr) return;
+  fuehreRaetselzugAus(a.m);
+  const f = engine.ende(r.g);
+  if (f)
+    return falsch(
+      f.sieger === 1
+        ? r.n
+          ? L('Dunkel gewinnt sogar.', 'Dark even wins.')
+          : L('Dunkel hat gewonnen.', 'Dark has won.')
+        : L(
+            '10 Züge ohne Schlagen, das reicht nicht.',
+            '10 moves without a capture, that is not enough.',
+          ),
+    );
+  if (!a.ok)
+    return falsch(
+      L('Nach dieser Antwort reicht es nicht mehr.', 'After this reply it is no longer enough.'),
+    );
+  zeichne();
+  const z = engine.zuege(r.g);
+  if (z[0].from === -2) {
+    await warte(700);
+    if (state.raetsel === r && nr === r.nr) raetselZug(z[0]);
+  } // kein Zug möglich: aussetzen
+}
+
+export function initRaetsel() {
+  registriereAnsicht('raetsel', {
+    zeichne: zeichneRaetsel,
+    titel() {
+      const { typ, tag } = state.raetsel;
+      return [
+        typ === 'partie'
+          ? L('Partie des Tages', 'Game of the day')
+          : RTYP[typ] + L('es Rätsel', ' puzzle'),
+        datum(tag),
+      ];
+    },
+    klasse: () => 'ra',
+    tippe: raetselTipp,
+  });
+  registriereRoute('aufgabe', {
+    pruefe() {
+      if (state.raetsel) return null;
+      raetselStart(heute()); // kommt mit geladenem Rätsel hierher zurück
+      return false;
+    },
+    verlasse() {
+      state.raetsel = null;
+    },
+  });
+
+  AKTIONEN.rhilf = async () => {
+    const r = state.raetsel,
+      nr = r.nr;
+    if (r.sucht) return;
+    if (!r.loes) {
+      r.sucht = true;
+      zeichne();
+      const x = r.n ? (await rechne('loesungen', r.g, r.rest))[0] : await rechne('bot', r.g, 2);
+      r.sucht = false;
+      if (state.raetsel !== r || nr !== r.nr) return;
+      r.loes = x;
+      if (!x) return zeichne();
+    }
+    const zwei = r.rat;
+    r.hilfe++;
+    r.rat = { from: r.loes.from, to: zwei ? r.loes.to : -1 };
+    state.blick = null;
+    state.auswahl = r.loes.from;
+    zeichne();
+  };
+  AKTIONEN.rauge = () => {
+    state.partie.rhilfen = !hilfenAn();
+    state.blick = null;
+    sichern();
+    zeichne();
+  };
+  // Nimmt den letzten eigenen Zug samt Antwort zurück, auch während Dunkel noch antwortet
+  AKTIONEN.rzur = () => {
+    const r = state.raetsel,
+      h = r.hist.pop();
+    if (!h) return;
+    r.nr++;
+    Object.assign(r, h, { zustand: 'spiel', rat: null, loes: null, sucht: false });
+    r.versuch++;
+    leereAuswahl();
+    state.animation = null;
+    zeichne();
+  };
+  AKTIONEN.rneu = () => {
+    const { hilfe, versuch, tag, typ } = state.raetsel;
+    state.raetsel = raetselVom(tag, typ);
+    state.raetsel.hilfe = hilfe;
+    state.raetsel.versuch = versuch + 1;
+    leereAuswahl();
+    zeichne();
+  };
+}

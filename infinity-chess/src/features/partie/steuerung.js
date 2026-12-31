@@ -1,0 +1,115 @@
+import { $ } from '../../lib/dom.js';
+import * as engine from '../../engine/index.js';
+import { MODI } from '../../i18n/sprache.js';
+import {
+  erlaubteZuege,
+  istBot,
+  leereAuswahl,
+  mitCoach,
+  sichern,
+  state,
+} from '../../state/zustand.js';
+import { AKTIONEN } from '../../ui/aktionsleiste.js';
+import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
+import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
+import { beschreibe } from '../../ui/beschriftung.js';
+import { registriereRoute } from '../../router.js';
+import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
+import { zeichnePartie } from './ansicht.js';
+import { holeRat, verwirfRat } from './coach.js';
+
+// Tipp auf ein Feld: aufstellen, auswählen, ziehen oder mit Coach eine Figur ansehen
+function tippePartie(s) {
+  const zs = erlaubteZuege(),
+    setz = engine.setzen(state.partie.g);
+  if (mitCoach() && betrachteGegner(state.partie.g, s, zs, setz)) return zeichne();
+  if (!zs.length) return zeichne();
+  const m = setz
+    ? zs.find((m) => m.t === state.hand && m.to === s)
+    : waehleFigur(state.partie.g, s, zs);
+  if (m && setz && mitCoach() && state.probe !== s) {
+    state.probe = s;
+    state.animation = { to: s, d: null };
+    return zeichne();
+  }
+  if (m) ziehe(m);
+  else zeichne();
+}
+
+export function initPartie() {
+  registriereAnsicht('partie', {
+    zeichne: zeichnePartie,
+    titel: () => [MODI[state.partie.o.art][0], beschreibe(state.partie.o)],
+    klasse: () => (state.vorbereitung !== null ? 'vorlauf' : ''),
+    tippe: tippePartie,
+  });
+  registriereRoute('partie', {
+    pruefe: () => (state.partie.da ? null : 'menue'),
+    danach() {
+      if (state.rat && state.rat.from >= 0) {
+        state.auswahl = state.rat.from;
+        zeichne();
+      }
+      if (state.partie.coach && !istBot()) holeRat();
+    },
+  });
+
+  AKTIONEN.tipp = holeRat;
+  AKTIONEN.probeja = () => {
+    const m = erlaubteZuege().find((m) => m.t === state.hand && m.to === state.probe);
+    if (m) ziehe(m);
+  };
+  AKTIONEN.zoom = () => {
+    state.partie.zoom = !state.partie.zoom;
+    sichern();
+    zeichne();
+  };
+  AKTIONEN.probeweg = () => {
+    state.probe = null;
+    zeichne();
+  };
+  for (const q of [0, 1])
+    $('s' + q).addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      state.hand = +b.dataset.t;
+      zeichne();
+      $('s' + q)
+        .querySelector('[aria-pressed=true]')
+        ?.focus();
+    });
+  AKTIONEN.zurueck = () => {
+    brichAb();
+    do {
+      const h = state.partie.hist.pop();
+      state.partie.g = h.g;
+      state.partie.letzt = h.letzt;
+      state.partie.weg = h.weg;
+    } while (state.partie.hist.length && istBot());
+    state.partie.aus = '';
+    sichern();
+    zeichne();
+    weiter();
+  };
+  // Setzt die restlichen Figuren; Bot oder andere Seite setzen dazwischen mit, außer im Blind-Modus.
+  AKTIONEN.rest = () => {
+    verwirfRat();
+    leereAuswahl();
+    const p = state.partie.g.turn;
+    while (engine.setzen(state.partie.g) && !(state.partie.g.blind && state.partie.g.turn !== p)) {
+      merkeStellung();
+      const zs = engine.zuege(state.partie.g),
+        m = istBot()
+          ? engine.bot(state.partie.g, state.partie.o.level === 2 ? 1 : state.partie.o.level, 80)
+          : zs[(Math.random() * zs.length) | 0];
+      engine.mach(state.partie.g, m);
+      state.partie.letzt = null;
+    }
+    if (state.partie.g.blind && state.partie.o.sp === 2)
+      state.partie.decke = engine.setzen(state.partie.g) ? 'gib' : 'auf';
+    state.partie.aus = '';
+    sichern();
+    zeichne();
+    weiter();
+  };
+}

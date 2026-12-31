@@ -1,0 +1,62 @@
+/* Hinweis auf neue Version */
+#upd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 12px;
+  margin: 22px 16px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+#updsuch {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#neuv {
+  position: fixed;
+  z-index: 20;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  right: 12px;
+  max-width: 536px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 10px 10px 16px;
+  border-radius: 18px;
+  background: #7fe9e4;
+  color: #06343a;
+  box-shadow: 0 8px 24px #1d0311aa;
+  font-weight: 800;
+  line-height: 1.25;
+  animation: neuv 0.3s ease-out;
+}
+@keyframes neuv {
+  from {
+    transform: translateY(-120%);
+  }
+}
+#neuv button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #06343a;
+  color: #fff;
+  font-weight: 800;
+}
+#neuv #spaeter {
+  background: none;
+  color: #06343a;
+  padding: 0 8px;
+}

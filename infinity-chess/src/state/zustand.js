@@ -1,0 +1,61 @@
+import * as engine from '../engine/index.js';
+import { SCHLUESSEL, schreibe } from './speicher.js';
+
+// Gemeinsamer Zustand der Oberfläche. Gespeichert wird nur `partie`, alles andere gilt bis zum Neuladen.
+export const state = {
+  // g Stellung, o Einstellungen {sp Spieler, art, n, level, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
+  // weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
+  partie: {
+    g: engine.neu({}),
+    o: { sp: 1, art: 'klassisch', n: 5, level: 1, start: 0, zeit: 0, hilfe: false },
+    hist: [],
+    letzt: null,
+    weg: [[], []],
+    warn: true,
+    armeen: {},
+  },
+  rueckblick: null, // {q Partie, archiv, pos: [{g, m, h}], ana: [], i, wende, fertig}
+  raetsel: null, // Tagesrätsel, läuft neben der Partie her
+  einkauf: null, // Armee-Modus: {o, q Seite, fertig: [], h Figuren, geld}
+
+  bildschirm: '', // Name der offenen Route
+  auswahl: null, // Feld der gewählten eigenen Figur
+  blick: null, // Feld der betrachteten gegnerischen Figur
+  probe: null, // Coach: Feld, auf dem eine Figur zur Ansicht steht, noch nicht gesetzt
+  hand: 4, // Figurenart, die beim Aufstellen als Nächstes gesetzt wird
+  animation: null, // Bewegung für das nächste Zeichnen: {to, d, lang, opfer}
+  endeZu: false, // Overlay zum Partieende weggetippt
+
+  rat: null, // Coach: aktueller Vorschlag
+  ratSucht: false,
+  botDenkt: false,
+  lauf: 0, // steigt bei jedem Abbruch, damit verspätete Antworten verfallen
+  vorbereitung: null, // Vorbereitung vor dem ersten Zug: restliche ms, sonst null
+};
+
+export const sichern = () => schreibe(SCHLUESSEL.partie, state.partie);
+
+export function leereAuswahl() {
+  state.auswahl = null;
+  state.blick = null;
+  state.probe = null;
+}
+
+// ---- Abfragen
+export const koordAn = () => state.partie.koord !== false;
+
+export const istBot = () => state.partie.o.sp === 1 && state.partie.g.turn === 1;
+
+// Nur gegen den Bot und nur, wenn beim Einrichten gewählt
+export const mitCoach = () => state.partie.o.sp === 1 && !!state.partie.o.hilfe;
+
+// Vor der Partie festgelegt, im Coach immer dabei
+export const darfZoom = () => mitCoach() || !!state.partie.o.zoom;
+
+export const partieLaeuft = () => !!state.partie.da && !engine.ende(state.partie.g);
+
+// Züge, die ein Mensch gerade machen darf
+export const erlaubteZuege = () =>
+  engine.ende(state.partie.g) || istBot() || state.partie.decke || state.vorbereitung !== null
+    ? []
+    : engine.zuege(state.partie.g);

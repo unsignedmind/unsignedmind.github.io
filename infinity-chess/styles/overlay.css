@@ -1,0 +1,114 @@
+/* Overlay über dem Brett: Ergebnis und Übergabe */
+#aus {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: 20px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #350720e6;
+  animation: auf 0.35s 0.45s both;
+}
+.karte {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  padding: 12px;
+  width: 100%;
+  animation: karte 0.5s 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.karte h2 {
+  font-size: clamp(38px, 11vw, 54px);
+  color: var(--akz);
+}
+#aus.verloren h2,
+#aus.remis h2 {
+  color: var(--ink);
+}
+.karte p {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+.karte .kn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.karte .knopf {
+  padding: 8px 12px;
+}
+#ausbild {
+  display: flex;
+  height: clamp(54px, 17vw, 110px);
+}
+#ausbild .fig {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+}
+#aus.sieg #ausbild {
+  animation: huepf 1.5s 1s ease-in-out infinite;
+}
+#aus.verloren #ausbild .fig {
+  transform: rotate(-78deg);
+  animation: kipp 0.8s 1s ease-in both;
+}
+#konfetti i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: fall 3.4s linear 2 both;
+}
+@keyframes auf {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes karte {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes huepf {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes kipp {
+  from {
+    transform: none;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--w), 620px) rotate(var(--d));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #konfetti {
+    display: none;
+  }
+}
+#aus.decke {
+  background: var(--deep);
+  animation: none;
+}
+#aus.decke .karte {
+  animation: none;
+}
+#aus.decke h2 {
+  font-size: clamp(28px, 8vw, 40px);
+  color: var(--ink);
+}
