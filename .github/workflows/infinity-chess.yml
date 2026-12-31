@@ -2,25 +2,43 @@ name: Infinity Chess
 
 on:
   push:
-    paths: ['infinity-chess/**', '.github/workflows/infinity-chess.yml']
+    paths: ['infinity-chess/**', 'infinity-chess-beta/**', '.github/workflows/infinity-chess.yml']
   pull_request:
-    paths: ['infinity-chess/**', '.github/workflows/infinity-chess.yml']
+    paths: ['infinity-chess/**', 'infinity-chess-beta/**', '.github/workflows/infinity-chess.yml']
 
 permissions:
   contents: read
 
 jobs:
   check:
+    name: check (${{ matrix.ordner }})
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: infinity-chess
+    strategy:
+      fail-fast: false
+      matrix:
+        ordner: [infinity-chess, infinity-chess-beta]
+    env:
+      # Eine Beta gibt es nicht immer. Die App selbst muss da sein.
+      PRUEFEN: ${{ matrix.ordner == 'infinity-chess' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Beta suchen
+        if: matrix.ordner == 'infinity-chess-beta'
+        run: |
+          if [ -d infinity-chess-beta ]; then
+            echo "PRUEFEN=true" >> "$GITHUB_ENV"
+          else
+            echo "Zurzeit gibt es keine Beta."
+          fi
       - uses: actions/setup-node@v4
+        if: env.PRUEFEN == 'true'
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: infinity-chess/package-lock.json
+          cache-dependency-path: ${{ matrix.ordner }}/package-lock.json
       - run: npm ci
+        if: env.PRUEFEN == 'true'
+        working-directory: ${{ matrix.ordner }}
       - run: npm run check
+        if: env.PRUEFEN == 'true'
+        working-directory: ${{ matrix.ordner }}
