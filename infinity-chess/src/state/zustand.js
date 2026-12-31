@@ -3,11 +3,20 @@ import { SCHLUESSEL, schreibe } from './speicher.js';
 
 // Gemeinsamer Zustand der Oberfläche. Gespeichert wird nur `partie`, alles andere gilt bis zum Neuladen.
 export const state = {
-  // g Stellung, o Einstellungen {sp Spieler, art, n, level, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
-  // weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
+  // g Stellung, o Einstellungen {sp Spieler, art, n, elo des Bots, gewertet, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
+  // wertung {vor, nach} der eigenen Elo, weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
   partie: {
     g: engine.neu({}),
-    o: { sp: 1, art: 'klassisch', n: 5, level: 1, start: 0, zeit: 0, hilfe: false },
+    o: {
+      sp: 1,
+      art: 'klassisch',
+      n: 5,
+      elo: 800,
+      gewertet: false,
+      start: 0,
+      zeit: 0,
+      hilfe: false,
+    },
     hist: [],
     letzt: null,
     weg: [[], []],
@@ -51,6 +60,9 @@ export const mitCoach = () => state.partie.o.sp === 1 && !!state.partie.o.hilfe;
 
 // Vor der Partie festgelegt, im Coach immer dabei
 export const darfZoom = () => mitCoach() || !!state.partie.o.zoom;
+
+// Ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“, das Ergebnis ändert die Elo
+export const istGewertet = () => state.partie.o.sp === 1 && !!state.partie.o.gewertet;
 
 export const partieLaeuft = () => !!state.partie.da && !engine.ende(state.partie.g);
 

@@ -32,6 +32,10 @@
   margin: 0 0 6px;
   font-weight: 700;
 }
+.karte p b {
+  display: block;
+  color: var(--akz);
+}
 .karte .kn {
   display: flex;
   flex-wrap: wrap;

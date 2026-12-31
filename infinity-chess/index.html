@@ -37,6 +37,7 @@
     <link rel="stylesheet" href="styles/dialog.css" />
     <link rel="stylesheet" href="styles/update.css" />
     <!-- modulepreload:start -->
+    <link rel="modulepreload" href="src/data/botelo.js" />
     <link rel="modulepreload" href="src/data/startstellungen.js" />
     <link rel="modulepreload" href="src/data/tagesraetsel.js" />
     <link rel="modulepreload" href="src/engine/analyse.js" />
@@ -79,6 +80,7 @@
     <link rel="modulepreload" href="src/features/rueckblick/steuerung.js" />
     <link rel="modulepreload" href="src/features/sprachwahl/sprachwahl.js" />
     <link rel="modulepreload" href="src/features/statistik/daten.js" />
+    <link rel="modulepreload" href="src/features/statistik/elo.js" />
     <link rel="modulepreload" href="src/features/statistik/statistik.js" />
     <link rel="modulepreload" href="src/features/update/update.js" />
     <link rel="modulepreload" href="src/i18n/englisch.js" />
@@ -86,6 +88,7 @@
     <link rel="modulepreload" href="src/i18n/seitentexte.js" />
     <link rel="modulepreload" href="src/i18n/sprache.js" />
     <link rel="modulepreload" href="src/lib/dom.js" />
+    <link rel="modulepreload" href="src/lib/elo.js" />
     <link rel="modulepreload" href="src/lib/zeit.js" />
     <link rel="modulepreload" href="src/lib/zufall.js" />
     <link rel="modulepreload" href="src/main.js" />
@@ -116,7 +119,7 @@
       <div class="band" aria-hidden="true"><div id="lauf"></div></div>
       <nav class="liste" id="mliste"></nav>
       <div id="upd">
-        <span id="version">Version 31.12.2026, 10:16</span>
+        <span id="version">Version 31.12.2026, 11:13</span>
         <button type="button" id="updsuch">Nach Updates suchen</button>
       </div>
       <div id="lang" role="group" aria-label="Sprache / Language">
@@ -161,13 +164,20 @@
         </fieldset>
         <fieldset id="staerke">
           <legend>Stärke des Bots</legend>
-          <div class="seg">
-            <label><input type="radio" name="level" id="l3" value="3" /><span>Anfänger</span></label>
-            <label><input type="radio" name="level" id="l0" value="0" /><span>Leicht</span></label>
-            <label><input type="radio" name="level" id="l1" value="1" checked /><span>Mittel</span></label>
-            <label><input type="radio" name="level" id="l2" value="2" /><span>Schwer</span></label>
+          <div class="block regler">
+            <output id="eloname" for="elo"></output>
+            <input type="range" id="elo" min="400" max="1800" step="200" value="800" aria-label="Elo des Bots" />
+            <div class="enden" aria-hidden="true"><span id="elomin"></span><span id="elomax"></span></div>
           </div>
         </fieldset>
+        <div class="block" id="wertzeile">
+          <label class="schalter"
+            ><span>Gewertet<small>Das Ergebnis ändert deine Elo. Ohne Coach, Rückgängig und Zeitlimit</small></span
+            ><input type="checkbox" id="gewertet"
+          /></label>
+          <p class="leise" id="eloeigen"></p>
+          <p class="leise" id="einsatz"></p>
+        </div>
         <fieldset>
           <legend>Wer zieht zuerst?</legend>
           <div class="seg">
@@ -175,7 +185,7 @@
             <label><input type="radio" name="start" id="b1" value="1" /><span id="n1">Bot</span></label>
           </div>
         </fieldset>
-        <div class="block">
+        <div class="block" id="zeitzeile">
           <label class="schalter"
             ><span>Zeitlimit<small>Sekunden pro Zug, danach zieht der Zufall</small></span
             ><input type="checkbox" id="mitzeit"
@@ -301,8 +311,10 @@
         <span><b>Vergangene Partien</b><small id="panzahl"></small></span
         ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
-      <div id="stufen"></div>
-      <p class="leise">Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.</p>
+      <div id="elos"></div>
+      <p class="leise">
+        Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Die Statistik liegt auf diesem Gerät.
+      </p>
     </section>
     <section class="bild" id="s-partien" hidden>
       <header class="kopf">
@@ -381,7 +393,7 @@
         <button class="rund" data-zu aria-label="Zurück">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <h1 tabindex="-1">Coach und Zeit</h1>
+        <h1 tabindex="-1">Coach, Zeit und Elo</h1>
         <span></span>
       </header>
       <div>
@@ -416,6 +428,17 @@
           euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.
         </p>
         <p>Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.</p>
+        <h2>Elo</h2>
+        <p>
+          Für jeden Modus hast du eine eigene Elo. Sie beginnt bei 800 und ändert sich nur, wenn du eine Partie beim
+          Einrichten auf „Gewertet“ stellst. Ein Sieg gegen einen stärkeren Bot bringt viel, einer gegen einen
+          schwächeren wenig. Die ersten 10 Partien je Modus zählen doppelt.
+        </p>
+        <p>
+          Gewertete Partien spielst du ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“. Schließt du die App,
+          kannst du später weiterspielen. Beginnst du stattdessen eine neue Partie, zählt die alte als Niederlage,
+          sobald du etwas gesetzt oder gezogen hast.
+        </p>
         <h2>Rückblick</h2>
         <p>
           Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter
@@ -451,11 +474,10 @@
       </div>
     </dialog>
     <dialog id="frage" aria-labelledby="ft">
-      <h2 id="ft">Laufende Partie ersetzen?</h2>
-      <p>Deine angefangene Partie geht dabei verloren.</p>
+      <h2 id="ft"></h2>
+      <p id="ftext"></p>
       <div class="stapel">
-        <button class="knopf haupt" id="fja">Neue Partie starten</button
-        ><button class="knopf" id="fnein">Abbrechen</button>
+        <button class="knopf haupt" id="fja"></button><button class="knopf" id="fnein">Abbrechen</button>
       </div>
     </dialog>
 

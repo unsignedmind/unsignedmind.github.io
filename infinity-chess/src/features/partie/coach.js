@@ -90,7 +90,7 @@ export async function holeRat() {
   state.ratSucht = true;
   const id = ++ratNr;
   zeichne();
-  const m = await rechne('bot', state.partie.g, 2);
+  const m = await rechne('bot', state.partie.g, engine.STAERKE.voll);
   if (id !== ratNr) return;
   state.ratSucht = false;
   const setz = m.from < 0;

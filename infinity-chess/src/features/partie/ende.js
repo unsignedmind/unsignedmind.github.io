@@ -3,7 +3,7 @@ import { L } from '../../i18n/sprache.js';
 import { sichern, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { zeichne } from '../../ui/ansicht.js';
-import { wer } from '../../ui/beschriftung.js';
+import { eloText, wer } from '../../ui/beschriftung.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { knoepfe, konfetti } from '../../ui/overlay.js';
 import { weiter } from './ablauf.js';
@@ -72,6 +72,11 @@ export function zeigeEnde(e) {
         : art === 'sieg'
           ? L('Der Bot hat nur noch eine Figur.', 'The bot has only one piece left.')
           : L('Du hast nur noch eine Figur.', 'You have only one piece left.');
+  if (state.partie.wertung) {
+    const b = document.createElement('b');
+    b.textContent = eloText(state.partie.wertung);
+    $('austext').append(b);
+  }
   $('ausbild').innerHTML =
     art === 'remis'
       ? figurSvg(4, 0) + figurSvg(4, 1)

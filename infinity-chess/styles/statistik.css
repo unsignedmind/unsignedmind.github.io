@@ -1,31 +1,39 @@
 /* Statistik */
-.stufe {
+#elos {
+  display: grid;
+  gap: 10px;
+}
+.elokarte {
+  display: grid;
+  grid-template-columns: 1fr 96px auto;
+  align-items: center;
+  gap: 2px 12px;
   background: #74204b;
   border-radius: 16px;
   padding: 12px 14px;
 }
-.stufe b {
-  display: flex;
-  justify-content: space-between;
+.elokarte strong {
+  min-width: 64px;
+  text-align: right;
+  font:
+    400 28px/1.1 'Lilita One',
+    Nunito,
+    sans-serif;
 }
-.balken {
-  display: flex;
-  height: 14px;
-  margin: 8px 0;
-  border-radius: 7px;
-  overflow: hidden;
-  background: var(--deep);
+.elokarte p {
+  grid-column: 1 / -1;
 }
-.balken i {
-  background: var(--akz);
+.verlauf {
+  width: 100%;
+  overflow: visible;
 }
-.balken i + i {
-  background: var(--b);
+.verlauf polyline {
+  fill: none;
+  stroke: var(--akz);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.stufe p {
-  margin: 0;
-}
-#stufen {
-  display: grid;
-  gap: 10px;
+.verlauf circle {
+  fill: var(--akz);
 }

@@ -48,6 +48,17 @@ Offline-Speicher.
 4. Den Beta-Ordner mit `git rm -r ../infinity-chess-beta` entfernen. Eine installierte Beta aktualisiert sich, sobald
    dort wieder eine liegt.
 
+## Elo der Bots
+
+`src/data/botelo.js` sagt je Modus und Brettgröße, welche Stärke des Bots welcher Elo entspricht. Die Werte sind
+gemessen: Die Bots spielen gegeneinander, der schwächste ist mit 400 festgelegt. Nach Änderungen an Bot, Bewertung,
+Regeln oder Figuren neu messen, das dauert einige Stunden:
+
+```sh
+npm run elo                         # alles, oder nur einzelne: npm run elo -- armee-6
+npm run elo -- --pruefe klassisch-5 # Abstände benachbarter Bots nachmessen, sollten bei +200 liegen
+```
+
 ## Aufbau
 
 ```
@@ -65,7 +76,7 @@ src/
   engine/       Spielregeln und Bot, ohne DOM, läuft auch im Worker
   lib/          kleine Helfer
 tests/          Tests mit node:test
-tools/          Entwicklungsserver, Release und Beta
+tools/          Entwicklungsserver, Release, Beta und Elo-Messung
 ```
 
 Regeln, die `tests/projekt.test.js` und ESLint prüfen:

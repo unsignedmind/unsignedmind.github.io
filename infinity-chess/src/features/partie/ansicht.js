@@ -2,7 +2,14 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
 import { DU, L, NAME } from '../../i18n/sprache.js';
-import { darfZoom, erlaubteZuege, istBot, mitCoach, state } from '../../state/zustand.js';
+import {
+  darfZoom,
+  erlaubteZuege,
+  istBot,
+  istGewertet,
+  mitCoach,
+  state,
+} from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, wer } from '../../ui/beschriftung.js';
 import { maleBrett } from '../../ui/brett.js';
@@ -203,10 +210,12 @@ function partieAktionen(e, setz, pv) {
       ['probeja', L('Hier setzen', 'Place here'), false, 1],
     ];
   const keinTipp = istBot() || !!state.rat || state.ratSucht || state.vorbereitung !== null;
+  const frei = !istGewertet();
   return [
     zoom,
-    !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
-    setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
+    frei && !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
+    frei &&
+      setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
     mitCoach() && !e && ['tipp', L('Tipp', 'Hint'), keinTipp],
     e && ['rueckblick', L('Rückblick', 'Review'), false],
     e && ['nochmal', L('Neue Runde', 'New game'), false, 1],

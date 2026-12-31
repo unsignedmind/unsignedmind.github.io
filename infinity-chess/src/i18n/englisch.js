@@ -7,10 +7,10 @@ export const ENGLISCH = {
   'Zu zweit': 'Two players',
   Brett: 'Board',
   'Stärke des Bots': 'Bot strength',
-  Anfänger: 'Beginner',
-  Leicht: 'Easy',
-  Mittel: 'Medium',
-  Schwer: 'Hard',
+  'Elo des Bots': 'Bot Elo',
+  Gewertet: 'Rated',
+  'Das Ergebnis ändert deine Elo. Ohne Coach, Rückgängig und Zeitlimit':
+    'The result changes your Elo. No coach, undo or time limit',
   'Wer zieht zuerst?': 'Who moves first?',
   Zeitlimit: 'Time limit',
   'Sekunden pro Zug, danach zieht der Zufall': 'Seconds per move, then a random move is played',
@@ -31,8 +31,8 @@ export const ENGLISCH = {
     'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
   Statistik: 'Statistics',
   'Vergangene Partien': 'Past games',
-  'Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.':
-    'Only games against the bot count. Statistics are stored on this device.',
+  'Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Die Statistik liegt auf diesem Gerät.':
+    'The totals count all games against the bot, Elo only rated ones. Statistics are stored on this device.',
   'Tippe eine Partie an, um sie zu analysieren.': 'Tap a game to review it.',
   'Gespeichert werden die letzten 60 Partien auf diesem Gerät.':
     'The last 60 games are stored on this device.',
@@ -40,7 +40,7 @@ export const ENGLISCH = {
   Grundregeln: 'Basics',
   Figuren: 'Pieces',
   Modi: 'Modes',
-  'Coach und Zeit': 'Coach and clock',
+  'Coach, Zeit und Elo': 'Coach, clock and Elo',
   'Offene Ränder:': 'Open edges:',
   'Alle vier Seiten sind verbunden. Der blasse Rahmen zeigt, was jenseits des Randes liegt. Du kannst auch dort hintippen.':
     'All four sides are connected. The pale frame shows what lies beyond the edge. You can tap there too.',
@@ -75,6 +75,10 @@ export const ENGLISCH = {
     'While setting up, the clock starts once your first piece is placed. When everything is set, both sides have 5 seconds to look at the board. Nobody moves during that time.',
   'Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.':
     'If time runs out, a random move is played for you. Undo is not available with a time limit.',
+  'Für jeden Modus hast du eine eigene Elo. Sie beginnt bei 800 und ändert sich nur, wenn du eine Partie beim Einrichten auf „Gewertet“ stellst. Ein Sieg gegen einen stärkeren Bot bringt viel, einer gegen einen schwächeren wenig. Die ersten 10 Partien je Modus zählen doppelt.':
+    'You have a separate Elo for each mode. It starts at 800 and only changes when you set a game to “Rated” during setup. Beating a stronger bot earns a lot, beating a weaker one little. The first 10 games in each mode count double.',
+  'Gewertete Partien spielst du ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“. Schließt du die App, kannst du später weiterspielen. Beginnst du stattdessen eine neue Partie, zählt die alte als Niederlage, sobald du etwas gesetzt oder gezogen hast.':
+    'Rated games have no coach, undo, time limit or “Place the rest”. If you close the app, you can continue later. If you start a new game instead, the old one counts as a loss once you have placed or moved a piece.',
   Rückblick: 'Review',
   'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.':
     'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are under Statistics, Past games.',
@@ -88,8 +92,5 @@ export const ENGLISCH = {
   'Neue Partie einrichten': 'Set up a new game',
   'Zum Startmenü': 'Main menu',
   Weiterspielen: 'Continue',
-  'Laufende Partie ersetzen?': 'Replace the current game?',
-  'Deine angefangene Partie geht dabei verloren.': 'Your unfinished game will be lost.',
-  'Neue Partie starten': 'Start new game',
   Abbrechen: 'Cancel',
 };

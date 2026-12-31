@@ -27,6 +27,7 @@ export function neuesSpiel(o, armeen) {
     bereit: false,
     pid: null,
     variante: false,
+    wertung: null,
   };
   state.einkauf = null;
   sichern();

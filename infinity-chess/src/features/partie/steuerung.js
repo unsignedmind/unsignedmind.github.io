@@ -1,5 +1,6 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
+import { botStaerke } from '../../data/botelo.js';
 import { MODI } from '../../i18n/sprache.js';
 import {
   erlaubteZuege,
@@ -100,7 +101,11 @@ export function initPartie() {
       merkeStellung();
       const zs = engine.zuege(state.partie.g),
         m = istBot()
-          ? engine.bot(state.partie.g, state.partie.o.level === 2 ? 1 : state.partie.o.level, 80)
+          ? engine.bot(
+              state.partie.g,
+              Math.min(engine.STAERKE.mittel, botStaerke(state.partie.o)),
+              80,
+            )
           : zs[(Math.random() * zs.length) | 0];
       engine.mach(state.partie.g, m);
       state.partie.letzt = null;

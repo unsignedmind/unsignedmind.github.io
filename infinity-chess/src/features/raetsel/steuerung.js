@@ -83,7 +83,7 @@ async function raetselZug(m) {
   const [a] = await Promise.all([
     r.n
       ? rechne('raetselantwort', r.g, r.rest)
-      : rechne('bot', r.g, 1).then((m) => ({ m, ok: true })),
+      : rechne('bot', r.g, engine.STAERKE.mittel).then((m) => ({ m, ok: true })),
     warte(700),
   ]);
   if (state.raetsel !== r || nr !== r.nr) return;
@@ -145,7 +145,9 @@ export function initRaetsel() {
     if (!r.loes) {
       r.sucht = true;
       zeichne();
-      const x = r.n ? (await rechne('loesungen', r.g, r.rest))[0] : await rechne('bot', r.g, 2);
+      const x = r.n
+        ? (await rechne('loesungen', r.g, r.rest))[0]
+        : await rechne('bot', r.g, engine.STAERKE.voll);
       r.sucht = false;
       if (state.raetsel !== r || nr !== r.nr) return;
       r.loes = x;
