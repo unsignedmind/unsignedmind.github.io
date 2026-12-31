@@ -14,6 +14,9 @@ let brettZoom = '';
 
 const WEIT = 3; // so viele Felder jenseits des Randes zeigt die Übersicht
 
+// So stark vergrößert zeigt die Übersicht denselben Ausschnitt wie die Nahansicht mit ihren halben Randfeldern
+export const nahFaktor = (n) => (n + 2 * WEIT) / (n + 1);
+
 function baueBrett(f, weit) {
   const ko = koordAn(),
     key = f.k + (weit ? 'w' : '') + (ko ? 'k' : '');
@@ -56,12 +59,12 @@ function baueBrett(f, weit) {
     }
   if (ko)
     for (let i = 0; i < n; i++)
-      for (const [t, a] of [
-        [n - i, `${i + u + 1}/${u}`],
-        ['abcdefg'[i], `${n + u + 1}/${i + u + 1}`],
+      for (const [t, a, art] of [
+        [n - i, `${i + u + 1}/${u}`, 'zeile'],
+        ['abcdefg'[i], `${n + u + 1}/${i + u + 1}`, 'spalte'],
       ]) {
         const e = document.createElement('span');
-        e.className = 'ko';
+        e.className = 'ko ' + art;
         e.textContent = t;
         e.style.gridArea = a;
         e.setAttribute('aria-hidden', 'true');

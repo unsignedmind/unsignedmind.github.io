@@ -17,6 +17,7 @@ import { registriereRoute } from '../../router.js';
 import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
 import { zeichnePartie } from './ansicht.js';
 import { holeRat, naechsterTipp, verwirfRat } from './coach.js';
+import { initKneifen, kneifKlasse } from './kneifen.js';
 
 // Tipp auf ein Feld: aufstellen, auswählen, ziehen oder mit Coach eine Figur ansehen
 function tippePartie(s) {
@@ -40,7 +41,7 @@ export function initPartie() {
   registriereAnsicht('partie', {
     zeichne: zeichnePartie,
     titel: () => [MODI[state.partie.o.art][0], beschreibe(state.partie.o)],
-    klasse: () => (state.vorbereitung !== null ? 'vorlauf' : ''),
+    klasse: () => `${state.vorbereitung !== null ? 'vorlauf ' : ''}${kneifKlasse()}`,
     tippe: tippePartie,
   });
   registriereRoute('partie', {
@@ -53,6 +54,8 @@ export function initPartie() {
       if (state.partie.coach && !istBot()) holeRat();
     },
   });
+
+  initKneifen();
 
   AKTIONEN.tipp = naechsterTipp;
   AKTIONEN.probeja = () => {
