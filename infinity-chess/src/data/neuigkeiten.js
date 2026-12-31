@@ -53,6 +53,17 @@ export const NEUIGKEITEN = [
   {
     nr: 6,
     de: [
+      'Rauszoomen in den Tagesrätseln',
+      'Sind die Hilfen an, kannst du das Brett auch dort rauszoomen: mit der Lupe oben rechts oder mit zwei Fingern.',
+    ],
+    en: [
+      'Zoom out in the daily puzzles',
+      'With markers on, you can now zoom out there too: with the magnifier at the top right or with two fingers.',
+    ],
+  },
+  {
+    nr: 7,
+    de: [
       'Deine Elo in jedem Modus',
       'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Du beginnst in jedem Modus bei 800, den Verlauf findest du unter Statistik.',
     ],
@@ -62,7 +73,7 @@ export const NEUIGKEITEN = [
     ],
   },
   {
-    nr: 7,
+    nr: 8,
     de: [
       'Mehr Gegner zur Auswahl',
       'Die Stärke des Bots stellst du jetzt mit einem Regler in Elo-Schritten ein. Zwischen Anfänger, Leicht, Mittel und Schwer gibt es neue Zwischenstufen.',
@@ -73,7 +84,7 @@ export const NEUIGKEITEN = [
     ],
   },
   {
-    nr: 8,
+    nr: 9,
     de: [
       'Der Coach sieht weiter und ist ehrlich',
       'Er rechnet tiefer und sagt dir, wenn eine Partie kaum noch zu gewinnen ist. Mit „Zum Fehler“ springst du zurück zu dem Zug, an dem sie noch offen war. Das geht auch in der Partie des Tages.',

@@ -1,8 +1,8 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
 import { DU, L } from '../../i18n/sprache.js';
-import { state } from '../../state/zustand.js';
-import { zeigeAktionen } from '../../ui/aktionsleiste.js';
+import { darfZoom, hilfenAn, state, zoomAn } from '../../state/zustand.js';
+import { ICONS, zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, farbe } from '../../ui/beschriftung.js';
 import { zeigeBlase } from '../../ui/blase.js';
 import { maleBrett } from '../../ui/brett.js';
@@ -12,7 +12,7 @@ import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { geheZu } from '../../router.js';
 import { tippText } from '../coach/text.js';
 import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
-import { hilfenAn, serie } from './raetsel.js';
+import { serie } from './raetsel.js';
 
 // Was noch zu tun ist
 const stand = (r) =>
@@ -42,13 +42,24 @@ function coachBlase(r) {
   return r.kommentar && { ...r.kommentar, fuss: stand(r) };
 }
 
+// Oben rechts, unten ist neben vier Knöpfen kein Platz mehr
+function zeigeZoomknopf(sichtbar) {
+  const b = $('rzoom');
+  b.hidden = !sichtbar;
+  b.setAttribute('aria-label', zoomAn() ? L('Reinzoomen', 'Zoom in') : L('Rauszoomen', 'Zoom out'));
+  b.querySelector('path').setAttribute('d', zoomAn() ? ICONS.zoomrein : ICONS.zoom);
+}
+
 export function zeichneRaetsel() {
   const r = state.raetsel,
     g = r.g,
     frei = r.zustand === 'spiel' && !g.turn,
     zs = frei ? engine.zuege(g) : [];
   if (state.blick !== null && (g.b[state.blick] >= 0 || !hilfenAn())) state.blick = null;
+  const zoom = darfZoom() && r.zustand !== 'geloest';
+  zeigeZoomknopf(zoom);
   maleBrett(g, {
+    weit: zoom && (zoomAn() || state.kneift),
     letzt: r.letzt,
     ...tippMarken(r.rat),
     wahl: state.auswahl,
