@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 13:29';
+const VERSION = '31.12.2026, 13:37';
 const DATEIEN = {
-  './': 'sha256-7EhgHDAT+R8UmJf70ZY0+lwlUWUdWpZDwqL7OwndwJ4=',
+  './': 'sha256-7+STYvNsm724uGoFdHNY3dm1ajo9nAQfbLS52VpXOKI=',
   'manifest.webmanifest': 'sha256-18c5fENdw3KCEgr7Tmzni/kxj5z9RzW8ArQEaU6xryg=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -29,7 +29,7 @@ const DATEIEN = {
   'styles/rueckblick.css': 'sha256-OO28aPz2YrjKYDNUsArKd9cBZjNalo+B/Lyp2h+Je90=',
   'styles/schriften.css': 'sha256-ovNQuOyYpqXGw75dUOAm5Gu0rf+Z5Lwp2ih/lKO7RW8=',
   'styles/spielfeld.css': 'sha256-q9kQ4PMK5j1NBgYrNdUW0H5/cTvxwV6WaP/Wzb7J7Ww=',
-  'styles/tabs.css': 'sha256-TZmSBqzR2RxluU9zOfWATzNiYOcvZSU2MG4007COdQE=',
+  'styles/tabs.css': 'sha256-dOhmvgu7qqMnd9IqWb8BFfaR88uTpj1gQPZUSRekw4I=',
   'styles/update.css': 'sha256-qjShhASg6gSNJtZA+y7dtKJ7YcNijmRJ9+0Sa0DtP5k=',
   'src/data/neuigkeiten.js': 'sha256-XBGRVNNDxA2gxqQZvzSjWt69DxjvREB38iRErDe7djc=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
@@ -88,6 +88,7 @@ const DATEIEN = {
   'src/i18n/seitentexte.js': 'sha256-Y1MLhGGQUU5goVeQOnHJVUWjqJwUOMl2E2cKJCdaxvI=',
   'src/i18n/sprache.js': 'sha256-qQsQZE8Tdo8WWAHmeKTBbkEj0RpOJ8GwaMNjwkDo1ro=',
   'src/lib/dom.js': 'sha256-yDc8OLtLx1fmQpgNvQ7kSEGs3U7h0gHYe7ZO83F5Efc=',
+  'src/lib/embla-carousel.js': 'sha256-WCsrFIrVcMscAkgF7VCSN9if5M1Q8nZomIiGZRU+CWw=',
   'src/lib/zeit.js': 'sha256-kwg1kCnVHIKjEZteHzZgrpUDXYOwahxGtWM1fC0/s/4=',
   'src/lib/zufall.js': 'sha256-JQwmFL4uB6OtPZbPXE0aYyuul0m/skmgvadRmWpDK28=',
   'src/main.js': 'sha256-LV9WxILCdSn1q+tdtWCn3IL2P0kSlU3EM7PjXCmrsVE=',
@@ -108,7 +109,7 @@ const DATEIEN = {
   'src/ui/messwerte.js': 'sha256-2X9RhvOzCSuH4Zx577UqJ0EAjOsXtnHEWQLMNYQhSqQ=',
   'src/ui/overlay.js': 'sha256-74dSSdsGOQEkohz6Ar+K8e9GoVsWXRKJHLLMepdldxU=',
   'src/ui/seiten.js': 'sha256-uc58Ez7vzdRBy1n5RmV6KVrGee0cshU4uoFfelBJj3M=',
-  'src/ui/tabs.js': 'sha256-caV09PcH3ul8Bbf4q+pq4o23ZpqNDtb8ktayVPm3suE=',
+  'src/ui/tabs.js': 'sha256-G8dndMuQ5zfFuNXNzDpk5i9kDHhV3mpDj9hteJgn7X4=',
 };
 // release:end
 
