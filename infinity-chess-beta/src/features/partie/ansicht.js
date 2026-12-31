@@ -2,15 +2,7 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
 import { DU, L, NAME } from '../../i18n/sprache.js';
-import {
-  darfZoom,
-  erlaubteZuege,
-  istBot,
-  istGewertet,
-  mitCoach,
-  state,
-  zoomAn,
-} from '../../state/zustand.js';
+import { darfZoom, erlaubteZuege, istBot, mitCoach, state, zoomAn } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, wer } from '../../ui/beschriftung.js';
 import { zeigeBlase } from '../../ui/blase.js';
@@ -193,11 +185,6 @@ function zeigeOverlay(e) {
 // Sprechblase des Coaches, null wenn er gerade nichts sagt
 function coachBlase(g, unterzeile) {
   if (!mitCoach()) return null;
-  if (state.wendeSucht)
-    return {
-      titel: L('Ich suche den entscheidenden Zug …', 'Looking for the decisive move …'),
-      knopf: 'wende',
-    };
   if (state.rat) return { ...tippText(g, state.rat, 0), knopf: 'tipp' };
   if (state.ratSucht)
     return { titel: L('Der Coach überlegt …', 'The coach is thinking …'), knopf: 'tipp' };
@@ -224,20 +211,10 @@ function partieAktionen(e, setz, pv) {
     state.ratSucht ||
     state.vorbereitung !== null ||
     (!!state.rat && state.rat.stufe >= letzteStufe(state.rat));
-  const frei = !istGewertet();
   return [
     zoom,
-    frei && !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
-    frei &&
-      setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
-    mitCoach() &&
-      !e &&
-      !state.partie.o.zeit &&
-      state.partie.verloren && [
-        'wende',
-        L('Zum Fehler', 'To mistake'),
-        istBot() || state.wendeSucht,
-      ],
+    !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
+    setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
     mitCoach() && !e && ['tipp', tippKnopf(state.rat, L('Tipp', 'Hint')), keinTipp],
     e && ['rueckblick', L('Rückblick', 'Review'), false],
     e && ['nochmal', L('Neue Runde', 'New game'), false, 1],

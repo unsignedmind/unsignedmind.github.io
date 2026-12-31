@@ -8,7 +8,6 @@ globalThis.location ??= new URL('http://localhost/');
 globalThis.localStorage ??= { getItem: () => null, setItem() {} };
 const { waehleSprache } = await import('../src/i18n/sprache.js');
 const { kommentar, tadelImRaetsel, tippText } = await import('../src/features/coach/text.js');
-const { findeWende, istVerloren } = await import('../src/features/coach/wende.js');
 
 const raetsel = (text) => engine.stellung(engine.feld(5), engine.liesFiguren(text));
 const heil = (t) => {
@@ -71,34 +70,4 @@ test('In der ganzen Partie passen Tipp und Kommentar zur Bewertung', () => {
     }
     assert.deepEqual(g, vorher);
   }
-});
-
-test('Die Suche des Coaches findet jeden erzwungenen Sieg in 3 Zügen und lässt die Stellung unverändert', () => {
-  for (const text of RAETSEL[3].slice(0, 20)) {
-    const g = raetsel(text);
-    const vorher = structuredClone(g);
-    const [m] = engine.beste(g, 1, null, 2000).liste;
-    assert.ok(m.w > engine.WIN - 200, text);
-    assert.deepEqual(g, vorher);
-  }
-});
-
-test('In verlorener Stellung sagt der Coach es, statt einen Denkanstoß zu geben', () => {
-  waehleSprache('de');
-  // Aus einem Rätsel in 2 Zügen den richtigen Zug machen: Danach ist Dunkel am Zug und verloren
-  const g = raetsel(RAETSEL[2][0]);
-  engine.mach(g, engine.loesungen(g, 2)[0]);
-  const r = engine.rate(g, 0, 300);
-  assert.ok(istVerloren(r.m.w));
-  assert.equal(tippText(g, { ...r, stufe: 1 }, 0).titel, 'Kaum noch zu gewinnen');
-});
-
-test('Die Wende ist der letzte Zug aus einer noch offenen Stellung', async () => {
-  const offen = raetsel(RAETSEL[2][0]);
-  const verloren = engine.kopie(offen);
-  engine.mach(verloren, engine.loesungen(offen, 2)[0]);
-  const zuege = [{ g: offen }, { g: offen }, { g: verloren }];
-  assert.equal(await findeWende(zuege, () => true), 1);
-  assert.equal(await findeWende([{ g: verloren }], () => true), -1);
-  assert.equal(await findeWende(zuege, () => false), null);
 });

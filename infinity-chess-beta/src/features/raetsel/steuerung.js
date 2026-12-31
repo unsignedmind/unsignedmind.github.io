@@ -9,12 +9,11 @@ import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
 import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
 import { geheZu, registriereRoute } from '../../router.js';
-import { kommentar, lobImRaetsel, tadelImRaetsel, aussichtslos, wendeText } from '../coach/text.js';
+import { kommentar, lobImRaetsel, tadelImRaetsel } from '../coach/text.js';
 import { letzteStufe } from '../coach/tipp.js';
 import { verwirfRat } from '../partie/coach.js';
 import { kneifKlasse } from '../partie/kneifen.js';
 import { zeichneRaetsel } from './ansicht.js';
-import { findeWende, istVerloren } from '../coach/wende.js';
 import { merkeLoesung, raetselVom } from './raetsel.js';
 
 export function raetselStart(tag, typ) {
@@ -60,7 +59,6 @@ async function raetselZug(m) {
         `Dark still has ${k} ${k === 1 ? 'piece' : 'pieces'}.`,
       );
     };
-  r.wendeSucht = false;
   const davor = engine.kopie(r.g),
     n = r.rest,
     vorgesagt = r.rat?.stufe > 1 && r.rat.m.from === m.from && r.rat.m.to === m.to,
@@ -70,14 +68,11 @@ async function raetselZug(m) {
     weg: r.weg.map((a) => a.slice()),
     letzt: r.letzt,
     rest: r.rest,
-    zug: { from: m.from, to: m.to, t: m.t },
   });
   fuehreRaetselzugAus(m);
   if (r.n) r.rest--; // die ganze Partie hat kein Zuglimit
   const falsch = (w) => {
     r.zustand = 'falsch';
-    r.verloren = !r.n;
-    r.wendeSucht = false;
     r.warum = w;
     zeichne();
   };
@@ -100,7 +95,7 @@ async function raetselZug(m) {
   const [a] = await Promise.all([
     r.n
       ? rechne('raetselantwort', r.g, r.rest)
-      : rechne('bot', r.g, engine.STAERKE.mittel).then((m) => ({ m, ok: true })),
+      : rechne('bot', r.g, 1).then((m) => ({ m, ok: true })),
     warte(700),
   ]);
   if (state.raetsel !== r || nr !== r.nr) return;
@@ -137,27 +132,8 @@ async function kommentiere(r, g, m) {
   const { nr } = r;
   const [u] = await Promise.all([rechne('beurteile', g, m), warte(300)]); // erst die Zuganimation
   if (state.raetsel !== r || nr !== r.nr || r.zustand !== 'spiel' || r.rat) return;
-  const wusste = r.verloren;
-  r.verloren = istVerloren(u.ges ?? u.w);
   r.kommentar = kommentar(g, m, u, false);
-  if (istVerloren(u.w) && !wusste) r.kommentar = aussichtslos();
-  if (r.kommentar || r.verloren !== wusste) zeichne();
-}
-
-// Setzt das Rätsel auf den Stand h aus r.hist
-function springeZurueck(r, h) {
-  r.nr++;
-  Object.assign(r, h, {
-    zustand: 'spiel',
-    rat: null,
-    kommentar: null,
-    sucht: false,
-    wendeSucht: false,
-    verloren: false,
-  });
-  r.versuch++;
-  leereAuswahl();
-  state.animation = null;
+  if (r.kommentar) zeichne();
 }
 
 export function initRaetsel() {
@@ -198,7 +174,6 @@ export function initRaetsel() {
       r.sucht = false;
       if (!x) return zeichne();
       r.rat = { ...x, stufe: 0 };
-      if (!r.n) r.verloren = istVerloren(x.m.w);
     }
     if (r.rat.stufe >= letzteStufe(r.rat)) return;
     r.rat.stufe++;
@@ -218,23 +193,6 @@ export function initRaetsel() {
     sichern();
     zeichne();
   };
-  // Zurück zum eigenen Zug, vor dem die ganze Partie noch offen war
-  AKTIONEN.rwende = async () => {
-    const r = state.raetsel,
-      nr = ++r.nr;
-    r.wendeSucht = true;
-    r.sucht = false;
-    zeichne();
-    const zuege = r.hist.map((h, i) => ({ g: h.g, m: h.zug, i })).filter(({ m }) => m.from >= 0),
-      k = await findeWende(zuege, () => state.raetsel === r && nr === r.nr);
-    if (k === null) return;
-    const { g, m, i } = zuege[Math.max(0, k)],
-      h = r.hist[i];
-    r.hist.length = i;
-    springeZurueck(r, h);
-    r.kommentar = wendeText(g, k < 0 ? null : m);
-    zeichne();
-  };
   // Nimmt den letzten eigenen Zug samt Antwort zurück, auch während Dunkel noch antwortet
   AKTIONEN.rzur = () => {
     const r = state.raetsel;
@@ -242,7 +200,11 @@ export function initRaetsel() {
     if (!h) return;
     // Ausgesetzt wird von selbst, dort gibt es nichts zu entscheiden
     while (nurAussetzen(h.g) && r.hist.length) h = r.hist.pop();
-    springeZurueck(r, h);
+    r.nr++;
+    Object.assign(r, h, { zustand: 'spiel', rat: null, kommentar: null, sucht: false });
+    r.versuch++;
+    leereAuswahl();
+    state.animation = null;
     zeichne();
   };
   AKTIONEN.rneu = () => {

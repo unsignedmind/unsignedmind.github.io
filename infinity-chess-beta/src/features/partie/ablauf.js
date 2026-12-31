@@ -2,7 +2,6 @@
 import { warte } from '../../lib/zeit.js';
 import * as engine from '../../engine/index.js';
 import { rechne } from '../../engine/rechner.js';
-import { botStaerke } from '../../data/botelo.js';
 import { L } from '../../i18n/sprache.js';
 import { erlaubteZuege, istBot, leereAuswahl, sichern, state } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
@@ -81,7 +80,7 @@ export async function weiter() {
     const id = ++state.lauf,
       seit = Date.now(),
       blind = state.partie.g.blind && engine.setzen(state.partie.g);
-    const r = await rechne(blind ? 'verdeckt' : 'bot', state.partie.g, botStaerke(state.partie.o));
+    const r = await rechne(blind ? 'verdeckt' : 'bot', state.partie.g, state.partie.o.level);
     await warte(Math.max(0, 550 - (Date.now() - seit)));
     if (id !== state.lauf) return;
     state.botDenkt = false;

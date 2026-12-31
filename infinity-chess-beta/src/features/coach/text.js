@@ -4,7 +4,6 @@ import { AKK, L, NAME } from '../../i18n/sprache.js';
 import { koordAn } from '../../state/zustand.js';
 import { feldname, wegname } from '../../ui/feldnamen.js';
 import { chance } from '../rueckblick/chance.js';
-import { istVerloren } from './wende.js';
 
 const gross = (t) => t[0].toUpperCase() + t.slice(1);
 const reihe = (l) =>
@@ -209,36 +208,9 @@ function vergleich(g, { m, antwort, w, ges }, n) {
   };
 }
 
-// Die Partie ist verloren, der Coach sagt es ehrlich
-export const aussichtslos = () => ({
-  titel: L('Kaum noch zu gewinnen', 'Hardly winnable any more'),
-  text: L(
-    'Spielt der Gegner gut, ist die Partie verloren, auch wenn noch Figuren auf dem Brett sind. Manchmal macht er trotzdem einen Fehler.',
-    'If your opponent plays well, the game is lost, even with pieces left on the board. Sometimes they slip up anyway.',
-  ),
-});
-
-// Nach dem Sprung zum entscheidenden Zug m, null wenn die Partie schon am Anfang schlecht stand
-export const wendeText = (g, m) =>
-  m
-    ? {
-        titel: L('Hier war es noch offen', 'It was still open here'),
-        text: L(
-          `Nach „${zugname(g, m)}“ war die Partie kaum noch zu gewinnen. Findest du einen besseren Zug?`,
-          `After “${zugname(g, m)}” the game was hardly winnable. Can you find a better move?`,
-        ),
-      }
-    : {
-        titel: L('Zurück am Anfang', 'Back at the start'),
-        text: L(
-          'Schon hier stand es schlecht für dich, einen einzelnen Fehler gibt es danach nicht.',
-          'You were already worse off here, there was no single mistake after that.',
-        ),
-      };
-
 // Text der Sprechblase zum Tipp {m, statt, stufe}. n: Züge, die im Rätsel noch bleiben, sonst 0
 export function tippText(g, { m, statt, stufe }, n) {
-  if (stufe === 1) return istVerloren(m.w) ? aussichtslos() : denkanstoss(g, m);
+  if (stufe === 1) return denkanstoss(g, m);
   if (stufe > 2) return vergleich(g, statt, n);
   if (m.from < 0)
     return {
@@ -257,17 +229,6 @@ export function tippText(g, { m, statt, stufe }, n) {
 // verrate: nennt nach einem schwachen Zug den besseren
 export function kommentar(g, m, u, verrate) {
   const minus = u.bester || u.ges === null ? 0 : chance(u.w) - chance(u.ges);
-  if (!istVerloren(u.w) && u.ges !== null && istVerloren(u.ges))
-    return {
-      titel: L('Das kostet wohl die Partie', 'That probably costs you the game'),
-      text: absatz(
-        gegenzug(g, m, u.antwort, 'droht'),
-        L('Bei gutem Spiel ist sie jetzt verloren.', 'Against good play it is now lost.'),
-        verrate &&
-          !u.bester &&
-          L(`Stärker war „${zugname(g, u.best)}“.`, `Stronger was “${zugname(g, u.best)}”.`),
-      ),
-    };
   if (minus < 0.04) {
     if (!u.bester && !gruende(m, engine.folgen(g, m)).length) return null;
     // In verlorener Stellung ist kein Lob angebracht

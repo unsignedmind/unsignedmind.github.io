@@ -2,7 +2,7 @@
 import * as brett from './brett.js';
 import * as regeln from './regeln.js';
 
-export { QUIET, WIN, SATZ, PREIS, BUDGET, MAXFIG, KOMP, STAERKE } from './konstanten.js';
+export { QUIET, WIN, SATZ, PREIS, BUDGET, MAXFIG, KOMP } from './konstanten.js';
 export { feld } from './brett.js';
 export { neu, kopie, stellung, ende, setzen, zahl, rest, leereHaende } from './regeln.js';
 export { liesFiguren } from './notation.js';
