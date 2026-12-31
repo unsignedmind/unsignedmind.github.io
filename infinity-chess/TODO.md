@@ -24,6 +24,8 @@ Antwort zoomt das Brett so weit heraus wie nötig.
 
 **Entschieden:** Erklärt wird mit dem Doppelgänger. Dieselbe Figur steht noch einmal vor dem Brett, und von dort führt ein
 Pfeil als gewöhnlicher Zug zum Ziel. Das hilft auch ohne Zoom in einer echten Partie.
+Jede Lektion hat fünf Schritte, im Vordergrund steht das Verstehen. Wie schwer sie sind, wird später nachgestellt. Fragen
+müssen eindeutig sagen, wer schlägt: „Welche Figur kannst du mit deinem Springer schlagen?“
 
 **Stand:** Erst werden Mocks abgestimmt, gebaut wird danach. Nicht parallel in einem anderen Chat anfangen.
 
@@ -184,6 +186,25 @@ hergibt, schafft „Comeback“ viel leichter, als die Zahlen vermuten lassen. A
 | Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                      | lang        |
 | Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                      | mittel      |
 
+**Stufen:** Entschieden ist, dass nur manche Erfolge Stufen haben. Sinnvoll sind sie, wo dieselbe Leistung gegen stärkere
+Bots oder über längere Zeit klar schwerer wird. „Weltreise“, die ersten Male, „Riesentöter“, „Gipfel“ und „Unberührt“ haben
+keine. „Weltreise“ zeigt stattdessen den Fortschritt („9 von 15“).
+
+| Erfolg                          | Bronze      | Silber      | Gold        |
+| ------------------------------- | ----------- | ----------- | ----------- |
+| Bauernarmee, 5 × 5              | 800         | 1000        | 1200        |
+| Bauernarmee, 6 × 6              | 1000        | 1200        | 1400        |
+| Bauernarmee, 7 × 7              | 1200        | 1400        | 1600        |
+| Bauernaufstand, 5 × 5           | 800         | 1000        | 1200        |
+| Bauernaufstand, 6 × 6 und 7 × 7 | 800         | 1200        | 1600        |
+| Dranbleiber                     | 7 Tage      | 30 Tage     | 100 Tage    |
+| Scharfer Blick                  | 10 in Folge | 20 in Folge | 40 in Folge |
+
+Bei diesen Erfolgen gelten die Stufen statt der Grenze in der Tabelle oben. Es zählt die beste Stufe auf irgendeinem Brett.
+Nachgemessen (Siege, in Klammern Partien): Bauernarmee 5 × 5 gegen 1000 30 % (1439), gegen 1600 auf 5 × 5 0 % (21), 6 × 6
+0 % (84), 7 × 7 10 % (58). Bauernaufstand 5 × 5 gegen 1000 19 % (490), 6 × 6 gegen 1600 8 % (72), 7 × 7 gegen 1200 21 %
+(29) und gegen 1600 10 % (20). Bauernarmee gegen 1400 ist geschätzt und noch zu messen.
+
 **Einbau:**
 
 - Regeln als reine Funktionen über die fertige Partie (`hist` und Endstellung), nicht als Zähler, verstreut über den
@@ -199,9 +220,6 @@ hergibt, schafft „Comeback“ viel leichter, als die Zahlen vermuten lassen. A
 **Offen:**
 
 - Gibt es Kronen für Erfolge oder nur das Abzeichen?
-- Soll es einzelne Erfolge in Stufen geben, etwa „Bauernarmee“ in Bronze, Silber und Gold ab 800, 1200 und 1600? Das gäbe
-  Ziele für länger. Vorher nachmessen, ob 1600 zu schaffen ist. Armee auf 5 × 5 endet dort.
-- „Bauernaufstand“ auf 7 × 7 ist gegen 1200 noch nicht gemessen.
 
 ## Ideen ohne Entscheidung
 
