@@ -108,14 +108,17 @@ export function initPartie() {
     });
   AKTIONEN.zurueck = () => {
     brichAb();
-    do {
-      const h = state.partie.hist.pop();
-      state.partie.g = h.g;
-      state.partie.letzt = h.letzt;
-      state.partie.weg = h.weg;
-    } while (state.partie.hist.length && istBot());
+    if (state.partie.g.auf !== undefined) delete state.partie.g.auf;
+    else {
+      do {
+        const h = state.partie.hist.pop();
+        state.partie.g = h.g;
+        state.partie.letzt = h.letzt;
+        state.partie.weg = h.weg;
+      } while (state.partie.hist.length && istBot());
+      state.partie.verloren = false;
+    }
     state.partie.aus = '';
-    state.partie.verloren = false;
     state.partie.kronen = null; // gezählt ist die Partie schon, ein zweites Mal gibt es nichts
     sichern();
     zeichne();

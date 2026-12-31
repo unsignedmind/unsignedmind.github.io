@@ -24,6 +24,7 @@ export function archiviere() {
       g: { f: g.f, b: g.b, turn: g.turn, start: g.start, max: g.max },
       z,
       s: e.sieger,
+      auf: state.partie.g.auf, // fehlt, wenn niemand aufgegeben hat
       v: !!state.partie.variante,
     },
     ...partien.filter((p) => p.id !== state.partie.pid),
@@ -43,5 +44,6 @@ export function spieleNach(p) {
     engine.mach(g, m);
     q.letzt = z ? m : null;
   }
+  if (p.auf !== undefined) engine.gibAuf(g, p.auf);
   return q;
 }
