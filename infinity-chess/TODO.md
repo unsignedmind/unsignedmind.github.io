@@ -6,41 +6,12 @@ Jeder Abschnitt ist ein eigenes Feature für einen eigenen Chat. Erst die README
 Handygröße ansehen (Deutsch und Englisch), dann als Beta zeigen. Ist es veröffentlicht, den Abschnitt löschen. Immer nur
 ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, nicht der Chat.
 
-| Nr. | Feature             | Stand                                        | Aufwand |
-| --- | ------------------- | -------------------------------------------- | ------- |
-| 2   | Aufgeben            | in Arbeit, Branch `claude/epic-fermi-o0838q` | klein   |
-| 3   | Elo-Kurve im Profil | frei                                         | klein   |
-| 4   | Ton                 | frei                                         | mittel  |
-| 5   | Bots mit Charakter  | frei                                         | mittel  |
-| 6   | Erfolge             | frei, am besten nach 2                       | groß    |
-
-## 2. Aufgeben und Remis anbieten
-
-**Warum:** Eine verlorene Partie beendet man heute nur über den Umweg „Neue Partie einrichten“.
-
-**Was:** Knopf „Aufgeben“ unter dem Brett, nicht in den Optionen, mit Rückfrage. Danach kommt das normale Ende mit
-Rückblick. Gegen den Bot zählt es als Niederlage, auch ungewertet. Zu zweit gibt auf, wer am Zug ist.
-
-**Remis:** Knopf „Remis anbieten“ daneben, nur am eigenen Zug nach dem Aufstellen und je Stellung einmal. Zu zweit antwortet
-die andere Seite. Der Bot nimmt an, wenn 5 Züge pro Seite nichts geschlagen wurde und er nicht besser steht
-(`engine/remis.js`), sonst gäbe es gegen starke Bots billig Elo und Kronen. Vermerk in der Stellung: `g.auf = -1`.
-
-**Einbau:**
-
-- `engine.ende(g)` leitet das Ende allein aus dem Brett ab und wird an vielen Stellen gefragt. Deshalb gehört die Aufgabe
-  in die Stellung, etwa `g.auf = 0 | 1`, und `ende` liefert dann `{ sieger, grund: 'aufgabe' }`. `kopie` muss das Feld
-  mitnehmen. Ein eigener Merker in `state.partie` müsste an jeder dieser Stellen zusätzlich geprüft werden.
-- Laufenden Bot, Uhr und Coach mit `brichAb()` anhalten, dann `zaehle()`, `archiviere()`, `sichern()`, `zeichne()`.
-- `archiviere` speichert nur Züge. Die Aufgabe braucht ein eigenes Feld, das `spieleNach` am Ende wieder setzt. Alte
-  Einträge haben es nicht.
-- `gibAuf()` in `statistik/daten.js` gibt es schon, für das Ersetzen einer gewerteten Partie. Nicht doppelt zählen.
-- Texte in `partie/ende.js` und `endeText` in `partie/ansicht.js` kennen nur „ruhe“ und „eine Figur“.
-- Beim Aufstellen gibt es nichts aufzugeben, bevor man selbst gesetzt hat (`selbstGezogen` in `partie/rueckfrage.js`).
-  Eine Aufgabe während des Aufstellens kommt nicht ins Archiv, `ende` antwortet dort heute immer mit `null`.
-- Nach dem Aufgeben darf „Rückgängig“ in ungewerteten Partien wieder in die Partie führen, gezählt bleibt sie.
-
-**Fertig, wenn:** Tests für `ende`, `kopie` und das Nachspielen aus dem Archiv da sind und eine gewertete Partie genau
-einmal Elo kostet.
+| Nr. | Feature             | Stand | Aufwand |
+| --- | ------------------- | ----- | ------- |
+| 3   | Elo-Kurve im Profil | frei  | klein   |
+| 4   | Ton                 | frei  | mittel  |
+| 5   | Bots mit Charakter  | frei  | mittel  |
+| 6   | Erfolge             | frei  | groß    |
 
 ## 3. Elo-Kurve im Profil
 
