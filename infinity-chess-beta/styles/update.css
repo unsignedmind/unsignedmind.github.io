@@ -1,25 +1,4 @@
 /* Hinweis auf neue Version */
-#upd {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0 12px;
-  margin: 22px 16px 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--soft);
-}
-#updsuch {
-  min-height: 44px;
-  padding: 0 6px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 #neuv {
   position: fixed;
   z-index: 20;
@@ -61,7 +40,18 @@
   padding: 0 8px;
 }
 
-/* Liste der Neuigkeiten nach einem Update */
+/* Liste der Neuigkeiten nach einem Update. Höchstens so hoch wie der Bildschirm: Kopf und Knopf stehen fest,
+   dazwischen scrollt die Liste. */
+#neues[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - env(safe-area-inset-top, 0px) - 16px);
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 16px);
+  overflow: hidden;
+}
+html:has(#neues[open]) {
+  overflow: hidden;
+}
 #neues header {
   display: flex;
   align-items: center;
@@ -74,6 +64,10 @@
 #neuliste {
   display: grid;
   gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   margin: 0 0 18px;
   padding: 0;
   list-style: none;

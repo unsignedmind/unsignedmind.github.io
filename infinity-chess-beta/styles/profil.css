@@ -1,0 +1,20 @@
+/* Profil */
+#letzte {
+  display: grid;
+  gap: 12px;
+}
+.reihe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mehrlink {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

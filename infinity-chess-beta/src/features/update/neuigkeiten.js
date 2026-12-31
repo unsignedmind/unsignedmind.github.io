@@ -25,6 +25,10 @@ export async function zeigeNeuigkeiten() {
   if (gesehen === null) gesehen = schonGespielt() || (await istAktualisiert()) ? 0 : NEUESTE;
   const neu = neuSeit(gesehen);
   if (!neu.length) return merke();
+  zeigeListe(neu);
+}
+
+function zeigeListe(neu) {
   $('neuliste').innerHTML = neu
     .map((n) => L(n.de, n.en))
     .map(([titel, text]) => `<li><b>${titel}</b>${text}</li>`)
@@ -33,6 +37,11 @@ export async function zeigeNeuigkeiten() {
 }
 
 export function initNeuigkeiten() {
+  // In den Einstellungen gibt es die ganze Liste
+  $('wasneu').onclick = () => {
+    zeigeListe(neuSeit(0));
+    $('neuliste').scrollTop = 0;
+  };
   $('neux').onclick = $('neuzu').onclick = () => $('neues').close();
   // Erst beim Schließen, egal auf welchem Weg: Wer die App vorher beendet, sieht die Liste noch einmal
   $('neues').addEventListener('close', merke);
