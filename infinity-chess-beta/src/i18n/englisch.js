@@ -1,0 +1,95 @@
+// Übersetzung der festen Texte in index.html, Schlüssel ist der deutsche Text
+export const ENGLISCH = {
+  'Das Brett hat keinen Rand': 'The board has no edge',
+  Zurück: 'Back',
+  'Modus wählen': 'Choose a mode',
+  Gegner: 'Opponent',
+  'Zu zweit': 'Two players',
+  Brett: 'Board',
+  'Stärke des Bots': 'Bot strength',
+  Anfänger: 'Beginner',
+  Leicht: 'Easy',
+  Mittel: 'Medium',
+  Schwer: 'Hard',
+  'Wer zieht zuerst?': 'Who moves first?',
+  Zeitlimit: 'Time limit',
+  'Sekunden pro Zug, danach zieht der Zufall': 'Seconds per move, then a random move is played',
+  'Weniger Zeit': 'Less time',
+  'Mehr Zeit': 'More time',
+  'Sekunden pro Zug': 'Seconds per move',
+  Sekunden: 'seconds',
+  'Rauszoomen erlauben': 'Allow zooming out',
+  'Zeigt drei Felder über jeden Rand hinaus': 'Shows three squares beyond every edge',
+  'Tipps, Gefahren, Zugfelder des Gegners und Rauszoomen':
+    "Hints, dangers, the opponent's squares and zooming out",
+  'Zufällige Armee': 'Random army',
+  Optionen: 'Options',
+  Tagesrätsel: 'Daily puzzles',
+  'Voriger Monat': 'Previous month',
+  'Nächster Monat': 'Next month',
+  'Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.':
+    'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
+  Statistik: 'Statistics',
+  'Vergangene Partien': 'Past games',
+  'Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.':
+    'Only games against the bot count. Statistics are stored on this device.',
+  'Tippe eine Partie an, um sie zu analysieren.': 'Tap a game to review it.',
+  'Gespeichert werden die letzten 60 Partien auf diesem Gerät.':
+    'The last 60 games are stored on this device.',
+  Anleitung: 'How to play',
+  Grundregeln: 'Basics',
+  Figuren: 'Pieces',
+  Modi: 'Modes',
+  'Coach und Zeit': 'Coach and clock',
+  'Offene Ränder:': 'Open edges:',
+  'Alle vier Seiten sind verbunden. Der blasse Rahmen zeigt, was jenseits des Randes liegt. Du kannst auch dort hintippen.':
+    'All four sides are connected. The pale frame shows what lies beyond the edge. You can tap there too.',
+  'Aufstellen:': 'Setting up:',
+  'Ihr setzt abwechselnd je eine Figur auf ein freies Feld. Wer nicht zuerst zieht, setzt zuerst. Bauern dürfen nicht in die hinterste gegnerische Reihe.':
+    "Take turns placing one piece on an empty square. Whoever does not move first places first. Pawns may not go on the opponent's back row.",
+  'Ausgleich:': 'Balance:',
+  'Wer nicht zuerst zieht, bekommt einen Bauern mehr, im Armee-Modus 2 Punkte mehr.':
+    'Whoever does not move first gets an extra pawn, or 2 extra points in Army mode.',
+  'Ziehen:': 'Moving:',
+  'Hell spielt nach oben, Dunkel nach unten. Auf ein Feld mit einer gegnerischen Figur ziehen heißt schlagen.':
+    'Light plays upwards, Dark downwards. Moving onto a square with an enemy piece captures it.',
+  'Sieg:': 'Winning:',
+  'Wer nur noch eine Figur hat, verliert.': 'Whoever has only one piece left loses.',
+  'Kein Weglaufen:': 'No running away:',
+  'Nach 10 Zügen pro Seite ohne Schlagen gewinnt, wer weniger Figuren verloren hat. Bei Gleichstand ist es remis.':
+    'After 10 moves each without a capture, whoever has lost fewer pieces wins. If it is equal, the game is a draw.',
+  'Kein Zug möglich:': 'No move possible:',
+  'Dann wird ausgesetzt.': 'You pass.',
+  'Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.':
+    'You can turn it on for games against the bot. “Hint” shows you the best move and why it is good.',
+  'Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht, auch wenn schon eine Figur darauf steht. Gegnerische Figuren, die sie schlagen könnte, bekommen einen roten Ring. Tippe ein anderes Feld an, um zu vergleichen. Mit „Hier setzen“ oder einem zweiten Tipp auf das Feld steht sie fest.':
+    'While setting up, you first see each piece as a preview: purple marks every square it can reach from there, even if a piece is already on it. Enemy pieces it could capture get a red ring. Tap another square to compare. “Place here” or a second tap on the square confirms it.',
+  'Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.':
+    'An exclamation mark shows which of your pieces are threatened. Tap an enemy piece to see in purple which squares it can reach. If another enemy piece stands there, it is protected: capture it and you can be captured back. If you have selected a piece of yours that can capture it, you capture instead.',
+  Rauszoomen: 'Zooming out',
+  '„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet. Du kannst das Brett auch mit zwei Fingern klein und groß ziehen.':
+    '“Zoom out” shows three squares beyond every edge. The actual board has a white outline. Outside it you see the direct path of the piece, inside it where the piece ends up on the board. You can also pinch the board with two fingers to zoom out and in.',
+  'Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während der Partie lässt sich das nicht mehr ändern.':
+    'It is always included with the coach. For other games, allow it when you set up the game, also for two players. It cannot be changed during the game.',
+  'Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.':
+    'While setting up, the clock starts once your first piece is placed. When everything is set, both sides have 5 seconds to look at the board. Nobody moves during that time.',
+  'Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.':
+    'If time runs out, a random move is played for you. Undo is not available with a time limit.',
+  Rückblick: 'Review',
+  'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.':
+    'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are under Statistics, Past games.',
+  'Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf Mittel.':
+    'Three challenges every day. Short: win in 2 or 3 moves. Long: win in 4 or 5 moves. Both have exactly one correct first move. In the full game you play from a full board against the medium bot.',
+  'Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert.':
+    '“Markers off” stops highlighting moves and pieces you can capture.',
+  'Besten Zug immer zeigen': 'Always show the best move',
+  'Bedrohte Figuren markieren': 'Mark threatened pieces',
+  'Koordinaten am Brett': 'Board coordinates',
+  'Neue Partie einrichten': 'Set up a new game',
+  'Zum Startmenü': 'Main menu',
+  Weiterspielen: 'Continue',
+  'Laufende Partie ersetzen?': 'Replace the current game?',
+  'Deine angefangene Partie geht dabei verloren.': 'Your unfinished game will be lost.',
+  'Neue Partie starten': 'Start new game',
+  Abbrechen: 'Cancel',
+};

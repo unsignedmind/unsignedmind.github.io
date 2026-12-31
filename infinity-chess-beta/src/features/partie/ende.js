@@ -1,0 +1,96 @@
+import { $ } from '../../lib/dom.js';
+import { L } from '../../i18n/sprache.js';
+import { sichern, state } from '../../state/zustand.js';
+import { AKTIONEN } from '../../ui/aktionsleiste.js';
+import { zeichne } from '../../ui/ansicht.js';
+import { wer } from '../../ui/beschriftung.js';
+import { figurSvg } from '../../ui/figuren.js';
+import { knoepfe, konfetti } from '../../ui/overlay.js';
+import { weiter } from './ablauf.js';
+
+// Verdeckt das Brett im Blind-Modus zu zweit, bis das Gerät übergeben oder alles aufgestellt ist
+export function zeigeDecke() {
+  const auf = state.partie.decke === 'auf';
+  if (
+    $('aus').className === 'decke' &&
+    !$('aus').hidden &&
+    $('aus').dataset.d === state.partie.decke
+  )
+    return;
+  $('aus').dataset.d = state.partie.decke;
+  $('konfetti').innerHTML = '';
+  $('ausbild').innerHTML = auf ? figurSvg(4, 0) + figurSvg(4, 1) : figurSvg(4, 1);
+  $('austitel').textContent = auf
+    ? L('Alle stehen bereit', 'Everyone is ready')
+    : L('Dunkel ist dran', "Dark's turn");
+  $('austext').textContent = auf
+    ? wer(state.partie.g.start) +
+      L(' zieht nach dem Aufdecken zuerst.', ' moves first after the reveal.')
+    : L('Gib das Gerät weiter. Hell schaut weg.', 'Pass the device on. Light looks away.');
+  knoepfe([
+    [
+      auf ? L('Aufdecken', 'Reveal') : L('Weiter', 'Continue'),
+      () => {
+        state.partie.decke = null;
+        sichern();
+        zeichne();
+        weiter();
+      },
+      1,
+    ],
+  ]);
+  $('aus').className = 'decke';
+  $('aus').hidden = false;
+}
+
+// Ergebnis der beendeten Partie
+export function zeigeEnde(e) {
+  const bot = state.partie.o.sp === 1,
+    art = e.sieger < 0 ? 'remis' : bot && e.sieger ? 'verloren' : 'sieg';
+  $('austitel').textContent =
+    art === 'remis'
+      ? L('Remis', 'Draw')
+      : !bot
+        ? wer(e.sieger) + L(' gewinnt!', ' wins!')
+        : art === 'sieg'
+          ? L('Gewonnen!', 'You win!')
+          : L('Verloren', 'You lose');
+  $('austext').textContent =
+    e.grund === 'ruhe'
+      ? art === 'remis'
+        ? L(
+            'Lange nichts geschlagen, und beide haben gleich viel verloren.',
+            'No captures for a while, and both lost the same number of pieces.',
+          )
+        : L(
+            (bot ? (e.sieger ? 'Der Bot hat' : 'Du hast') : wer(e.sieger) + ' hat') +
+              ' weniger Figuren verloren.',
+            (bot ? (e.sieger ? 'The bot' : 'You') : wer(e.sieger)) + ' lost fewer pieces.',
+          )
+      : !bot
+        ? wer(1 - e.sieger) + L(' hat nur noch eine Figur.', ' has only one piece left.')
+        : art === 'sieg'
+          ? L('Der Bot hat nur noch eine Figur.', 'The bot has only one piece left.')
+          : L('Du hast nur noch eine Figur.', 'You have only one piece left.');
+  $('ausbild').innerHTML =
+    art === 'remis'
+      ? figurSvg(4, 0) + figurSvg(4, 1)
+      : art === 'sieg'
+        ? figurSvg(5, e.sieger)
+        : figurSvg(1, 0);
+  if (art === 'sieg') konfetti();
+  else $('konfetti').innerHTML = '';
+  knoepfe([
+    [L('Noch eine Runde', 'Play again'), () => AKTIONEN.nochmal(), 1],
+    [L('Rückblick', 'Review'), () => AKTIONEN.rueckblick()],
+    [
+      L('Brett ansehen', 'View board'),
+      () => {
+        state.endeZu = true;
+        zeichne();
+      },
+    ],
+  ]);
+  $('aus').className = art;
+  $('aus').hidden = false;
+}

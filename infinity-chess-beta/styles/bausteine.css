@@ -1,0 +1,214 @@
+/* Bausteine, die mehrere Bildschirme verwenden */
+.karte2 {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 92px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #74204b;
+  text-align: left;
+  box-shadow: 0 5px 0 var(--deep);
+}
+.karte2:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--deep);
+}
+.karte2 b {
+  display: block;
+  font:
+    400 25px/1.1 'Lilita One',
+    Nunito,
+    sans-serif;
+}
+.karte2 small {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--soft);
+}
+.karte2 .fig {
+  width: 64px;
+  height: 64px;
+}
+.karte2.gelb {
+  background: var(--akz);
+  color: var(--dunkel);
+}
+.karte2.gelb small {
+  color: #6a3b1e;
+}
+.karte2.rosa {
+  background: var(--b);
+  color: var(--dunkel);
+}
+.karte2.rosa small {
+  color: #4a0d2e;
+}
+.mini {
+  display: grid;
+  grid-template: repeat(var(--n, 5), minmax(0, 1fr)) / repeat(var(--n, 5), minmax(0, 1fr));
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff1f4;
+}
+.mini i {
+  position: relative;
+  min-height: 0;
+  padding: 4%;
+}
+.mini i:nth-child(odd) {
+  background: #f7a6bb;
+}
+.mini .fig {
+  width: 100%;
+  height: 100%;
+}
+.mini .z::after {
+  content: '';
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: #7a1145;
+}
+.mini .s::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 3px solid #b3003f;
+}
+.mini .lo::after {
+  content: '';
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  background: #12020a;
+}
+.mini .po::after {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    #fffaf2 25%,
+    #b3003f 27% 55%,
+    #fffaf2 57% 80%,
+    #b3003f 82%
+  );
+}
+.mini .q {
+  display: grid;
+  place-items: center;
+  background: var(--dunkel) !important;
+  color: var(--akz);
+  font:
+    400 20px/1 'Lilita One',
+    sans-serif;
+}
+.block {
+  background: #74204b;
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+.schalter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 44px;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.schalter small {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.schalter input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 54px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  background: var(--deep);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.schalter input::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--soft);
+  transition: transform 0.15s;
+}
+.schalter input:checked {
+  background: var(--akz);
+}
+.schalter input:checked::after {
+  background: var(--dunkel);
+  transform: translateX(22px);
+}
+.unten {
+  position: sticky;
+  bottom: 0;
+  margin: auto 0 calc(-20px - env(safe-area-inset-bottom, 0px));
+  padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  z-index: 2;
+}
+.gross {
+  width: 100%;
+  min-height: 56px;
+  font-size: 19px;
+  border-radius: 18px;
+}
+.mittig {
+  text-align: center;
+}
+.leise {
+  margin: 0;
+  font-size: 14px;
+  color: var(--soft);
+  font-weight: 700;
+}
+.zahlen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+}
+.zahlen div {
+  background: var(--deep);
+  border-radius: 16px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.zahlen dt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+  line-height: 1.2;
+}
+.zahlen dd {
+  margin: 0;
+  font:
+    400 30px/1.2 'Lilita One',
+    sans-serif;
+}
