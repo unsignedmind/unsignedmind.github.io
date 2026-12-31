@@ -64,16 +64,27 @@ export const NEUIGKEITEN = [
   {
     nr: 7,
     de: [
-      'Deine Elo in jedem Modus',
-      'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Du beginnst in jedem Modus bei 800, den Verlauf findest du unter Statistik.',
+      'Neues Menü',
+      'Unten wechselst du jetzt zwischen Spielen, Rätsel, Profil und Einstellungen, auch durch Wischen. „Sofort spielen“ startet eine Partie mit deinen letzten Einstellungen. Vergangene Partien findest du im Profil.',
     ],
     en: [
-      'Your Elo in every mode',
-      'Turn on “Rated” when you set up a game and earn Elo points against the bot. You start at 800 in each mode and find your progress under Statistics.',
+      'New menu',
+      'Switch between Play, Puzzles, Profile and Settings at the bottom, or by swiping. “Quick play” starts a game with your last settings. Your past games are in your profile.',
     ],
   },
   {
     nr: 8,
+    de: [
+      'Deine Elo in jedem Modus',
+      'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Du beginnst in jedem Modus bei 800, deine Werte findest du im Profil.',
+    ],
+    en: [
+      'Your Elo in every mode',
+      'Turn on “Rated” when you set up a game and earn Elo points against the bot. You start at 800 in each mode and find your ratings in your profile.',
+    ],
+  },
+  {
+    nr: 9,
     de: [
       'Mehr Gegner zur Auswahl',
       'Die Stärke des Bots stellst du jetzt mit einem Regler in Elo-Schritten ein. Zwischen Anfänger, Leicht, Mittel und Schwer gibt es neue Zwischenstufen.',
@@ -84,7 +95,7 @@ export const NEUIGKEITEN = [
     ],
   },
   {
-    nr: 9,
+    nr: 10,
     de: [
       'Der Coach sieht weiter und ist ehrlich',
       'Er rechnet tiefer und sagt dir, wenn eine Partie kaum noch zu gewinnen ist. Mit „Zum Fehler“ springst du zurück zu dem Zug, an dem sie noch offen war. Das geht auch in der Partie des Tages.',

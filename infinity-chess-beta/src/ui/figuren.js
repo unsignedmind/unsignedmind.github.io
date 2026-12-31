@@ -23,7 +23,7 @@ export const figurSvg = (t, p) =>
 
 // Kleine Brettbilder: Figuren als {Feld: Art}, dunkel negativ; k sind Klassen je Feld
 export const miniBrett = (n, b, k = {}) =>
-  `<div class="mini" style="--n:${n}" aria-hidden="true">${Array.from({ length: n * n }, (_, i) => `<i class="${k[i] || ''}">${b[i] ? figurSvg(Math.abs(b[i]), b[i] < 0 ? 1 : 0) : k[i] === 'q' ? '?' : ''}</i>`).join('')}</div>`;
+  `<div class="mini" style="--n:${n}" aria-hidden="true">${Array.from({ length: n * n }, (_, i) => `<i class="${k[i] || ''}${(((i / n) | 0) + (i % n)) % 2 ? '' : ' d'}">${b[i] ? figurSvg(Math.abs(b[i]), b[i] < 0 ? 1 : 0) : k[i] === 'q' ? '?' : ''}</i>`).join('')}</div>`;
 
 export const modusBild = (m) =>
   m === 'klassisch'

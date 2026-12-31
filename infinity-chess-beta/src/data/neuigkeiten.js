@@ -50,6 +50,28 @@ export const NEUIGKEITEN = [
       'After your move, it tells you what was good about it or what your opponent can now exploit.',
     ],
   },
+  {
+    nr: 6,
+    de: [
+      'Rauszoomen in den Tagesrätseln',
+      'Sind die Hilfen an, kannst du das Brett auch dort rauszoomen: mit der Lupe oben rechts oder mit zwei Fingern.',
+    ],
+    en: [
+      'Zoom out in the daily puzzles',
+      'With markers on, you can now zoom out there too: with the magnifier at the top right or with two fingers.',
+    ],
+  },
+  {
+    nr: 7,
+    de: [
+      'Neues Menü',
+      'Unten wechselst du jetzt zwischen Spielen, Rätsel, Profil und Einstellungen, auch durch Wischen. „Sofort spielen“ startet eine Partie mit deinen letzten Einstellungen. Vergangene Partien findest du im Profil.',
+    ],
+    en: [
+      'New menu',
+      'Switch between Play, Puzzles, Profile and Settings at the bottom, or by swiping. “Quick play” starts a game with your last settings. Your past games are in your profile.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

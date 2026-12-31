@@ -99,6 +99,14 @@ html,
 body {
   height: 100%;
 }
+/* Als App vom Home-Bildschirm meldet iOS die Seite um die Statusleiste zu niedrig und zeichnet darunter nichts, 100%
+   und 100dvh sind dann zu klein. Erst ein Dokument über den ganzen Bildschirm (100vh) bringt es auf die volle Höhe. */
+@media (display-mode: standalone) {
+  html,
+  body {
+    height: 100vh;
+  }
+}
 .bild {
   max-width: 560px;
   min-height: 100%;

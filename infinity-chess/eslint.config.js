@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
+  { ignores: ['src/lib/embla-carousel.js'] }, // fremdes Paket, unverändert
   js.configs.recommended,
   {
     rules: {

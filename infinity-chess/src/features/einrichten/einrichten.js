@@ -76,14 +76,16 @@ function fuelleFormular(modus, elo) {
   aktualisiereFormular();
 }
 
-// Karten der Moduswahl in der aktuellen Sprache
+// Kacheln der Moduswahl auf der Startseite in der aktuellen Sprache
 export function zeigeModi() {
-  $('modi').innerHTML = Object.entries(MODI)
-    .map(
-      ([k, [name, text]]) =>
-        `<button class="mkarte" data-art="${k}">${modusBild(k)}<span><b>${name}</b><small>${text}</small></span></button>`,
-    )
-    .join('');
+  $('modi').innerHTML =
+    Object.entries(MODI)
+      .map(
+        ([k, [name]]) =>
+          `<button class="kachel" data-art="${k}">${modusBild(k)}<b>${name}</b></button>`,
+      )
+      .join('') +
+    `<button class="kachel" data-geh="regeln"><div class="mini frage" aria-hidden="true"><i class="q">?</i></div><b>${L('Anleitung', 'How to play')}</b></button>`;
 }
 
 export function initEinrichten() {
@@ -127,6 +129,17 @@ export function initEinrichten() {
     };
     if (art === 'armee') beginneEinkauf(o, 0, []);
     else nachRueckfrage(() => neuesSpiel(o));
+  });
+  // „Sofort spielen“: letzte Einstellungen ohne Umweg über das Formular
+  const sofort = () => {
+    const { o: alt } = state.partie,
+      // Nach dem Rückblick ist der Coach sonst noch an, gewertet gibt es ihn nie
+      o = { ...alt, hilfe: !alt.gewertet && (alt.wahl ?? !!alt.hilfe) };
+    if (o.art === 'armee') beginneEinkauf(o, 0, []);
+    else nachRueckfrage(() => neuesSpiel(o));
+  };
+  $('mliste').addEventListener('click', (e) => {
+    if (e.target.closest('#sofort')) sofort();
   });
   $('modi').addEventListener('click', (e) => {
     const b = e.target.closest('[data-art]');

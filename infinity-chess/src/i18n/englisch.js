@@ -1,7 +1,14 @@
 // Übersetzung der festen Texte in index.html, Schlüssel ist der deutsche Text
 export const ENGLISCH = {
-  'Das Brett hat keinen Rand': 'The board has no edge',
   Zurück: 'Back',
+  Hauptmenü: 'Main menu',
+  Spielen: 'Play',
+  Rätsel: 'Puzzles',
+  Profil: 'Profile',
+  Verlauf: 'History',
+  Einstellungen: 'Settings',
+  Sprache: 'Language',
+  'Was ist neu?': "What's new?",
   'Modus wählen': 'Choose a mode',
   Gegner: 'Opponent',
   'Zu zweit': 'Two players',
@@ -29,10 +36,9 @@ export const ENGLISCH = {
   'Nächster Monat': 'Next month',
   'Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.':
     'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
-  Statistik: 'Statistics',
   'Vergangene Partien': 'Past games',
-  'Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Die Statistik liegt auf diesem Gerät.':
-    'The totals count all games against the bot, Elo only rated ones. Statistics are stored on this device.',
+  'Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Alles liegt auf diesem Gerät.':
+    'The totals count all games against the bot, Elo only rated ones. Everything is stored on this device.',
   'Tippe eine Partie an, um sie zu analysieren.': 'Tap a game to review it.',
   'Gespeichert werden die letzten 60 Partien auf diesem Gerät.':
     'The last 60 games are stored on this device.',
@@ -82,8 +88,8 @@ export const ENGLISCH = {
   'Gewertete Partien spielst du ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“. Schließt du die App, kannst du später weiterspielen. Beginnst du stattdessen eine neue Partie, zählt die alte als Niederlage, sobald du etwas gesetzt oder gezogen hast.':
     'Rated games have no coach, undo, time limit or “Place the rest”. If you close the app, you can continue later. If you start a new game instead, the old one counts as a loss once you have placed or moved a piece.',
   Rückblick: 'Review',
-  'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.':
-    'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are under Statistics, Past games.',
+  'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du in deinem Profil.':
+    'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are in your profile.',
   'Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf Mittel.':
     'Three challenges every day. Short: win in 2 or 3 moves. Long: win in 4 or 5 moves. Both have exactly one correct first move. In the full game you play from a full board against the medium bot.',
   'Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert, und das Brett lässt sich nicht rauszoomen. Sonst zoomst du mit der Lupe oben rechts oder mit zwei Fingern.':

@@ -71,13 +71,13 @@ styles/         ein Stylesheet je Bereich, Reihenfolge wie in index.html
 src/
   main.js       Einstieg
   router.js     Bildschirme und Wege dazwischen
-  features/     je Bereich ein Ordner: partie, rueckblick, raetsel, einrichten, archiv, statistik, …
-  ui/           gemeinsame Teile der Oberfläche: Brett, Figuren, Aktionsleiste, Overlay
+  features/     je Bereich ein Ordner: partie, rueckblick, raetsel, einrichten, archiv, profil, …
+  ui/           gemeinsame Teile der Oberfläche: Brett, Figuren, untere Leiste, Aktionsleiste, Overlay
   i18n/         Deutsch und Englisch
   state/        gemeinsamer Zustand und einziger Zugang zum localStorage
   data/         Tagesrätsel und Startstellungen
   engine/       Spielregeln und Bot, ohne DOM, läuft auch im Worker
-  lib/          kleine Helfer
+  lib/          kleine Helfer, dazu Embla Carousel (MIT) für das Wischen zwischen den Bereichen
 tests/          Tests mit node:test
 tools/          Entwicklungsserver, Release, Beta und Elo-Messung
 ```

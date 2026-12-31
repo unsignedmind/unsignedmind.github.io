@@ -5,7 +5,7 @@ import { SCHLUESSEL, schreibeText } from '../../state/speicher.js';
 import { state } from '../../state/zustand.js';
 import { zeigeAnleitung } from '../anleitung/anleitung.js';
 import { zeigeModi } from '../einrichten/einrichten.js';
-import { zeigeMenue } from '../menue/menue.js';
+import { fuelleTabs } from '../../router.js';
 import { verwirfRat } from '../partie/coach.js';
 import { zeigeUpdateTexte } from '../update/update.js';
 
@@ -28,7 +28,7 @@ export function initSprachwahl() {
     waehleSprache(neu);
     state.partie.aus = '';
     wendeSpracheAn();
-    zeigeMenue();
+    fuelleTabs();
     $('aus').className = ''; // Overlay beim nächsten Zeichnen neu beschriften
     $('aus').hidden = true;
   });

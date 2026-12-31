@@ -2,19 +2,20 @@
 import { $ } from './lib/dom.js';
 import { leereAuswahl, state } from './state/zustand.js';
 import { zeichne } from './ui/ansicht.js';
+import { initTabs, istTab, zeigeNav, zeigeTab } from './ui/tabs.js';
 
 // Je Route die übergeordnete
 const ELTERN = {
   menue: null,
-  modus: 'menue',
-  einrichten: 'modus',
+  einrichten: 'menue',
   armee: 'einrichten',
   partie: 'menue',
   rueckblick: 'partie',
-  raetsel: 'menue',
+  raetsel: null,
   aufgabe: 'raetsel',
-  statistik: 'menue',
-  partien: 'statistik',
+  profil: null,
+  einstellungen: null,
+  partien: 'profil',
   regeln: 'menue',
   'regeln-basis': 'regeln',
   'regeln-figuren': 'regeln',
@@ -25,6 +26,9 @@ const ELTERN = {
 // Diese Routen teilen sich den Bildschirm mit dem Spielfeld
 const FELD = ['partie', 'rueckblick', 'aufgabe'];
 
+// Von der Einrichtung an verschwindet die untere Leiste
+const OHNE_LEISTE = [...FELD, 'einrichten', 'armee'];
+
 // Verhalten je Route, eingetragen von den Funktionsbereichen:
 //   pruefe()          vor dem Wechsel; ein Routenname leitet um, false bricht ab
 //   betrete(vorher)   füllt den Bildschirm, bevor er sichtbar wird
@@ -32,6 +36,7 @@ const FELD = ['partie', 'rueckblick', 'aufgabe'];
 //   verlasse()        bei jedem Wechsel zu einer anderen Route, auch wenn diese hier nicht offen war
 const HAKEN = {};
 
+let archivVon = 'partien'; // von wo eine vergangene Partie geöffnet wurde
 let herkunft = null; // von wo die Anleitung geöffnet wurde
 
 export const registriereRoute = (name, haken) => {
@@ -44,7 +49,20 @@ const tiefe = (route) => {
   return n;
 };
 
-const abschnitt = (route) => $('s-' + (FELD.includes(route) ? 'feld' : route));
+const abschnitt = (route) =>
+  $(istTab(route) ? 'tabs' : 's-' + (FELD.includes(route) ? 'feld' : route));
+
+// Bereich der unteren Leiste, zu dem eine Route gehört
+const wurzel = (route) => {
+  while (ELTERN[route]) route = ELTERN[route];
+  return route;
+};
+
+// Füllt die Bereiche der unteren Leiste, beim Wischen sind auch die Nachbarn zu sehen
+export function fuelleTabs(ausser, vorher = '') {
+  for (const [name, haken] of Object.entries(HAKEN))
+    if (istTab(name) && name !== ausser) haken.betrete?.(vorher);
+}
 
 export function geheZu(ziel, sofort) {
   const route = ziel in ELTERN ? ziel : 'menue';
@@ -57,12 +75,16 @@ export function geheZu(ziel, sofort) {
   state.bildschirm = route;
   for (const [name, haken] of Object.entries(HAKEN)) if (name !== route) haken.verlasse?.();
   if (neu) leereAuswahl();
+  if (route === 'rueckblick' && ['profil', 'partien'].includes(vorher)) archivVon = vorher;
   HAKEN[route]?.betrete?.(vorher);
+  if (istTab(route) && !istTab(vorher)) fuelleTabs(route, vorher);
 
   const el = abschnitt(route);
-  for (const bild of document.querySelectorAll('.bild')) bild.hidden = bild !== el;
+  for (const bild of document.querySelectorAll('.bild, #tabs')) bild.hidden = bild !== el;
+  zeigeNav(OHNE_LEISTE.includes(route) ? null : wurzel(route));
   el.classList.remove('vor', 'rueck');
-  if (!sofort && neu) {
+  if (istTab(route)) zeigeTab(route, !sofort && istTab(vorher));
+  if (!sofort && neu && !(istTab(route) && istTab(vorher))) {
     void el.offsetWidth; // startet die Animation neu
     const zurueck =
       tiefe(route) < tiefe(vorher) || (route === 'partien' && vorher === 'rueckblick');
@@ -72,15 +94,19 @@ export function geheZu(ziel, sofort) {
   HAKEN[route]?.danach?.();
   if (neu) {
     scrollTo(0, 0);
-    if (!sofort) el.querySelector('h1').focus({ preventScroll: true });
+    if (!sofort)
+      (istTab(route) ? $('s-' + route) : el).querySelector('h1').focus({ preventScroll: true });
   }
-  if (location.hash.slice(1) !== route) location.hash = route;
+  if (location.hash.slice(1) === route) return;
+  if (istTab(route) && istTab(vorher)) history.replaceState(null, '', '#' + route);
+  else location.hash = route;
 }
 
 // Öffnet die Anleitung aus einer Partie heraus, „Zurück“ führt wieder dorthin
 export function oeffneAnleitung() {
   geheZu('regeln');
   herkunft = 'partie';
+  zeigeNav(null); // die Partie läuft noch
 }
 
 function geheZurueck() {
@@ -91,19 +117,26 @@ function geheZurueck() {
     return geheZu(ziel);
   }
   geheZu(
-    bildschirm === 'rueckblick' && rueckblick?.archiv ? 'partien' : ELTERN[bildschirm] || 'menue',
+    bildschirm === 'rueckblick' && rueckblick?.archiv ? archivVon : ELTERN[bildschirm] || 'menue',
   );
 }
 
 export function initRouter() {
   // Animationen auf dem Bildschirm würden das Overlay und klebende Leisten stören: Klasse danach entfernen
-  for (const el of document.querySelectorAll('.bild'))
+  for (const el of document.querySelectorAll('.bild, #tabs'))
     el.addEventListener('animationend', (e) => {
       if (e.target === el) el.classList.remove('vor', 'rueck');
     });
   addEventListener('hashchange', () => {
     const route = location.hash.slice(1) || 'menue';
     if (route !== state.bildschirm) geheZu(route);
+  });
+  initTabs(geheZu);
+  $('nav').addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-tab]')?.dataset.tab;
+    if (!tab) return;
+    if (tab === state.bildschirm) $('s-' + tab).scrollTo({ top: 0, behavior: 'smooth' });
+    else geheZu(tab);
   });
   document.addEventListener('click', (e) => {
     if (e.target.closest('[data-zu]')) return geheZurueck();

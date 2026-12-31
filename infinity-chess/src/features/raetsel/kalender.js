@@ -71,7 +71,7 @@ export function initKalender() {
     if (b) {
       gewaehlterTag = +b.dataset.tag;
       zeigeKalender();
-      scrollTo(0, 0);
+      $('s-raetsel').scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
 }

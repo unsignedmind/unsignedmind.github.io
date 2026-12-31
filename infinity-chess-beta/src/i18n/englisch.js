@@ -1,7 +1,14 @@
 // Übersetzung der festen Texte in index.html, Schlüssel ist der deutsche Text
 export const ENGLISCH = {
-  'Das Brett hat keinen Rand': 'The board has no edge',
   Zurück: 'Back',
+  Hauptmenü: 'Main menu',
+  Spielen: 'Play',
+  Rätsel: 'Puzzles',
+  Profil: 'Profile',
+  Verlauf: 'History',
+  Einstellungen: 'Settings',
+  Sprache: 'Language',
+  'Was ist neu?': "What's new?",
   'Modus wählen': 'Choose a mode',
   Gegner: 'Opponent',
   'Zu zweit': 'Two players',
@@ -29,10 +36,9 @@ export const ENGLISCH = {
   'Nächster Monat': 'Next month',
   'Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.':
     'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
-  Statistik: 'Statistics',
   'Vergangene Partien': 'Past games',
-  'Es zählen nur Partien gegen den Bot. Die Statistik liegt auf diesem Gerät.':
-    'Only games against the bot count. Statistics are stored on this device.',
+  'Oben zählen nur Partien gegen den Bot. Alles liegt auf diesem Gerät.':
+    'The totals only count games against the bot. Everything is stored on this device.',
   'Tippe eine Partie an, um sie zu analysieren.': 'Tap a game to review it.',
   'Gespeichert werden die letzten 60 Partien auf diesem Gerät.':
     'The last 60 games are stored on this device.',
@@ -76,12 +82,12 @@ export const ENGLISCH = {
   'Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.':
     'If time runs out, a random move is played for you. Undo is not available with a time limit.',
   Rückblick: 'Review',
-  'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du unter Statistik, Vergangene Partien.':
-    'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are under Statistics, Past games.',
+  'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du in deinem Profil.':
+    'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are in your profile.',
   'Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf Mittel.':
     'Three challenges every day. Short: win in 2 or 3 moves. Long: win in 4 or 5 moves. Both have exactly one correct first move. In the full game you play from a full board against the medium bot.',
-  'Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert.':
-    '“Markers off” stops highlighting moves and pieces you can capture.',
+  'Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert, und das Brett lässt sich nicht rauszoomen. Sonst zoomst du mit der Lupe oben rechts oder mit zwei Fingern.':
+    '“Markers off” stops highlighting moves and pieces you can capture, and turns off zooming out. Otherwise, zoom with the magnifier at the top right or with two fingers.',
   'Besten Zug immer zeigen': 'Always show the best move',
   'Bedrohte Figuren markieren': 'Mark threatened pieces',
   'Koordinaten am Brett': 'Board coordinates',
