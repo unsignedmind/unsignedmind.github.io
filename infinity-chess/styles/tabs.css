@@ -15,7 +15,12 @@
 .gleitet > i {
   transition: transform 0.28s ease-out;
 }
+/* Eigene Ebene je Bereich: Sonst legt Safari animierte Teile wie das Laufband und alles danach über den
+   Scrollbereich, und der Finger scrollt nicht mehr. */
 .tab {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
   flex: 0 0 100%;
   height: 100%;
   overflow: hidden auto;
