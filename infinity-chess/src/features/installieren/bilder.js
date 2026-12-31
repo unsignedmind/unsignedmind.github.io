@@ -85,7 +85,7 @@ function startbildschirm(y) {
     apps +=
       i === 5
         ? appIcon(x, oben, 46) +
-          `<text x="${x + 23}" y="${oben + 64}" font-size="11" font-weight="600" fill="#fff" ${MITTE}>Infinity Chess</text>`
+          `<text x="${x + 23}" y="${oben + 64}" font-size="11" font-weight="600" fill="#fff" ${MITTE}>${document.title}</text>`
         : `<rect x="${x}" y="${oben}" width="46" height="46" rx="12" fill="#fff" opacity=".4"/>`;
   }
   return apps;
@@ -153,7 +153,7 @@ export const BILDER = {
         `<text x="238" y="56" font-size="14" fill="#fff" ${MITTE} ${FETT}>${L('Hinzufügen', 'Add')}</text>` +
         flaeche(64, 118, 226, 62, 14, '#fff') +
         appIcon(76, 128, 42) +
-        text(130, 154, 'Infinity Chess', FETT) +
+        text(130, 154, document.title, FETT) +
         flaeche(64, 192, 226, 48, 14, '#fff') +
         text(76, 221, L('Als Web-App öffnen', 'Open as Web App')) +
         flaeche(236, 203, 44, 26, 13, '#2f9e4f') +
@@ -190,13 +190,24 @@ export const BILDER = {
           'font-weight="600" style="font-size:18px"',
         ) +
         appIcon(84, 134, 44) +
-        text(140, 161, 'Infinity Chess') +
+        text(140, 161, document.title) +
         text(134, 229, L('Abbrechen', 'Cancel'), `${MITTE} style="font-size:14px;fill:#0b57d0"`) +
         flaeche(180, 204, 102, 40, 20, '#0b57d0') +
         `<text x="231" y="229" font-size="14" fill="#fff" ${MITTE} ${FETT}>${L('Installieren', 'Install')}</text>`,
       ring(180, 204, 102, 40, 20) + hand(244, 236),
     ),
   fertigAndroid: () => vonOben(startbildschirm(48), ring(125, 122, 46, 46, 12), '#3f6b8a'),
+  laeuft: () => BILDER.direkt(),
+  // Die Liste aller Apps mit dem Suchfeld
+  fehlt: () =>
+    vonOben(
+      flaeche(66, 38, 222, 40, 20, '#fff') +
+        text(84, 63, document.title) +
+        `<g transform="translate(0 6)">${appIcon(154, 106, 46)}</g>` +
+        `<text x="177" y="182" font-size="13" font-weight="600" fill="#fff" ${MITTE}>${document.title}</text>`,
+      ring(154, 112, 46, 46, 12),
+      '#3f6b8a',
+    ),
   direkt: () =>
     `<svg viewBox="0 0 354 290" aria-hidden="true">${appIcon(107, 42, 140)}<text x="177" y="232" font-size="28" fill="#2a0619" ${MITTE} style="font-family:'Lilita One',sans-serif">Infinity Chess</text></svg>`,
 };

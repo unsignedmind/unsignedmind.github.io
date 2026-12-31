@@ -6,15 +6,22 @@ import { erkenneSystem, teiltUeberPunkte } from './geraet.js';
 // Knopf auf der Startseite und Pop-up, das zeigt, wie das Spiel als App aufs Handy kommt
 const system = erkenneSystem(navigator.userAgent, navigator.maxTouchPoints);
 
+const APP = document.title; // die Beta heißt anders
+const VERSUCHE = 45; // alle zwei Sekunden
+
 const WEGE = {
   teilen: ['teilen', 'home', 'hinzu', 'fertigIos'],
   punkte: ['punkte', 'menue', 'home', 'hinzu', 'fertigIos'],
   android: ['punkteOben', 'start', 'installieren', 'fertigAndroid'],
-  direkt: ['direkt', 'fertigAndroid'],
+  direkt: ['direkt'],
+  laeuft: ['laeuft'],
+  fehlt: ['fehlt'],
+  fertig: ['fertigAndroid'],
 };
 
 let angebot = null; // Ereignis des Browsers, mit dem er die App selbst installieren kann
 let fragt = false; // die Nachfrage des Browsers ist offen
+let wartet = false; // Android installiert gerade
 let installiert = false;
 let weg = 'teilen';
 let nr = 0;
@@ -31,10 +38,10 @@ const fertig = () => ({
   titel: L('Geschafft!', 'All done!'),
   text:
     system === 'pc'
-      ? L('Infinity Chess liegt jetzt bei deinen Apps.', 'Infinity Chess is now with your apps.')
+      ? L(`${APP} liegt jetzt bei deinen Apps.`, `${APP} is now with your apps.`)
       : L(
-          'Infinity Chess liegt jetzt bei deinen anderen Apps. Tippe dort auf das Bild, um zu spielen.',
-          'Infinity Chess is now with your other apps. Tap its picture there to play.',
+          `${APP} liegt jetzt bei deinen anderen Apps. Tippe dort auf das Bild, um zu spielen.`,
+          `${APP} is now with your other apps. Tap its picture there to play.`,
         ),
 });
 
@@ -110,8 +117,33 @@ const SCHRITTE = {
       'Your device will ask you to confirm. Then the game is with your other apps.',
     ),
   }),
+  laeuft: () => ({
+    titel: L('Wird installiert …', 'Installing …'),
+    text: L(
+      `Das macht dein Handy im Hintergrund, meist dauert es weniger als eine Minute. Danach findest du „${APP}“ bei deinen Apps.`,
+      `Your phone does this in the background, usually in less than a minute. Then you will find “${APP}” with your apps.`,
+    ),
+  }),
+  fehlt: () => ({
+    titel: L('Das dauert länger als sonst', 'This is taking longer than usual'),
+    text: L(
+      `Dein Handy hat die App noch nicht fertig installiert. Schau in ein paar Minuten bei allen Apps nach „${APP}“.`,
+      `Your phone has not finished installing the app. Look for “${APP}” in the list of all apps in a few minutes.`,
+    ),
+    hilfe: L('Immer noch nicht da? Versuch es von Hand.', 'Still not there? Try it by hand.'),
+    anders: 'android',
+  }),
   fertigIos: fertig,
-  fertigAndroid: fertig,
+  fertigAndroid: () => ({
+    ...fertig(),
+    hilfe:
+      system === 'pc'
+        ? ''
+        : L(
+            'Nicht auf dem Startbildschirm? Wische dort nach oben, dann siehst du alle Apps.',
+            'Not on your Home screen? Swipe up there to see all your apps.',
+          ),
+  }),
 };
 
 function zeige(neuerWeg, neueNr = 0) {
@@ -121,7 +153,7 @@ function zeige(neuerWeg, neueNr = 0) {
     name = namen[nr],
     letzter = nr === namen.length - 1,
     { titel, text, hilfe, anders } = SCHRITTE[name]();
-  const android = weg === 'android' || weg === 'direkt';
+  const android = weg !== 'teilen' && weg !== 'punkte';
   for (const b of document.querySelectorAll('#instwahl button'))
     b.setAttribute('aria-pressed', (b.dataset.sys === 'android') === android);
   $('instwahl').hidden = system === 'pc';
@@ -130,7 +162,7 @@ function zeige(neuerWeg, neueNr = 0) {
   $('instnr').textContent = letzter
     ? L('Fertig', 'Done')
     : L(`Schritt ${nr + 1} von ${namen.length - 1}`, `Step ${nr + 1} of ${namen.length - 1}`);
-  $('instnr').hidden = name === 'direkt';
+  $('instnr').hidden = ['direkt', 'laeuft', 'fehlt'].includes(name);
   $('insttitel').textContent = titel;
   $('insttext').textContent = text ?? '';
   $('insttext').hidden = !text;
@@ -160,7 +192,37 @@ function oeffne() {
   $('inst').scrollTop = 0; // der Fokus auf „Weiter“ kann nach unten rollen
 }
 
-// Lässt den Browser nachfragen. Wer zustimmt, sieht danach, wo das Spiel liegt.
+// Android sagt der Seite, ob ihre App da ist, siehe related_applications im Manifest. null: nicht herauszufinden
+async function istInstalliert() {
+  if (!navigator.getInstalledRelatedApps) return null;
+  try {
+    return (await navigator.getInstalledRelatedApps()).length > 0;
+  } catch {
+    return null;
+  }
+}
+
+const zeigtGerade = (...wege) => $('inst').open && wege.includes(weg);
+
+// Zustimmung und „appinstalled“ heißen auf Android nur, dass Chrome die Installation in Auftrag gegeben hat. Sie läuft
+// danach im Hintergrund und kann noch scheitern. Als fertig gilt sie deshalb erst, wenn die App wirklich da ist.
+async function warteAufApp() {
+  if (wartet) return;
+  wartet = true;
+  for (let i = 0; i < VERSUCHE && !installiert; i++) {
+    const da = await istInstalliert();
+    if (da === null) break;
+    if (da) installiert = true;
+    else await new Promise((weiter) => setTimeout(weiter, 2000));
+  }
+  wartet = false;
+  if (installiert) {
+    if (zeigtGerade('laeuft', 'fehlt')) zeige('fertig');
+  } else if (navigator.getInstalledRelatedApps && zeigtGerade('laeuft')) zeige('fehlt');
+  zeigeKnopf();
+}
+
+// Lässt den Browser nachfragen. Wer zustimmt, sieht danach, wie weit es ist.
 async function installiere() {
   if (fragt) return;
   const frage = angebot;
@@ -169,11 +231,16 @@ async function installiere() {
   try {
     await frage.prompt();
     const { outcome } = await frage.userChoice;
-    if (outcome === 'accepted') {
+    if (outcome !== 'accepted') $('inst').close();
+    else if (system === 'pc') {
       installiert = true;
-      zeige('direkt', 1);
+      zeige('fertig');
       oeffne();
-    } else $('inst').close();
+    } else {
+      zeige('laeuft');
+      oeffne();
+      warteAufApp();
+    }
   } catch {
     // Der Browser wollte doch nicht: dann von Hand
     if (system !== 'pc') {
@@ -201,12 +268,17 @@ export function initInstallieren() {
     if ($('inst').open && weg === 'android' && nr < WEGE.android.length - 1) zeige('direkt');
   });
   addEventListener('appinstalled', () => {
-    installiert = true;
     angebot = null;
+    if (system === 'pc') installiert = true;
+    else warteAufApp();
     zeigeKnopf();
   });
   $('instauf').onclick = () => {
     if (fragt) return;
+    if (wartet) {
+      zeige('laeuft');
+      return oeffne();
+    }
     if (angebot) return installiere();
     if (system === 'ios') zeigeIphone();
     else zeige('android');
@@ -223,4 +295,10 @@ export function initInstallieren() {
   $('instanders').onclick = (e) => zeige(e.currentTarget.dataset.weg);
   $('instselbst').onclick = () => zeige('android');
   zeigeKnopf();
+  // Schon installiert, aber im Browser geöffnet
+  istInstalliert().then((da) => {
+    if (!da) return;
+    installiert = true;
+    zeigeKnopf();
+  });
 }

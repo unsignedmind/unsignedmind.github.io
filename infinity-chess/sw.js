@@ -2,10 +2,10 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 14:58';
+const VERSION = '31.12.2026, 15:21';
 const DATEIEN = {
-  './': 'sha256-2LSEubuMzMJga9wW8nM9sLZEmxkn0mzrG3EuhmzR/n4=',
-  'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
+  './': 'sha256-cpEZsRmDgEKOmJytBL3VWb/e26mPpfgqSA4Nf2iPCNM=',
+  'manifest.webmanifest': 'sha256-QZdOQmOygMaqJo+IHmFJCKSKBtiVgTj0kNB21s2WuJ0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
   'icon-512.png': 'sha256-SniX7vg8jHqrQcoBE2fNQnZx+WFNtqB46/o+uTMXFAs=',
@@ -61,9 +61,9 @@ const DATEIEN = {
   'src/features/coach/wende.js': 'sha256-kZfny4rA/u646+4dgcmW9WlYYfUfCM3vQII9pzcmFUw=',
   'src/features/einrichten/armee.js': 'sha256-9FMUWiK6vWJ891h3n9RSwWztr8m0R8LIDgVSc6G0jjg=',
   'src/features/einrichten/einrichten.js': 'sha256-yp7lONgKaRwvoYtx34uANV39r6Fsvhn1cjwznnVcmiI=',
-  'src/features/installieren/bilder.js': 'sha256-78kEJ3SeBIfQYZ2KChkBQGeVg0t12bN9hrcT/i43sPQ=',
+  'src/features/installieren/bilder.js': 'sha256-QO4eX4MmZJ6nIQ+0sjH/DcLLSnm6255L5M3K1t+QeV8=',
   'src/features/installieren/geraet.js': 'sha256-EfcJWgMp/PRX0N4OvJYx2EKeLusM9kdvUymQzCAFVfI=',
-  'src/features/installieren/popup.js': 'sha256-9kT4yLiy2J6HjBHMFFyYnNpzOp8xAM341vDX8MJ2GkQ=',
+  'src/features/installieren/popup.js': 'sha256-Q8+4eB0iCDwCGOoP4W8+F2rPtFjMGzT8A7NZVBoOg2s=',
   'src/features/menue/menue.js': 'sha256-LAdxp9cGAwvqntx9Nf8UaQsYi1VmOo3X4OdzLR8BWrI=',
   'src/features/partie/ablauf.js': 'sha256-gUo8a7SQ+X90ZgZyDwaqHcqp3DfA1YfVNUL7SEPs0NM=',
   'src/features/partie/ansicht.js': 'sha256-UVfwGAhJVLagAanyiC/tgKNHPOZAGCYDsIOw8p+ow0M=',
