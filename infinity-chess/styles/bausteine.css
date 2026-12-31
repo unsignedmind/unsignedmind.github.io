@@ -9,7 +9,7 @@
   padding: 14px 18px;
   border: 0;
   border-radius: 22px;
-  background: #74204b;
+  background: var(--karte);
   text-align: left;
   box-shadow: 0 5px 0 var(--deep);
 }
@@ -38,10 +38,10 @@
 }
 .karte2.gelb {
   background: var(--akz);
-  color: var(--dunkel);
+  color: var(--auf);
 }
 .karte2.gelb small {
-  color: #6a3b1e;
+  color: var(--aufleise);
 }
 .karte2.rosa {
   background: var(--b);
@@ -56,15 +56,16 @@
   aspect-ratio: 1;
   border-radius: 10px;
   overflow: hidden;
-  background: #fff1f4;
+  background: var(--ma);
 }
 .mini i {
+  background: var(--muster) var(--ma); /* Farbe zuletzt, die Maserung kann mehrere Bilder haben */
   position: relative;
   min-height: 0;
   padding: 4%;
 }
 .mini i.d {
-  background: #f7a6bb;
+  background: var(--muster) var(--mb); /* Farbe zuletzt, die Maserung kann mehrere Bilder haben */
 }
 .mini .fig {
   width: 100%;
@@ -75,14 +76,14 @@
   position: absolute;
   inset: 30%;
   border-radius: 50%;
-  background: #7a1145;
+  background: var(--marke);
 }
 .mini .s::after {
   content: '';
   position: absolute;
   inset: 18%;
   border-radius: 50%;
-  border: 3px solid #b3003f;
+  border: 3px solid var(--ring);
 }
 .mini .lo::after {
   content: '';
@@ -108,13 +109,13 @@
   display: grid;
   place-items: center;
   background: var(--dunkel) !important;
-  color: var(--akz);
+  color: #ffe14d;
   font:
     400 20px/1 'Lilita One',
     sans-serif;
 }
 .block {
-  background: #74204b;
+  background: var(--karte);
   border-radius: 16px;
   padding: 10px 14px;
 }
@@ -162,7 +163,7 @@
   background: var(--akz);
 }
 .schalter input:checked::after {
-  background: var(--dunkel);
+  background: var(--auf);
   transform: translateX(22px);
 }
 .unten {

@@ -8,6 +8,9 @@ import { initTabs, istTab, zeigeNav, zeigeTab } from './ui/tabs.js';
 const ELTERN = {
   menue: null,
   einrichten: 'menue',
+  shop: 'menue',
+  ware: 'shop',
+  kronen: 'shop',
   armee: 'einrichten',
   partie: 'menue',
   rueckblick: 'partie',
@@ -37,7 +40,7 @@ const OHNE_LEISTE = [...FELD, 'einrichten', 'armee'];
 const HAKEN = {};
 
 let archivVon = 'partien'; // von wo eine vergangene Partie geöffnet wurde
-let herkunft = null; // von wo die Anleitung geöffnet wurde
+let ausPartie = null; // Route, die aus einer Partie heraus geöffnet wurde
 
 export const registriereRoute = (name, haken) => {
   HAKEN[name] = haken;
@@ -102,19 +105,22 @@ export function geheZu(ziel, sofort) {
   else location.hash = route;
 }
 
-// Öffnet die Anleitung aus einer Partie heraus, „Zurück“ führt wieder dorthin
+// Öffnet einen Bildschirm aus einer Partie heraus, „Zurück“ führt wieder dorthin
+export function oeffneVonPartie(route) {
+  geheZu(route);
+  ausPartie = route;
+}
+
 export function oeffneAnleitung() {
-  geheZu('regeln');
-  herkunft = 'partie';
+  oeffneVonPartie('regeln');
   zeigeNav(null); // die Partie läuft noch
 }
 
 function geheZurueck() {
   const { bildschirm, rueckblick } = state;
-  if (bildschirm === 'regeln' && herkunft) {
-    const ziel = herkunft;
-    herkunft = null;
-    return geheZu(ziel);
+  if (bildschirm === ausPartie) {
+    ausPartie = null;
+    return geheZu('partie');
   }
   geheZu(
     bildschirm === 'rueckblick' && rueckblick?.archiv ? archivVon : ELTERN[bildschirm] || 'menue',
@@ -142,7 +148,7 @@ export function initRouter() {
     if (e.target.closest('[data-zu]')) return geheZurueck();
     const b = e.target.closest('[data-geh]');
     if (b) {
-      herkunft = null;
+      ausPartie = null;
       geheZu(b.dataset.geh);
     }
   });

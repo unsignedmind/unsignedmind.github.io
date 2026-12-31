@@ -85,6 +85,7 @@ export function initRueckblick() {
         pid: null,
         variante: true,
         wertung: null,
+        kronen: null,
         verloren: false,
       };
       sichern();

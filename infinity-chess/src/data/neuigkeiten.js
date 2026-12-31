@@ -105,6 +105,28 @@ export const NEUIGKEITEN = [
       'It thinks deeper and tells you when a game is hardly winnable. “To mistake” takes you back to the move where it was still open. This also works in the game of the day.',
     ],
   },
+  {
+    nr: 11,
+    de: [
+      'Sammle Kronen',
+      'Für Siege gegen den Bot und gelöste Tagesrätsel bekommst du jetzt Kronen. Stärkere Bots und gewertete Partien bringen mehr. Für frühere Siege hast du schon ein Startguthaben.',
+    ],
+    en: [
+      'Collect crowns',
+      'You now get crowns for beating the bot and solving daily puzzles. Stronger bots and rated games earn more. Your earlier wins already gave you some to start with.',
+    ],
+  },
+  {
+    nr: 12,
+    de: [
+      'Neue Bretter und App-Designs',
+      'Im Shop tauschst du Kronen gegen neue Bretter und Farben für die ganze App. Tippe dafür auf der Startseite oben rechts auf deine Kronen. Du kannst alles vorher ansehen.',
+    ],
+    en: [
+      'New boards and app designs',
+      'Trade crowns in the shop for new boards and colours for the whole app. Tap your crowns at the top right of the start screen. You can preview everything first.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

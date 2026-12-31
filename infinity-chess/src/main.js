@@ -19,12 +19,14 @@ import { initPartie } from './features/partie/steuerung.js';
 import { initKalender } from './features/raetsel/kalender.js';
 import { initRaetsel } from './features/raetsel/steuerung.js';
 import { initRueckblick } from './features/rueckblick/steuerung.js';
+import { initShop } from './features/shop/shop.js';
 import { initSprachwahl } from './features/sprachwahl/sprachwahl.js';
 import { initProfil } from './features/profil/profil.js';
 import { initNeuigkeiten, zeigeNeuigkeiten } from './features/update/neuigkeiten.js';
 import { initUpdate } from './features/update/update.js';
 
 // Einstieg: verbindet die Funktionsbereiche mit der Seite und übernimmt den letzten Spielstand
+initShop(); // zuerst, damit die Seite gleich in den gewählten Farben erscheint
 initRouter();
 initDialoge();
 initAktionsleiste();

@@ -62,6 +62,12 @@ npm run elo                         # alles, oder nur einzelne: npm run elo -- a
 npm run elo -- --pruefe klassisch-5 # Abstände benachbarter Bots nachmessen, sollten bei +200 liegen
 ```
 
+## Kronen und Shop
+
+`src/lib/kronen.js` legt fest, was eine Partie oder ein Rätsel bringt, `src/data/shop.js`, was es zu kaufen gibt. Ein neues
+Brett oder App-Design ist dort nur ein weiterer Eintrag mit seinen Farben. Farben gehören deshalb als Variable in die
+Stylesheets, nicht als fester Wert. `tests/shop.test.js` prüft, ob alles lesbar bleibt.
+
 ## Aufbau
 
 ```
@@ -71,11 +77,11 @@ styles/         ein Stylesheet je Bereich, Reihenfolge wie in index.html
 src/
   main.js       Einstieg
   router.js     Bildschirme und Wege dazwischen
-  features/     je Bereich ein Ordner: partie, rueckblick, raetsel, einrichten, archiv, profil, …
+  features/     je Bereich ein Ordner: partie, rueckblick, raetsel, einrichten, archiv, profil, shop, …
   ui/           gemeinsame Teile der Oberfläche: Brett, Figuren, untere Leiste, Aktionsleiste, Overlay
   i18n/         Deutsch und Englisch
   state/        gemeinsamer Zustand und einziger Zugang zum localStorage
-  data/         Tagesrätsel und Startstellungen
+  data/         Tagesrätsel, Startstellungen und Waren des Shops
   engine/       Spielregeln und Bot, ohne DOM, läuft auch im Worker
   lib/          kleine Helfer, dazu Embla Carousel (MIT) für das Wischen zwischen den Bereichen
 tests/          Tests mit node:test

@@ -11,11 +11,11 @@
   border: 0;
   padding: 0;
   margin: 0;
-  background: var(--a);
+  background: var(--muster) var(--a); /* Farbe zuletzt, die Maserung kann mehrere Bilder haben */
   border-radius: 0;
 }
 .f.d {
-  background: var(--b);
+  background-color: var(--b);
 }
 .f:focus-visible {
   z-index: 3;
@@ -79,12 +79,12 @@
   position: absolute;
   inset: 36%;
   border-radius: 50%;
-  background: #7a1145;
+  background: var(--marke);
 }
 .ziel.voll .in::after {
   inset: 3%;
   background: none;
-  border: 5px solid #b3003f;
+  border: 5px solid var(--ring);
 }
 .droht .in::before {
   content: '!';
@@ -104,25 +104,25 @@
 }
 .f.reich .in,
 .f.blick .in {
-  background-color: #a27bf0;
+  background-color: var(--reich);
   background-clip: content-box;
   border-radius: 26%;
 }
 .f.blick .in {
-  background-color: #5b2bb8;
+  background-color: var(--blick);
 }
 .trifft .in::after {
   content: '';
   position: absolute;
   inset: 3%;
   border-radius: 50%;
-  border: 5px solid #b3003f;
+  border: 5px solid var(--ring);
 }
 .probe .fig {
   opacity: 0.9;
 }
 .probe .in {
-  outline: 3px dashed #2a0619;
+  outline: 3px dashed var(--figur);
   outline-offset: -5px;
   border-radius: 12px;
 }
@@ -145,7 +145,7 @@
   pointer-events: none;
   border-radius: 4px;
   box-shadow:
-    0 0 0 3px var(--ink),
+    0 0 0 3px var(--hell),
     0 0 14px 4px #35072099;
 }
 .weit .droht .in::before {
@@ -210,7 +210,7 @@
   position: absolute;
   inset: 34%;
   border-radius: 50%;
-  background: #5b2bb8;
+  background: var(--blick);
 }
 .f.zieht {
   z-index: 2;
@@ -271,7 +271,7 @@
     800 15px/1 Nunito,
     system-ui,
     sans-serif;
-  color: var(--ink);
+  color: var(--hell);
   text-shadow:
     0 0 4px #35072a,
     0 0 4px #35072a,
@@ -283,7 +283,7 @@
   font-size: 13px;
 }
 .statt .in {
-  outline: 4px dashed #b3003f;
+  outline: 4px dashed var(--ring);
   outline-offset: -6px;
   border-radius: 14px;
 }

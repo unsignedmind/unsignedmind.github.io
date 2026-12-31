@@ -6,7 +6,7 @@ dialog {
   border: 0;
   border-radius: 24px 24px 0 0;
   padding: 20px 18px calc(26px + env(safe-area-inset-bottom, 0px));
-  background: #5d163b;
+  background: var(--dialog);
   color: var(--ink);
 }
 dialog[open] {
