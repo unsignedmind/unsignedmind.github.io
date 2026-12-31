@@ -3,7 +3,7 @@ import { $ } from '../../lib/dom.js';
 import { L } from '../../i18n/sprache.js';
 import { state } from '../../state/zustand.js';
 import { muenze } from '../../ui/muenze.js';
-import { oeffneVonPartie } from '../../router.js';
+import { geheZu } from '../../router.js';
 import { kontostand } from '../shop/konto.js';
 
 const HALB = () => ({
@@ -36,5 +36,5 @@ export function zeigeLohn(sichtbar) {
 }
 
 export function initLohn() {
-  $('zumshop').onclick = () => oeffneVonPartie('shop');
+  $('zumshop').onclick = () => geheZu('shop');
 }

@@ -37,17 +37,14 @@ const zeigeEingestelltes = () =>
     ...(ware && { [ware.art]: ware }),
   });
 
-// Kontostand auf der Startseite und oben im Shop
-export function zeigeKonto() {
+// Kontostand oben rechts, führt zur Erklärung
+function zeigeKonto() {
   const n = kontostand();
   for (const b of document.querySelectorAll('.konto')) {
-    const start = b.dataset.geh === 'shop';
-    b.innerHTML = `${muenze()}<span>${n}</span>${start ? '<small>Shop</small>' : ''}`;
+    b.innerHTML = `${muenze()}<span>${n}</span>`;
     b.setAttribute(
       'aria-label',
-      start
-        ? L(`Shop, du hast ${n} Kronen`, `Shop, you have ${n} crowns`)
-        : L(`${n} Kronen. So bekommst du mehr`, `${n} crowns. How to get more`),
+      L(`${n} Kronen. So bekommst du mehr`, `${n} crowns. How to get more`),
     );
   }
 }
@@ -199,7 +196,5 @@ export function initShop() {
     geheZu('ware');
   });
   $('warenknopf').onclick = drueckeWarenknopf;
-  // Eigener Weg statt data-geh: „Zurück“ soll danach noch zur Partie führen, aus der man kam
-  for (const b of document.querySelectorAll('.konto:not([data-geh])'))
-    b.onclick = () => geheZu('kronen');
+  for (const b of document.querySelectorAll('.konto')) b.onclick = () => geheZu('kronen');
 }

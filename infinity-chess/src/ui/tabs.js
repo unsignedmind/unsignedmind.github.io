@@ -1,9 +1,9 @@
-// Untere Leiste und die vier Bereiche dahinter. Sie liegen nebeneinander auf einer Bahn, das Wischen zur Seite übernimmt
+// Untere Leiste und die fünf Bereiche dahinter. Sie liegen nebeneinander auf einer Bahn, das Wischen zur Seite übernimmt
 // Embla. Es legt sich zu Beginn auf eine Richtung fest, senkrecht scrollt der Browser jeden Bereich selbst.
 import EmblaCarousel from '../lib/embla-carousel.js';
 import { $ } from '../lib/dom.js';
 
-const TABS = ['menue', 'raetsel', 'profil', 'einstellungen'];
+const TABS = ['menue', 'raetsel', 'shop', 'profil', 'einstellungen'];
 
 export const istTab = (route) => TABS.includes(route);
 

@@ -7,7 +7,6 @@ import { beschreibe } from '../../ui/beschriftung.js';
 import { figurSvg, miniBrett } from '../../ui/figuren.js';
 import { registriereRoute } from '../../router.js';
 import { geloest } from '../raetsel/raetsel.js';
-import { zeigeKonto } from '../shop/shop.js';
 
 export function zeigeMenue() {
   const l = partieLaeuft(),
@@ -18,7 +17,6 @@ export function zeigeMenue() {
       : '') +
     `<button class="karte2${l ? '' : ' gelb'}" id="sofort"><span><b>${L('Sofort spielen', 'Quick play')}</b><small>${MODI[o.art][0]}<br>${beschreibe(o)}</small></span>${figurSvg(5, 0)}</button>`;
   zeigeOffene();
-  zeigeKonto();
 }
 
 // Heute noch offene Rätsel als Zahl in der Leiste
