@@ -35,6 +35,7 @@
     <link rel="stylesheet" href="styles/raetsel.css?v=23a70544bb" />
     <link rel="stylesheet" href="styles/archiv.css?v=f7602967eb" />
     <link rel="stylesheet" href="styles/anleitung.css?v=bdba0721b8" />
+    <link rel="stylesheet" href="styles/lernen.css?v=c00e92d347" />
     <link rel="stylesheet" href="styles/dialog.css?v=0f7fe3000e" />
     <link rel="stylesheet" href="styles/installieren.css?v=2f1d6ddfde" />
     <link rel="stylesheet" href="styles/update.css?v=aa34a18404" />
@@ -45,7 +46,8 @@
         "imports": {
           "./src/data/botelo.js": "./src/data/botelo.js?v=8d9e01350b",
           "./src/data/figuren.js": "./src/data/figuren.js?v=ff2f99e703",
-          "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=fc1da5de23",
+          "./src/data/lektionen.js": "./src/data/lektionen.js?v=5aad399e88",
+          "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=cbe2706210",
           "./src/data/shop.js": "./src/data/shop.js?v=9afcc01331",
           "./src/data/startstellungen.js": "./src/data/startstellungen.js?v=916656f2d5",
           "./src/data/tagesraetsel.js": "./src/data/tagesraetsel.js?v=19b43cba41",
@@ -56,7 +58,7 @@
           "./src/engine/brett.js": "./src/engine/brett.js?v=858a996f66",
           "./src/engine/coach.js": "./src/engine/coach.js?v=0b58b1afb5",
           "./src/engine/folgen.js": "./src/engine/folgen.js?v=864aeb4f1e",
-          "./src/engine/index.js": "./src/engine/index.js?v=9c7409ab0a",
+          "./src/engine/index.js": "./src/engine/index.js?v=5d02beac6f",
           "./src/engine/konstanten.js": "./src/engine/konstanten.js?v=80620ff820",
           "./src/engine/notation.js": "./src/engine/notation.js?v=106cd6895f",
           "./src/engine/raetsel.js": "./src/engine/raetsel.js?v=8574424bd4",
@@ -64,6 +66,7 @@
           "./src/engine/regeln.js": "./src/engine/regeln.js?v=11847455ae",
           "./src/engine/suche.js": "./src/engine/suche.js?v=c30121f2c0",
           "./src/engine/tiefensuche.js": "./src/engine/tiefensuche.js?v=77787824ba",
+          "./src/engine/uebung.js": "./src/engine/uebung.js?v=c4df24ca07",
           "./src/engine/wege.js": "./src/engine/wege.js?v=53c073cfdb",
           "./src/features/anleitung/anleitung.js": "./src/features/anleitung/anleitung.js?v=20f0ab3850",
           "./src/features/archiv/archiv.js": "./src/features/archiv/archiv.js?v=db2f522cf0",
@@ -72,10 +75,14 @@
           "./src/features/coach/tipp.js": "./src/features/coach/tipp.js?v=1bbd377bfb",
           "./src/features/coach/wende.js": "./src/features/coach/wende.js?v=9197e7cb8a",
           "./src/features/einrichten/armee.js": "./src/features/einrichten/armee.js?v=f453145a22",
-          "./src/features/einrichten/einrichten.js": "./src/features/einrichten/einrichten.js?v=ca9ee538d8",
+          "./src/features/einrichten/einrichten.js": "./src/features/einrichten/einrichten.js?v=7af9188e05",
           "./src/features/installieren/bilder.js": "./src/features/installieren/bilder.js?v=40ee1e5f83",
           "./src/features/installieren/geraet.js": "./src/features/installieren/geraet.js?v=11f7095a03",
           "./src/features/installieren/popup.js": "./src/features/installieren/popup.js?v=43cfb8781d",
+          "./src/features/lernen/lernen.js": "./src/features/lernen/lernen.js?v=23462b5a61",
+          "./src/features/lernen/stand.js": "./src/features/lernen/stand.js?v=40fa1a66d3",
+          "./src/features/lernen/text.js": "./src/features/lernen/text.js?v=0bd81110b1",
+          "./src/features/lernen/uebung.js": "./src/features/lernen/uebung.js?v=89577f1c5a",
           "./src/features/menue/menue.js": "./src/features/menue/menue.js?v=2c0771a7d7",
           "./src/features/partie/ablauf.js": "./src/features/partie/ablauf.js?v=814a3c6bb4",
           "./src/features/partie/ansicht.js": "./src/features/partie/ansicht.js?v=e7e5a221d8",
@@ -107,7 +114,7 @@
           "./src/features/statistik/elo.js": "./src/features/statistik/elo.js?v=c1b057e7bd",
           "./src/features/update/neuigkeiten.js": "./src/features/update/neuigkeiten.js?v=40de0f31ab",
           "./src/features/update/update.js": "./src/features/update/update.js?v=b15aabed6b",
-          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=a754f94c99",
+          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=f8334ee7ff",
           "./src/i18n/format.js": "./src/i18n/format.js?v=4dcd377f42",
           "./src/i18n/seitentexte.js": "./src/i18n/seitentexte.js?v=63530b8461",
           "./src/i18n/sprache.js": "./src/i18n/sprache.js?v=a90b10644f",
@@ -117,10 +124,10 @@
           "./src/lib/kronen.js": "./src/lib/kronen.js?v=9a3ac9fbae",
           "./src/lib/zeit.js": "./src/lib/zeit.js?v=9308359029",
           "./src/lib/zufall.js": "./src/lib/zufall.js?v=250c2614be",
-          "./src/main.js": "./src/main.js?v=1ad2e8d5db",
-          "./src/router.js": "./src/router.js?v=45fe3abfbd",
+          "./src/main.js": "./src/main.js?v=cce58e129b",
+          "./src/router.js": "./src/router.js?v=c8634fcc05",
           "./src/state/altbestand.js": "./src/state/altbestand.js?v=da0de6b15a",
-          "./src/state/speicher.js": "./src/state/speicher.js?v=56ebacaa5a",
+          "./src/state/speicher.js": "./src/state/speicher.js?v=861f04829f",
           "./src/state/zustand.js": "./src/state/zustand.js?v=414785c252",
           "./src/ui/aktionsleiste.js": "./src/ui/aktionsleiste.js?v=71d70561d3",
           "./src/ui/ansicht.js": "./src/ui/ansicht.js?v=0b2721adf0",
@@ -133,6 +140,7 @@
           "./src/ui/feldnamen.js": "./src/ui/feldnamen.js?v=57ca4f7366",
           "./src/ui/figuren.js": "./src/ui/figuren.js?v=1901c0b3f4",
           "./src/ui/kennzahlen.js": "./src/ui/kennzahlen.js?v=d153b50b3d",
+          "./src/ui/lernbrett.js": "./src/ui/lernbrett.js?v=8f142cdf07",
           "./src/ui/muenze.js": "./src/ui/muenze.js?v=872733d42d",
           "./src/ui/overlay.js": "./src/ui/overlay.js?v=ef875249db",
           "./src/ui/seiten.js": "./src/ui/seiten.js?v=b9ce7c133e",
@@ -142,7 +150,8 @@
     </script>
     <link rel="modulepreload" href="src/data/botelo.js?v=8d9e01350b" />
     <link rel="modulepreload" href="src/data/figuren.js?v=ff2f99e703" />
-    <link rel="modulepreload" href="src/data/neuigkeiten.js?v=fc1da5de23" />
+    <link rel="modulepreload" href="src/data/lektionen.js?v=5aad399e88" />
+    <link rel="modulepreload" href="src/data/neuigkeiten.js?v=cbe2706210" />
     <link rel="modulepreload" href="src/data/shop.js?v=9afcc01331" />
     <link rel="modulepreload" href="src/data/startstellungen.js?v=916656f2d5" />
     <link rel="modulepreload" href="src/data/tagesraetsel.js?v=19b43cba41" />
@@ -153,7 +162,7 @@
     <link rel="modulepreload" href="src/engine/brett.js?v=858a996f66" />
     <link rel="modulepreload" href="src/engine/coach.js?v=0b58b1afb5" />
     <link rel="modulepreload" href="src/engine/folgen.js?v=864aeb4f1e" />
-    <link rel="modulepreload" href="src/engine/index.js?v=9c7409ab0a" />
+    <link rel="modulepreload" href="src/engine/index.js?v=5d02beac6f" />
     <link rel="modulepreload" href="src/engine/konstanten.js?v=80620ff820" />
     <link rel="modulepreload" href="src/engine/notation.js?v=106cd6895f" />
     <link rel="modulepreload" href="src/engine/raetsel.js?v=8574424bd4" />
@@ -161,6 +170,7 @@
     <link rel="modulepreload" href="src/engine/regeln.js?v=11847455ae" />
     <link rel="modulepreload" href="src/engine/suche.js?v=c30121f2c0" />
     <link rel="modulepreload" href="src/engine/tiefensuche.js?v=77787824ba" />
+    <link rel="modulepreload" href="src/engine/uebung.js?v=c4df24ca07" />
     <link rel="modulepreload" href="src/engine/wege.js?v=53c073cfdb" />
     <link rel="modulepreload" href="src/features/anleitung/anleitung.js?v=20f0ab3850" />
     <link rel="modulepreload" href="src/features/archiv/archiv.js?v=db2f522cf0" />
@@ -169,10 +179,14 @@
     <link rel="modulepreload" href="src/features/coach/tipp.js?v=1bbd377bfb" />
     <link rel="modulepreload" href="src/features/coach/wende.js?v=9197e7cb8a" />
     <link rel="modulepreload" href="src/features/einrichten/armee.js?v=f453145a22" />
-    <link rel="modulepreload" href="src/features/einrichten/einrichten.js?v=ca9ee538d8" />
+    <link rel="modulepreload" href="src/features/einrichten/einrichten.js?v=7af9188e05" />
     <link rel="modulepreload" href="src/features/installieren/bilder.js?v=40ee1e5f83" />
     <link rel="modulepreload" href="src/features/installieren/geraet.js?v=11f7095a03" />
     <link rel="modulepreload" href="src/features/installieren/popup.js?v=43cfb8781d" />
+    <link rel="modulepreload" href="src/features/lernen/lernen.js?v=23462b5a61" />
+    <link rel="modulepreload" href="src/features/lernen/stand.js?v=40fa1a66d3" />
+    <link rel="modulepreload" href="src/features/lernen/text.js?v=0bd81110b1" />
+    <link rel="modulepreload" href="src/features/lernen/uebung.js?v=89577f1c5a" />
     <link rel="modulepreload" href="src/features/menue/menue.js?v=2c0771a7d7" />
     <link rel="modulepreload" href="src/features/partie/ablauf.js?v=814a3c6bb4" />
     <link rel="modulepreload" href="src/features/partie/ansicht.js?v=e7e5a221d8" />
@@ -204,7 +218,7 @@
     <link rel="modulepreload" href="src/features/statistik/elo.js?v=c1b057e7bd" />
     <link rel="modulepreload" href="src/features/update/neuigkeiten.js?v=40de0f31ab" />
     <link rel="modulepreload" href="src/features/update/update.js?v=b15aabed6b" />
-    <link rel="modulepreload" href="src/i18n/englisch.js?v=a754f94c99" />
+    <link rel="modulepreload" href="src/i18n/englisch.js?v=f8334ee7ff" />
     <link rel="modulepreload" href="src/i18n/format.js?v=4dcd377f42" />
     <link rel="modulepreload" href="src/i18n/seitentexte.js?v=63530b8461" />
     <link rel="modulepreload" href="src/i18n/sprache.js?v=a90b10644f" />
@@ -214,10 +228,10 @@
     <link rel="modulepreload" href="src/lib/kronen.js?v=9a3ac9fbae" />
     <link rel="modulepreload" href="src/lib/zeit.js?v=9308359029" />
     <link rel="modulepreload" href="src/lib/zufall.js?v=250c2614be" />
-    <link rel="modulepreload" href="src/main.js?v=1ad2e8d5db" />
-    <link rel="modulepreload" href="src/router.js?v=45fe3abfbd" />
+    <link rel="modulepreload" href="src/main.js?v=cce58e129b" />
+    <link rel="modulepreload" href="src/router.js?v=c8634fcc05" />
     <link rel="modulepreload" href="src/state/altbestand.js?v=da0de6b15a" />
-    <link rel="modulepreload" href="src/state/speicher.js?v=56ebacaa5a" />
+    <link rel="modulepreload" href="src/state/speicher.js?v=861f04829f" />
     <link rel="modulepreload" href="src/state/zustand.js?v=414785c252" />
     <link rel="modulepreload" href="src/ui/aktionsleiste.js?v=71d70561d3" />
     <link rel="modulepreload" href="src/ui/ansicht.js?v=0b2721adf0" />
@@ -230,12 +244,13 @@
     <link rel="modulepreload" href="src/ui/feldnamen.js?v=57ca4f7366" />
     <link rel="modulepreload" href="src/ui/figuren.js?v=1901c0b3f4" />
     <link rel="modulepreload" href="src/ui/kennzahlen.js?v=d153b50b3d" />
+    <link rel="modulepreload" href="src/ui/lernbrett.js?v=8f142cdf07" />
     <link rel="modulepreload" href="src/ui/muenze.js?v=872733d42d" />
     <link rel="modulepreload" href="src/ui/overlay.js?v=ef875249db" />
     <link rel="modulepreload" href="src/ui/seiten.js?v=b9ce7c133e" />
     <link rel="modulepreload" href="src/ui/tabs.js?v=713aaa92e3" />
     <!-- modulepreload:end -->
-    <script type="module" src="src/main.js?v=1ad2e8d5db"></script>
+    <script type="module" src="src/main.js?v=cce58e129b"></script>
   </head>
   <body>
     <main id="tabs" hidden>
@@ -309,7 +324,7 @@
           </div>
           <h2>Version</h2>
           <div class="block" id="upd">
-            <span id="version">Version 31.12.2026, 18:54</span>
+            <span id="version">Version 31.12.2026, 20:14</span>
             <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
             <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
           </div>
@@ -515,10 +530,45 @@
         <button class="rund" data-zu aria-label="Zurück">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
-        <h1 tabindex="-1">Anleitung</h1>
+        <h1 tabindex="-1">Lernen</h1>
         <span></span>
       </header>
+      <h2>Zum Mitmachen</h2>
+      <div class="kacheln" id="lektionen"></div>
+      <button type="button" class="karte2 gelb" id="zumtraining">
+        <span><b>Blicktraining</b><small>Immer neue Stellungen. Wie lang wird deine Serie?</small></span
+        ><span id="trainingsbild"></span>
+      </button>
+      <h2>Zum Nachlesen</h2>
       <div id="kapitel"></div>
+    </section>
+    <section class="bild" id="s-training" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Blicktraining</h1>
+        <span></span>
+      </header>
+      <p class="leise mittig">
+        Finde den Schlag über den Rand, deinen oder den des Gegners. Ein Fehler beendet die Serie.
+      </p>
+      <div class="seg" id="trainingsbrett" role="group" aria-label="Brettgröße"></div>
+      <div class="kacheln" id="trainings"></div>
+    </section>
+    <section class="bild" id="s-uebung" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1" id="uetitel"></h1>
+        <span></span>
+      </header>
+      <div id="uepunkte" aria-hidden="true"></div>
+      <div id="uebrett"></div>
+      <div id="uetext" role="status"></div>
+      <div id="uefertig" hidden></div>
+      <div id="ueknoepfe"></div>
     </section>
     <section class="bild text" id="s-regeln-basis" hidden>
       <header class="kopf">

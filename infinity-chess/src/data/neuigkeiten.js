@@ -138,6 +138,17 @@ export const NEUIGKEITEN = [
       'The shop now has piece sets too: Angular, Pixel, Tournament and Cats. They go with every board and take on its colours.',
     ],
   },
+  {
+    nr: 14,
+    de: [
+      'Lektionen zum Mitmachen',
+      'Übe, wo Springer, Läufer und die anderen über den Rand schlagen. Nach jeder Antwort siehst du den Weg. Danach geht es im Blicktraining mit immer neuen Stellungen weiter. Beides findest du auf der Startseite unter „Lernen“.',
+    ],
+    en: [
+      'Lessons to try out',
+      'Practise where knights, bishops and the others capture across the edge. After every answer you see the way there. Edge training then keeps going with new positions. Find both under “Learn” on the start page.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

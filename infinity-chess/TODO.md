@@ -8,7 +8,7 @@ ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, n
 
 | Nr. | Feature               | Stand                  | Aufwand |
 | --- | --------------------- | ---------------------- | ------- |
-| 1   | Interaktive Lektionen | Mocks in Abstimmung    | groß    |
+| 1   | Interaktive Lektionen | Beta, Feedback offen   | groß    |
 | 2   | Aufgeben              | frei                   | klein   |
 | 3   | Elo-Kurve im Profil   | frei                   | klein   |
 | 4   | Ton                   | frei                   | mittel  |
@@ -25,10 +25,12 @@ Antwort zoomt das Brett so weit heraus wie nötig.
 **Entschieden:** Erklärt wird mit dem Doppelgänger. Dieselbe Figur steht noch einmal vor dem Brett, und von dort führt ein
 Pfeil als gewöhnlicher Zug zum Ziel. Das hilft auch ohne Zoom in einer echten Partie.
 Lektionen: Rand, Läufer, Dame, Springer, Bauer, Gefahr. Keine Lektion zum Gewinnen: Die Regel ist ein Satz und steht in den
-Grundregeln. Jede Lektion hat fünf Schritte, im Vordergrund steht das Verstehen. Wie schwer sie sind, wird später nachgestellt. Fragen
-müssen eindeutig sagen, wer schlägt: „Welche Figur kannst du mit deinem Springer schlagen?“
+Grundregeln. Jede Lektion hat fünf Schritte, im Vordergrund steht das Verstehen. Wie schwer sie sind, wird später nachgestellt. Fragen müssen eindeutig sagen, wer schlägt: „Welche Figur kannst du mit deinem Springer schlagen?“
 
-**Stand:** Erst werden Mocks abgestimmt, gebaut wird danach. Nicht parallel in einem anderen Chat anfangen.
+**Stand:** Gebaut auf dem Branch `claude/upbeat-bell-beiy9r` und als Beta zu testen. Nicht parallel in einem anderen Chat
+anfangen. Nach der Freigabe veröffentlichen (README, Schritt 3 und 4) und diesen Abschnitt löschen.
+
+**Offen:** Wie schwer die Schritte sind und ob ein Fehler im Blicktraining die Serie beenden soll.
 
 ## 2. Aufgeben
 
@@ -128,6 +130,10 @@ Vorschlag für die zehn Schritte:
 **Offen:** Namen und Tiere absegnen lassen, bevor zehn Bilder gezeichnet werden. Am besten erst zwei zeigen.
 
 ## 6. Erfolge
+
+**Stand:** Regeln, Liste, Mindest-Elo und Stufen sind mit dem Besitzer abgestimmt, ein anderer Chat kann das übernehmen.
+Offen ist nur, was unten unter „Offen“ steht. Für „Scharfer Blick“ zuerst Feature 1 abwarten, die Serien stehen in
+`features/lernen/stand.js`.
 
 **Warum:** Ziele auf lange Sicht. Sie sollen etwas über Spielweise erzählen, nicht nur Partien zählen.
 

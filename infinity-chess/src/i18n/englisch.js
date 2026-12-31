@@ -55,6 +55,14 @@ export const ENGLISCH = {
   'Gespeichert werden die letzten 60 Partien auf diesem Gerät.':
     'The last 60 games are stored on this device.',
   Anleitung: 'How to play',
+  Lernen: 'Learn',
+  'Zum Mitmachen': 'Try it out',
+  'Zum Nachlesen': 'Read up',
+  Blicktraining: 'Edge training',
+  'Immer neue Stellungen. Wie lang wird deine Serie?':
+    'Always new positions. How long can your streak get?',
+  'Finde den Schlag über den Rand, deinen oder den des Gegners. Ein Fehler beendet die Serie.':
+    "Find the capture across the edge, yours or your opponent's. One mistake ends your streak.",
   Grundregeln: 'Basics',
   Figuren: 'Pieces',
   Modi: 'Modes',
