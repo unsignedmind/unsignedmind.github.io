@@ -61,7 +61,7 @@ html,body{height:100%}
 <div class="titel"><h1 tabindex="-1">Infinity Chess</h1><p>Das Brett hat keinen Rand</p></div>
 <div class="band" aria-hidden="true"><div id="lauf"></div></div>
 <nav class="liste" id="mliste"></nav>
-<div id="upd"><span>Version 30.12.2026, 23:27</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
+<div id="upd"><span>Version 31.12.2026, 03:57</span><button type="button" id="updsuch">Nach Updates suchen</button></div>
 <div id="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" lang="de">Deutsch</button><button type="button" data-lang="en" lang="en">English</button></div>
 </section>
 <style>
@@ -659,10 +659,12 @@ function tabellen(){
   RTYP=L({kurz:'Kurz',lang:'Lang',partie:'Ganze Partie'},{kurz:'Short',lang:'Long',partie:'Full game'});
   DU=L('Du','You'); LOC=L('de-DE','en-GB');
   MODI=L({klassisch:['Klassisch','Beide haben dieselben Figuren und stellen abwechselnd auf.'],
+    zufall:['Zufallsstart','Ohne Aufstellen: Jede Partie beginnt sofort mit einer neuen, ausgeglichenen Stellung.'],
     armee:['Armee','Kauft euch vorher Figuren mit Punkten: lieber viele Bauern oder wenige starke Figuren?'],
     blind:['Blind','Jeder stellt verdeckt in der eigenen Hälfte auf. Erst wenn alle stehen, wird aufgedeckt.'],
     sonder:['Sonderfelder','Löcher stoppen jeden Weg, nur Springer hüpfen darüber. Wer ein Portal betritt, kommt am anderen heraus und schlägt, was dort steht.']},
    {klassisch:['Classic','Both sides have the same pieces and take turns placing them.'],
+    zufall:['Random start','No setup: every game starts right away from a new, balanced position.'],
     armee:['Army','Buy your pieces with points first: many pawns or a few strong pieces?'],
     blind:['Blind','Each side sets up in secret in its own half. The board is revealed once everyone is ready.'],
     sonder:['Special squares','Holes stop every path, only knights jump over them. Step into one portal and you come out of the other, capturing whatever stands there.']});
@@ -1088,9 +1090,19 @@ $('form').addEventListener('submit',e=>{
   const o={sp:+rad('sp'),art,n:+rad('n'),level:+rad('level'),start:+rad('start'),zeit:$('mitzeit').checked?sek():0,hilfe:$('hilfe').checked,zoom:$('mitzoom').checked};
   if(art==='armee') kaufe(o,0,[]); else erst(()=>neuesSpiel(o));
 });
+// Zufallsstart: geprüfte Stellungen aus Sicht von Hell am Zug. In zwei Runden mit je 12 bis 24 Testpartien gewann keine Seite deutlich öfter.
+// Spalten verschieben und spiegeln ändert auf einem Brett ohne Rand nichts an der Stärke, ergibt aber viele verschiedene Bretter.
+const STARTS={"5":["9pRpPPrbp1B2n1N1","1p4PrBp1P1p2b2RN3n","1Nnp3pb1P1B2R2p1r1P2","1B2pN2R5pPp1P1rn1b1","1R1rp5p3Pp2b2nNPB","3p5pPNRp2P2B1rnb1","p3p3rR1Pp4P1NB1nb1","1N1pr1P6pP1RpnbB4","r1p1NR1p3p1bP1B2P4n","N1pb6pPrnp2P4RB1","1N4pRP2Pbp1r1p2B3n","3p1rbn2p1B2p1NP2PR2","r2n6Bp2PRbp1p1PN2","5p1pbp1P2N1Rrn2P1B1","2pn1Nb2pPr1Bp2PR6","pRr3pN3Bp1b3P1n2P1","r2N1PB2bRp1pp4P3n1","5B1p5pR2P1pnPrbN","3N5pBRPp1Pp3bn2r","N3p2r1B2p1pb2P2n1PR","2nNB1p1pr4R1Pp3P1b1","B1p3b1pRr1P1p4Nn1P2","2p2p3PpB2P1R1Nr3nb","R1N1Bp1p5rPpP2b1n3","1pN2pr3bPp4n3R1PB","2NbB3p1pP1r2p1R3nP1","B3p1p1P2Rp2rN1b2n1P1","r1N3Pp3Bp3pR2n1b1P","1p3B2RNp1p1P1P1n1r3b","p1nN2pp2r1R4BP1bP3","1p1rNppRB3P2P3n1b3","r1RN1b1Pp6p1pnP2B2","1p1r2pnpPb1B5N4PR","1R4Ppr3P1p1bp3NBn1","1p2NP5pRp6PbnrB","3r4pR1N1PB1pp1b2Pn1","4p1P3bpR1B1p2N1Pnr1","R2pN4p4P3pPn1Bbr","2b1prp2P2Np4Rn1B2P","nN1R7PrbpP1pp3B2","2rN4ppPn1pb1RBP6","R4P4rbPpBpp4n2N","pR3B1r1pNp3bP1P2n3","1R2BP2rpp4p5PNbn","2NBR3p2pr1bPP1p5n","pRNB1p1Pb4p2P2r3n1","1p1p3p1R6BPNrn2bP","2p3pbn2PBr1Pp2RN4","1p5p1pB1RNP3P1nb2r","r1p1N1R1p5P1bpnP2B2","2RbN2B3Pp1P3ppn1r2","1p2N2Pp2rB3P1p1nR1b1","2RNB1Pp1p6p1r1n1bP1"],"6":["1p3B1RpPp1Bb1P2p4nP5N2b1r","N4bpBR6P7rpp1nBpP3bP","1prb1N2B5p1pp4P3PR1Bb2Pn1","Np1b3p2PP1BrR1b8p1p1PB1n2","2rNp4ppBp7b2P1b1RP1Bn2P1","1N2p2pb1pR3BP5r1PB2pn4bP","pBNB1n7b7pbP1RPpp5Pr","2rb1N3pp5pPBb2p5RP2PnB1","p1N1BpP2Pb1Pp3R1B1p7rb1n3","4Bp3PpRN2P2pb1P2p1r2B3bn1","B1N1rb1B1R2p9pp2bP1pn1P1P1","1pp3P1p1r1BR3p1b2P1N2P1n3B1b","p3B2r2RB2p5ppN1nbb1PP1P4","1p4B1PrpN1p1B8pb1R2b1nP1P","p1p2N6rb1Bp3R1P1P1p2Pn2Bb1","NBr3P2P2p1pp2P2pBR4b1b3n1","12pp2NB1rp1pPPRn1Pb1B3b","N1B1bppp1R2B3P2b1P2r4pP3n1","1B1N1B2p1b1p2rb2p1p2PRn4P3P","3n4pr4N2R1p1PBp2pB1b1bP2P","4Rpb1pN1bpPr3B3nB5p1PP3","1N1p4p1b2Ppp2B1R2r3PB1n1b1P1","4Np1BPp1R2bnP1rpPbB3p9","2NRp2b1B5PbpP2P1pr3p1B3n1"],"7":["2NN1rp3R1r1p2b2b2P3p1P6PpR1B4B1nn","N1b2p1r5B2RrPRbBpp3P2p7P2Nn3n2","ppR2b2np7NPN1P4rb1RB1B1r3p1P4n3","N1N3p2Pp1b2P4PBrB3nb1p4R2p1R2r1n3","2pb2B5b2P3Pp2r4R4n1B3rpp1NRNnP1","r1n6P1p1ppp4N3P5b2Pn2rbN1BR1BR3","RN1N1B1pPR2pp1Pr1B1b10P1n6pn4rb1","pb9RBN1p1rB1PnP2p2r4p2b1R2N5nP","RN3p2pppnP4n5bP1bNP3R4rr7BB1","p3NN4bRb1B2B2pr1n3R5Ppnr1p5P2P1","2nbRR6b1Pr1NB1P3p4pPN4p1B1p6nr","1b3R3p2B1r3R1NpN1pB1p3P1r8PP2nnb","5b1NbRBrN3p4r3p1B2p2P3Pnp4P1Rn1","1p1bN3p4RBrn3Ppr7B3Rp1Nn1P1P4b1","2n1B1p1p1B1R6PPp1Nn4r1b1pb1r5R1N2P1","pN5pp2nP3N2BB6R1R3r2p1b1bP3nPr1","13R2b2N1pn2rp1r1P2pp1BP1b2Rn1NBP1","1NR2b3R3p2P4nrPpp4n2B3BPbp2r4N","1N1n1Bb8pPR3n4P1p1NR2P4ppb3r1Br","8p2B1PpP1R1prrR7p3b1B4N1Pb1nnN","4b4Npb1B2p3P1p1P1B2rR3P1N2pr2R3nn","B8R1pNb1PB1R1p3P1r1P2p1n2b1rN1p4n2","2p4N2b2nB2p1p1r1p1R2Br1b3P1N1P3n1P1R1","N1N2pB3p3PR4R4p1Pbb2B4pr2r1nnP3","1B3r1Np1n4p5P4p1PbBb1p3RrN3Pn1R2","4N1NR3rnP3B1r1p2P1n2B1p1Rp1b2bPp7","1pR1b1pb8r4Ppn1B1nB1r2P1NR2p1N4P2","Rrn1N4B1Pp4PpRr1N1b4p2b7p4nPB1","pn1p3R2BPpb3rP2NNbr4B7p1R2Pn5","2n4P1pB1r1pN1r2p5P3RpB1P4b1R1bN1n2","6p3B1r1R3RPr2N1b1p2Bp1n2nb2Np1PP4","4B2N3R1N1b8Pnpp2Pbp3p2R1nPr1r2B","1Nr3N4Pp3b3p2b2B1pr1P1n2P1pB4n2RR","3r2R1p1Rp2nB1b2N2r9p1PpPN4PB1bn1","bn1N2B1PNr4P3p4r1pRP1p2p1R5Bn3b2","1N4bp2rP6pPB1R2pNpPRr4B7nn2b1","1bp5N1B2p3B1p2b4n2Pn1r2pRP3R2PN1r","1b2NRpp1p2N3bn4P3r2Pp3B1r5nP1B1R1","1B7PrN2B1N2pRrp4ppn1b6PR2bP2n2","2rB1Br4nRp2nb4N1R1Nb1p2pp9P1P1P1","1NBnpbR1R1Np5p3nP2P7r2rBP2p3b3"]};
+function zufallsstart(n,start){
+  const l=STARTS[n],q=[],b=Array(n*n).fill(0),k=Math.random()*n|0,sp=Math.random()<.5;
+  for(const [x] of l[Math.random()*l.length|0].matchAll(/\d+|[A-Z]/gi)){if(+x) for(let i=0;i<+x;i++) q.push(0); else{const t='.PNBRQ'.indexOf(x.toUpperCase());q.push(x===x.toUpperCase()?t:-t);}}
+  q.forEach((x,i)=>{let z=i/n|0,c=(i%n+k)%n; if(sp) c=n-1-c; if(start) z=n-1-z; b[z*n+c]=start?-x||0:x;}); // zieht Dunkel zuerst: Seiten tauschen
+  const g={f:E.feld(n),b,turn:start,start,hand:[[0,0,0,0,0,0],[0,0,0,0,0,0]],quiet:0,blind:false}; g.max=[E.zahl(g,0),E.zahl(g,1)];
+  return g;
+}
 function neuesSpiel(o,hand2){
   ratWeg(); blick=null; probe=null; rb=null; R=null; lauf++; denkt=false; sel=null; hand=4; vorAus(); uhrAus();
-  S={...S,g:E.neu({n:o.n,modus:o.art,start:o.start,hand:hand2}),o,hist:[],letzt:null,weg:[[],[]],aus:'',decke:null,da:true,gezaehlt:false,bereit:false,pid:null,variante:false};
+  S={...S,g:o.art==='zufall'?zufallsstart(o.n,o.start):E.neu({n:o.n,modus:o.art,start:o.start,hand:hand2}),o,hist:[],letzt:null,weg:[[],[]],aus:'',decke:null,da:true,gezaehlt:false,bereit:false,pid:null,variante:false};
   K=null; sichern(); geh('partie'); weiter();
 }
 function kaufe(o,q,fertig){
@@ -1136,7 +1148,7 @@ async function rueckblick(q=S,archiv=0){
     a.gleich=!!m&&m.from===a.best.from&&m.to===a.best.to; a.minus=!m||a.gleich||a.ges===null?0:Math.max(0,chance(a.w)-chance(a.ges));});
   let max=.12; ich.ana.forEach((a,i)=>{if((e.sieger<0||pos[i].g.turn!==e.sieger)&&a.minus>max){max=a.minus;ich.wende=i;}});
   const vorn=e.sieger<0?.5:e.sieger?1-ich.hell[0]:ich.hell[0];
-  ich.start=vorn>.85&&max<.35; if(ich.start) ich.wende=-1;
+  ich.start=vorn>.85&&max<.35&&q.o.art!=='zufall'; if(ich.start) ich.wende=-1;
   ich.fertig=true; springe(Math.max(0,ich.wende));
 }
 TUN.rueckblick=()=>rueckblick();
@@ -1330,7 +1342,7 @@ const zahlen=l=>l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')
 // ---- Bildschirme
 // Kleine Brettbilder: Figuren als {Feld: Art}, dunkel negativ; k sind Klassen je Feld
 const brettchen=(n,b,k={})=>`<div class="mini" style="--n:${n}" aria-hidden="true">${Array.from({length:n*n},(_,i)=>`<i class="${k[i]||''}">${b[i]?fig(Math.abs(b[i]),b[i]<0?1:0):k[i]==='q'?'?':''}</i>`).join('')}</div>`;
-const bildchen=m=>m==='klassisch'?brettchen(3,{1:-4,3:-1,5:2,7:3}):m==='armee'?brettchen(3,{0:1,1:1,2:1,4:5,6:2,7:4,8:3}):m==='blind'?brettchen(3,{6:4,7:1,8:3},{0:'q',1:'q',2:'q'}):brettchen(3,{3:4,8:-2},{0:'po',4:'lo',7:'po'});
+const bildchen=m=>m==='klassisch'?brettchen(3,{1:-4,3:-1,5:2,7:3}):m==='zufall'?brettchen(3,{0:-2,2:4,4:1,5:-1,6:3}):m==='armee'?brettchen(3,{0:1,1:1,2:1,4:5,6:2,7:4,8:3}):m==='blind'?brettchen(3,{6:4,7:1,8:3},{0:'q',1:'q',2:'q'}):brettchen(3,{3:4,8:-2},{0:'po',4:'lo',7:'po'});
 const ELTERN={menue:null,modus:'menue',einrichten:'modus',armee:'einrichten',partie:'menue',rueckblick:'partie',raetsel:'menue',aufgabe:'raetsel',statistik:'menue',partien:'statistik',regeln:'menue','regeln-basis':'regeln','regeln-figuren':'regeln','regeln-modi':'regeln','regeln-hilfen':'regeln'};
 const FELD=['partie','rueckblick','aufgabe'], tiefe=r=>{let n=0;while(r=ELTERN[r]) n++;return n;};
 let wo='', herkunft=null; // herkunft: von wo die Anleitung geöffnet wurde
@@ -1487,7 +1499,7 @@ function setzeSprache(x){
   for(const [setze,de,en] of FEST) setze(L(de,en));
   for(const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed',b.dataset.lang===x);
   $('modi').innerHTML=Object.entries(MODI).map(([k,[a,b]])=>`<button class="mkarte" data-art="${k}">${bildchen(k)}<span><b>${a}</b><small>${b}</small></span></button>`).join('');
-  $('kapitel').innerHTML=[['basis',L('Grundregeln','Basics'),L('Aufstellen, ziehen, gewinnen','Setting up, moving, winning'),5],['figuren',L('Figuren','Pieces'),L('Wie sie ziehen und schlagen','How they move and capture'),2],['modi',L('Modi','Modes'),L('Klassisch, Armee, Blind, Sonderfelder','Classic, Army, Blind, Special squares'),4],['hilfen',L('Coach und Zeit','Coach and clock'),L('Tipps, Zeitlimit, Rückblick, Rätsel','Hints, time limit, review, puzzles'),3]].map(([k,a,b,f])=>`<button class="karte2" data-kap="regeln-${k}"><span><b>${a}</b><small>${b}</small></span>${fig(f,0)}</button>`).join('');
+  $('kapitel').innerHTML=[['basis',L('Grundregeln','Basics'),L('Aufstellen, ziehen, gewinnen','Setting up, moving, winning'),5],['figuren',L('Figuren','Pieces'),L('Wie sie ziehen und schlagen','How they move and capture'),2],['modi',L('Modi','Modes'),L('Fünf Spielarten im Überblick','Five ways to play'),4],['hilfen',L('Coach und Zeit','Coach and clock'),L('Tipps, Zeitlimit, Rückblick, Rätsel','Hints, time limit, review, puzzles'),3]].map(([k,a,b,f])=>`<button class="karte2" data-kap="regeln-${k}"><span><b>${a}</b><small>${b}</small></span>${fig(f,0)}</button>`).join('');
   $('arten').innerHTML=[[4,L('Gerade, beliebig weit. Eine Figur im Weg stoppt ihn.',"Straight, any distance. A piece in the way stops it.")],[3,L('Schräg, beliebig weit, auch über den Rand. Eine Figur im Weg stoppt ihn.',"Diagonally, any distance, across the edge too. A piece in the way stops it.")],[2,L('Zwei vor, eins zur Seite. Springt über alles hinweg.',"Two ahead, one to the side. Jumps over everything.")],[1,L('Ein Feld vor, schlägt schräg (Ringe). Über den gegnerischen Rand wird er zur Dame.',"One square ahead, captures diagonally (rings). Crossing the opponent's edge turns it into a queen.")],[5,L('Wie Turm und Läufer zusammen. Entsteht aus einem Bauern oder wird im Armee-Modus gekauft.',"Rook and bishop combined. Comes from a pawn or is bought in Army mode.")]].map(([t,txt])=>{
   const b=Array(25).fill(0),s=t===1?1:16,k={}; b[s]=t; E.ziele({f:E.feld(5),b},s,q=>k[q]=t===1?'s':'z'); if(t===1) k[21]='z';
   return `<div class="art">${brettchen(5,b,k)}<div><h2>${NAME[t]}</h2><p>${txt}</p></div></div>`;
