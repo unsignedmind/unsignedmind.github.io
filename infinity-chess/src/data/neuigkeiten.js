@@ -72,6 +72,17 @@ export const NEUIGKEITEN = [
       'You now set the strength of the bot with a slider in Elo steps. There are new levels between beginner, easy, medium and hard.',
     ],
   },
+  {
+    nr: 8,
+    de: [
+      'Der Coach sieht weiter und ist ehrlich',
+      'Er rechnet tiefer und sagt dir, wenn eine Partie kaum noch zu gewinnen ist. Mit „Zum Fehler“ springst du zurück zu dem Zug, an dem sie noch offen war. Das geht auch in der Partie des Tages.',
+    ],
+    en: [
+      'The coach looks further ahead and is honest',
+      'It thinks deeper and tells you when a game is hardly winnable. “To mistake” takes you back to the move where it was still open. This also works in the game of the day.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

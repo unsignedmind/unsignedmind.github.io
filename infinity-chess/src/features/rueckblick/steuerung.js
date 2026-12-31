@@ -85,6 +85,7 @@ export function initRueckblick() {
         pid: null,
         variante: true,
         wertung: null,
+        verloren: false,
       };
       sichern();
       geheZu('partie');

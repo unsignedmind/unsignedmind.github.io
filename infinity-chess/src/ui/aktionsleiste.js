@@ -18,6 +18,8 @@ const ICONS = {
   abhier: 'M7 4l12 8-12 8z',
   rhilf: 'M9 18h6M10 21h4M8 14a6 6 0 118 0q-1 1-1 2H9q0-1-1-2',
   rauge: 'M2 12q10-14 20 0q-10 14-20 0zM12 9a3 3 0 100 6 3 3 0 000-6',
+  wende: 'M6 5v14M20 5l-10 7 10 7z',
+  rwende: 'M6 5v14M20 5l-10 7 10 7z',
   rzur: 'M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2',
   rneu: 'M4 4v6h6M4.5 10a8 8 0 111 7',
 };

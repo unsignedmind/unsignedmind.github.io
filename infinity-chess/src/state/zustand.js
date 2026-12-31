@@ -4,7 +4,7 @@ import { SCHLUESSEL, schreibe } from './speicher.js';
 // Gemeinsamer Zustand der Oberfläche. Gespeichert wird nur `partie`, alles andere gilt bis zum Neuladen.
 export const state = {
   // g Stellung, o Einstellungen {sp Spieler, art, n, elo des Bots, gewertet, start, zeit, hilfe, zoom}, hist Verlauf, letzt letzter Zug,
-  // wertung {vor, nach} der eigenen Elo, weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
+  // wertung {vor, nach} der eigenen Elo, verloren laut Coach nicht mehr zu gewinnen, weg geschlagene Figuren je Seite, warn Bedrohtes markieren, armeen zuletzt gekaufte Armeen
   partie: {
     g: engine.neu({}),
     o: {
@@ -39,6 +39,7 @@ export const state = {
   rat: null, // Coach: aktueller Vorschlag {m Zug, statt Vergleichszug, stufe 1 bis 3}
   kommentar: null, // Coach: {titel, text} zum letzten eigenen Zug
   ratSucht: false,
+  wendeSucht: false, // Coach sucht den entscheidenden Zug
   botDenkt: false,
   lauf: 0, // steigt bei jedem Abbruch, damit verspätete Antworten verfallen
   vorbereitung: null, // Vorbereitung vor dem ersten Zug: restliche ms, sonst null

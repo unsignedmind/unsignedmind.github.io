@@ -192,6 +192,11 @@ function zeigeOverlay(e) {
 // Sprechblase des Coaches, null wenn er gerade nichts sagt
 function coachBlase(g, unterzeile) {
   if (!mitCoach()) return null;
+  if (state.wendeSucht)
+    return {
+      titel: L('Ich suche den entscheidenden Zug …', 'Looking for the decisive move …'),
+      knopf: 'wende',
+    };
   if (state.rat) return { ...tippText(g, state.rat, 0), knopf: 'tipp' };
   if (state.ratSucht)
     return { titel: L('Der Coach überlegt …', 'The coach is thinking …'), knopf: 'tipp' };
@@ -228,6 +233,14 @@ function partieAktionen(e, setz, pv) {
     frei && !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
     frei &&
       setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
+    mitCoach() &&
+      !e &&
+      !state.partie.o.zeit &&
+      state.partie.verloren && [
+        'wende',
+        L('Zum Fehler', 'To mistake'),
+        istBot() || state.wendeSucht,
+      ],
     mitCoach() && !e && ['tipp', tippKnopf(state.rat, L('Tipp', 'Hint')), keinTipp],
     e && ['rueckblick', L('Rückblick', 'Review'), false],
     e && ['nochmal', L('Neue Runde', 'New game'), false, 1],
