@@ -1,5 +1,8 @@
-// Legt die Farben eines Bretts und eines App-Designs über die aus styles/grundlage.css
-export function zeigeAussehen(brett, app) {
+import { waehleFiguren } from './figuren.js';
+
+// Legt die Farben eines Bretts und eines App-Designs über die aus styles/grundlage.css und wechselt die Figuren
+export function zeigeAussehen({ brett, figuren, app }) {
+  waehleFiguren(figuren.id);
   const { style, classList } = document.documentElement;
   for (const [name, wert] of Object.entries({ ...brett.farben, ...app.farben }))
     style.setProperty('--' + name, wert);

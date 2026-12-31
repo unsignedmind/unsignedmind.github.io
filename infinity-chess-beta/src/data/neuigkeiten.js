@@ -127,6 +127,17 @@ export const NEUIGKEITEN = [
       'Trade crowns in the shop for new boards and colours for the whole app. Tap your crowns at the top right of the start screen. You can preview everything first.',
     ],
   },
+  {
+    nr: 13,
+    de: [
+      'Neue Figuren',
+      'Im Shop gibt es jetzt auch Figurensets: Kanten, Pixel, Turnier und Katzen. Sie passen zu jedem Brett und nehmen dessen Farben an.',
+    ],
+    en: [
+      'New pieces',
+      'The shop now has piece sets too: Angular, Pixel, Tournament and Cats. They go with every board and take on its colours.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

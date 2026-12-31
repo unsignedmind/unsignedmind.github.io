@@ -23,10 +23,19 @@ let frisch = false; // gerade gekauft
 
 const name = (w) => L(w.de, w.en);
 const istAktiv = (w) => gewaehlt(w.art) === w;
-const abteilung = (art) =>
-  art === 'brett' ? L('Bretter', 'Boards') : L('App-Designs', 'App designs');
+// Je Art der Name der Abteilung und der einer einzelnen Ware
+const ART = {
+  brett: () => [L('Bretter', 'Boards'), L('Brett', 'Board')],
+  figuren: () => [L('Figuren', 'Pieces'), L('Figurenset', 'Piece set')],
+  app: () => ['App', L('App-Design', 'App design')],
+};
 
-const zeigeEingestelltes = () => zeigeAussehen(gewaehlt('brett'), gewaehlt('app'));
+// Alles wie eingestellt, die Ware in der Vorschau an Stelle ihrer Art
+const zeigeEingestelltes = () =>
+  zeigeAussehen({
+    ...Object.fromEntries(ARTEN.map((art) => [art, gewaehlt(art)])),
+    ...(ware && { [ware.art]: ware }),
+  });
 
 // Kontostand auf der Startseite und oben im Shop
 export function zeigeKonto() {
@@ -44,10 +53,13 @@ export function zeigeKonto() {
 }
 
 // ---- Übersicht
+const PROBE = { 0: -4, 2: 3, 4: 5, 6: 1, 8: -2 };
 const bild = (w) =>
   w.art === 'brett'
-    ? `<span style="${farbStil(w)}">${miniBrett(3, { 0: -4, 2: 3, 4: 5, 6: 1, 8: -2 })}</span>`
-    : `<span class="appbild" style="${farbStil(w)}" aria-hidden="true"><b>Infinity Chess</b><i></i><i></i><i></i><i></i></span>`;
+    ? `<span style="${farbStil(w)}">${miniBrett(3, PROBE)}</span>`
+    : w.art === 'figuren'
+      ? miniBrett(3, PROBE, {}, w.id)
+      : `<span class="appbild" style="${farbStil(w)}" aria-hidden="true"><b>Infinity Chess</b><i></i><i></i><i></i><i></i></span>`;
 
 const zustand = (w) =>
   istAktiv(w)
@@ -60,7 +72,7 @@ function zeigeShop() {
   zeigeKonto();
   $('regale').innerHTML = ARTEN.map(
     (art) =>
-      `<button type="button" data-regal="${art}" aria-pressed="${art === regal}">${abteilung(art)}</button>`,
+      `<button type="button" data-regal="${art}" aria-pressed="${art === regal}">${ART[art]()[0]}</button>`,
   ).join('');
   $('waren').innerHTML = WAREN.filter((w) => w.art === regal)
     .map(
@@ -70,20 +82,15 @@ function zeigeShop() {
     .join('');
 }
 
-// ---- Vorschau: Der ganze Bildschirm zeigt sich schon in den neuen Farben
+// ---- Vorschau: Der ganze Bildschirm zeigt sich schon im neuen Aussehen
 function zeigeWare() {
   const fehlt = ware.preis - kontostand(),
     meins = gehoert(ware),
     aktiv = istAktiv(ware);
-  zeigeAussehen(
-    ware.art === 'brett' ? ware : gewaehlt('brett'),
-    ware.art === 'app' ? ware : gewaehlt('app'),
-  );
+  zeigeEingestelltes();
   zeigeKonto();
   $('warenname').textContent = name(ware);
-  $('warenart').textContent =
-    (ware.art === 'brett' ? L('Brett', 'Board') : L('App-Design', 'App design')) +
-    (meins ? '' : L(' · Vorschau', ' · Preview'));
+  $('warenart').textContent = ART[ware.art]()[1] + (meins ? '' : L(' · Vorschau', ' · Preview'));
   $('warenbild').innerHTML =
     miniBrett(5, { 0: -4, 2: -5, 4: -2, 8: -1, 11: -3, 15: 2, 17: 1, 19: 1, 21: 3, 22: 5, 24: 4 }) +
     `<div id="parade" aria-hidden="true">${[1, 2, 3, 4, 5].map((t) => figurSvg(t, 0)).join('')}</div>`;

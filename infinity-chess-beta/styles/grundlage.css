@@ -86,6 +86,7 @@ button {
   height: 100%;
   stroke-width: 2.2;
   stroke-linejoin: round;
+  stroke-linecap: round;
 }
 .fig.s0 {
   fill: var(--hell);
@@ -95,11 +96,16 @@ button {
   fill: var(--figur);
   stroke: var(--hell);
 }
-.fig .au {
+.fig .au,
+.fig .um {
   stroke: none;
 }
-.s0 .au {
+.s0 .au,
+.s0 .um {
   fill: var(--figur);
+}
+.s1 .um {
+  fill: var(--hell);
 }
 .s1 .au {
   fill: #ffe14d;
