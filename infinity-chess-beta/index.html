@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="styles/bausteine.css?v=43e34c0e63" />
     <link rel="stylesheet" href="styles/tabs.css?v=74e866be0b" />
     <link rel="stylesheet" href="styles/menue.css?v=800ea48bae" />
-    <link rel="stylesheet" href="styles/profil.css?v=b392afcd5e" />
+    <link rel="stylesheet" href="styles/profil.css?v=31b8d16e26" />
     <link rel="stylesheet" href="styles/einstellungen.css?v=9c749651d3" />
     <link rel="stylesheet" href="styles/einrichten.css?v=a30c89528d" />
     <link rel="stylesheet" href="styles/armee.css?v=2c643fbe65" />
@@ -36,6 +36,7 @@
     <link rel="stylesheet" href="styles/archiv.css?v=f7602967eb" />
     <link rel="stylesheet" href="styles/anleitung.css?v=bdba0721b8" />
     <link rel="stylesheet" href="styles/dialog.css?v=efdcc84896" />
+    <link rel="stylesheet" href="styles/installieren.css?v=640d5bd201" />
     <link rel="stylesheet" href="styles/update.css?v=aa34a18404" />
     <!-- modulepreload:start -->
     <script type="importmap">
@@ -66,6 +67,9 @@
           "./src/features/coach/tipp.js": "./src/features/coach/tipp.js?v=1bbd377bfb",
           "./src/features/einrichten/armee.js": "./src/features/einrichten/armee.js?v=6c050cc79d",
           "./src/features/einrichten/einrichten.js": "./src/features/einrichten/einrichten.js?v=94f1d34772",
+          "./src/features/installieren/bilder.js": "./src/features/installieren/bilder.js?v=efc9042774",
+          "./src/features/installieren/geraet.js": "./src/features/installieren/geraet.js?v=11f7095a03",
+          "./src/features/installieren/popup.js": "./src/features/installieren/popup.js?v=f644f8c8b8",
           "./src/features/menue/menue.js": "./src/features/menue/menue.js?v=2c0771a7d7",
           "./src/features/partie/ablauf.js": "./src/features/partie/ablauf.js?v=f1483c0344",
           "./src/features/partie/ansicht.js": "./src/features/partie/ansicht.js?v=6dfb2612fd",
@@ -78,7 +82,8 @@
           "./src/features/partie/steuerung.js": "./src/features/partie/steuerung.js?v=dbc50a9b2c",
           "./src/features/partie/uhr.js": "./src/features/partie/uhr.js?v=861a77defc",
           "./src/features/partie/zufallsstart.js": "./src/features/partie/zufallsstart.js?v=c0cb08fe4e",
-          "./src/features/profil/profil.js": "./src/features/profil/profil.js?v=7c3c50d4ad",
+          "./src/features/profil/elo.js": "./src/features/profil/elo.js?v=d66265231d",
+          "./src/features/profil/profil.js": "./src/features/profil/profil.js?v=adc595efaf",
           "./src/features/raetsel/ansicht.js": "./src/features/raetsel/ansicht.js?v=6c495119e8",
           "./src/features/raetsel/kalender.js": "./src/features/raetsel/kalender.js?v=822dab1188",
           "./src/features/raetsel/raetsel.js": "./src/features/raetsel/raetsel.js?v=b7a69a6f29",
@@ -90,20 +95,22 @@
           "./src/features/rueckblick/steuerung.js": "./src/features/rueckblick/steuerung.js?v=a1bb75aa9e",
           "./src/features/sprachwahl/sprachwahl.js": "./src/features/sprachwahl/sprachwahl.js?v=7be7b308c0",
           "./src/features/statistik/daten.js": "./src/features/statistik/daten.js?v=deaf1e6bca",
+          "./src/features/statistik/elo.js": "./src/features/statistik/elo.js?v=6081abdc70",
           "./src/features/update/neuigkeiten.js": "./src/features/update/neuigkeiten.js?v=40de0f31ab",
           "./src/features/update/update.js": "./src/features/update/update.js?v=b15aabed6b",
-          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=4e2b2e48d9",
+          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=6f86e4e5b6",
           "./src/i18n/format.js": "./src/i18n/format.js?v=4dcd377f42",
           "./src/i18n/seitentexte.js": "./src/i18n/seitentexte.js?v=63530b8461",
           "./src/i18n/sprache.js": "./src/i18n/sprache.js?v=a90b10644f",
           "./src/lib/dom.js": "./src/lib/dom.js?v=c8373c38bb",
+          "./src/lib/elo.js": "./src/lib/elo.js?v=a20499437d",
           "./src/lib/embla-carousel.js": "./src/lib/embla-carousel.js?v=582b2b148a",
           "./src/lib/zeit.js": "./src/lib/zeit.js?v=9308359029",
           "./src/lib/zufall.js": "./src/lib/zufall.js?v=250c2614be",
-          "./src/main.js": "./src/main.js?v=2d5f56c482",
+          "./src/main.js": "./src/main.js?v=51876cd537",
           "./src/router.js": "./src/router.js?v=db2eff7789",
           "./src/state/altbestand.js": "./src/state/altbestand.js?v=da0de6b15a",
-          "./src/state/speicher.js": "./src/state/speicher.js?v=d977d12693",
+          "./src/state/speicher.js": "./src/state/speicher.js?v=3cbc492ce8",
           "./src/state/zustand.js": "./src/state/zustand.js?v=31b27975d3",
           "./src/ui/aktionsleiste.js": "./src/ui/aktionsleiste.js?v=c2eb2d8461",
           "./src/ui/ansicht.js": "./src/ui/ansicht.js?v=210132858f",
@@ -115,7 +122,6 @@
           "./src/ui/feldnamen.js": "./src/ui/feldnamen.js?v=57ca4f7366",
           "./src/ui/figuren.js": "./src/ui/figuren.js?v=94bbc8087b",
           "./src/ui/kennzahlen.js": "./src/ui/kennzahlen.js?v=d153b50b3d",
-          "./src/ui/messwerte.js": "./src/ui/messwerte.js?v=d97f5186f3",
           "./src/ui/overlay.js": "./src/ui/overlay.js?v=ef875249db",
           "./src/ui/seiten.js": "./src/ui/seiten.js?v=b9ce7c133e",
           "./src/ui/tabs.js": "./src/ui/tabs.js?v=1bc76774cb"
@@ -147,6 +153,9 @@
     <link rel="modulepreload" href="src/features/coach/tipp.js?v=1bbd377bfb" />
     <link rel="modulepreload" href="src/features/einrichten/armee.js?v=6c050cc79d" />
     <link rel="modulepreload" href="src/features/einrichten/einrichten.js?v=94f1d34772" />
+    <link rel="modulepreload" href="src/features/installieren/bilder.js?v=efc9042774" />
+    <link rel="modulepreload" href="src/features/installieren/geraet.js?v=11f7095a03" />
+    <link rel="modulepreload" href="src/features/installieren/popup.js?v=f644f8c8b8" />
     <link rel="modulepreload" href="src/features/menue/menue.js?v=2c0771a7d7" />
     <link rel="modulepreload" href="src/features/partie/ablauf.js?v=f1483c0344" />
     <link rel="modulepreload" href="src/features/partie/ansicht.js?v=6dfb2612fd" />
@@ -159,7 +168,8 @@
     <link rel="modulepreload" href="src/features/partie/steuerung.js?v=dbc50a9b2c" />
     <link rel="modulepreload" href="src/features/partie/uhr.js?v=861a77defc" />
     <link rel="modulepreload" href="src/features/partie/zufallsstart.js?v=c0cb08fe4e" />
-    <link rel="modulepreload" href="src/features/profil/profil.js?v=7c3c50d4ad" />
+    <link rel="modulepreload" href="src/features/profil/elo.js?v=d66265231d" />
+    <link rel="modulepreload" href="src/features/profil/profil.js?v=adc595efaf" />
     <link rel="modulepreload" href="src/features/raetsel/ansicht.js?v=6c495119e8" />
     <link rel="modulepreload" href="src/features/raetsel/kalender.js?v=822dab1188" />
     <link rel="modulepreload" href="src/features/raetsel/raetsel.js?v=b7a69a6f29" />
@@ -171,20 +181,22 @@
     <link rel="modulepreload" href="src/features/rueckblick/steuerung.js?v=a1bb75aa9e" />
     <link rel="modulepreload" href="src/features/sprachwahl/sprachwahl.js?v=7be7b308c0" />
     <link rel="modulepreload" href="src/features/statistik/daten.js?v=deaf1e6bca" />
+    <link rel="modulepreload" href="src/features/statistik/elo.js?v=6081abdc70" />
     <link rel="modulepreload" href="src/features/update/neuigkeiten.js?v=40de0f31ab" />
     <link rel="modulepreload" href="src/features/update/update.js?v=b15aabed6b" />
-    <link rel="modulepreload" href="src/i18n/englisch.js?v=4e2b2e48d9" />
+    <link rel="modulepreload" href="src/i18n/englisch.js?v=6f86e4e5b6" />
     <link rel="modulepreload" href="src/i18n/format.js?v=4dcd377f42" />
     <link rel="modulepreload" href="src/i18n/seitentexte.js?v=63530b8461" />
     <link rel="modulepreload" href="src/i18n/sprache.js?v=a90b10644f" />
     <link rel="modulepreload" href="src/lib/dom.js?v=c8373c38bb" />
+    <link rel="modulepreload" href="src/lib/elo.js?v=a20499437d" />
     <link rel="modulepreload" href="src/lib/embla-carousel.js?v=582b2b148a" />
     <link rel="modulepreload" href="src/lib/zeit.js?v=9308359029" />
     <link rel="modulepreload" href="src/lib/zufall.js?v=250c2614be" />
-    <link rel="modulepreload" href="src/main.js?v=2d5f56c482" />
+    <link rel="modulepreload" href="src/main.js?v=51876cd537" />
     <link rel="modulepreload" href="src/router.js?v=db2eff7789" />
     <link rel="modulepreload" href="src/state/altbestand.js?v=da0de6b15a" />
-    <link rel="modulepreload" href="src/state/speicher.js?v=d977d12693" />
+    <link rel="modulepreload" href="src/state/speicher.js?v=3cbc492ce8" />
     <link rel="modulepreload" href="src/state/zustand.js?v=31b27975d3" />
     <link rel="modulepreload" href="src/ui/aktionsleiste.js?v=c2eb2d8461" />
     <link rel="modulepreload" href="src/ui/ansicht.js?v=210132858f" />
@@ -196,12 +208,11 @@
     <link rel="modulepreload" href="src/ui/feldnamen.js?v=57ca4f7366" />
     <link rel="modulepreload" href="src/ui/figuren.js?v=94bbc8087b" />
     <link rel="modulepreload" href="src/ui/kennzahlen.js?v=d153b50b3d" />
-    <link rel="modulepreload" href="src/ui/messwerte.js?v=d97f5186f3" />
     <link rel="modulepreload" href="src/ui/overlay.js?v=ef875249db" />
     <link rel="modulepreload" href="src/ui/seiten.js?v=b9ce7c133e" />
     <link rel="modulepreload" href="src/ui/tabs.js?v=1bc76774cb" />
     <!-- modulepreload:end -->
-    <script type="module" src="src/main.js?v=2d5f56c482"></script>
+    <script type="module" src="src/main.js?v=51876cd537"></script>
   </head>
   <body>
     <main id="tabs" hidden>
@@ -210,6 +221,13 @@
           <h1 tabindex="-1">Infinity Chess</h1>
           <div class="band" aria-hidden="true"><div id="lauf"></div></div>
           <div id="mliste"></div>
+          <button type="button" id="instauf" hidden>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="2.5" width="12" height="19" rx="3" />
+              <path d="M12 7v7M9 11.5l3 3 3-3" /></svg
+            ><span><b>Als App installieren</b><small>Kostenlos, ohne App Store</small></span
+            ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
           <h2>Modus wählen</h2>
           <div id="modi"></div>
         </section>
@@ -235,6 +253,10 @@
         <section class="tab" id="s-profil">
           <h1 tabindex="-1">Profil</h1>
           <dl class="zahlen" id="szahl"></dl>
+          <div id="elobereich" hidden>
+            <h2>Elo</h2>
+            <div id="elos"></div>
+          </div>
           <div class="reihe">
             <h2>Verlauf</h2>
             <button type="button" class="mehrlink" data-geh="partien" id="alle"></button>
@@ -251,7 +273,7 @@
           </div>
           <h2>Version</h2>
           <div class="block" id="upd">
-            <span id="version">Beta 31.12.2026, 13:37</span>
+            <span id="version">Beta 31.12.2026, 14:56</span>
             <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
             <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
           </div>
@@ -585,6 +607,29 @@
       <ul id="neuliste"></ul>
       <div class="stapel">
         <button type="button" class="knopf haupt" id="neuzu" autofocus>Schließen</button>
+      </div>
+    </dialog>
+    <dialog id="inst" aria-labelledby="instt">
+      <header>
+        <h2 id="instt">Als App installieren</h2>
+        <button type="button" class="rund" id="instx" aria-label="Schließen">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div id="instwahl" role="group" aria-label="Dein Handy">
+        <button type="button" data-sys="ios">iPhone</button><button type="button" data-sys="android">Android</button>
+      </div>
+      <div id="instbild"></div>
+      <div id="instschritt" aria-live="polite">
+        <div id="instnr"></div>
+        <h3 id="insttitel"></h3>
+        <p id="insttext"></p>
+        <div id="insthilfe"><span></span><button type="button" class="knopf" id="instanders"></button></div>
+      </div>
+      <button type="button" class="knopf" id="instselbst">Klappt nicht? Zeig mir, wie es geht</button>
+      <div id="instknoepfe">
+        <button type="button" class="knopf" id="instzurueck">Zurück</button
+        ><button type="button" class="knopf haupt" id="instweiter" autofocus></button>
       </div>
     </dialog>
 

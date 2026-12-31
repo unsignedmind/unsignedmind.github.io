@@ -36,12 +36,13 @@
     <link rel="stylesheet" href="styles/archiv.css?v=f7602967eb" />
     <link rel="stylesheet" href="styles/anleitung.css?v=bdba0721b8" />
     <link rel="stylesheet" href="styles/dialog.css?v=efdcc84896" />
+    <link rel="stylesheet" href="styles/installieren.css?v=640d5bd201" />
     <link rel="stylesheet" href="styles/update.css?v=aa34a18404" />
     <!-- modulepreload:start -->
     <script type="importmap">
       {
         "imports": {
-          "./src/data/botelo.js": "./src/data/botelo.js?v=569c9090d2",
+          "./src/data/botelo.js": "./src/data/botelo.js?v=8d9e01350b",
           "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=f273525ab8",
           "./src/data/startstellungen.js": "./src/data/startstellungen.js?v=916656f2d5",
           "./src/data/tagesraetsel.js": "./src/data/tagesraetsel.js?v=19b43cba41",
@@ -69,6 +70,9 @@
           "./src/features/coach/wende.js": "./src/features/coach/wende.js?v=9197e7cb8a",
           "./src/features/einrichten/armee.js": "./src/features/einrichten/armee.js?v=f453145a22",
           "./src/features/einrichten/einrichten.js": "./src/features/einrichten/einrichten.js?v=ca9ee538d8",
+          "./src/features/installieren/bilder.js": "./src/features/installieren/bilder.js?v=efc9042774",
+          "./src/features/installieren/geraet.js": "./src/features/installieren/geraet.js?v=11f7095a03",
+          "./src/features/installieren/popup.js": "./src/features/installieren/popup.js?v=f644f8c8b8",
           "./src/features/menue/menue.js": "./src/features/menue/menue.js?v=2c0771a7d7",
           "./src/features/partie/ablauf.js": "./src/features/partie/ablauf.js?v=814a3c6bb4",
           "./src/features/partie/ansicht.js": "./src/features/partie/ansicht.js?v=5157f01808",
@@ -97,7 +101,7 @@
           "./src/features/statistik/elo.js": "./src/features/statistik/elo.js?v=c1b057e7bd",
           "./src/features/update/neuigkeiten.js": "./src/features/update/neuigkeiten.js?v=40de0f31ab",
           "./src/features/update/update.js": "./src/features/update/update.js?v=b15aabed6b",
-          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=57eac8102f",
+          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=c9af7b8901",
           "./src/i18n/format.js": "./src/i18n/format.js?v=4dcd377f42",
           "./src/i18n/seitentexte.js": "./src/i18n/seitentexte.js?v=63530b8461",
           "./src/i18n/sprache.js": "./src/i18n/sprache.js?v=a90b10644f",
@@ -106,7 +110,7 @@
           "./src/lib/embla-carousel.js": "./src/lib/embla-carousel.js?v=582b2b148a",
           "./src/lib/zeit.js": "./src/lib/zeit.js?v=9308359029",
           "./src/lib/zufall.js": "./src/lib/zufall.js?v=250c2614be",
-          "./src/main.js": "./src/main.js?v=401b3bbf33",
+          "./src/main.js": "./src/main.js?v=51876cd537",
           "./src/router.js": "./src/router.js?v=db2eff7789",
           "./src/state/altbestand.js": "./src/state/altbestand.js?v=da0de6b15a",
           "./src/state/speicher.js": "./src/state/speicher.js?v=3cbc492ce8",
@@ -127,7 +131,7 @@
         }
       }
     </script>
-    <link rel="modulepreload" href="src/data/botelo.js?v=569c9090d2" />
+    <link rel="modulepreload" href="src/data/botelo.js?v=8d9e01350b" />
     <link rel="modulepreload" href="src/data/neuigkeiten.js?v=f273525ab8" />
     <link rel="modulepreload" href="src/data/startstellungen.js?v=916656f2d5" />
     <link rel="modulepreload" href="src/data/tagesraetsel.js?v=19b43cba41" />
@@ -155,6 +159,9 @@
     <link rel="modulepreload" href="src/features/coach/wende.js?v=9197e7cb8a" />
     <link rel="modulepreload" href="src/features/einrichten/armee.js?v=f453145a22" />
     <link rel="modulepreload" href="src/features/einrichten/einrichten.js?v=ca9ee538d8" />
+    <link rel="modulepreload" href="src/features/installieren/bilder.js?v=efc9042774" />
+    <link rel="modulepreload" href="src/features/installieren/geraet.js?v=11f7095a03" />
+    <link rel="modulepreload" href="src/features/installieren/popup.js?v=f644f8c8b8" />
     <link rel="modulepreload" href="src/features/menue/menue.js?v=2c0771a7d7" />
     <link rel="modulepreload" href="src/features/partie/ablauf.js?v=814a3c6bb4" />
     <link rel="modulepreload" href="src/features/partie/ansicht.js?v=5157f01808" />
@@ -183,7 +190,7 @@
     <link rel="modulepreload" href="src/features/statistik/elo.js?v=c1b057e7bd" />
     <link rel="modulepreload" href="src/features/update/neuigkeiten.js?v=40de0f31ab" />
     <link rel="modulepreload" href="src/features/update/update.js?v=b15aabed6b" />
-    <link rel="modulepreload" href="src/i18n/englisch.js?v=57eac8102f" />
+    <link rel="modulepreload" href="src/i18n/englisch.js?v=c9af7b8901" />
     <link rel="modulepreload" href="src/i18n/format.js?v=4dcd377f42" />
     <link rel="modulepreload" href="src/i18n/seitentexte.js?v=63530b8461" />
     <link rel="modulepreload" href="src/i18n/sprache.js?v=a90b10644f" />
@@ -192,7 +199,7 @@
     <link rel="modulepreload" href="src/lib/embla-carousel.js?v=582b2b148a" />
     <link rel="modulepreload" href="src/lib/zeit.js?v=9308359029" />
     <link rel="modulepreload" href="src/lib/zufall.js?v=250c2614be" />
-    <link rel="modulepreload" href="src/main.js?v=401b3bbf33" />
+    <link rel="modulepreload" href="src/main.js?v=51876cd537" />
     <link rel="modulepreload" href="src/router.js?v=db2eff7789" />
     <link rel="modulepreload" href="src/state/altbestand.js?v=da0de6b15a" />
     <link rel="modulepreload" href="src/state/speicher.js?v=3cbc492ce8" />
@@ -211,7 +218,7 @@
     <link rel="modulepreload" href="src/ui/seiten.js?v=b9ce7c133e" />
     <link rel="modulepreload" href="src/ui/tabs.js?v=1bc76774cb" />
     <!-- modulepreload:end -->
-    <script type="module" src="src/main.js?v=401b3bbf33"></script>
+    <script type="module" src="src/main.js?v=51876cd537"></script>
   </head>
   <body>
     <main id="tabs" hidden>
@@ -220,6 +227,13 @@
           <h1 tabindex="-1">Infinity Chess</h1>
           <div class="band" aria-hidden="true"><div id="lauf"></div></div>
           <div id="mliste"></div>
+          <button type="button" id="instauf" hidden>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="2.5" width="12" height="19" rx="3" />
+              <path d="M12 7v7M9 11.5l3 3 3-3" /></svg
+            ><span><b>Als App installieren</b><small>Kostenlos, ohne App Store</small></span
+            ><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
           <h2>Modus wählen</h2>
           <div id="modi"></div>
         </section>
@@ -270,7 +284,7 @@
           </div>
           <h2>Version</h2>
           <div class="block" id="upd">
-            <span id="version">Version 31.12.2026, 14:08</span>
+            <span id="version">Version 31.12.2026, 14:58</span>
             <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
             <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
           </div>
@@ -625,6 +639,29 @@
       <ul id="neuliste"></ul>
       <div class="stapel">
         <button type="button" class="knopf haupt" id="neuzu" autofocus>Schließen</button>
+      </div>
+    </dialog>
+    <dialog id="inst" aria-labelledby="instt">
+      <header>
+        <h2 id="instt">Als App installieren</h2>
+        <button type="button" class="rund" id="instx" aria-label="Schließen">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div id="instwahl" role="group" aria-label="Dein Handy">
+        <button type="button" data-sys="ios">iPhone</button><button type="button" data-sys="android">Android</button>
+      </div>
+      <div id="instbild"></div>
+      <div id="instschritt" aria-live="polite">
+        <div id="instnr"></div>
+        <h3 id="insttitel"></h3>
+        <p id="insttext"></p>
+        <div id="insthilfe"><span></span><button type="button" class="knopf" id="instanders"></button></div>
+      </div>
+      <button type="button" class="knopf" id="instselbst">Klappt nicht? Zeig mir, wie es geht</button>
+      <div id="instknoepfe">
+        <button type="button" class="knopf" id="instzurueck">Zurück</button
+        ><button type="button" class="knopf haupt" id="instweiter" autofocus></button>
       </div>
     </dialog>
 
