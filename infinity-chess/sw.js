@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 10:58';
+const VERSION = '31.12.2026, 11:05';
 const DATEIEN = {
-  './': 'sha256-dtxR1XNh3mTFnXMJiTU06bXZCn3fpgCmaf+75maA6Ks=',
+  './': 'sha256-lIMwoWpWurloL+DDoWqCeSDZEaZvTlb/FJ0we+4Z6hA=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -30,7 +30,7 @@ const DATEIEN = {
   'styles/spielfeld.css': 'sha256-nLjXVSsL+NQcCKis08VvWW26kOfpLOXaQSUYVUpgCQA=',
   'styles/statistik.css': 'sha256-Sl5Hh2wvPfDWafj+lYaHK8XLzxHcEkWDG9fNQvqVP08=',
   'styles/update.css': 'sha256-WEJrCIrplhnMy1oAWhvhyUTxy5fpv1/H5JaKGgMW8gQ=',
-  'src/data/neuigkeiten.js': 'sha256-pLgfm9YELif7/NiqB2uTghHCZksTr+KGsUJLJW/aILc=',
+  'src/data/neuigkeiten.js': 'sha256-/c38Pghy2jogYi6AdF0AWRfDCdV3sgy1SMJ9UhNFLqY=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
   'src/data/tagesraetsel.js': 'sha256-GbQ8ukEqVBuIa8DeRcJiW4YwkjCT0ECzMOgfFvoQBxg=',
   'src/engine/analyse.js': 'sha256-8PzGOUukpp+NpNTCFHHwL0F05zML7Gu7EYs3RBjMkxI=',
@@ -42,7 +42,7 @@ const DATEIEN = {
   'src/engine/konstanten.js': 'sha256-MIpjG5vCkTejzJabGIMhaG78uLxNPVzSM7dbPQItmpQ=',
   'src/engine/notation.js': 'sha256-EGzWiV+sjFmkbZ3XGCb5rVyJE2o5OLRed9qV9ujcDLk=',
   'src/engine/raetsel.js': 'sha256-hXRCS9QIJJYsWaTPfzwokI12JE/GS+hvJp5Me4pesTY=',
-  'src/engine/rechner.js': 'sha256-m7SMaWGKe+FcVezwum/Ougn4JFxPfNiubwjCItyxbxA=',
+  'src/engine/rechner.js': 'sha256-30Sow6o41oD2tNJgrbWXspHQmmesROZ3Mth3Jt0MCMI=',
   'src/engine/regeln.js': 'sha256-EYR0Va69Wq8dp15W0wN8sUAb46Fe5Ve8lTdwWCanTD4=',
   'src/engine/suche.js': 'sha256-k+CJh7nJu/o/TcoEhkxUIp9ij12/i5bcDq0yo2GLZUE=',
   'src/engine/wege.js': 'sha256-U8Bzz9tuSzRt3pUf5WC434LFXdjVwZB3uWjIC6Ejmy0=',
@@ -137,10 +137,19 @@ async function raeumeAuf() {
   await self.clients.claim();
 }
 
+const IMMER_NEU = /\/v\/\d+\//;
+
 async function antworte(anfrage) {
   const speicher = await caches.open(SPEICHER);
-  const ziel = anfrage.mode === 'navigate' ? './' : anfrage;
-  return (await speicher.match(ziel, { ignoreSearch: true })) || fetch(anfrage);
+  // v/<beliebig>/ ist nur eine immer neue Adresse für dieselbe Datei, siehe engine/rechner.js
+  const immerNeu = IMMER_NEU.test(anfrage.url);
+  const ziel =
+    anfrage.mode === 'navigate' ? './' : immerNeu ? anfrage.url.replace(IMMER_NEU, '/') : anfrage;
+  const antwort =
+    (await speicher.match(ziel, { ignoreSearch: true })) ||
+    (await fetch(immerNeu ? ziel : anfrage));
+  // Importe gehen von der Adresse der Antwort aus. Neu verpackt gilt die angefragte statt der gespeicherten.
+  return immerNeu ? new Response(antwort.body, antwort) : antwort;
 }
 
 self.addEventListener('install', (e) => e.waitUntil(installiere()));
