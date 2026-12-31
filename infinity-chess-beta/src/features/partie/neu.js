@@ -27,6 +27,7 @@ export function neuesSpiel(o, armeen) {
     bereit: false,
     pid: null,
     variante: false,
+    remisBei: null,
     wertung: null,
     kronen: null,
     verloren: false,

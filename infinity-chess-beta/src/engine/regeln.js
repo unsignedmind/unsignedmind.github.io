@@ -1,5 +1,5 @@
 // Spielregeln. Eine Stellung g: {f Brett, b Figuren je Feld, turn, start, hand, max, quiet, blind,
-// auf Seite, die aufgegeben hat, sonst undefined}.
+// auf Seite, die aufgegeben hat, -1 nach vereinbartem Remis, sonst undefined}.
 // Figuren in b: Hell (Seite 0) positiv, Dunkel (Seite 1) negativ. Ein Zug m: {from, to, t Art},
 // from -1 heißt aufstellen, -2 heißt aussetzen.
 import {
@@ -141,8 +141,14 @@ export function gibAuf(g, p) {
   g.auf = p;
 }
 
+// Beide Seiten einigen sich auf Remis
+export function einigeRemis(g) {
+  g.auf = -1;
+}
+
 // null = läuft noch, sonst {sieger:0|1|-1, grund}
 export function ende(g) {
+  if (g.auf < 0) return { sieger: -1, grund: 'einigung' };
   if (g.auf !== undefined) return { sieger: 1 - g.auf, grund: 'aufgabe' };
   if (setzen(g)) return null;
   const a = zahl(g, 0),

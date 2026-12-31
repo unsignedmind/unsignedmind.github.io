@@ -152,12 +152,12 @@ export const NEUIGKEITEN = [
   {
     nr: 15,
     de: [
-      'Partie aufgeben',
-      'Aussichtslos? Unter „Optionen“ kannst du eine laufende Partie jetzt aufgeben und dir gleich den Rückblick ansehen.',
+      'Aufgeben und Remis anbieten',
+      'Unter dem Brett kannst du eine laufende Partie jetzt aufgeben oder Remis anbieten. Der Bot nimmt an, wenn lange nichts geschlagen wurde und er nicht besser steht.',
     ],
     en: [
-      'Resign a game',
-      'No way back? You can now resign the current game under “Options” and go straight to the review.',
+      'Resign or offer a draw',
+      'You can now resign the current game or offer a draw below the board. The bot accepts if nothing has been captured for a while and it is not ahead.',
     ],
   },
 ];
