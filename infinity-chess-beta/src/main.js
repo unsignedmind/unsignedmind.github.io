@@ -3,7 +3,7 @@ import { wandleAltenStand } from './state/altbestand.js';
 import { lies, SCHLUESSEL } from './state/speicher.js';
 import { sichern, state } from './state/zustand.js';
 import { initAktionsleiste } from './ui/aktionsleiste.js';
-import { initBildschirmhoehe } from './ui/bildschirmhoehe.js';
+import { initMesswerte } from './ui/messwerte.js';
 import { initDialoge } from './ui/dialog.js';
 import { geheZu, initRouter } from './router.js';
 import { initAnleitung } from './features/anleitung/anleitung.js';
@@ -25,7 +25,6 @@ import { initNeuigkeiten, zeigeNeuigkeiten } from './features/update/neuigkeiten
 import { initUpdate } from './features/update/update.js';
 
 // Einstieg: verbindet die Funktionsbereiche mit der Seite und übernimmt den letzten Spielstand
-initBildschirmhoehe();
 initRouter();
 initDialoge();
 initAktionsleiste();
@@ -43,6 +42,7 @@ initMenue();
 initAnleitung();
 initSprachwahl();
 initUpdate();
+initMesswerte();
 initNeuigkeiten();
 
 const istGueltig = (p) => Array.isArray(p?.g?.b) && !!p.o && p.g.b.length === p.g.f?.n ** 2;
