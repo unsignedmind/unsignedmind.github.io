@@ -17,6 +17,17 @@ export const NEUIGKEITEN = [
     de: ['Neues auf einen Blick', 'Nach einem Update siehst du hier, was dazugekommen ist.'],
     en: ["What's new at a glance", 'After an update, this list shows you what has been added.'],
   },
+  {
+    nr: 3,
+    de: [
+      'Updates wirken sofort',
+      'Auf dem iPhone lief nach dem Aktualisieren manchmal noch ein Teil der alten Version. Das ist behoben.',
+    ],
+    en: [
+      'Updates take effect right away',
+      'On iPhone, parts of the old version sometimes kept running after an update. This is fixed.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));
