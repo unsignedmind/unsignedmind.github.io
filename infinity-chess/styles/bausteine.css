@@ -167,7 +167,7 @@
 }
 .unten {
   position: sticky;
-  bottom: 0;
+  bottom: calc(-1 * var(--fehlt));
   margin: auto 0 calc(-20px - env(safe-area-inset-bottom, 0px));
   padding: 12px 0 calc(16px + env(safe-area-inset-bottom, 0px));
   background: var(--bg);
