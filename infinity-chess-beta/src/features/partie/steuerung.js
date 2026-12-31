@@ -1,5 +1,6 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
+import { botStaerke } from '../../data/botelo.js';
 import { MODI } from '../../i18n/sprache.js';
 import {
   erlaubteZuege,
@@ -18,7 +19,7 @@ import { beschreibe } from '../../ui/beschriftung.js';
 import { registriereRoute } from '../../router.js';
 import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
 import { zeichnePartie } from './ansicht.js';
-import { holeRat, naechsterTipp, verwirfRat } from './coach.js';
+import { holeRat, naechsterTipp, verwirfRat, wendeGesucht } from './coach.js';
 import { initKneifen, kneifKlasse } from './kneifen.js';
 
 // Tipp auf ein Feld: aufstellen, auswählen, ziehen oder mit Coach eine Figur ansehen
@@ -37,6 +38,27 @@ function tippePartie(s) {
   }
   if (m) ziehe(m);
   else zeichne();
+}
+
+// Zurück zum eigenen Zug, vor dem die Partie noch offen war
+async function zurWende() {
+  const ziel = await wendeGesucht();
+  if (!ziel) return;
+  const { hist } = state.partie,
+    { g, letzt, weg } = hist[ziel.i];
+  brichAb();
+  Object.assign(state.partie, {
+    g,
+    letzt,
+    weg,
+    hist: hist.slice(0, ziel.i),
+    aus: '',
+    verloren: false,
+  });
+  state.kommentar = ziel.text;
+  sichern();
+  zeichne();
+  weiter();
 }
 
 export function initPartie() {
@@ -91,10 +113,12 @@ export function initPartie() {
       state.partie.weg = h.weg;
     } while (state.partie.hist.length && istBot());
     state.partie.aus = '';
+    state.partie.verloren = false;
     sichern();
     zeichne();
     weiter();
   };
+  AKTIONEN.wende = zurWende;
   // Setzt die restlichen Figuren; Bot oder andere Seite setzen dazwischen mit, außer im Blind-Modus.
   AKTIONEN.rest = () => {
     verwirfRat();
@@ -104,7 +128,11 @@ export function initPartie() {
       merkeStellung();
       const zs = engine.zuege(state.partie.g),
         m = istBot()
-          ? engine.bot(state.partie.g, state.partie.o.level === 2 ? 1 : state.partie.o.level, 80)
+          ? engine.bot(
+              state.partie.g,
+              Math.min(engine.STAERKE.mittel, botStaerke(state.partie.o)),
+              80,
+            )
           : zs[(Math.random() * zs.length) | 0];
       engine.mach(state.partie.g, m);
       state.partie.letzt = null;

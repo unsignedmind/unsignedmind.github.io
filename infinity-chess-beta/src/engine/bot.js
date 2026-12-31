@@ -12,22 +12,34 @@ import {
   ZEIT_ABGELAUFEN,
 } from './suche.js';
 
-// stufe 3 Anfänger, 0 leicht, 1 mittel, 2 schwer. Ergebnis: Zug, w = Bewertung für die Seite am Zug
-export function bot(g0, stufe, ms = 1100) {
+// Ganze Zahlen der Stärke. rausch: Fehler der Einschätzung, tiefe: Vorausschau in Halbzügen nach dem eigenen Zug.
+const GRADE = [
+  { zufall: 0.4, rausch: 100, tiefe: -1 }, // sieht nur das Brett direkt nach dem eigenen Zug und zieht oft irgendwas
+  { zufall: 0, rausch: 140, tiefe: 0 },
+  { zufall: 0, rausch: 14, tiefe: 1 },
+  { zufall: 0, rausch: 0, tiefe: 2 },
+  { zufall: 0, rausch: 0, tiefe: 3 },
+  { zufall: 0, rausch: 0, tiefe: 30 }, // so tief, wie die Zeit reicht
+];
+
+// staerke von 0 bis STAERKE.voll. Dazwischen entscheidet bei jedem Zug das Los zwischen den beiden Nachbarn.
+// Ergebnis: Zug, w = Bewertung für die Seite am Zug
+export function bot(g0, staerke, ms = 1100) {
   aktiviereFeld(g0.f);
   const g = kopie(g0);
-  if (g.blind && setzen(g)) return verdeckt(g, stufe)[0];
+  if (g.blind && setzen(g)) return verdeckt(g, staerke)[0];
   let zs = mische(erzeugeZuege(g));
   if (zs.length === 1) return zs[0];
-  if (stufe === 3) {
-    // sieht nur das Brett direkt nach dem eigenen Zug und zieht oft irgendwas
-    if (Math.random() < 0.4) return zs[0];
+  const { zufall, rausch, tiefe } = GRADE[Math.floor(staerke) + (Math.random() < staerke % 1)];
+  if (Math.random() < zufall) return zs[0];
+  const verrausche = (v) => v + (Math.random() - 0.5) * 2 * rausch;
+  if (tiefe < 0) {
     let top = null,
       al = -Infinity;
     const p = g.turn;
     for (const m of zs) {
       const u = fuehreAus(g, m),
-        v = (g.turn === p ? 1 : -1) * bewerte(g) + (Math.random() - 0.5) * 200;
+        v = verrausche((g.turn === p ? 1 : -1) * bewerte(g));
       nimmZurueck(g, m, u);
       if (v > al) {
         al = v;
@@ -37,16 +49,13 @@ export function bot(g0, stufe, ms = 1100) {
     return top;
   }
   setzeFrist(ms);
-  const rausch = [140, 14, 0][stufe],
-    max = [0, 1, 30][stufe];
   let best = sortiere(g, zs)[0];
   bisFristende(() => {
-    for (let d = 0; d <= max; d++) {
+    for (let d = 0; d <= tiefe; d++) {
       let al = -Infinity,
         top = null;
       for (const m of zs) {
-        let v = bewerteZug(g, m, d, rausch ? -Infinity : al, Infinity, 1);
-        if (rausch) v += (Math.random() - 0.5) * 2 * rausch;
+        const v = verrausche(bewerteZug(g, m, d, rausch ? -Infinity : al, Infinity, 1));
         if (v > al) {
           al = v;
           top = m;
@@ -62,8 +71,11 @@ export function bot(g0, stufe, ms = 1100) {
   return best;
 }
 
+// So viele eigene Aufstellungen vergleicht der Bot im Blind-Modus je ganzer Stärke
+const VERSUCHE = [1, 6, 25, 45, 65, 90];
+
 // Blind aufstellen, ohne den Gegner zu sehen: viele eigene Aufstellungen gegen zufällige fremde vergleichen
-export function verdeckt(g0, stufe) {
+export function verdeckt(g0, staerke) {
   aktiviereFeld(g0.f);
   const g = kopie(g0),
     p = g.turn,
@@ -91,7 +103,9 @@ export function verdeckt(g0, stufe) {
   });
   let best = null,
     al = -Infinity;
-  const K = { 3: 1, 0: 6, 1: 25, 2: 90 }[stufe];
+  const unten = Math.floor(staerke),
+    oben = Math.ceil(staerke);
+  const K = Math.round(VERSUCHE[unten] + (VERSUCHE[oben] - VERSUCHE[unten]) * (staerke % 1));
   setzeFrist(1100);
   const leer = leereHaende();
   for (let i = 0; i < K; i++) {

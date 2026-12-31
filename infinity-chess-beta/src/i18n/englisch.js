@@ -5,6 +5,7 @@ export const ENGLISCH = {
   Spielen: 'Play',
   Rätsel: 'Puzzles',
   Profil: 'Profile',
+  Brettgröße: 'Board size',
   Verlauf: 'History',
   Einstellungen: 'Settings',
   Sprache: 'Language',
@@ -14,10 +15,10 @@ export const ENGLISCH = {
   'Zu zweit': 'Two players',
   Brett: 'Board',
   'Stärke des Bots': 'Bot strength',
-  Anfänger: 'Beginner',
-  Leicht: 'Easy',
-  Mittel: 'Medium',
-  Schwer: 'Hard',
+  'Elo des Bots': 'Bot Elo',
+  Gewertet: 'Rated',
+  'Das Ergebnis ändert deine Elo. Ohne Coach, Rückgängig und Zeitlimit':
+    'The result changes your Elo. No coach, undo or time limit',
   'Wer zieht zuerst?': 'Who moves first?',
   Zeitlimit: 'Time limit',
   'Sekunden pro Zug, danach zieht der Zufall': 'Seconds per move, then a random move is played',
@@ -37,8 +38,8 @@ export const ENGLISCH = {
   'Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.':
     'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
   'Vergangene Partien': 'Past games',
-  'Oben zählen nur Partien gegen den Bot. Alles liegt auf diesem Gerät.':
-    'The totals only count games against the bot. Everything is stored on this device.',
+  'Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Alles liegt auf diesem Gerät.':
+    'The totals count all games against the bot, Elo only rated ones. Everything is stored on this device.',
   'Tippe eine Partie an, um sie zu analysieren.': 'Tap a game to review it.',
   'Gespeichert werden die letzten 60 Partien auf diesem Gerät.':
     'The last 60 games are stored on this device.',
@@ -46,7 +47,7 @@ export const ENGLISCH = {
   Grundregeln: 'Basics',
   Figuren: 'Pieces',
   Modi: 'Modes',
-  'Coach und Zeit': 'Coach and clock',
+  'Coach, Zeit und Elo': 'Coach, clock and Elo',
   'Offene Ränder:': 'Open edges:',
   'Alle vier Seiten sind verbunden. Der blasse Rahmen zeigt, was jenseits des Randes liegt. Du kannst auch dort hintippen.':
     'All four sides are connected. The pale frame shows what lies beyond the edge. You can tap there too.',
@@ -72,6 +73,8 @@ export const ENGLISCH = {
     'While setting up, you first see each piece as a preview: purple marks every square it can reach from there, even if a piece is already on it. Enemy pieces it could capture get a red ring. Tap another square to compare. “Place here” or a second tap on the square confirms it.',
   'Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.':
     'An exclamation mark shows which of your pieces are threatened. Tap an enemy piece to see in purple which squares it can reach. If another enemy piece stands there, it is protected: capture it and you can be captured back. If you have selected a piece of yours that can capture it, you capture instead.',
+  'Ist die Partie bei gutem Spiel des Gegners nicht mehr zu gewinnen, sagt er dir auch das. „Zum Fehler“ bringt dich dann zurück zu dem Zug, vor dem sie noch offen war. Mit Zeitlimit geht das nicht.':
+    'If the game can no longer be won against good play, it tells you that too. “To mistake” then takes you back to the move before which it was still open. This is not available with a time limit.',
   Rauszoomen: 'Zooming out',
   '„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet. Du kannst das Brett auch mit zwei Fingern klein und groß ziehen.':
     '“Zoom out” shows three squares beyond every edge. The actual board has a white outline. Outside it you see the direct path of the piece, inside it where the piece ends up on the board. You can also pinch the board with two fingers to zoom out and in.',
@@ -81,6 +84,10 @@ export const ENGLISCH = {
     'While setting up, the clock starts once your first piece is placed. When everything is set, both sides have 5 seconds to look at the board. Nobody moves during that time.',
   'Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.':
     'If time runs out, a random move is played for you. Undo is not available with a time limit.',
+  'Für jeden Modus und jede Brettgröße hast du eine eigene Elo. Sie beginnt bei 800 und ändert sich nur, wenn du eine Partie beim Einrichten auf „Gewertet“ stellst. Ein Sieg gegen einen stärkeren Bot bringt viel, einer gegen einen schwächeren wenig. Die ersten 10 Partien zählen jeweils doppelt.':
+    'You have a separate Elo for each mode and board size. It starts at 800 and only changes when you set a game to “Rated” during setup. Beating a stronger bot earns a lot, beating a weaker one little. The first 10 games of each count double.',
+  'Gewertete Partien spielst du ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“. Schließt du die App, kannst du später weiterspielen. Beginnst du stattdessen eine neue Partie, zählt die alte als Niederlage, sobald du etwas gesetzt oder gezogen hast.':
+    'Rated games have no coach, undo, time limit or “Place the rest”. If you close the app, you can continue later. If you start a new game instead, the old one counts as a loss once you have placed or moved a piece.',
   Rückblick: 'Review',
   'Nach jeder Partie siehst du, wo sie gekippt ist, und zu jedem Zug die drei stärksten Möglichkeiten. „Guter Zug“ heißt: fast so stark wie der beste. Von jeder Stellung aus kannst du neu weiterspielen, gegen den Bot dann mit Coach. Ältere Partien findest du in deinem Profil.':
     'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are in your profile.',
@@ -94,9 +101,6 @@ export const ENGLISCH = {
   'Neue Partie einrichten': 'Set up a new game',
   'Zum Startmenü': 'Main menu',
   Weiterspielen: 'Continue',
-  'Laufende Partie ersetzen?': 'Replace the current game?',
-  'Deine angefangene Partie geht dabei verloren.': 'Your unfinished game will be lost.',
-  'Neue Partie starten': 'Start new game',
   Abbrechen: 'Cancel',
   'Das ist neu': "What's new",
   Schließen: 'Close',
