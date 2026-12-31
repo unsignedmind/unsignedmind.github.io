@@ -40,8 +40,11 @@ function fuehreRaetselzugAus(m) {
   state.raetsel.letzt = m;
   state.raetsel.rat = null;
   state.raetsel.kommentar = null;
+  state.raetsel.sucht = false; // eine laufende Suche gilt der alten Stellung
   leereAuswahl();
 }
+
+const nurAussetzen = (g) => engine.zuege(g)[0].from === -2;
 
 // Eigener Zug, dann die Antwort von Dunkel
 async function raetselZug(m) {
@@ -65,7 +68,7 @@ async function raetselZug(m) {
     rest: r.rest,
   });
   fuehreRaetselzugAus(m);
-  r.rest--;
+  if (r.n) r.rest--; // die ganze Partie hat kein Zuglimit
   const falsch = (w) => {
     r.zustand = 'falsch';
     r.warum = w;
@@ -116,10 +119,9 @@ async function raetselZug(m) {
     );
   r.kommentar = r.n ? (loben ? lobImRaetsel(davor, m, n) : null) : gesagt;
   zeichne();
-  const z = engine.zuege(r.g);
-  if (z[0].from === -2) {
+  if (nurAussetzen(r.g)) {
     await warte(700);
-    if (state.raetsel === r && nr === r.nr) raetselZug(z[0]);
+    if (state.raetsel === r && nr === r.nr) raetselZug(engine.zuege(r.g)[0]);
   } // kein Zug möglich: aussetzen
 }
 
@@ -161,7 +163,7 @@ export function initRaetsel() {
   AKTIONEN.rhilf = async () => {
     const r = state.raetsel,
       nr = r.nr;
-    if (r.sucht) return;
+    if (r.sucht || nurAussetzen(r.g)) return;
     if (!r.rat) {
       r.sucht = true;
       zeichne();
@@ -187,9 +189,11 @@ export function initRaetsel() {
   };
   // Nimmt den letzten eigenen Zug samt Antwort zurück, auch während Dunkel noch antwortet
   AKTIONEN.rzur = () => {
-    const r = state.raetsel,
-      h = r.hist.pop();
+    const r = state.raetsel;
+    let h = r.hist.pop();
     if (!h) return;
+    // Ausgesetzt wird von selbst, dort gibt es nichts zu entscheiden
+    while (nurAussetzen(h.g) && r.hist.length) h = r.hist.pop();
     r.nr++;
     Object.assign(r, h, { zustand: 'spiel', rat: null, kommentar: null, sucht: false });
     r.versuch++;
