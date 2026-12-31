@@ -67,7 +67,12 @@ export function initRueckblick() {
       state.rueckblick = null;
       state.partie = {
         ...state.partie,
-        o: { ...q.o, hilfe: q.o.sp === 1 || !!q.o.hilfe, wahl: q.o.wahl ?? !!q.o.hilfe },
+        o: {
+          ...q.o,
+          gewertet: false,
+          hilfe: q.o.sp === 1 || !!q.o.hilfe,
+          wahl: q.o.wahl ?? !!q.o.hilfe,
+        },
         g: engine.kopie(h.g),
         letzt: h.letzt,
         weg: h.weg.map((a) => a.slice()),
@@ -79,6 +84,8 @@ export function initRueckblick() {
         gezaehlt: true,
         pid: null,
         variante: true,
+        wertung: null,
+        verloren: false,
       };
       sichern();
       geheZu('partie');

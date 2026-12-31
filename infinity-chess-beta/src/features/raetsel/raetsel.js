@@ -34,6 +34,7 @@ export function raetselVom(tag, typ = 'kurz') {
     weg: [[], []],
     letzt: null,
     zustand: 'spiel',
+    verloren: false, // ganze Partie: laut Coach nicht mehr zu gewinnen
     hilfe: 0,
     versuch: 1,
     nr: 0,

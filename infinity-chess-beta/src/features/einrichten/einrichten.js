@@ -1,15 +1,18 @@
 import { $ } from '../../lib/dom.js';
+import { botMax, naechsterBot } from '../../data/botelo.js';
 import { DU, L, MODI } from '../../i18n/sprache.js';
 import { state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
+import { mitVorzeichen, stufenName } from '../../ui/beschriftung.js';
 import { modusBild } from '../../ui/figuren.js';
 import { geheZu, registriereRoute } from '../../router.js';
 import { beginneEinkauf } from './armee.js';
 import { neuesSpiel } from '../partie/neu.js';
+import { eloNach, eloStand } from '../statistik/elo.js';
 import { nachRueckfrage } from '../partie/rueckfrage.js';
 
 // Moduswahl und Einstellungen einer neuen Partie
-let art = 'klassisch';
+let art = null; // null: Formular noch nicht ausgefüllt
 
 // Gewählter Wert einer Gruppe von Radioknöpfen
 const rad = (n) => document.querySelector(`input[name=${n}]:checked`).value;
@@ -17,23 +20,60 @@ const rad = (n) => document.querySelector(`input[name=${n}]:checked`).value;
 // Zeitlimit in Sekunden, auf 3 bis 300 begrenzt
 const sek = () => Math.min(300, Math.max(3, Math.round(+$('sek').value) || 10));
 
+// Regler für den Bot: Bereich je nach Brett, dazu die eigene Elo und was auf dem Spiel steht
+function zeigeStaerke() {
+  const n = +rad('n'),
+    r = $('elo');
+  r.max = botMax(art, n);
+  const elo = +r.value,
+    name = stufenName({ art, n, elo });
+  r.setAttribute('aria-valuetext', `${elo}, ${name}`);
+  $('eloname').textContent = `${elo} · ${name}`;
+  $('elomin').textContent = r.min;
+  $('elomax').textContent = r.max;
+  const eigene = eloStand({ art, n }).elo,
+    um = (ausgang) => mitVorzeichen(eloNach({ art, n }, elo, ausgang) - eigene);
+  $('eloeigen').textContent = L(
+    `Deine Elo in ${MODI[art][0]}, ${n} × ${n}: ${eigene}`,
+    `Your Elo in ${MODI[art][0]}, ${n} × ${n}: ${eigene}`,
+  );
+  $('einsatz').textContent = L(
+    `Sieg ${um('s')}, Remis ${um('r')}, Niederlage ${um('n')}`,
+    `Win ${um('s')}, draw ${um('r')}, loss ${um('n')}`,
+  );
+  $('einsatz').hidden = !$('gewertet').checked;
+}
+
+// Stellt den Regler auf den Bot, der am besten zur eigenen Elo auf diesem Brett passt
+function waehleBot(n) {
+  $('elo').max = botMax(art, n);
+  $('elo').value = naechsterBot(art, n, eloStand({ art, n }).elo);
+}
+
 function aktualisiereFormular() {
+  zeigeStaerke();
   const z = rad('sp') === '2';
-  $('staerke').hidden = $('hilfezeile').hidden = z;
+  $('staerke').hidden = $('wertzeile').hidden = z;
+  const gewertet = !z && $('gewertet').checked;
+  $('zeitzeile').hidden = gewertet;
+  $('hilfezeile').hidden = z || gewertet;
   $('n0').textContent = z ? L('Hell', 'Light') : DU;
   $('n1').textContent = z ? L('Dunkel', 'Dark') : 'Bot';
   $('sekunden').hidden = !$('mitzeit').checked;
-  $('weitzeile').hidden = !z && $('hilfe').checked; // im Coach enthalten
+  $('weitzeile').hidden = !z && !gewertet && $('hilfe').checked; // im Coach enthalten
 }
 
-// Zeigt die zuletzt gewählten Einstellungen, der Modus kommt aus der Auswahl davor
-function fuelleFormular(modus) {
+// Zeigt die zuletzt gewählten Einstellungen, der Modus kommt aus der Auswahl davor. Ohne elo passt der Bot zur eigenen.
+function fuelleFormular(modus, elo) {
   const o = state.partie.o;
   art = modus;
-  for (const i of ['m' + o.sp, 'g' + o.n, 'l' + o.level, 'b' + o.start]) $(i).checked = true;
+  for (const i of ['m' + o.sp, 'g' + o.n, 'b' + o.start]) $(i).checked = true;
+  waehleBot(o.n);
+  if (elo) $('elo').value = elo;
+  $('gewertet').checked = !!state.partie.gewertet;
   $('hilfe').checked = o.wahl ?? !!o.hilfe;
   $('mitzoom').checked = !!o.zoom;
-  $('mitzeit').checked = !!o.zeit;
+  $('mitzeit').checked = o.gewertet ? !!state.partie.mitzeit : !!o.zeit;
   $('sek').value = o.zeit || state.partie.sek || 10;
   $('eintitel').textContent = MODI[art][0];
   $('einmodus').innerHTML = modusBild(art) + `<span>${MODI[art][1]}</span>`;
@@ -56,16 +96,20 @@ export function zeigeModi() {
 
 export function initEinrichten() {
   registriereRoute('einrichten', {
-    betrete(vorher) {
-      if (!vorher) fuelleFormular(state.partie.o.art);
+    betrete() {
+      if (!art) fuelleFormular(state.partie.o.art, state.partie.o.elo);
     },
   });
   AKTIONEN.nochmal = () => {
-    fuelleFormular(state.partie.o.art);
+    fuelleFormular(state.partie.o.art, state.partie.o.elo);
     geheZu('einrichten');
   };
 
-  $('form').addEventListener('change', aktualisiereFormular);
+  $('form').addEventListener('change', (e) => {
+    if (e.target.name === 'n') waehleBot(+e.target.value);
+    aktualisiereFormular();
+  });
+  $('elo').addEventListener('input', zeigeStaerke);
   $('zm').onclick = () => {
     $('sek').value = Math.max(3, sek() - 5);
   };
@@ -74,15 +118,22 @@ export function initEinrichten() {
   };
   $('form').addEventListener('submit', (e) => {
     e.preventDefault();
+    const sp = +rad('sp'),
+      gewertet = sp === 1 && $('gewertet').checked;
+    // Merkt sich, was eine gewertete Partie nicht nutzt, für die nächste freie
     state.partie.sek = sek();
+    state.partie.mitzeit = $('mitzeit').checked;
+    state.partie.gewertet = $('gewertet').checked;
     const o = {
-      sp: +rad('sp'),
+      sp,
       art,
       n: +rad('n'),
-      level: +rad('level'),
+      elo: +$('elo').value,
+      gewertet,
       start: +rad('start'),
-      zeit: $('mitzeit').checked ? sek() : 0,
-      hilfe: $('hilfe').checked,
+      zeit: !gewertet && $('mitzeit').checked ? sek() : 0,
+      hilfe: !gewertet && $('hilfe').checked,
+      wahl: $('hilfe').checked,
       zoom: $('mitzoom').checked,
     };
     if (art === 'armee') beginneEinkauf(o, 0, []);
@@ -91,7 +142,8 @@ export function initEinrichten() {
   // „Sofort spielen“: letzte Einstellungen ohne Umweg über das Formular
   const sofort = () => {
     const { o: alt } = state.partie,
-      o = { ...alt, hilfe: alt.wahl ?? !!alt.hilfe }; // nach dem Rückblick ist der Coach sonst noch an
+      // Nach dem Rückblick ist der Coach sonst noch an, gewertet gibt es ihn nie
+      o = { ...alt, hilfe: !alt.gewertet && (alt.wahl ?? !!alt.hilfe) };
     if (o.art === 'armee') beginneEinkauf(o, 0, []);
     else nachRueckfrage(() => neuesSpiel(o));
   };

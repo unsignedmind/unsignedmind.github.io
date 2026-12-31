@@ -59,7 +59,7 @@ export function rate(g, n, ms = 1000) {
 }
 
 // Wie gut war der gespielte Zug m?
-export function beurteile(g, m, ms = 350) {
+export function beurteile(g, m, ms = 500) {
   const r = beste(g, 1, m, ms),
     best = r.liste[0];
   return {
