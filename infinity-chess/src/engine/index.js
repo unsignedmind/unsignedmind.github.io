@@ -8,6 +8,8 @@ export { neu, kopie, stellung, ende, setzen, zahl, rest, leereHaende } from './r
 export { liesFiguren } from './notation.js';
 export { bot, verdeckt } from './bot.js';
 export { beste } from './analyse.js';
+export { rate, beurteile } from './coach.js';
+export { folgen } from './folgen.js';
 export { armee } from './armee.js';
 export { weglauf, wege } from './wege.js';
 export { loesungen, raetselantwort } from './raetsel.js';

@@ -147,6 +147,38 @@
   font-weight: 800;
   font-size: 16px;
 }
+/* Klebt über der Aktionsleiste und liegt auf kleinen Bildschirmen über der Leiste „Du“ */
+#rat {
+  position: sticky;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+#rat small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: #7a1145;
+}
+/* Ein Tipp sitzt direkt über seinem Knopf */
+#rat.zeigt {
+  margin-top: auto;
+}
+#rat.zeigt ~ #aktion {
+  margin-top: 0;
+}
+/* Spitze der Sprechblase, --zeig ist die Mitte des Knopfs */
+#rat.zeigt::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: calc(100% - 1px);
+  left: var(--zeig);
+  margin-left: -11px;
+  border: 11px solid transparent;
+  border-top-color: #fff1f4;
+  border-bottom: 0;
+}
 .leiste label + label {
   margin-top: -8px;
 }

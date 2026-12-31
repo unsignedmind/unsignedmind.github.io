@@ -27,7 +27,8 @@ export const state = {
   kneift: false, // Zoom mit zwei Fingern läuft gerade
   endeZu: false, // Overlay zum Partieende weggetippt
 
-  rat: null, // Coach: aktueller Vorschlag
+  rat: null, // Coach: aktueller Vorschlag {m Zug, statt Vergleichszug, stufe 1 bis 3}
+  kommentar: null, // Coach: {titel, text} zum letzten eigenen Zug
   ratSucht: false,
   botDenkt: false,
   lauf: 0, // steigt bei jedem Abbruch, damit verspätete Antworten verfallen
