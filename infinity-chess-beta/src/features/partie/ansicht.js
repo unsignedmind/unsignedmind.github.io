@@ -13,12 +13,13 @@ import {
   zoomAn,
 } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
-import { aufgabeText, blickText, wer } from '../../ui/beschriftung.js';
+import { blickText, vorzeitigText, wer } from '../../ui/beschriftung.js';
 import { zeigeBlase } from '../../ui/blase.js';
 import { maleBrett } from '../../ui/brett.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { tippText } from '../coach/text.js';
 import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
+import { kannAufgeben, kannRemis } from './beenden.js';
 import { zeigeDecke, zeigeEnde } from './ende.js';
 import { zeigeLohn } from './lohn.js';
 import { wartet, zeigeUhr, zeigeVor } from './uhr.js';
@@ -43,7 +44,7 @@ function vorschau(g, s, t) {
 // Gibt es einen eigenen Zug zum Zurücknehmen? Verdeckt Aufgestelltes bleibt nach dem Aufdecken stehen.
 function kannZurueck() {
   if (state.partie.o.zeit || state.partie.decke || !state.partie.hist.length) return false;
-  if (state.partie.g.auf !== undefined) return true; // nimmt nur die Aufgabe zurück
+  if (state.partie.g.auf !== undefined) return true; // nimmt nur Aufgabe oder Einigung zurück
   let i = state.partie.hist.length - 1;
   if (state.partie.o.sp === 1) while (i >= 0 && state.partie.hist[i].g.turn !== 0) i--;
   if (i < 0) return false;
@@ -77,8 +78,8 @@ function endeText(e) {
           : L('Du gewinnst!', 'You win!')
         : wer(e.sieger) + L(' gewinnt!', ' wins!');
   const u =
-    e.grund === 'aufgabe'
-      ? aufgabeText(1 - e.sieger)
+    state.partie.g.auf !== undefined
+      ? vorzeitigText(state.partie.g.auf)
       : e.grund === 'ruhe'
         ? L('10 Züge pro Seite ohne Schlagen', '10 moves each without a capture')
         : L('Nur noch eine Figur übrig', 'Only one piece left');
@@ -247,6 +248,8 @@ function partieAktionen(e, setz, pv) {
     mitCoach() && !e && ['tipp', tippKnopf(state.rat, L('Tipp', 'Hint')), keinTipp],
     e && hatZuege(state.partie) && ['rueckblick', L('Rückblick', 'Review'), false],
     e && ['nochmal', L('Neue Runde', 'New game'), false, 1],
+    !e && ['aufgeben', L('Aufgeben', 'Resign'), !kannAufgeben()],
+    !e && !setz && ['remis', L('Remis anbieten', 'Offer draw'), !kannRemis()],
   ];
 }
 

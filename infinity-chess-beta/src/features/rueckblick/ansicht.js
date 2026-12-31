@@ -4,7 +4,7 @@ import * as engine from '../../engine/index.js';
 import { AKK, DU, L, NAME } from '../../i18n/sprache.js';
 import { koordAn, state } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
-import { aufgabeText, wer } from '../../ui/beschriftung.js';
+import { vorzeitigText, wer } from '../../ui/beschriftung.js';
 import { maleBrett } from '../../ui/brett.js';
 import { feldname, wegname } from '../../ui/feldnamen.js';
 import { figurSvg } from '../../ui/figuren.js';
@@ -134,7 +134,7 @@ export function zeichneRueck() {
   $('tafel').innerHTML = [
     letzter ? schlussKopf(rb) : zugKopf(rb, p, a),
     verlaufHtml(rb),
-    `<p>${letzter ? (rb.q.g.auf === undefined ? '' : aufgabeText(rb.q.g.auf) + ' ') + schlussText(rb) : zugText(rb, p, a)}</p>`,
+    `<p>${letzter ? (rb.q.g.auf === undefined ? '' : vorzeitigText(rb.q.g.auf) + ' ') + schlussText(rb) : zugText(rb, p, a)}</p>`,
     a && p.m && a.liste.length > 1 ? alternativenHtml(p, a, zeig) : '',
   ].join('\n');
 }

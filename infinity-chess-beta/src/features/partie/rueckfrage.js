@@ -10,12 +10,14 @@ let beiJa = null;
 // Hat die Seite p schon gesetzt oder gezogen?
 export const hatGezogen = (p) => state.partie.hist.some((h) => h.g.turn === p);
 
-// Öffnet die Rückfrage, danach läuft nur nach einem Ja
-export function frage({ titel, text, ja, danach }) {
+// Öffnet die Rückfrage, danach läuft nur nach einem Ja. Mit nein: null ist es nur ein Hinweis.
+export function frage({ titel, text, ja, nein = L('Abbrechen', 'Cancel'), danach = null }) {
   beiJa = danach;
   $('ft').textContent = titel;
   $('ftext').textContent = text;
   $('fja').textContent = ja;
+  $('fnein').textContent = nein;
+  $('fnein').hidden = !nein;
   $('frage').showModal();
 }
 

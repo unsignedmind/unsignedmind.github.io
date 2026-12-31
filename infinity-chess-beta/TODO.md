@@ -14,12 +14,16 @@ ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, n
 | 5   | Bots mit Charakter  | frei                                         | mittel  |
 | 6   | Erfolge             | frei, am besten nach 2                       | groß    |
 
-## 2. Aufgeben
+## 2. Aufgeben und Remis anbieten
 
 **Warum:** Eine verlorene Partie beendet man heute nur über den Umweg „Neue Partie einrichten“.
 
-**Was:** „Partie aufgeben“ im Dialog „Optionen“ während der Partie, mit Rückfrage. Danach kommt das normale Ende mit
+**Was:** Knopf „Aufgeben“ unter dem Brett, nicht in den Optionen, mit Rückfrage. Danach kommt das normale Ende mit
 Rückblick. Gegen den Bot zählt es als Niederlage, auch ungewertet. Zu zweit gibt auf, wer am Zug ist.
+
+**Remis:** Knopf „Remis anbieten“ daneben, nur am eigenen Zug nach dem Aufstellen und je Stellung einmal. Zu zweit antwortet
+die andere Seite. Der Bot nimmt an, wenn 5 Züge pro Seite nichts geschlagen wurde und er nicht besser steht
+(`engine/remis.js`), sonst gäbe es gegen starke Bots billig Elo und Kronen. Vermerk in der Stellung: `g.auf = -1`.
 
 **Einbau:**
 
