@@ -25,7 +25,8 @@ export const ENGLISCH = {
   Gegner: 'Opponent',
   'Zu zweit': 'Two players',
   Brett: 'Board',
-  'Stärke des Bots': 'Bot strength',
+  'Wer spielt gegen dich?': 'Who are you playing?',
+  'Sprüche des Gegners': 'Opponent chatter',
   'Elo des Bots': 'Bot Elo',
   Gewertet: 'Rated',
   'Das Ergebnis ändert deine Elo. Ohne Coach, Rückgängig und Zeitlimit':

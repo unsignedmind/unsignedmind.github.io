@@ -4,7 +4,7 @@ import * as engine from '../../engine/index.js';
 import { AKK, DU, L, NAME } from '../../i18n/sprache.js';
 import { koordAn, state } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
-import { vorzeitigText, wer } from '../../ui/beschriftung.js';
+import { derBot, vorzeitigText, wer } from '../../ui/beschriftung.js';
 import { maleBrett } from '../../ui/brett.js';
 import { feldname, wegname } from '../../ui/feldnamen.js';
 import { figurSvg } from '../../ui/figuren.js';
@@ -48,7 +48,7 @@ function zugText(rb, p, a) {
   const w = wer(p.g.turn);
   const m = p.m;
   let txt = m
-    ? `${w === DU ? L('Du ziehst', 'You move') : w === 'Bot' ? L('Der Bot zieht', 'The bot moves') : w + L(' zieht', ' moves')} ${AKK[m.t]}${felderText(p.g, m)}${wegname(p.g, m)} (${L('gelb', 'yellow')}).`
+    ? `${w === DU ? L('Du ziehst', 'You move') : (rb.q.o.sp === 1 ? derBot() : w) + L(' zieht', ' moves')} ${AKK[m.t]}${felderText(p.g, m)}${wegname(p.g, m)} (${L('gelb', 'yellow')}).`
     : L('Kein Zug möglich, ausgesetzt.', 'No move possible, passed.');
   if (a.liste.length > 1 && a.minus >= 0.04)
     txt +=
@@ -64,7 +64,7 @@ function zugText(rb, p, a) {
 }
 
 const schlussKopf = (rb) =>
-  `<h2>${rb.sieger < 0 ? L('Remis', 'Draw') : wer(rb.sieger) === DU ? L('Du hast gewonnen', 'You won') : wer(rb.sieger) === 'Bot' ? L('Der Bot hat gewonnen', 'The bot won') : wer(rb.sieger) + L(' hat gewonnen', ' won')}</h2>`;
+  `<h2>${rb.sieger < 0 ? L('Remis', 'Draw') : wer(rb.sieger) === DU ? L('Du hast gewonnen', 'You won') : (rb.q.o.sp === 1 ? derBot() : wer(rb.sieger)) + L(' hat gewonnen', ' won')}</h2>`;
 
 function zugKopf(rb, p, a) {
   const { i, pos, wende } = rb;

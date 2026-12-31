@@ -6,12 +6,12 @@ Jeder Abschnitt ist ein eigenes Feature für einen eigenen Chat. Erst die README
 Handygröße ansehen (Deutsch und Englisch), dann als Beta zeigen. Ist es veröffentlicht, den Abschnitt löschen. Immer nur
 ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, nicht der Chat.
 
-| Nr. | Feature             | Stand | Aufwand |
-| --- | ------------------- | ----- | ------- |
-| 3   | Elo-Kurve im Profil | frei  | klein   |
-| 4   | Ton                 | frei  | mittel  |
-| 5   | Bots mit Charakter  | frei  | mittel  |
-| 6   | Erfolge             | frei  | groß    |
+| Nr. | Feature             | Stand                                   | Aufwand |
+| --- | ------------------- | --------------------------------------- | ------- |
+| 3   | Elo-Kurve im Profil | frei                                    | klein   |
+| 4   | Ton                 | frei                                    | mittel  |
+| 5   | Bots mit Charakter  | in Arbeit (`claude/brave-knuth-bjnp9j`) | mittel  |
+| 6   | Erfolge             | frei                                    | groß    |
 
 ## 3. Elo-Kurve im Profil
 
@@ -47,6 +47,11 @@ entschieden.
 - Musik aus anderen Apps soll weiterlaufen: `navigator.audioSession.type = 'ambient'`, wo es das gibt.
 - Eigener Schlüssel in `state/speicher.js`. Das Aufdecken im Blind-Modus und „Rest zufällig“ dürfen nicht zehn Klänge
   auf einmal auslösen.
+
+**Bots mit eigener Stimme:** Die Töne sollen die Persönlichkeit der Bots (`data/bots.js`) vertiefen, etwa ein kurzer Laut je
+Figur, wenn ein Spruch erscheint: Piep fiepst, Grimm knurrt, Olga ruft „Schuhu“, Infinity klingt sphärisch. Aufrufen in
+`sprich` in `partie/spruch.js`, dort steht mit `ereignis` auch schon fest, was gerade passiert ist. Keine gesprochene Sprache.
+Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Klang des Zugs nicht überdecken.
 
 **Offen:** Ist Ton von Anfang an ein? Vorschlag: ja, aber leise.
 

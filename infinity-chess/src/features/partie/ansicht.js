@@ -13,8 +13,9 @@ import {
   zoomAn,
 } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
-import { blickText, vorzeitigText, wer } from '../../ui/beschriftung.js';
+import { blickText, derBot, vorzeitigText, wer } from '../../ui/beschriftung.js';
 import { zeigeBlase } from '../../ui/blase.js';
+import { gesicht } from '../../ui/gesicht.js';
 import { maleBrett } from '../../ui/brett.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { tippText } from '../coach/text.js';
@@ -74,7 +75,7 @@ function endeText(e) {
       ? L('Remis', 'Draw')
       : state.partie.o.sp === 1
         ? e.sieger
-          ? L('Der Bot gewinnt', 'The bot wins')
+          ? derBot() + L(' gewinnt', ' wins')
           : L('Du gewinnst!', 'You win!')
         : wer(e.sieger) + L(' gewinnt!', ' wins!');
   const u =
@@ -92,9 +93,9 @@ function zugText(g, setz) {
     u = '';
   const du = state.partie.o.sp === 1;
   if (istBot())
-    t = setz
-      ? L('Der Bot stellt auf …', 'The bot is setting up …')
-      : L('Der Bot überlegt …', 'The bot is thinking …');
+    t =
+      derBot() +
+      (setz ? L(' stellt auf …', ' is setting up …') : L(' überlegt …', ' is thinking …'));
   else if (setz)
     t = (du ? L('Setze: ', 'Place: ') : wer(p) + L(' setzt: ', ' places: ')) + NAME[state.hand];
   else t = du ? L('Du bist am Zug', 'Your move') : L(wer(p) + ' ist am Zug', wer(p) + ' to move');
@@ -112,8 +113,8 @@ function zugText(g, setz) {
         : wer(g.start) === DU
           ? L('Danach ziehst du zuerst', 'You move first after that')
           : L(
-              'Danach zieht ' + (du ? 'der Bot' : wer(g.start)) + ' zuerst',
-              (du ? 'The bot' : wer(g.start)) + ' moves first after that',
+              'Danach zieht ' + (du ? derBot(true) : wer(g.start)) + ' zuerst',
+              (du ? derBot() : wer(g.start)) + ' moves first after that',
             );
   else if (g.quiet >= 8) {
     const r = Math.ceil((engine.QUIET - g.quiet) / 2);
@@ -175,8 +176,8 @@ const gleichText = (g) => [
   wer(g.turn) === DU
     ? L('Gleich ziehst du zuerst', 'You move first in a moment')
     : L(
-        'Gleich zieht ' + (state.partie.o.sp === 1 ? 'der Bot' : wer(g.turn)) + ' zuerst',
-        (state.partie.o.sp === 1 ? 'The bot' : wer(g.turn)) + ' moves first in a moment',
+        'Gleich zieht ' + (state.partie.o.sp === 1 ? derBot(true) : wer(g.turn)) + ' zuerst',
+        (state.partie.o.sp === 1 ? derBot() : wer(g.turn)) + ' moves first in a moment',
       ),
 ];
 
@@ -300,6 +301,7 @@ export function zeichnePartie() {
       an: setz && !e && !istBot() && !partie.decke ? p : -1,
       dran: e ? -1 : p,
       weg: partie.weg,
+      bild: q ? gesicht(partie.o) : '',
       versteckt,
     });
 

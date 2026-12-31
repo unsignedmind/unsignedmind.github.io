@@ -23,7 +23,7 @@ export function zeigeSeite(q, g, o = {}) {
   } else for (const t of o.weg?.[q] || []) h += `<span class="weg">${figurSvg(t, q)}</span>`;
   const viele = (o.weg?.[q] || []).length > 7;
   box.className = 'seite' + (o.dran === q ? ' dran' : '');
-  box.innerHTML = `<b>${o.name ? o.name[q] : wer(q)}<small>${engine.rest(g.hand[q]) ? L('stellt auf', 'setting up') : o.versteckt === q ? L('steht bereit', 'ready') : n + (n === 1 ? L(' Figur', ' piece') : L(' Figuren', ' pieces'))}</small></b><div class="hand${viele ? ' eng' : ''}">${h}</div>`;
+  box.innerHTML = `${o.bild || ''}<b>${o.name ? o.name[q] : wer(q)}<small>${engine.rest(g.hand[q]) ? L('stellt auf', 'setting up') : o.versteckt === q ? L('steht bereit', 'ready') : n + (n === 1 ? L(' Figur', ' piece') : L(' Figuren', ' pieces'))}</small></b><div class="hand${viele ? ' eng' : ''}">${h}</div>`;
 }
 
 // Statuszeile unter dem Brett

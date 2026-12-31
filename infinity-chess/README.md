@@ -82,7 +82,7 @@ src/
   ui/           gemeinsame Teile der Oberfläche: Brett, Figuren, untere Leiste, Aktionsleiste, Overlay
   i18n/         Deutsch und Englisch
   state/        gemeinsamer Zustand und einziger Zugang zum localStorage
-  data/         Tagesrätsel, Startstellungen, Figuren und Waren des Shops
+  data/         Tagesrätsel, Startstellungen, Figuren, Bots samt Sprüchen und Waren des Shops
   engine/       Spielregeln und Bot, ohne DOM, läuft auch im Worker
   lib/          kleine Helfer, dazu Embla Carousel (MIT) für das Wischen zwischen den Bereichen
 tests/          Tests mit node:test

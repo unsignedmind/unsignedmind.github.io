@@ -21,12 +21,25 @@
   animation: karte 0.5s 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
 }
 .karte h2 {
-  font-size: clamp(38px, 11vw, 54px);
+  font-size: clamp(30px, 9.5vw, 54px);
   color: var(--akz);
 }
 #aus.verloren h2,
 #aus.remis h2 {
   color: var(--ink);
+}
+#ausbild .gesicht {
+  width: auto;
+  height: 100%;
+}
+#aus.verloren #ausbild:has(.gesicht) {
+  height: clamp(66px, 23vw, 120px);
+}
+#aus.sieg #ausbild .gesicht {
+  height: 72%;
+  align-self: end;
+  margin-left: 10px;
+  transform: rotate(14deg);
 }
 .karte p {
   margin: 0 0 6px;

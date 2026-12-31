@@ -54,6 +54,9 @@ export function leereAuswahl() {
 }
 
 // ---- Abfragen
+// Sprüche der Bots während der Partie
+export const spruecheAn = () => state.partie.sprueche !== false;
+
 export const koordAn = () => state.partie.koord !== false;
 
 export const istBot = () => state.partie.o.sp === 1 && state.partie.g.turn === 1;
