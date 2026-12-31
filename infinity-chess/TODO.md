@@ -24,7 +24,8 @@ Antwort zoomt das Brett so weit heraus wie nötig.
 
 **Entschieden:** Erklärt wird mit dem Doppelgänger. Dieselbe Figur steht noch einmal vor dem Brett, und von dort führt ein
 Pfeil als gewöhnlicher Zug zum Ziel. Das hilft auch ohne Zoom in einer echten Partie.
-Jede Lektion hat fünf Schritte, im Vordergrund steht das Verstehen. Wie schwer sie sind, wird später nachgestellt. Fragen
+Lektionen: Rand, Läufer, Dame, Springer, Bauer, Gefahr. Keine Lektion zum Gewinnen: Die Regel ist ein Satz und steht in den
+Grundregeln. Jede Lektion hat fünf Schritte, im Vordergrund steht das Verstehen. Wie schwer sie sind, wird später nachgestellt. Fragen
 müssen eindeutig sagen, wer schlägt: „Welche Figur kannst du mit deinem Springer schlagen?“
 
 **Stand:** Erst werden Mocks abgestimmt, gebaut wird danach. Nicht parallel in einem anderen Chat anfangen.
