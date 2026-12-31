@@ -44,6 +44,8 @@
     <link rel="modulepreload" href="src/engine/bewertung.js" />
     <link rel="modulepreload" href="src/engine/bot.js" />
     <link rel="modulepreload" href="src/engine/brett.js" />
+    <link rel="modulepreload" href="src/engine/coach.js" />
+    <link rel="modulepreload" href="src/engine/folgen.js" />
     <link rel="modulepreload" href="src/engine/index.js" />
     <link rel="modulepreload" href="src/engine/konstanten.js" />
     <link rel="modulepreload" href="src/engine/notation.js" />
@@ -55,6 +57,8 @@
     <link rel="modulepreload" href="src/features/anleitung/anleitung.js" />
     <link rel="modulepreload" href="src/features/archiv/archiv.js" />
     <link rel="modulepreload" href="src/features/archiv/daten.js" />
+    <link rel="modulepreload" href="src/features/coach/text.js" />
+    <link rel="modulepreload" href="src/features/coach/tipp.js" />
     <link rel="modulepreload" href="src/features/einrichten/armee.js" />
     <link rel="modulepreload" href="src/features/einrichten/einrichten.js" />
     <link rel="modulepreload" href="src/features/menue/menue.js" />
@@ -97,6 +101,7 @@
     <link rel="modulepreload" href="src/ui/ansicht.js" />
     <link rel="modulepreload" href="src/ui/auswahl.js" />
     <link rel="modulepreload" href="src/ui/beschriftung.js" />
+    <link rel="modulepreload" href="src/ui/blase.js" />
     <link rel="modulepreload" href="src/ui/brett.js" />
     <link rel="modulepreload" href="src/ui/dialog.js" />
     <link rel="modulepreload" href="src/ui/feldnamen.js" />
@@ -116,7 +121,7 @@
       <div class="band" aria-hidden="true"><div id="lauf"></div></div>
       <nav class="liste" id="mliste"></nav>
       <div id="upd">
-        <span id="version">Version 31.12.2026, 10:16</span>
+        <span id="version">Version 31.12.2026, 10:36</span>
         <button type="button" id="updsuch">Nach Updates suchen</button>
       </div>
       <div id="lang" role="group" aria-label="Sprache / Language">
@@ -387,7 +392,9 @@
       <div>
         <h2>Coach</h2>
         <p>
-          Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.
+          Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ hilft in Stufen: erst ein Denkanstoß, dann der
+          beste Zug mit Begründung, dann der Vergleich mit einem naheliegenden anderen. Nach deinen eigenen Zügen sagt
+          er dir, was gut war und was nicht.
         </p>
         <p>
           Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht,

@@ -116,6 +116,7 @@ export function maleBrett(g, o) {
       if (o.rat.from === z.s) k += ' rat';
       if (o.rat.to === z.s) k += ' rat nach';
     }
+    if (o.statt?.includes(z.s) && !z.rand) k += ' statt';
     if (o.wahl === z.s) k += ' wahl';
     if (ziel.has(z.s)) k += ' ziel' + (x ? ' voll' : '');
     if (o.blick === z.s) k += ' blick';
