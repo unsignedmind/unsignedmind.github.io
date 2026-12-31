@@ -78,7 +78,9 @@ function baueSeite(version) {
 const baueManifest = () =>
   liesText('manifest.webmanifest')
     .replace(/("(?:short_)?name": ")[^"]*/g, `$1${NAME}`)
-    .replace(/("id": ")[^"]*/, `$1/${ORDNER}/`);
+    .replace(/("id": ")[^"]*/, `$1/${ORDNER}/`)
+    // Der Verweis auf sich selbst: Nur damit verrät Android der Seite, ob die App installiert ist
+    .replace(/("url": "https:\/\/[^/"]+\/)[^/"]+/, `$1${ORDNER}`);
 
 function baueServiceWorker(version, seite, manifest) {
   const statisch = [
