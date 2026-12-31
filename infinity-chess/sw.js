@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 10:36';
+const VERSION = '31.12.2026, 11:13';
 const DATEIEN = {
-  './': 'sha256-coSou+jx/cXtGn78T9WSXyFMoZ1TT9uuEEK19MAKLVo=',
+  './': 'sha256-VVH/V/uNP7K9cXziXk5SzAUTKqH1aH5wGSzO9lL7m2E=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -17,7 +17,7 @@ const DATEIEN = {
   'styles/archiv.css': 'sha256-92ApZ+up8rxPhBavWRKQwhN/3VNQE8ZMAhdAMBWamgQ=',
   'styles/armee.css': 'sha256-LGQ/vmVJ59Q5Q39zxrlQknAFiD8DVOwVObYOeK3iVsI=',
   'styles/bausteine.css': 'sha256-uh+LzokZNyK1cGtZQh/mlYI7mJs+1hG34F83BpIeB+E=',
-  'styles/brett.css': 'sha256-yf82IPljAhCwwY/xjWdLyd8DhtUGJh9ebubqkPtfz4M=',
+  'styles/brett.css': 'sha256-squJ3hG0amlMphUlzqAzjrdwOyKO1UiBqwQJG+dJFug=',
   'styles/dialog.css': 'sha256-79zISJbS3eQEkkNdD8O9UoR5fPp+BonrthhoKKElBGM=',
   'styles/einrichten.css': 'sha256-hd62Xy1jS467jQQx5ofRoZXqw1fCZfkttlhdOEpKPdQ=',
   'styles/grundlage.css': 'sha256-6AuWEUQe5cTLVyrFU8Snpy/RF7cFmbOfaAhA1gT+eSQ=',
@@ -29,7 +29,8 @@ const DATEIEN = {
   'styles/schriften.css': 'sha256-ovNQuOyYpqXGw75dUOAm5Gu0rf+Z5Lwp2ih/lKO7RW8=',
   'styles/spielfeld.css': 'sha256-q9kQ4PMK5j1NBgYrNdUW0H5/cTvxwV6WaP/Wzb7J7Ww=',
   'styles/statistik.css': 'sha256-Sl5Hh2wvPfDWafj+lYaHK8XLzxHcEkWDG9fNQvqVP08=',
-  'styles/update.css': 'sha256-C/QSUrtTLv+q/YsPJCH33SaCSliqEKTkXmSH6lcEz70=',
+  'styles/update.css': 'sha256-WEJrCIrplhnMy1oAWhvhyUTxy5fpv1/H5JaKGgMW8gQ=',
+  'src/data/neuigkeiten.js': 'sha256-DuQ8nQfdxsahpCrZIXy/L0fSEEXS7qqy5F4XaOJDVVs=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
   'src/data/tagesraetsel.js': 'sha256-GbQ8ukEqVBuIa8DeRcJiW4YwkjCT0ECzMOgfFvoQBxg=',
   'src/engine/analyse.js': 'sha256-8PzGOUukpp+NpNTCFHHwL0F05zML7Gu7EYs3RBjMkxI=',
@@ -43,7 +44,7 @@ const DATEIEN = {
   'src/engine/konstanten.js': 'sha256-MIpjG5vCkTejzJabGIMhaG78uLxNPVzSM7dbPQItmpQ=',
   'src/engine/notation.js': 'sha256-EGzWiV+sjFmkbZ3XGCb5rVyJE2o5OLRed9qV9ujcDLk=',
   'src/engine/raetsel.js': 'sha256-hXRCS9QIJJYsWaTPfzwokI12JE/GS+hvJp5Me4pesTY=',
-  'src/engine/rechner.js': 'sha256-m7SMaWGKe+FcVezwum/Ougn4JFxPfNiubwjCItyxbxA=',
+  'src/engine/rechner.js': 'sha256-30Sow6o41oD2tNJgrbWXspHQmmesROZ3Mth3Jt0MCMI=',
   'src/engine/regeln.js': 'sha256-EYR0Va69Wq8dp15W0wN8sUAb46Fe5Ve8lTdwWCanTD4=',
   'src/engine/suche.js': 'sha256-k+CJh7nJu/o/TcoEhkxUIp9ij12/i5bcDq0yo2GLZUE=',
   'src/engine/wege.js': 'sha256-U8Bzz9tuSzRt3pUf5WC434LFXdjVwZB3uWjIC6Ejmy0=',
@@ -57,14 +58,15 @@ const DATEIEN = {
   'src/features/einrichten/einrichten.js': 'sha256-MrWlQLJFtnShW6ddq6w66Q9vGP2l9mB7n6rGDBL+71A=',
   'src/features/menue/menue.js': 'sha256-Ojtb7+zNsHAMdY3dhABCHBsDmGI00j5SSoxSJGehHUY=',
   'src/features/partie/ablauf.js': 'sha256-8Ug8A0SVBdGKxDxFxI6sG5OHCKXe0/9VNT5tjKlPlv8=',
-  'src/features/partie/ansicht.js': 'sha256-ozboyjWdgieAZsspMFVh4m1+eT3FoyofhOFggqicXxw=',
+  'src/features/partie/ansicht.js': 'sha256-4Ra2zof0wtgTiNQiicoh0GkzzHY+GTmULePH7bS01vo=',
   'src/features/partie/coach.js': 'sha256-IjghBEsqTWvgsLmAhmJIQyj9AzOZd3A3oWdOlVR//jE=',
   'src/features/partie/ende.js': 'sha256-si4f2eWBf4UeP3dn2yazLsJr9J+gVXMboVEvlaSdN9M=',
+  'src/features/partie/kneifen.js': 'sha256-pUaXEZn2mX4GchQx/NSfLKBo/USmuJtRe2B/2m3HZjM=',
   'src/features/partie/neu.js': 'sha256-/89Swiolw5JtStwGxcjD34fUU4dJ4ce7Kd+iUUc1S9M=',
   'src/features/partie/optionen.js': 'sha256-xaoWB9gHjvsjnPRqzxjjPBFIuUigPIGEvrwpfFFFLS8=',
   'src/features/partie/rueckfrage.js': 'sha256-6tBiFAnArg3rzzYX8oGT5PcrKgI3Y0XeDjUiA/KBO+g=',
-  'src/features/partie/steuerung.js': 'sha256-5xUN1E9ojS4OmOzHa7B0OcXU0CpWRO+kCMgmDQ3v5h0=',
-  'src/features/partie/uhr.js': 'sha256-KLkDamPVRN1OE4YV9BbUvJB0hsHLYAguSsEa3Df+/vM=',
+  'src/features/partie/steuerung.js': 'sha256-OJBQHpwpT7BvG9DJb1lS3Y0qQG5Q9+W9iNPdG1lObg0=',
+  'src/features/partie/uhr.js': 'sha256-hhp33vzlyMXqADWtxo88vmJ4aU7aTbfitOovSlyX3sk=',
   'src/features/partie/zufallsstart.js': 'sha256-wMsI/k7jjAzHoOwUhCVFfc9ekFtnXatF90bSMA+U1IQ=',
   'src/features/raetsel/ansicht.js': 'sha256-vFY1gzDB34FgPi0tHJzACFWkSMFjNmtEEAJ6sKAh+pk=',
   'src/features/raetsel/kalender.js': 'sha256-z2olmiPNruRhezm/dgTWD/W2XeqZG8ZGRSMls9QT/Sk=',
@@ -78,25 +80,26 @@ const DATEIEN = {
   'src/features/sprachwahl/sprachwahl.js': 'sha256-LYNfJp5Qxz6KWGUeU2xqdq0T3SIAVebQFjeKvUnGgKg=',
   'src/features/statistik/daten.js': 'sha256-3q8ea8pSRdVQSfFxBjIaUn/0t8A060X6WUh5urrO4Ww=',
   'src/features/statistik/statistik.js': 'sha256-lJLlDFL3Du76D+pYqGxVxvbA7OlI2IQlfjwQiesv7sU=',
+  'src/features/update/neuigkeiten.js': 'sha256-KWR9EuIwzztdedHy279H8DoiZFaweXvv07TjGCDTJjg=',
   'src/features/update/update.js': 'sha256-xw+qRq+NwKxfylcJXSlpwK2aSVUk+1GW/Evtzs59Wvc=',
-  'src/i18n/englisch.js': 'sha256-kRnEHbd4qmQjYBNZzuzdEbBv9ufqFOS7lwdUmDMVMFY=',
+  'src/i18n/englisch.js': 'sha256-0Tb5ynat28lrwHi6leJP3c9MzBjzQA76jQC1gdnkenY=',
   'src/i18n/format.js': 'sha256-Tc03f0KpbnwEo0pPR7L4a6O3SNHUXKPMfK0PVuqd+Bo=',
   'src/i18n/seitentexte.js': 'sha256-Y1MLhGGQUU5goVeQOnHJVUWjqJwUOMl2E2cKJCdaxvI=',
   'src/i18n/sprache.js': 'sha256-qQsQZE8Tdo8WWAHmeKTBbkEj0RpOJ8GwaMNjwkDo1ro=',
   'src/lib/dom.js': 'sha256-yDc8OLtLx1fmQpgNvQ7kSEGs3U7h0gHYe7ZO83F5Efc=',
   'src/lib/zeit.js': 'sha256-kwg1kCnVHIKjEZteHzZgrpUDXYOwahxGtWM1fC0/s/4=',
   'src/lib/zufall.js': 'sha256-JQwmFL4uB6OtPZbPXE0aYyuul0m/skmgvadRmWpDK28=',
-  'src/main.js': 'sha256-RPRFEGUIZjKFN9tSiDLWnhogT1MaA/DXw5h7GkT0rxU=',
+  'src/main.js': 'sha256-FAUYWOw1RFvJ64k11+SsQX6VV9FEa5lXlP7YQWPNpLE=',
   'src/router.js': 'sha256-QA9qEVq6/IBI22tzfpLSOUHui5cArQk0v9tYiRfiqoQ=',
   'src/state/altbestand.js': 'sha256-2g3msVowFahQCbKEKNFanF6TJgZzL+IjquaeL+vS+hA=',
-  'src/state/speicher.js': 'sha256-GCT1pJNeEVOgvXUllUFeC7xka25h02zAFom7DFTaW3g=',
-  'src/state/zustand.js': 'sha256-CxoaEEAaeMiOe/1XzIDhUq/v+dbH3Jj0eEoEuO/yTTA=',
+  'src/state/speicher.js': 'sha256-2XfRJpNMZqCHao91xkxgJsBuM4eNr63iAHOP/t3hIGo=',
+  'src/state/zustand.js': 'sha256-lLiy5/wD8h0PMPgTRJemL7Ha+r7lwi+0hw1mNBunT18=',
   'src/ui/aktionsleiste.js': 'sha256-Fdq+rqikWOSnWScbrsKNQYOylmmZol6SRwh3rkNV8Eo=',
   'src/ui/ansicht.js': 'sha256-wBYUXUgTNkLFUZUiJfbc1wc/d577o/pRPZugQKz/dhc=',
   'src/ui/auswahl.js': 'sha256-ndybWesr3w4sJfm04CJr8k8xC4dBi6jS1CUi64A+0H8=',
   'src/ui/beschriftung.js': 'sha256-B0HoiXnGkYFcrfQseUY0Aytbu92JejSLGNrpUSABiSc=',
   'src/ui/blase.js': 'sha256-ak0/psX1pmY7GFOU8vc+dJ34TlsYNyCl3mK+Mh+wrMM=',
-  'src/ui/brett.js': 'sha256-NVbNdnZj/UBZMBd5wIrTP43EEs7PJhHoRnni1GZCPDQ=',
+  'src/ui/brett.js': 'sha256-SrNI6YSROnM1TD+5YMqUM+pwCOSLH0t0/eTUaT2/ucI=',
   'src/ui/dialog.js': 'sha256-H6kmlEvnzv6lwocTkp4TTPyXKnVGVWUHa1R8L4lR4qQ=',
   'src/ui/feldnamen.js': 'sha256-V8pPc2bYw1GE7f/Q2YKUFHb7Z3YHA8HNMan3+4R+rA8=',
   'src/ui/figuren.js': 'sha256-eb+Musz8lRIbfWYlr5pn/WgMctcEng6fJwoFhSUeGJw=',
@@ -133,14 +136,25 @@ async function installiere() {
 
 async function raeumeAuf() {
   const alte = (await caches.keys()).filter((name) => eigener(name) && name !== SPEICHER);
+  // Für die Liste der Neuigkeiten: Hier wurde eine ältere Version ersetzt, siehe features/update/neuigkeiten.js
+  if (alte.length) await (await caches.open(SPEICHER)).put('aktualisiert', new Response('ja'));
   await Promise.all(alte.map((name) => caches.delete(name)));
   await self.clients.claim();
 }
 
+const IMMER_NEU = /\/v\/\d+\//;
+
 async function antworte(anfrage) {
   const speicher = await caches.open(SPEICHER);
-  const ziel = anfrage.mode === 'navigate' ? './' : anfrage;
-  return (await speicher.match(ziel, { ignoreSearch: true })) || fetch(anfrage);
+  // v/<beliebig>/ ist nur eine immer neue Adresse für dieselbe Datei, siehe engine/rechner.js
+  const immerNeu = IMMER_NEU.test(anfrage.url);
+  const ziel =
+    anfrage.mode === 'navigate' ? './' : immerNeu ? anfrage.url.replace(IMMER_NEU, '/') : anfrage;
+  const antwort =
+    (await speicher.match(ziel, { ignoreSearch: true })) ||
+    (await fetch(immerNeu ? ziel : anfrage));
+  // Importe gehen von der Adresse der Antwort aus. Neu verpackt gilt die angefragte statt der gespeicherten.
+  return immerNeu ? new Response(antwort.body, antwort) : antwort;
 }
 
 self.addEventListener('install', (e) => e.waitUntil(installiere()));

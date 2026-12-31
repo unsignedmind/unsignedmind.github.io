@@ -1,0 +1,166 @@
+/* Rückblick: Kurve, Bewertung, Alternativen */
+.tafel {
+  display: grid;
+  gap: 10px;
+}
+.tafel h2 {
+  font-size: 24px;
+}
+.tafel p {
+  margin: 0;
+  line-height: 1.4;
+}
+#kurve {
+  display: flex;
+  gap: 2px;
+  height: 72px;
+}
+#kurve button {
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--deep);
+  position: relative;
+  overflow: hidden;
+}
+#kurve span {
+  position: absolute;
+  inset: auto 0 0;
+  background: #ee7f9f;
+}
+#kurve .jetzt {
+  outline: 3px solid #7fe9e4;
+  outline-offset: 1px;
+  z-index: 1;
+}
+#kurve .wende::after {
+  content: '!';
+  position: absolute;
+  inset: 2px 0 auto;
+  font:
+    800 15px/18px Nunito,
+    sans-serif;
+  color: var(--dunkel);
+  background: var(--akz);
+}
+.werzug {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 4px 12px 4px 6px;
+  border-radius: 16px;
+  border: 2px solid var(--hell);
+  background: var(--hell);
+  color: var(--dunkel);
+}
+.werzug.s1 {
+  background: var(--dunkel);
+  color: var(--hell);
+}
+.werzug .fig {
+  width: 42px;
+  height: 42px;
+}
+.werzug b {
+  display: block;
+  font:
+    400 21px/1.1 'Lilita One',
+    Nunito,
+    sans-serif;
+}
+.werzug small {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: block;
+}
+#kurve button::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: var(--hell);
+  z-index: 1;
+  border-top: 2px solid var(--bg);
+}
+#kurve button.d::before {
+  background: var(--dunkel);
+}
+#kurve button.schluss::before {
+  display: none;
+}
+.zuege {
+  display: grid;
+  gap: 6px;
+}
+.zuege h3 {
+  font-size: 18px;
+}
+.zuege button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 7px 12px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #74204b;
+  text-align: left;
+  line-height: 1.25;
+}
+.zuege button[aria-pressed='true'] {
+  border-color: #7fe9e4;
+}
+.zuege b {
+  font-weight: 800;
+}
+.zuege i {
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 700;
+  color: #7fe9e4;
+}
+.zuege i.w1 {
+  color: var(--akz);
+}
+.zuege i.w2 {
+  color: #ff9db0;
+}
+.zuege small {
+  grid-column: 1/-1;
+  font-size: 14px;
+  color: var(--soft);
+}
+.note {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 9px;
+  background: #0a7f86;
+  color: #fff;
+  font-weight: 800;
+  font-size: 14px;
+}
+.note.f1 {
+  background: #8a5a00;
+}
+.note.f2 {
+  background: #b3003f;
+}
+.spiel.rb {
+  --bw: min(
+    100%,
+    max(
+      240px,
+      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 460px)
+    )
+  );
+}
+.spiel.rb .seite {
+  display: none;
+}
+.spiel.ra .tafel {
+  padding-bottom: 6px;
+}

@@ -67,8 +67,8 @@ export const ENGLISCH = {
   'Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.':
     'An exclamation mark shows which of your pieces are threatened. Tap an enemy piece to see in purple which squares it can reach. If another enemy piece stands there, it is protected: capture it and you can be captured back. If you have selected a piece of yours that can capture it, you capture instead.',
   Rauszoomen: 'Zooming out',
-  '„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet.':
-    '“Zoom out” shows three squares beyond every edge. The actual board has a white outline. Outside it you see the direct path of the piece, inside it where the piece ends up on the board.',
+  '„Rauszoomen“ zeigt drei Felder über jeden Rand hinaus. Das eigentliche Brett ist weiß umrandet. Außen siehst du den direkten Weg der Figur, innen, wo sie dadurch auf dem Brett landet. Du kannst das Brett auch mit zwei Fingern klein und groß ziehen.':
+    '“Zoom out” shows three squares beyond every edge. The actual board has a white outline. Outside it you see the direct path of the piece, inside it where the piece ends up on the board. You can also pinch the board with two fingers to zoom out and in.',
   'Im Coach ist das immer dabei. Für andere Partien schaltest du es beim Einrichten frei, auch zu zweit. Während der Partie lässt sich das nicht mehr ändern.':
     'It is always included with the coach. For other games, allow it when you set up the game, also for two players. It cannot be changed during the game.',
   'Beim Aufstellen läuft die Zeit erst, wenn deine erste Figur steht. Steht alles, habt ihr beide 5 Sekunden, um euch das Brett anzusehen. In dieser Zeit wird noch nicht gezogen.':
@@ -92,4 +92,6 @@ export const ENGLISCH = {
   'Deine angefangene Partie geht dabei verloren.': 'Your unfinished game will be lost.',
   'Neue Partie starten': 'Start new game',
   Abbrechen: 'Cancel',
+  'Das ist neu': "What's new",
+  Schließen: 'Close',
 };

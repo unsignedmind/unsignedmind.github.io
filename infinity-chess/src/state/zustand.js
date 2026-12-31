@@ -24,6 +24,7 @@ export const state = {
   probe: null, // Coach: Feld, auf dem eine Figur zur Ansicht steht, noch nicht gesetzt
   hand: 4, // Figurenart, die beim Aufstellen als Nächstes gesetzt wird
   animation: null, // Bewegung für das nächste Zeichnen: {to, d, lang, opfer}
+  kneift: false, // Zoom mit zwei Fingern läuft gerade
   endeZu: false, // Overlay zum Partieende weggetippt
 
   rat: null, // Coach: aktueller Vorschlag {m Zug, statt Vergleichszug, stufe 1 bis 3}

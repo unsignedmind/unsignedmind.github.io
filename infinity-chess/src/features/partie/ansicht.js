@@ -257,7 +257,7 @@ export function zeichnePartie() {
   const versteckt = g.blind && setz && partie.o.sp === 2 ? 1 - p : null;
 
   maleBrett(gezeigt, {
-    weit: darfZoom() && !!partie.zoom && !e,
+    weit: darfZoom() && (!!partie.zoom || state.kneift) && !e,
     ziel: new Set(ziele.map((m) => m.to)),
     droht,
     versteckt,
