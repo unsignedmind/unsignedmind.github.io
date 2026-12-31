@@ -8,7 +8,7 @@ import { erlaubteZuege, istBot, leereAuswahl, sichern, state } from '../../state
 import { zeichne } from '../../ui/ansicht.js';
 import { wer } from '../../ui/beschriftung.js';
 import { archiviere } from '../archiv/daten.js';
-import { holeRat, verwirfRat } from './coach.js';
+import { holeRat, kommentiere, verwirfRat, willKommentieren } from './coach.js';
 import { uhrAn, uhrAus, vorAus, vorbereiten } from './uhr.js';
 import { zaehle } from '../statistik/daten.js';
 
@@ -21,7 +21,8 @@ export const merkeStellung = () =>
 
 // Führt den Zug aus und lässt die Partie weiterlaufen. hinweis ersetzt die Meldung dazu.
 export function ziehe(m, hinweis) {
-  verwirfRat();
+  const kommentieren = !hinweis && willKommentieren(m);
+  if (!istBot()) verwirfRat(); // der Kommentar zum eigenen Zug überdauert die Antwort des Bots
   leereAuswahl();
   merkeStellung();
   const g = state.partie.g,
@@ -54,6 +55,8 @@ export function ziehe(m, hinweis) {
   archiviere();
   sichern();
   zeichne();
+  // Vor weiter(), damit der Kommentar gerechnet ist, bevor der Bot antwortet
+  if (kommentieren && !engine.ende(g)) kommentiere(state.partie.hist.at(-1).g, m);
   weiter();
 }
 

@@ -1,0 +1,81 @@
+// Was nach einem Update unter „Das ist neu“ steht. Neue Einträge kommen ans Ende, mit der nächsthöheren Nummer.
+// Die Geräte merken sich die höchste gesehene Nummer: Vergebene Nummern deshalb nie ändern oder neu benutzen.
+export const NEUIGKEITEN = [
+  {
+    nr: 1,
+    de: [
+      'Mit zwei Fingern zoomen',
+      'Zieh das Brett mit zwei Fingern klein und groß, statt den Knopf zu benutzen. Das geht mit Coach oder wenn du beim Einrichten „Rauszoomen erlauben“ einschaltest.',
+    ],
+    en: [
+      'Pinch to zoom',
+      'Pinch the board with two fingers to zoom out and in, instead of using the button. This works with the coach, or if you allow zooming out when you set up the game.',
+    ],
+  },
+  {
+    nr: 2,
+    de: ['Neues auf einen Blick', 'Nach einem Update siehst du hier, was dazugekommen ist.'],
+    en: ["What's new at a glance", 'After an update, this list shows you what has been added.'],
+  },
+  {
+    nr: 3,
+    de: [
+      'Updates wirken sofort',
+      'Auf dem iPhone lief nach dem Aktualisieren manchmal noch ein Teil der alten Version. Das ist behoben.',
+    ],
+    en: [
+      'Updates take effect right away',
+      'On iPhone, parts of the old version sometimes kept running after an update. This is fixed.',
+    ],
+  },
+  {
+    nr: 4,
+    de: [
+      'Der Coach erklärt, warum',
+      'Tipps und Hinweise kommen jetzt in Stufen: erst ein Denkanstoß, dann der Zug mit Begründung, dann oft auch, warum ein naheliegender anderer Zug schwächer ist. Das gilt in Partien mit Coach und in den Tagesrätseln.',
+    ],
+    en: [
+      'The coach explains why',
+      'Hints now come in steps: first a nudge, then the move and the reason for it, then often why a tempting alternative is weaker. This works in games with the coach and in the daily puzzles.',
+    ],
+  },
+  {
+    nr: 5,
+    de: [
+      'Der Coach kommentiert deine Züge',
+      'Nach deinem Zug sagt er dir, was daran gut war oder was der Gegner jetzt ausnutzen kann.',
+    ],
+    en: [
+      'The coach comments on your moves',
+      'After your move, it tells you what was good about it or what your opponent can now exploit.',
+    ],
+  },
+  {
+    nr: 6,
+    de: [
+      'Deine Elo in jedem Modus',
+      'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Du beginnst in jedem Modus bei 800, den Verlauf findest du unter Statistik.',
+    ],
+    en: [
+      'Your Elo in every mode',
+      'Turn on “Rated” when you set up a game and earn Elo points against the bot. You start at 800 in each mode and find your progress under Statistics.',
+    ],
+  },
+  {
+    nr: 7,
+    de: [
+      'Mehr Gegner zur Auswahl',
+      'Die Stärke des Bots stellst du jetzt mit einem Regler in Elo-Schritten ein. Zwischen Anfänger, Leicht, Mittel und Schwer gibt es neue Zwischenstufen.',
+    ],
+    en: [
+      'More opponents to choose from',
+      'You now set the strength of the bot with a slider in Elo steps. There are new levels between beginner, easy, medium and hard.',
+    ],
+  },
+];
+
+export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));
+
+// Alles nach der zuletzt gesehenen Nummer, das Neueste zuerst
+export const neuSeit = (gesehen, liste = NEUIGKEITEN) =>
+  liste.filter((n) => n.nr > gesehen).sort((a, b) => b.nr - a.nr);

@@ -9,6 +9,7 @@ export const SCHLUESSEL = {
   statistik: 'infinity-statistik',
   elo: 'infinity-elo',
   sprache: 'infinity-sprache',
+  neuigkeiten: 'infinity-neuigkeiten',
   ersteFassung: 'rundum-schach-1',
 };
 

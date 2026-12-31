@@ -1,0 +1,31 @@
+/* Statistik */
+.stufe {
+  background: #74204b;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.stufe b {
+  display: flex;
+  justify-content: space-between;
+}
+.balken {
+  display: flex;
+  height: 14px;
+  margin: 8px 0;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--deep);
+}
+.balken i {
+  background: var(--akz);
+}
+.balken i + i {
+  background: var(--b);
+}
+.stufe p {
+  margin: 0;
+}
+#stufen {
+  display: grid;
+  gap: 10px;
+}

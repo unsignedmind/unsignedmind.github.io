@@ -16,7 +16,7 @@ export function betrachteGegner(g, s, zs, setz) {
   }
   if (state.blick === null) return false;
   state.blick = null;
-  if (!state.raetsel && state.rat && state.rat.from >= 0) state.auswahl = state.rat.from;
+  if (!state.raetsel && state.rat && state.rat.m.from >= 0) state.auswahl = state.rat.m.from;
   if (!(g.b[s] > 0 && !setz)) return true;
   state.auswahl = null;
   return false;

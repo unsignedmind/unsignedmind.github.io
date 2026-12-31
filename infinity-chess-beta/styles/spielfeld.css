@@ -1,0 +1,312 @@
+/* Spielfeld: Aufbau, Leisten der Seiten, Uhr, Coach, Aktionen */
+#s-feld {
+  gap: 8px;
+  padding-bottom: 0;
+}
+.spiel {
+  --bw: min(
+    100%,
+    max(
+      270px,
+      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 340px)
+    )
+  );
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.seite,
+.feld,
+#uhr,
+#status,
+#rat {
+  width: 100%;
+  max-width: 560px;
+}
+.feld {
+  width: var(--bw);
+  margin: auto;
+  margin-block: 0;
+}
+.seite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  padding: 4px 10px 4px 14px;
+  border-radius: 16px;
+  background: var(--deep);
+  border: 2px solid transparent;
+}
+.seite.dran {
+  border-color: var(--akz);
+}
+.seite b {
+  flex: none;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.seite small {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+.hand {
+  display: flex;
+  flex: none;
+}
+.hand button,
+.hand span {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+.hand .fig {
+  width: 36px;
+  height: 36px;
+}
+.hand em {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 20px;
+  border-radius: 10px;
+  background: #b3003f;
+  color: #fff;
+  font:
+    800 13px/20px Nunito,
+    sans-serif;
+  text-align: center;
+}
+.hand button[aria-pressed='true'] {
+  background: var(--akz);
+}
+.hand .weg {
+  width: 22px;
+  opacity: 0.55;
+}
+.hand .weg .fig {
+  width: 24px;
+  height: 24px;
+}
+.hand.eng .weg {
+  width: 15px;
+}
+@media (max-width: 350px) {
+  .hand button,
+  .hand span:not(.weg) {
+    width: 38px;
+  }
+  .hand .weg {
+    width: 17px;
+  }
+  .hand.eng .weg {
+    width: 13px;
+  }
+}
+#status {
+  min-height: 68px;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.25;
+}
+#status small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.feld {
+  position: relative;
+}
+#rat {
+  background: #fff1f4;
+  color: var(--dunkel);
+  border-radius: 16px;
+  padding: 9px 14px;
+  min-height: 68px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#rat b {
+  display: block;
+  font-weight: 800;
+  font-size: 16px;
+}
+/* Klebt über der Aktionsleiste und liegt auf kleinen Bildschirmen über der Leiste „Du“ */
+#rat {
+  position: sticky;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+#rat small {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  color: #7a1145;
+}
+/* Ein Tipp sitzt direkt über seinem Knopf */
+#rat.zeigt {
+  margin-top: auto;
+}
+#rat.zeigt ~ #aktion {
+  margin-top: 0;
+}
+/* Spitze der Sprechblase, --zeig ist die Mitte des Knopfs */
+#rat.zeigt::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  top: calc(100% - 1px);
+  left: var(--zeig);
+  margin-left: -11px;
+  border: 11px solid transparent;
+  border-top-color: #fff1f4;
+  border-bottom: 0;
+}
+.leiste label + label {
+  margin-top: -8px;
+}
+#uhr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+}
+#uhr i {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--deep);
+  overflow: hidden;
+}
+#uhr i b {
+  display: block;
+  height: 100%;
+  background: var(--akz);
+  border-radius: 5px;
+}
+#uhr.knapp b {
+  background: #ff5c7a;
+}
+#uhr.knapp {
+  color: #ffb3c2;
+}
+#vorb {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 14px;
+  align-items: center;
+  min-height: 76px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: #7fe9e4;
+  color: #06343a;
+  line-height: 1.25;
+}
+#vorb b {
+  display: block;
+  font:
+    400 22px/1.1 'Lilita One',
+    Nunito,
+    sans-serif;
+}
+#vorb span {
+  font-size: 15px;
+  font-weight: 700;
+}
+#vorb i {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, #06343a 80%, transparent 82%),
+    conic-gradient(#06343a var(--p), #fff8 0);
+  color: #7fe9e4;
+  font:
+    400 32px/1 'Lilita One',
+    Nunito,
+    sans-serif;
+}
+.vorlauf #brett {
+  box-shadow: 0 0 0 4px #7fe9e4;
+}
+#aktion {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  padding: 6px 0 calc(10px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  z-index: 3;
+}
+#aktion button {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: #74204b;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.15;
+}
+#aktion button.haupt {
+  background: var(--akz);
+  color: var(--dunkel);
+}
+#aktion button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (min-width: 700px) {
+  .spiel {
+    --bw: min(
+      100%,
+      max(
+        300px,
+        calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 330px)
+      )
+    );
+  }
+}
+.spiel.ra {
+  gap: 7px;
+}
+.spiel.ra #status {
+  min-height: 46px;
+}
+#aktion button {
+  flex: 1 1 auto;
+}
+@media (max-width: 360px) {
+  #aktion {
+    gap: 5px;
+  }
+  #aktion button {
+    font-size: 12px;
+    padding: 6px 3px;
+  }
+}

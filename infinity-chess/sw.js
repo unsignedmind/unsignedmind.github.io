@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 11:13';
+const VERSION = '31.12.2026, 11:31';
 const DATEIEN = {
-  './': 'sha256-z8V6eSoAq4eUI3wnlB+8WRs+SO2TGChREzTXnYKdWQA=',
+  './': 'sha256-Cpx1VD848I55561uAXbng3A4v1XlSjRHUjkBVRrilwU=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -17,7 +17,7 @@ const DATEIEN = {
   'styles/archiv.css': 'sha256-92ApZ+up8rxPhBavWRKQwhN/3VNQE8ZMAhdAMBWamgQ=',
   'styles/armee.css': 'sha256-LGQ/vmVJ59Q5Q39zxrlQknAFiD8DVOwVObYOeK3iVsI=',
   'styles/bausteine.css': 'sha256-uh+LzokZNyK1cGtZQh/mlYI7mJs+1hG34F83BpIeB+E=',
-  'styles/brett.css': 'sha256-bA6LZ4MzRp49csEvZJkYB8Q71FVGb9UOEGT8GqdmtnI=',
+  'styles/brett.css': 'sha256-squJ3hG0amlMphUlzqAzjrdwOyKO1UiBqwQJG+dJFug=',
   'styles/dialog.css': 'sha256-79zISJbS3eQEkkNdD8O9UoR5fPp+BonrthhoKKElBGM=',
   'styles/einrichten.css': 'sha256-XcEXDlprmvboENtEIIpFs7fgZhkBxZDZkBauf2X6KiE=',
   'styles/grundlage.css': 'sha256-6AuWEUQe5cTLVyrFU8Snpy/RF7cFmbOfaAhA1gT+eSQ=',
@@ -27,10 +27,11 @@ const DATEIEN = {
   'styles/raetsel.css': 'sha256-mcZBvUtjnRpc6D0+3Pw70rDqJUAtKjbQ/OEiVK771Ik=',
   'styles/rueckblick.css': 'sha256-OO28aPz2YrjKYDNUsArKd9cBZjNalo+B/Lyp2h+Je90=',
   'styles/schriften.css': 'sha256-ovNQuOyYpqXGw75dUOAm5Gu0rf+Z5Lwp2ih/lKO7RW8=',
-  'styles/spielfeld.css': 'sha256-nLjXVSsL+NQcCKis08VvWW26kOfpLOXaQSUYVUpgCQA=',
+  'styles/spielfeld.css': 'sha256-q9kQ4PMK5j1NBgYrNdUW0H5/cTvxwV6WaP/Wzb7J7Ww=',
   'styles/statistik.css': 'sha256-wFeim1ODf+ZtX8D20c03b3lPBBmlbOzZibF0qUFJ4ro=',
-  'styles/update.css': 'sha256-C/QSUrtTLv+q/YsPJCH33SaCSliqEKTkXmSH6lcEz70=',
+  'styles/update.css': 'sha256-WEJrCIrplhnMy1oAWhvhyUTxy5fpv1/H5JaKGgMW8gQ=',
   'src/data/botelo.js': 'sha256-RQrOYohltWMPzZZHwjj9wXJuZTswNDht0j/GKRw4fPI=',
+  'src/data/neuigkeiten.js': 'sha256-vYxgcR0lBKcbB8VAev5co+dfJ5GV+6zbYY3yCch2R7w=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
   'src/data/tagesraetsel.js': 'sha256-GbQ8ukEqVBuIa8DeRcJiW4YwkjCT0ECzMOgfFvoQBxg=',
   'src/engine/analyse.js': 'sha256-8PzGOUukpp+NpNTCFHHwL0F05zML7Gu7EYs3RBjMkxI=',
@@ -38,11 +39,13 @@ const DATEIEN = {
   'src/engine/bewertung.js': 'sha256-W5BruIKGVL0TS2VD+dVLVivO+ba3oTjnJ+NpryGjO88=',
   'src/engine/bot.js': 'sha256-8KJDcB70PYGXARoktTZzFyn6QwUsKOySrT+62j+garM=',
   'src/engine/brett.js': 'sha256-hYqZb2aIEmL6HT/X8hNtk3OhA598duLPPejpxovpvoA=',
-  'src/engine/index.js': 'sha256-fnnmrYtnZYbeD5MGz/Ihsklu+LnuVRP0g4Z3AwBigWU=',
+  'src/engine/coach.js': 'sha256-adnvnidvQtCrQSmauLg6TaTDRiDJS/xGO7JUMFqrZak=',
+  'src/engine/folgen.js': 'sha256-hkrrTx47ro7rth6goLUrQdA7wJ0MgKB0BV+E4R9jXQw=',
+  'src/engine/index.js': 'sha256-nHQJqwqQvO2SISjkARyza4DQZHX3+WsxNeSaGwVR8NM=',
   'src/engine/konstanten.js': 'sha256-gGIP+CDhoxRipbUnoW5NjKt9Qj2j/MIMF2iErDEJfHs=',
   'src/engine/notation.js': 'sha256-EGzWiV+sjFmkbZ3XGCb5rVyJE2o5OLRed9qV9ujcDLk=',
   'src/engine/raetsel.js': 'sha256-hXRCS9QIJJYsWaTPfzwokI12JE/GS+hvJp5Me4pesTY=',
-  'src/engine/rechner.js': 'sha256-m7SMaWGKe+FcVezwum/Ougn4JFxPfNiubwjCItyxbxA=',
+  'src/engine/rechner.js': 'sha256-30Sow6o41oD2tNJgrbWXspHQmmesROZ3Mth3Jt0MCMI=',
   'src/engine/regeln.js': 'sha256-EYR0Va69Wq8dp15W0wN8sUAb46Fe5Ve8lTdwWCanTD4=',
   'src/engine/suche.js': 'sha256-k+CJh7nJu/o/TcoEhkxUIp9ij12/i5bcDq0yo2GLZUE=',
   'src/engine/wege.js': 'sha256-U8Bzz9tuSzRt3pUf5WC434LFXdjVwZB3uWjIC6Ejmy0=',
@@ -50,25 +53,28 @@ const DATEIEN = {
   'src/features/anleitung/anleitung.js': 'sha256-IPCrOFBIuTmvZ//RsGR7m+U7sdGHKXDRorlKWvzHeMA=',
   'src/features/archiv/archiv.js': 'sha256-3ufS7rmtvRdCs4p5WAMR1HambpznZ6KIYew7NRfryFs=',
   'src/features/archiv/daten.js': 'sha256-fZuN2xKue3u8XT5G73rCcPSPnZOqiVmqmn0LFEgBcTo=',
+  'src/features/coach/text.js': 'sha256-Txj1T3BTGURR+7h764h7wXqk3eUgO1Vwu7KPcIeV/80=',
+  'src/features/coach/tipp.js': 'sha256-G703e/sVf2ZjeBged+6hEGI4mhRHyulRqnr2s5EZyPQ=',
   'src/features/einrichten/armee.js': 'sha256-9FMUWiK6vWJ891h3n9RSwWztr8m0R8LIDgVSc6G0jjg=',
   'src/features/einrichten/einrichten.js': 'sha256-1hV88M17dwdIevSDQf5LpwqeQY7UqB9tdMwbm4NAfEw=',
   'src/features/menue/menue.js': 'sha256-Ojtb7+zNsHAMdY3dhABCHBsDmGI00j5SSoxSJGehHUY=',
-  'src/features/partie/ablauf.js': 'sha256-r5IgMK2KC+hEY/3Vs1EbT+GzluRMPOvChCreqEZKlaY=',
-  'src/features/partie/ansicht.js': 'sha256-F9ClGAUPhbbp3sBEI80YJyI3KIV7c8qI+6XOMAAYIFE=',
-  'src/features/partie/coach.js': 'sha256-nidhUuaLTqLhPRWvuo0RVyT+Gpd3m8DKtnthcVLgK2Q=',
+  'src/features/partie/ablauf.js': 'sha256-gUo8a7SQ+X90ZgZyDwaqHcqp3DfA1YfVNUL7SEPs0NM=',
+  'src/features/partie/ansicht.js': 'sha256-Yp4KPb8HgapqBRDQhUeYf/6gdJ2/m9Uq0e/spIQ/4cU=',
+  'src/features/partie/coach.js': 'sha256-3lei5P18a/vNMvLCxb6lIN9pbND6K7OKa3v5Tfdqej8=',
   'src/features/partie/ende.js': 'sha256-zrcq22r7dXsddySYtO7DlpHlbHyYwSWIygOcpKQQxBU=',
+  'src/features/partie/kneifen.js': 'sha256-pUaXEZn2mX4GchQx/NSfLKBo/USmuJtRe2B/2m3HZjM=',
   'src/features/partie/neu.js': 'sha256-Bj5TPf5aX3wTDjLDY+ll7BVkm2R1V4dZC1SvrSRFGkU=',
-  'src/features/partie/optionen.js': 'sha256-RMGLb23x89wTkScUBUdfCyY92zcEpRSvAj/sRaemOC0=',
+  'src/features/partie/optionen.js': 'sha256-xaoWB9gHjvsjnPRqzxjjPBFIuUigPIGEvrwpfFFFLS8=',
   'src/features/partie/rueckfrage.js': 'sha256-hxCkqNL2B7UIVuna2R6glXUntar8lebzIl+dKIXb+cg=',
-  'src/features/partie/steuerung.js': 'sha256-O5lrPiMfB1aH55uFQK3+jxbIGT3elsUoWXmS7yhDdLU=',
-  'src/features/partie/uhr.js': 'sha256-KLkDamPVRN1OE4YV9BbUvJB0hsHLYAguSsEa3Df+/vM=',
+  'src/features/partie/steuerung.js': 'sha256-NbFHJAoMUmQ50IGC0j4c6158bMi6alXbnAk/o5GmZMs=',
+  'src/features/partie/uhr.js': 'sha256-hhp33vzlyMXqADWtxo88vmJ4aU7aTbfitOovSlyX3sk=',
   'src/features/partie/zufallsstart.js': 'sha256-wMsI/k7jjAzHoOwUhCVFfc9ekFtnXatF90bSMA+U1IQ=',
-  'src/features/raetsel/ansicht.js': 'sha256-Oy3QDDKCvJCzkhreA1HesKjnKmtS64Re2xNYPBMerEA=',
+  'src/features/raetsel/ansicht.js': 'sha256-vFY1gzDB34FgPi0tHJzACFWkSMFjNmtEEAJ6sKAh+pk=',
   'src/features/raetsel/kalender.js': 'sha256-z2olmiPNruRhezm/dgTWD/W2XeqZG8ZGRSMls9QT/Sk=',
   'src/features/raetsel/raetsel.js': 'sha256-A8J/WuXZYZa0xRj0bwQQYdMcClZ2AxJ+1wjHZ86WjVE=',
-  'src/features/raetsel/steuerung.js': 'sha256-oZw1SWP8vL47+BGTtkE4DPJRQ6ePffsjdFcKVlEnK5c=',
+  'src/features/raetsel/steuerung.js': 'sha256-/cOUCiFy6sCcJBEtk7z6GO7FBNxpK0ixForTN1gwWCw=',
   'src/features/rueckblick/analyse.js': 'sha256-1wICCfOjJo2HXlgxZPifoiVtQIhBFeDBySJ43KQRnLs=',
-  'src/features/rueckblick/ansicht.js': 'sha256-ookSfAlNnQ+iF0miB69gPuTOjWWvh6IHEWOeCcmzfX0=',
+  'src/features/rueckblick/ansicht.js': 'sha256-v/nNKLOUkcMmXTizzcLSE5sZKI6s+5570zcXgK+Szhg=',
   'src/features/rueckblick/blaettern.js': 'sha256-Cu8ZLTb0mW/LOL6aKXSS5/5Pk32ZioTY3NGYIM1o8FM=',
   'src/features/rueckblick/chance.js': 'sha256-RTEnOOnGSLbOVtrSGRJhTutl8Xrd0xKNTee3oAguNts=',
   'src/features/rueckblick/steuerung.js': 'sha256-jSwtpyK40FXGQM5L0xfE36hAk8UNRXpPeJcr8HR7g0g=',
@@ -76,8 +82,9 @@ const DATEIEN = {
   'src/features/statistik/daten.js': 'sha256-77/K7NdpOggsvroB3PQZEJjlgDzGZ3TFwRG2Gz0sb3s=',
   'src/features/statistik/elo.js': 'sha256-YIGr3HDjacWA/LzmM97N+URTMfDYR4S/Gmw+OBb2slo=',
   'src/features/statistik/statistik.js': 'sha256-DluAri4NbmFASsJfh2LIRcYtEnyvzVBheq7rhDxAIHg=',
+  'src/features/update/neuigkeiten.js': 'sha256-KWR9EuIwzztdedHy279H8DoiZFaweXvv07TjGCDTJjg=',
   'src/features/update/update.js': 'sha256-xw+qRq+NwKxfylcJXSlpwK2aSVUk+1GW/Evtzs59Wvc=',
-  'src/i18n/englisch.js': 'sha256-G7zS1DiPYY9WROTtcr1yYWuOAFBswTYoNT5EYPE4EIA=',
+  'src/i18n/englisch.js': 'sha256-6v23my4Le4RclhYowsQKf+5geitxPOTh96fzGkLcl1E=',
   'src/i18n/format.js': 'sha256-Tc03f0KpbnwEo0pPR7L4a6O3SNHUXKPMfK0PVuqd+Bo=',
   'src/i18n/seitentexte.js': 'sha256-Y1MLhGGQUU5goVeQOnHJVUWjqJwUOMl2E2cKJCdaxvI=',
   'src/i18n/sprache.js': 'sha256-qQsQZE8Tdo8WWAHmeKTBbkEj0RpOJ8GwaMNjwkDo1ro=',
@@ -85,16 +92,17 @@ const DATEIEN = {
   'src/lib/elo.js': 'sha256-ogSZQ336hV+1fx2UZ8aStl8MQJnf5MWJlxwusg6f5Hw=',
   'src/lib/zeit.js': 'sha256-kwg1kCnVHIKjEZteHzZgrpUDXYOwahxGtWM1fC0/s/4=',
   'src/lib/zufall.js': 'sha256-JQwmFL4uB6OtPZbPXE0aYyuul0m/skmgvadRmWpDK28=',
-  'src/main.js': 'sha256-RPRFEGUIZjKFN9tSiDLWnhogT1MaA/DXw5h7GkT0rxU=',
+  'src/main.js': 'sha256-FAUYWOw1RFvJ64k11+SsQX6VV9FEa5lXlP7YQWPNpLE=',
   'src/router.js': 'sha256-QA9qEVq6/IBI22tzfpLSOUHui5cArQk0v9tYiRfiqoQ=',
   'src/state/altbestand.js': 'sha256-2g3msVowFahQCbKEKNFanF6TJgZzL+IjquaeL+vS+hA=',
-  'src/state/speicher.js': 'sha256-vHgTcAdiSFBPkadV3PJLZTIn2ntICEX8s4dT/MRboUI=',
-  'src/state/zustand.js': 'sha256-pSlzgY9i9d8HFjNi9bKu3QNYGgsxzftjKDikYy5SXlg=',
+  'src/state/speicher.js': 'sha256-PLxJLOh2fjGVW4Tc5DIOIh6tJZwwuHwPxTT4OXCUeyk=',
+  'src/state/zustand.js': 'sha256-m80YvOfHzDmCTV175wgiTBhjGhoirQSwaw5gznerqG0=',
   'src/ui/aktionsleiste.js': 'sha256-Fdq+rqikWOSnWScbrsKNQYOylmmZol6SRwh3rkNV8Eo=',
   'src/ui/ansicht.js': 'sha256-wBYUXUgTNkLFUZUiJfbc1wc/d577o/pRPZugQKz/dhc=',
-  'src/ui/auswahl.js': 'sha256-fE3i3zL+DHgpshaHreZ5uuCQVeA6zzh/Gu5idDNvNfc=',
+  'src/ui/auswahl.js': 'sha256-ndybWesr3w4sJfm04CJr8k8xC4dBi6jS1CUi64A+0H8=',
   'src/ui/beschriftung.js': 'sha256-wnOwESga0rNOFazoqCCUdD4eBsHRXg5s00io8St4wuw=',
-  'src/ui/brett.js': 'sha256-jmH6jfkxVr4s3VSzmFbLWU3v9p3u8/jYRE2UCJpUuSw=',
+  'src/ui/blase.js': 'sha256-ak0/psX1pmY7GFOU8vc+dJ34TlsYNyCl3mK+Mh+wrMM=',
+  'src/ui/brett.js': 'sha256-SrNI6YSROnM1TD+5YMqUM+pwCOSLH0t0/eTUaT2/ucI=',
   'src/ui/dialog.js': 'sha256-H6kmlEvnzv6lwocTkp4TTPyXKnVGVWUHa1R8L4lR4qQ=',
   'src/ui/feldnamen.js': 'sha256-V8pPc2bYw1GE7f/Q2YKUFHb7Z3YHA8HNMan3+4R+rA8=',
   'src/ui/figuren.js': 'sha256-eb+Musz8lRIbfWYlr5pn/WgMctcEng6fJwoFhSUeGJw=',
@@ -131,14 +139,25 @@ async function installiere() {
 
 async function raeumeAuf() {
   const alte = (await caches.keys()).filter((name) => eigener(name) && name !== SPEICHER);
+  // Für die Liste der Neuigkeiten: Hier wurde eine ältere Version ersetzt, siehe features/update/neuigkeiten.js
+  if (alte.length) await (await caches.open(SPEICHER)).put('aktualisiert', new Response('ja'));
   await Promise.all(alte.map((name) => caches.delete(name)));
   await self.clients.claim();
 }
 
+const IMMER_NEU = /\/v\/\d+\//;
+
 async function antworte(anfrage) {
   const speicher = await caches.open(SPEICHER);
-  const ziel = anfrage.mode === 'navigate' ? './' : anfrage;
-  return (await speicher.match(ziel, { ignoreSearch: true })) || fetch(anfrage);
+  // v/<beliebig>/ ist nur eine immer neue Adresse für dieselbe Datei, siehe engine/rechner.js
+  const immerNeu = IMMER_NEU.test(anfrage.url);
+  const ziel =
+    anfrage.mode === 'navigate' ? './' : immerNeu ? anfrage.url.replace(IMMER_NEU, '/') : anfrage;
+  const antwort =
+    (await speicher.match(ziel, { ignoreSearch: true })) ||
+    (await fetch(immerNeu ? ziel : anfrage));
+  // Importe gehen von der Adresse der Antwort aus. Neu verpackt gilt die angefragte statt der gespeicherten.
+  return immerNeu ? new Response(antwort.body, antwort) : antwort;
 }
 
 self.addEventListener('install', (e) => e.waitUntil(installiere()));

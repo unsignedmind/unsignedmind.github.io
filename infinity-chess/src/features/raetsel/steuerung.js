@@ -8,6 +8,8 @@ import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
 import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
 import { geheZu, registriereRoute } from '../../router.js';
+import { kommentar, lobImRaetsel, tadelImRaetsel } from '../coach/text.js';
+import { letzteStufe } from '../coach/tipp.js';
 import { verwirfRat } from '../partie/coach.js';
 import { zeichneRaetsel } from './ansicht.js';
 import { hilfenAn, merkeLoesung, raetselVom } from './raetsel.js';
@@ -37,7 +39,7 @@ function fuehreRaetselzugAus(m) {
   engine.mach(state.raetsel.g, m);
   state.raetsel.letzt = m;
   state.raetsel.rat = null;
-  state.raetsel.loes = null;
+  state.raetsel.kommentar = null;
   leereAuswahl();
 }
 
@@ -52,6 +54,10 @@ async function raetselZug(m) {
         `Dark still has ${k} ${k === 1 ? 'piece' : 'pieces'}.`,
       );
     };
+  const davor = engine.kopie(r.g),
+    n = r.rest,
+    vorgesagt = r.rat?.stufe > 1 && r.rat.m.from === m.from && r.rat.m.to === m.to,
+    loben = hilfenAn() && !vorgesagt && m.from >= 0 && engine.zuege(r.g).length > 1;
   r.hist.push({
     g: engine.kopie(r.g),
     weg: r.weg.map((a) => a.slice()),
@@ -80,6 +86,7 @@ async function raetselZug(m) {
   }
   if (r.n && !r.rest) return falsch(noch());
   zeichne();
+  if (!r.n && loben) kommentiere(r, davor, m); // vor der Antwort, die danach gerechnet wird
   const [a] = await Promise.all([
     r.n
       ? rechne('raetselantwort', r.g, r.rest)
@@ -87,6 +94,7 @@ async function raetselZug(m) {
     warte(700),
   ]);
   if (state.raetsel !== r || nr !== r.nr) return;
+  const { kommentar: gesagt } = r;
   fuehreRaetselzugAus(a.m);
   const f = engine.ende(r.g);
   if (f)
@@ -102,14 +110,26 @@ async function raetselZug(m) {
     );
   if (!a.ok)
     return falsch(
-      L('Nach dieser Antwort reicht es nicht mehr.', 'After this reply it is no longer enough.'),
+      m.from < 0
+        ? L('Nach dieser Antwort reicht es nicht mehr.', 'After this reply it is no longer enough.')
+        : tadelImRaetsel(davor, m, a.m, n),
     );
+  r.kommentar = r.n ? (loben ? lobImRaetsel(davor, m, n) : null) : gesagt;
   zeichne();
   const z = engine.zuege(r.g);
   if (z[0].from === -2) {
     await warte(700);
     if (state.raetsel === r && nr === r.nr) raetselZug(z[0]);
   } // kein Zug möglich: aussetzen
+}
+
+// Ganze Partie: beurteilt den eigenen Zug. Der bessere bleibt geheim, dafür gibt es den Hinweis.
+async function kommentiere(r, g, m) {
+  const { nr } = r;
+  const [u] = await Promise.all([rechne('beurteile', g, m), warte(300)]); // erst die Zuganimation
+  if (state.raetsel !== r || nr !== r.nr || r.zustand !== 'spiel' || r.rat) return;
+  r.kommentar = kommentar(g, m, u, false);
+  if (r.kommentar) zeichne();
 }
 
 export function initRaetsel() {
@@ -142,22 +162,21 @@ export function initRaetsel() {
     const r = state.raetsel,
       nr = r.nr;
     if (r.sucht) return;
-    if (!r.loes) {
+    if (!r.rat) {
       r.sucht = true;
       zeichne();
-      const x = r.n
-        ? (await rechne('loesungen', r.g, r.rest))[0]
-        : await rechne('bot', r.g, engine.STAERKE.voll);
-      r.sucht = false;
+      const x = await rechne('rate', r.g, r.rest);
       if (state.raetsel !== r || nr !== r.nr) return;
-      r.loes = x;
+      r.sucht = false;
       if (!x) return zeichne();
+      r.rat = { ...x, stufe: 0 };
     }
-    const zwei = r.rat;
+    if (r.rat.stufe >= letzteStufe(r.rat)) return;
+    r.rat.stufe++;
     r.hilfe++;
-    r.rat = { from: r.loes.from, to: zwei ? r.loes.to : -1 };
+    r.kommentar = null;
     state.blick = null;
-    state.auswahl = r.loes.from;
+    state.auswahl = r.rat.m.from;
     zeichne();
   };
   AKTIONEN.rauge = () => {
@@ -172,7 +191,7 @@ export function initRaetsel() {
       h = r.hist.pop();
     if (!h) return;
     r.nr++;
-    Object.assign(r, h, { zustand: 'spiel', rat: null, loes: null, sucht: false });
+    Object.assign(r, h, { zustand: 'spiel', rat: null, kommentar: null, sucht: false });
     r.versuch++;
     leereAuswahl();
     state.animation = null;

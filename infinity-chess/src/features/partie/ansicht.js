@@ -12,8 +12,11 @@ import {
 } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, wer } from '../../ui/beschriftung.js';
+import { zeigeBlase } from '../../ui/blase.js';
 import { maleBrett } from '../../ui/brett.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
+import { tippText } from '../coach/text.js';
+import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
 import { zeigeDecke, zeigeEnde } from './ende.js';
 import { wartet, zeigeUhr, zeigeVor } from './uhr.js';
 
@@ -186,11 +189,16 @@ function zeigeOverlay(e) {
   } else $('aus').hidden = true;
 }
 
-function zeigeCoach(sichtbar) {
-  $('rat').hidden = !sichtbar;
-  $('rat').innerHTML = state.rat
-    ? `<b>${state.rat.titel}</b>${state.rat.grund}`
-    : `<b>${L('Der Coach überlegt …', 'The coach is thinking …')}</b>`;
+// Sprechblase des Coaches, null wenn er gerade nichts sagt
+function coachBlase(g, unterzeile) {
+  if (!mitCoach()) return null;
+  if (state.rat) return { ...tippText(g, state.rat, 0), knopf: 'tipp' };
+  if (state.ratSucht)
+    return { titel: L('Der Coach überlegt …', 'The coach is thinking …'), knopf: 'tipp' };
+  return state.kommentar && { ...state.kommentar, fuss: unterzeile };
+}
+
+function zeigeCoachOptionen() {
   $('coach').checked = !!state.partie.coach;
   $('warn').checked = state.partie.warn;
   $('coachzeile').hidden = $('warnzeile').hidden = !mitCoach();
@@ -209,14 +217,18 @@ function partieAktionen(e, setz, pv) {
       ['probeweg', L('Doch nicht', 'Cancel'), false],
       ['probeja', L('Hier setzen', 'Place here'), false, 1],
     ];
-  const keinTipp = istBot() || !!state.rat || state.ratSucht || state.vorbereitung !== null;
+  const keinTipp =
+    istBot() ||
+    state.ratSucht ||
+    state.vorbereitung !== null ||
+    (!!state.rat && state.rat.stufe >= letzteStufe(state.rat));
   const frei = !istGewertet();
   return [
     zoom,
     frei && !state.partie.o.zeit && ['zurueck', L('Rückgängig', 'Undo'), !kannZurueck()],
     frei &&
       setz && ['rest', L('Rest zufällig', 'Place the rest'), istBot() || !!state.partie.decke],
-    mitCoach() && !e && ['tipp', L('Tipp', 'Hint'), keinTipp],
+    mitCoach() && !e && ['tipp', tippKnopf(state.rat, L('Tipp', 'Hint')), keinTipp],
     e && ['rueckblick', L('Rückblick', 'Review'), false],
     e && ['nochmal', L('Neue Runde', 'New game'), false, 1],
   ];
@@ -254,13 +266,13 @@ export function zeichnePartie() {
   const versteckt = g.blind && setz && partie.o.sp === 2 ? 1 - p : null;
 
   maleBrett(gezeigt, {
-    weit: darfZoom() && !!partie.zoom && !e,
+    weit: darfZoom() && (!!partie.zoom || state.kneift) && !e,
     ziel: new Set(ziele.map((m) => m.to)),
     droht,
     versteckt,
     blick: state.blick,
     probe: pv,
-    rat: state.rat,
+    ...tippMarken(state.rat),
     wahl: state.auswahl,
     letzt: partie.letzt,
   });
@@ -284,9 +296,10 @@ export function zeichnePartie() {
   $('vorb').hidden = !wartezeit;
   if (wartezeit) zeigeVorbereitung(schaut ? text : gleichText(g));
   zeigeOverlay(e);
-  const coachSpricht = mitCoach() && !e && !schaut && !pv && !!(state.rat || state.ratSucht);
-  zeigeCoach(coachSpricht);
-  $('status').hidden = coachSpricht || wartezeit;
+  const blase = e || schaut || pv || wartezeit ? null : coachBlase(g, text[1]);
+  $('status').hidden = !!blase || wartezeit;
+  zeigeCoachOptionen();
   zeigeAktionen(partieAktionen(e, setz, pv));
+  zeigeBlase(blase);
   zeigeUhr();
 }

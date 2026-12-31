@@ -282,3 +282,39 @@
 .weit .ko {
   font-size: 13px;
 }
+.statt .in {
+  outline: 4px dashed #b3003f;
+  outline-offset: -6px;
+  border-radius: 14px;
+}
+
+/* Zoom mit zwei Fingern: --nah läuft von 0 (Übersicht) bis 1 (Nahansicht) */
+@property --nah {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.spiel.kneifbar {
+  touch-action: pan-y;
+}
+.kneift .feld {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--deep);
+}
+.kneift #brett {
+  will-change: transform;
+}
+.kneift .innen {
+  opacity: calc(1 - var(--nah));
+}
+.kneift .ko {
+  transform: translate(calc(var(--nah) * var(--kx, 0%)), calc(var(--nah) * var(--ky, 0%)))
+    scale(calc(1 - 0.38 * var(--nah)));
+}
+.kneift .ko.zeile {
+  --kx: 25%;
+}
+.kneift .ko.spalte {
+  --ky: -25%;
+}

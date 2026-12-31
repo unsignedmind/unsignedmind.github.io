@@ -20,6 +20,7 @@ import { initRaetsel } from './features/raetsel/steuerung.js';
 import { initRueckblick } from './features/rueckblick/steuerung.js';
 import { initSprachwahl } from './features/sprachwahl/sprachwahl.js';
 import { initStatistik } from './features/statistik/statistik.js';
+import { initNeuigkeiten, zeigeNeuigkeiten } from './features/update/neuigkeiten.js';
 import { initUpdate } from './features/update/update.js';
 
 // Einstieg: verbindet die Funktionsbereiche mit der Seite und übernimmt den letzten Spielstand
@@ -40,6 +41,7 @@ initMenue();
 initAnleitung();
 initSprachwahl();
 initUpdate();
+initNeuigkeiten();
 
 const istGueltig = (p) => Array.isArray(p?.g?.b) && !!p.o && p.g.b.length === p.g.f?.n ** 2;
 
@@ -61,4 +63,5 @@ function ladeSpielstand() {
 
 ladeSpielstand();
 geheZu(location.hash.slice(1) || 'menue', true);
+zeigeNeuigkeiten(); // vor weiter(), damit eine Partie mit Zeitlimit wartet
 if (state.partie.da) weiter();
