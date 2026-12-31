@@ -17,7 +17,7 @@ export function initMesswerte() {
   zeile.className = 'leise';
   $('upd').append(zeile);
   const miss = () => {
-    zeile.textContent = `Messwerte: Bildschirm ${screen.height}, Seite ${innerHeight}, vh ${hoehe('100vh')}, dvh ${hoehe('100dvh')}, oben ${hoehe('env(safe-area-inset-top, 0px)')}, unten ${hoehe('env(safe-area-inset-bottom, 0px)')}, Leiste ${Math.round($('nav').getBoundingClientRect().bottom)}, App ${matchMedia('(display-mode: standalone)').matches ? 'ja' : 'nein'}`;
+    zeile.textContent = `Messwerte: Bildschirm ${screen.height}, Seite ${innerHeight}, vh ${hoehe('100vh')}, dvh ${hoehe('100dvh')}, oben ${hoehe('env(safe-area-inset-top, 0px)')}, unten ${hoehe('env(safe-area-inset-bottom, 0px)')}, Leiste ${Math.round($('nav').getBoundingClientRect().bottom)}, Start ${$('s-menue').clientHeight}/${$('s-menue').scrollHeight} bei ${Math.round($('s-menue').scrollTop)}, App ${matchMedia('(display-mode: standalone)').matches ? 'ja' : 'nein'}`;
   };
   miss();
   addEventListener('resize', miss);

@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 13:14';
+const VERSION = '31.12.2026, 13:23';
 const DATEIEN = {
-  './': 'sha256-AmFtmNrGSyczTydxUiVLr44BROsnsGRAlJ1t7YZNTwA=',
+  './': 'sha256-ygXi/zj+ll8TCYqIA+kOOH4VbzGmVPFU54hpH/itsw4=',
   'manifest.webmanifest': 'sha256-18c5fENdw3KCEgr7Tmzni/kxj5z9RzW8ArQEaU6xryg=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -22,14 +22,14 @@ const DATEIEN = {
   'styles/einrichten.css': 'sha256-owyJUo1TcWzPLV+jGAr68mAss76RsAHmZ0SWXus+0aw=',
   'styles/einstellungen.css': 'sha256-nHSWUdPljhnjm+l2LGOaUX5I9nr4Gx0mYJdGJcL+U8I=',
   'styles/grundlage.css': 'sha256-XDty3qRH1N43OYKsOo79R7dM9x8zr9eczC1gPIxsuqg=',
-  'styles/menue.css': 'sha256-gA6ki67TVbeeJxS3O7RpgvohgZ558eThBRKici2VSzc=',
+  'styles/menue.css': 'sha256-I0clHsgQOryb7C8C0bMpe7fP1jIgOBm1FFPrFRyemLQ=',
   'styles/overlay.css': 'sha256-4fxExdwLDBBosbhBXn8DHcK2SvyI6jLMD4jGM9LPNrw=',
   'styles/profil.css': 'sha256-s5KvzV4tySU6Rd2EyjHtxeraITWddYPtCT7hQPxrzeE=',
   'styles/raetsel.css': 'sha256-mcZBvUtjnRpc6D0+3Pw70rDqJUAtKjbQ/OEiVK771Ik=',
   'styles/rueckblick.css': 'sha256-OO28aPz2YrjKYDNUsArKd9cBZjNalo+B/Lyp2h+Je90=',
   'styles/schriften.css': 'sha256-ovNQuOyYpqXGw75dUOAm5Gu0rf+Z5Lwp2ih/lKO7RW8=',
   'styles/spielfeld.css': 'sha256-q9kQ4PMK5j1NBgYrNdUW0H5/cTvxwV6WaP/Wzb7J7Ww=',
-  'styles/tabs.css': 'sha256-Wi1Y59GyXfornMCLwLEGLT+cfCySh0l6w93NbgqC4xE=',
+  'styles/tabs.css': 'sha256-UmQ8y/6YCfq1GuysnI4bIq08KLJrz9OddeppiTBJfdU=',
   'styles/update.css': 'sha256-qjShhASg6gSNJtZA+y7dtKJ7YcNijmRJ9+0Sa0DtP5k=',
   'src/data/neuigkeiten.js': 'sha256-XBGRVNNDxA2gxqQZvzSjWt69DxjvREB38iRErDe7djc=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
@@ -105,7 +105,7 @@ const DATEIEN = {
   'src/ui/feldnamen.js': 'sha256-V8pPc2bYw1GE7f/Q2YKUFHb7Z3YHA8HNMan3+4R+rA8=',
   'src/ui/figuren.js': 'sha256-lLvICHvIQD9RasBYeZ/i35xqTz1ZEtXIQeie55QWKlY=',
   'src/ui/kennzahlen.js': 'sha256-0VO1Cz19o6p/SLpDaQVn+FUT6o6aspZ2HWJjB93F380=',
-  'src/ui/messwerte.js': 'sha256-H3F82g0ye2oL57jR6mOzP2UBHzkpH0nZ3dx+t1pMIw0=',
+  'src/ui/messwerte.js': 'sha256-2X9RhvOzCSuH4Zx577UqJ0EAjOsXtnHEWQLMNYQhSqQ=',
   'src/ui/overlay.js': 'sha256-74dSSdsGOQEkohz6Ar+K8e9GoVsWXRKJHLLMepdldxU=',
   'src/ui/seiten.js': 'sha256-uc58Ez7vzdRBy1n5RmV6KVrGee0cshU4uoFfelBJj3M=',
   'src/ui/tabs.js': 'sha256-2byPxh1/CMFFTv+R3n4brHzPjU4VphK1KxWTj4CUodc=',
