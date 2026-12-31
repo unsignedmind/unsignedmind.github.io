@@ -2,9 +2,9 @@ name: Infinity Chess
 
 on:
   push:
-    paths: ['infinity-chess/**', '.github/workflows/infinity-chess.yml']
+    paths: ['infinity-chess-beta/**', '.github/workflows/infinity-chess.yml']
   pull_request:
-    paths: ['infinity-chess/**', '.github/workflows/infinity-chess.yml']
+    paths: ['infinity-chess-beta/**', '.github/workflows/infinity-chess.yml']
 
 permissions:
   contents: read
@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: infinity-chess
+        working-directory: infinity-chess-beta
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: infinity-chess/package-lock.json
+          cache-dependency-path: infinity-chess-beta/package-lock.json
       - run: npm ci
       - run: npm run check

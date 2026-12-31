@@ -1,4 +1,7 @@
 // Einziger Zugang zum localStorage. Die Schlüssel stehen in den Browsern der Spieler und dürfen sich nicht ändern.
+// Die Beta liegt auf derselben Domain wie die veröffentlichte App und bekommt deshalb eigene Schlüssel.
+const VORSATZ = location.pathname.includes('-beta/') ? 'beta-' : '';
+
 export const SCHLUESSEL = {
   partie: 'infinity-schach-2',
   partien: 'infinity-partien',
@@ -11,7 +14,7 @@ export const SCHLUESSEL = {
 // Ohne Zugriff, etwa im privaten Modus, spielt sich alles normal, es bleibt nur nichts gespeichert
 export function liesText(schluessel) {
   try {
-    return localStorage.getItem(schluessel);
+    return localStorage.getItem(VORSATZ + schluessel);
   } catch {
     return null;
   }
@@ -19,7 +22,7 @@ export function liesText(schluessel) {
 
 export function schreibeText(schluessel, text) {
   try {
-    localStorage.setItem(schluessel, text);
+    localStorage.setItem(VORSATZ + schluessel, text);
   } catch {
     // Speicher voll oder gesperrt
   }

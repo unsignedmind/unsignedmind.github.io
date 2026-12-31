@@ -3,6 +3,12 @@
 Schach auf einem Brett ohne Rand, als installierbare Web-App ohne Framework und ohne Build-Schritt:
 https://unsignedmind.github.io/infinity-chess/
 
+Dieser Ordner ist die **Beta**: https://unsignedmind.github.io/infinity-chess-beta/. Sie hat eigene Spielstände, einen
+eigenen Offline-Speicher und lässt sich neben der veröffentlichten App installieren.
+
+Zum Übernehmen ersetzt dieser Ordner `infinity-chess/`, die Pfade in `.github/workflows/infinity-chess.yml` werden
+angepasst und `npm run release` läuft einmal. Name und Speicher richten sich nach dem Ordner, am Code ändert sich nichts.
+
 ## Entwickeln
 
 ```sh
