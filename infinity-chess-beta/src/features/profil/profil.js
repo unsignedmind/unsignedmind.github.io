@@ -6,7 +6,7 @@ import { registriereRoute } from '../../router.js';
 import { keinePartien, partieKarte } from '../archiv/archiv.js';
 import { partien } from '../archiv/daten.js';
 import { statistik } from '../statistik/daten.js';
-import { zeigeElo } from './elo.js';
+import { initElo, zeigeElo } from './elo.js';
 
 const LETZTE = 5; // so viele Partien stehen direkt im Profil
 
@@ -26,4 +26,7 @@ function zeigeProfil() {
     : keinePartien();
 }
 
-export const initProfil = () => registriereRoute('profil', { betrete: zeigeProfil });
+export function initProfil() {
+  registriereRoute('profil', { betrete: zeigeProfil });
+  initElo();
+}

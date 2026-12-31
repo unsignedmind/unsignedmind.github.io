@@ -54,3 +54,6 @@ export const SPRINGER = [
   [-2, 1],
   [-2, -1],
 ];
+
+// Bekannte Punkte auf der Stärkeskala des Bots, dazwischen ist jeder Wert erlaubt
+export const STAERKE = { anfaenger: 0, leicht: 1, mittel: 2, voll: 5 };

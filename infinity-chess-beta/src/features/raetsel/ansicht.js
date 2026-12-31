@@ -32,6 +32,11 @@ const falschTitel = (r) =>
 // Sprechblase des Coaches, null wenn er gerade nichts sagt
 function coachBlase(r) {
   if (state.blick !== null || r.zustand === 'geloest') return null;
+  if (r.wendeSucht)
+    return {
+      titel: L('Ich suche den entscheidenden Zug …', 'Looking for the decisive move …'),
+      knopf: 'rwende',
+    };
   if (r.zustand === 'falsch') return { titel: falschTitel(r), text: r.warum };
   if (r.rat) return { ...tippText(r.g, r.rat, r.rest), fuss: stand(r), knopf: 'rhilf' };
   return r.kommentar && { ...r.kommentar, fuss: stand(r) };
@@ -91,17 +96,20 @@ export function zeichneRaetsel() {
   $('tafel').innerHTML =
     `<p class="mittig">${r.n ? L(`<b>Gewinne in ${ziel}.</b> Danach darf Dunkel nur noch eine Figur haben.`, `<b>Win in ${ziel}.</b> Dark may have only one piece left by then.`) : L('<b>Gewinne die ganze Partie.</b> Dunkel spielt wie der Bot auf Mittel.', '<b>Win the whole game.</b> Dark plays like the medium bot.')}<br><span class="leise">${hilfenAn() ? L('Tippe dunkle Figuren an, um ihre Felder zu sehen.', 'Tap dark pieces to see their squares.') : L('Zughilfen sind aus.', 'Move hints are off.')}</span></p>`;
   zeigeAktionen([
-    r.zustand !== 'geloest' && [
-      'rzur',
-      L('Zug zurück', 'Undo move'),
-      !r.hist.length,
-      r.zustand === 'falsch',
-    ],
+    r.zustand !== 'geloest' &&
+      r.verloren && [
+        'rwende',
+        L('Zum Fehler', 'To mistake'),
+        (r.zustand === 'spiel' && !frei) || !!r.wendeSucht || !r.hist.length,
+        r.zustand === 'falsch',
+      ],
+    r.zustand !== 'geloest' &&
+      !r.verloren && ['rzur', L('Zug zurück', 'Undo move'), !r.hist.length, r.zustand === 'falsch'],
     ['rneu', L('Von vorn', 'Restart'), r.zustand === 'spiel' && !r.letzt],
     r.zustand === 'spiel' && [
       'rhilf',
       r.sucht ? L('Moment …', 'One moment …') : tippKnopf(r.rat, L('Hinweis', 'Hint')),
-      !frei || !!r.sucht || (!!r.rat && r.rat.stufe >= letzteStufe(r.rat)),
+      !frei || !!r.sucht || !!r.wendeSucht || (!!r.rat && r.rat.stufe >= letzteStufe(r.rat)),
     ],
     ['rauge', hilfenAn() ? L('Hilfen aus', 'Markers off') : L('Hilfen an', 'Markers on'), false],
   ]);

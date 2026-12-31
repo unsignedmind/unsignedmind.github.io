@@ -1,6 +1,7 @@
 // Einkauf im Armee-Modus
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
+import { botStaerke } from '../../data/botelo.js';
 import { L, NAME } from '../../i18n/sprache.js';
 import { state } from '../../state/zustand.js';
 import { farbe } from '../../ui/beschriftung.js';
@@ -69,7 +70,7 @@ export function initArmee() {
         engine.armee(
           o.n,
           engine.BUDGET[o.n] + (o.start === 0 ? engine.KOMP.armee[o.n] : 0),
-          o.level,
+          botStaerke(o),
         ),
       );
     nachRueckfrage(() => neuesSpiel(o, fertig));
