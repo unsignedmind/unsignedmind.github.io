@@ -20,7 +20,10 @@ ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, n
 **Warum:** Auch geübte Spieler übersehen, wo ein Springer oder Läufer über den Rand schlägt. Lesen hilft da wenig.
 
 **Was:** Kurze Lektionen zum Mitmachen je Figur, dazu ein Blicktraining ohne Ende mit zufälligen Stellungen. Nach jeder
-Antwort zoomt das Brett heraus und ein Pfeil zeigt den Weg über den Rand.
+Antwort zoomt das Brett so weit heraus wie nötig.
+
+**Entschieden:** Erklärt wird mit dem Doppelgänger. Dieselbe Figur steht noch einmal vor dem Brett, und von dort führt ein
+Pfeil als gewöhnlicher Zug zum Ziel. Das hilft auch ohne Zoom in einer echten Partie.
 
 **Stand:** Erst werden Mocks abgestimmt, gebaut wird danach. Nicht parallel in einem anderen Chat anfangen.
 
@@ -146,27 +149,40 @@ ersten drei Zeilen, sonst 40. Die Zahlen zeigen die Größenordnung, nicht mehr.
 Daraus folgt: **Nur mit Bauern geht**, sofern sie zur Dame werden dürfen. Ohne Umwandlung ist es praktisch unmöglich.
 Ohne Verlust gelingt es fast nur gegen den schwächsten Bot auf 5 × 5. Der Strich heißt: nicht gemessen.
 
+**Mindest-Elo:** Entschieden ist, dass Erfolge eine Elo-Bedingung haben können, sonst holt man sich alle beim schwächsten
+Bot. Vorschlag für die Regeln dazu:
+
+- Es gibt nur eine Untergrenze. Ein Sieg gegen einen stärkeren Bot zählt immer, eine Obergrenze würde Können bestrafen.
+  Was gegen starke Bots kaum geht („Unberührt“), bekommt stattdessen keine Untergrenze.
+- Die Grenze hängt am Brett, wo sich die Werte stark unterscheiden.
+- Was etwas beibringen soll (erster Schlag über den Rand), hat keine Grenze.
+- Gelingt es gegen einen zu schwachen Bot, sagt die App das: „Geschafft gegen 600, zählt ab 800“.
+
+Beim Festlegen beachten: Der Computer oben gewinnt auf 5 × 5 auch gegen 1200 noch drei von vier Partien, ist also stärker
+als viele Spieler. Er spielt aber nur auf Sieg und nie auf den Erfolg. Wer gegen einen schwachen Bot absichtlich Figuren
+hergibt, schafft „Comeback“ viel leichter, als die Zahlen vermuten lassen. Auch deshalb die Grenze.
+
 **Vorschlag:**
 
-| Erfolg           | Bedingung                                                           | Schwer      |
-| ---------------- | ------------------------------------------------------------------- | ----------- |
-| Grenzgänger      | Schlage zum ersten Mal über den Rand                                | leicht      |
-| Um die Ecke      | Schlage über zwei Ränder zugleich                                   | leicht      |
-| Hintertür        | Schlage mit dem Springer über den Rand                              | leicht      |
-| Durchs Portal    | Schlage durch ein Portal                                            | leicht      |
-| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie               | mittel      |
-| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen gegen 1000 oder mehr         | mittel      |
-| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern gegen 800 oder mehr | mittel      |
-| Letzte Reserve   | Gewinne mit nur noch zwei Figuren gegen 1000 oder mehr              | mittel      |
-| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus      | schwer      |
-| Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst                        | schwer      |
-| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame              | schwer      |
-| Unberührt        | Gewinne, ohne eine Figur zu verlieren                               | sehr schwer |
-| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)                   | lang        |
-| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht              | schwer      |
-| Gipfel           | Besiege den stärksten Bot eines Modus                               | sehr schwer |
-| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                         | lang        |
-| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                     | mittel      |
+| Erfolg           | Bedingung                                                      | Zählt ab Bot-Elo       | Schwer      |
+| ---------------- | -------------------------------------------------------------- | ---------------------- | ----------- |
+| Grenzgänger      | Schlage zum ersten Mal über den Rand                           | egal                   | leicht      |
+| Um die Ecke      | Schlage über zwei Ränder zugleich                              | egal                   | leicht      |
+| Hintertür        | Schlage mit dem Springer über den Rand                         | egal                   | leicht      |
+| Durchs Portal    | Schlage durch ein Portal                                       | egal                   | leicht      |
+| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie          | 800                    | mittel      |
+| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen                         | 1000                   | mittel      |
+| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern                | 5 × 5: 800, sonst 1200 | mittel      |
+| Letzte Reserve   | Gewinne mit nur noch zwei Figuren                              | 1000                   | mittel      |
+| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus | 5 × 5: 800, sonst 1200 | schwer      |
+| Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst                   | 1000                   | schwer      |
+| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame         | 1000                   | schwer      |
+| Unberührt        | Gewinne, ohne eine Figur zu verlieren                          | egal                   | sehr schwer |
+| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)              | 800                    | lang        |
+| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht         | eigene Elo + 400       | schwer      |
+| Gipfel           | Besiege den stärksten Bot eines Modus                          | der stärkste           | sehr schwer |
+| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                      | lang        |
+| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                      | mittel      |
 
 **Einbau:**
 
@@ -180,7 +196,12 @@ Ohne Verlust gelingt es fast nur gegen den schwächsten Bot auf 5 × 5. Der Stri
   am Ende der Partie. Das Fenster dort ist schon voll, lieber eine Zeile wie bei den Kronen.
 - Test je Erfolg mit einer Partie, die ihn verdient, und einer, die knapp daneben liegt.
 
-**Offen:** Gibt es Kronen für Erfolge oder nur das Abzeichen?
+**Offen:**
+
+- Gibt es Kronen für Erfolge oder nur das Abzeichen?
+- Soll es einzelne Erfolge in Stufen geben, etwa „Bauernarmee“ in Bronze, Silber und Gold ab 800, 1200 und 1600? Das gäbe
+  Ziele für länger. Vorher nachmessen, ob 1600 zu schaffen ist. Armee auf 5 × 5 endet dort.
+- „Bauernaufstand“ auf 7 × 7 ist gegen 1200 noch nicht gemessen.
 
 ## Ideen ohne Entscheidung
 
