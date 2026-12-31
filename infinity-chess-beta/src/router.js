@@ -20,6 +20,8 @@ const ELTERN = {
   einstellungen: null,
   partien: 'profil',
   regeln: 'menue',
+  training: 'regeln',
+  uebung: 'training',
   'regeln-basis': 'regeln',
   'regeln-figuren': 'regeln',
   'regeln-modi': 'regeln',
@@ -30,12 +32,13 @@ const ELTERN = {
 const FELD = ['partie', 'rueckblick', 'aufgabe'];
 
 // Von der Einrichtung an verschwindet die untere Leiste
-const OHNE_LEISTE = [...FELD, 'einrichten', 'armee'];
+const OHNE_LEISTE = [...FELD, 'einrichten', 'armee', 'uebung'];
 
 // Verhalten je Route, eingetragen von den Funktionsbereichen:
 //   pruefe()          vor dem Wechsel; ein Routenname leitet um, false bricht ab
 //   betrete(vorher)   füllt den Bildschirm, bevor er sichtbar wird
 //   danach()          sobald er sichtbar ist
+//   zurueck()         Route für „Zurück“, wenn es nicht die übergeordnete ist
 //   verlasse()        bei jedem Wechsel zu einer anderen Route, auch wenn diese hier nicht offen war
 const HAKEN = {};
 
@@ -120,7 +123,9 @@ function geheZurueck() {
     return geheZu(ziel);
   }
   geheZu(
-    bildschirm === 'rueckblick' && rueckblick?.archiv ? archivVon : ELTERN[bildschirm] || 'menue',
+    bildschirm === 'rueckblick' && rueckblick?.archiv
+      ? archivVon
+      : HAKEN[bildschirm]?.zurueck?.() || ELTERN[bildschirm] || 'menue',
   );
 }
 
