@@ -60,8 +60,8 @@ export const ENGLISCH = {
     'After 10 moves each without a capture, whoever has lost fewer pieces wins. If it is equal, the game is a draw.',
   'Kein Zug möglich:': 'No move possible:',
   'Dann wird ausgesetzt.': 'You pass.',
-  'Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ zeigt dir den besten Zug und warum er gut ist.':
-    'You can turn it on for games against the bot. “Hint” shows you the best move and why it is good.',
+  'Du kannst ihn für Partien gegen den Bot einschalten. „Tipp“ hilft in Stufen: erst ein Denkanstoß, dann der beste Zug mit Begründung, dann der Vergleich mit einem naheliegenden anderen. Nach deinen eigenen Zügen sagt er dir, was gut war und was nicht.':
+    'You can turn it on for games against the bot. “Hint” helps in steps: first a nudge, then the best move and why, then a comparison with a tempting alternative. After your own moves it tells you what was good and what was not.',
   'Beim Aufstellen siehst du jede Figur erst als Vorschau: Violett sind alle Felder, die sie von dort erreicht, auch wenn schon eine Figur darauf steht. Gegnerische Figuren, die sie schlagen könnte, bekommen einen roten Ring. Tippe ein anderes Feld an, um zu vergleichen. Mit „Hier setzen“ oder einem zweiten Tipp auf das Feld steht sie fest.':
     'While setting up, you first see each piece as a preview: purple marks every square it can reach from there, even if a piece is already on it. Enemy pieces it could capture get a red ring. Tap another square to compare. “Place here” or a second tap on the square confirms it.',
   'Ein Ausrufezeichen markiert deine bedrohten Figuren. Tippe eine gegnerische Figur an, um in Violett zu sehen, welche Felder sie erreicht. Steht dort eine Figur des Gegners, ist sie gedeckt: Schlägst du sie, kann zurückgeschlagen werden. Hast du eine eigene Figur ausgewählt, die sie schlagen kann, dann schlägst du stattdessen.':

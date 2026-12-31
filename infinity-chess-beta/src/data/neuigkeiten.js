@@ -28,6 +28,28 @@ export const NEUIGKEITEN = [
       'On iPhone, parts of the old version sometimes kept running after an update. This is fixed.',
     ],
   },
+  {
+    nr: 4,
+    de: [
+      'Der Coach erklärt, warum',
+      'Tipps und Hinweise kommen jetzt in Stufen: erst ein Denkanstoß, dann der Zug mit Begründung, dann oft auch, warum ein naheliegender anderer Zug schwächer ist. Das gilt in Partien mit Coach und in den Tagesrätseln.',
+    ],
+    en: [
+      'The coach explains why',
+      'Hints now come in steps: first a nudge, then the move and the reason for it, then often why a tempting alternative is weaker. This works in games with the coach and in the daily puzzles.',
+    ],
+  },
+  {
+    nr: 5,
+    de: [
+      'Der Coach kommentiert deine Züge',
+      'Nach deinem Zug sagt er dir, was daran gut war oder was der Gegner jetzt ausnutzen kann.',
+    ],
+    en: [
+      'The coach comments on your moves',
+      'After your move, it tells you what was good about it or what your opponent can now exploit.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));
