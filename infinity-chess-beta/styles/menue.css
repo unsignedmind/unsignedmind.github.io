@@ -13,9 +13,16 @@
   animation: band 40s linear infinite;
 }
 .band i {
+  position: relative;
   aspect-ratio: 1;
-  padding: 9%;
   background: var(--a);
+}
+/* Ohne Einfluss auf die Größe des Felds, Safari macht es sonst höher als ein leeres */
+.band .fig {
+  position: absolute;
+  inset: 9%;
+  width: 82%;
+  height: 82%;
 }
 .band i.d {
   background: var(--b);
