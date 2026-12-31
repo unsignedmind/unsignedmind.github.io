@@ -91,7 +91,7 @@ export function zeigeModi() {
           `<button class="kachel" data-art="${k}">${modusBild(k)}<b>${name}</b></button>`,
       )
       .join('') +
-    `<button class="kachel" data-geh="regeln"><div class="mini frage" aria-hidden="true"><i class="q">?</i></div><b>${L('Anleitung', 'How to play')}</b></button>`;
+    `<button class="kachel" data-geh="regeln"><div class="mini frage" aria-hidden="true"><i class="q">?</i></div><b>${L('Lernen', 'Learn')}</b></button>`;
 }
 
 export function initEinrichten() {
