@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '31.12.2026, 13:00';
+const VERSION = '31.12.2026, 13:05';
 const DATEIEN = {
-  './': 'sha256-xa/QPnDaBLw5adW3O621UEHr5chU7dkaE1z08MZea4E=',
+  './': 'sha256-ypegwgxqJBmceanKL4eYc7yR7bs/P0N2IhaelJXB3Ng=',
   'manifest.webmanifest': 'sha256-wCc7VxrmOCP7gEOoEQipoWEOpXxAHpONnFdlZy7Eec0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -30,7 +30,7 @@ const DATEIEN = {
   'styles/spielfeld.css': 'sha256-q9kQ4PMK5j1NBgYrNdUW0H5/cTvxwV6WaP/Wzb7J7Ww=',
   'styles/statistik.css': 'sha256-wFeim1ODf+ZtX8D20c03b3lPBBmlbOzZibF0qUFJ4ro=',
   'styles/update.css': 'sha256-rBfRGNeF69/Oxpt69at6W1jPGnJAF4Xx9A+V3C1zIhc=',
-  'src/data/botelo.js': 'sha256-RQrOYohltWMPzZZHwjj9wXJuZTswNDht0j/GKRw4fPI=',
+  'src/data/botelo.js': 'sha256-VpyQkNL52JcWe4cB9dGfEnbzXRd6uH0K4FbV3tTzP8w=',
   'src/data/neuigkeiten.js': 'sha256-33qMwOl1vdFW8I5s+ywjR4hhSIm1jAEVHR2IA0jthOE=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
   'src/data/tagesraetsel.js': 'sha256-GbQ8ukEqVBuIa8DeRcJiW4YwkjCT0ECzMOgfFvoQBxg=',
