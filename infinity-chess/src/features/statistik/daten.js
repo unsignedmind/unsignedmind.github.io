@@ -18,7 +18,7 @@ function verbuche(ausgang) {
   statistik.serie = sieg ? (statistik.serie || 0) + 1 : 0;
   statistik.best = Math.max(statistik.best || 0, statistik.serie);
   schreibe(SCHLUESSEL.statistik, statistik);
-  if (partie.o.gewertet) partie.wertung = werteElo(partie.o.art, partie.o.elo, ausgang);
+  if (partie.o.gewertet) partie.wertung = werteElo(partie.o, partie.o.elo, ausgang);
 }
 
 // Jede Partie gegen den Bot zählt einmal, auch wenn danach zurückgenommen wird

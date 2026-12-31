@@ -5,6 +5,7 @@ export const ENGLISCH = {
   Spielen: 'Play',
   Rätsel: 'Puzzles',
   Profil: 'Profile',
+  Brettgröße: 'Board size',
   Verlauf: 'History',
   Einstellungen: 'Settings',
   Sprache: 'Language',
@@ -83,8 +84,8 @@ export const ENGLISCH = {
     'While setting up, the clock starts once your first piece is placed. When everything is set, both sides have 5 seconds to look at the board. Nobody moves during that time.',
   'Läuft die Zeit ab, macht der Zufall einen Zug für dich. Rückgängig machen geht dann nicht.':
     'If time runs out, a random move is played for you. Undo is not available with a time limit.',
-  'Für jeden Modus hast du eine eigene Elo. Sie beginnt bei 800 und ändert sich nur, wenn du eine Partie beim Einrichten auf „Gewertet“ stellst. Ein Sieg gegen einen stärkeren Bot bringt viel, einer gegen einen schwächeren wenig. Die ersten 10 Partien je Modus zählen doppelt.':
-    'You have a separate Elo for each mode. It starts at 800 and only changes when you set a game to “Rated” during setup. Beating a stronger bot earns a lot, beating a weaker one little. The first 10 games in each mode count double.',
+  'Für jeden Modus und jede Brettgröße hast du eine eigene Elo. Sie beginnt bei 800 und ändert sich nur, wenn du eine Partie beim Einrichten auf „Gewertet“ stellst. Ein Sieg gegen einen stärkeren Bot bringt viel, einer gegen einen schwächeren wenig. Die ersten 10 Partien zählen jeweils doppelt.':
+    'You have a separate Elo for each mode and board size. It starts at 800 and only changes when you set a game to “Rated” during setup. Beating a stronger bot earns a lot, beating a weaker one little. The first 10 games of each count double.',
   'Gewertete Partien spielst du ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“. Schließt du die App, kannst du später weiterspielen. Beginnst du stattdessen eine neue Partie, zählt die alte als Niederlage, sobald du etwas gesetzt oder gezogen hast.':
     'Rated games have no coach, undo, time limit or “Place the rest”. If you close the app, you can continue later. If you start a new game instead, the old one counts as a loss once you have placed or moved a piece.',
   Rückblick: 'Review',

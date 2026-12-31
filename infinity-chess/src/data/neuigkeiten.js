@@ -75,12 +75,12 @@ export const NEUIGKEITEN = [
   {
     nr: 8,
     de: [
-      'Deine Elo in jedem Modus',
-      'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Du beginnst in jedem Modus bei 800, deine Werte findest du im Profil.',
+      'Deine Elo je Modus und Brett',
+      'Schalte beim Einrichten „Gewertet“ ein und sammle Elo-Punkte gegen den Bot. Für jeden Modus und jede Brettgröße beginnst du bei 800, deine Werte findest du im Profil.',
     ],
     en: [
-      'Your Elo in every mode',
-      'Turn on “Rated” when you set up a game and earn Elo points against the bot. You start at 800 in each mode and find your ratings in your profile.',
+      'Your Elo for each mode and board',
+      'Turn on “Rated” when you set up a game and earn Elo points against the bot. You start at 800 for each mode and board size, and find your ratings in your profile.',
     ],
   },
   {

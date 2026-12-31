@@ -15,7 +15,7 @@ export function nachRueckfrage(fn) {
   const gewertet = istGewertet();
   if (!partieLaeuft() || !(gewertet ? selbstGezogen() : state.partie.hist.length > 1)) return fn();
   danach = fn;
-  const { art, elo } = state.partie.o;
+  const { o } = state.partie;
   $('ft').textContent = gewertet
     ? L('Gewertete Partie aufgeben?', 'Resign the rated game?')
     : L('Laufende Partie ersetzen?', 'Replace the current game?');
@@ -23,7 +23,7 @@ export function nachRueckfrage(fn) {
     ? L(
         'Deine angefangene Partie zählt dann als Niederlage. ',
         'Your unfinished game will count as a loss. ',
-      ) + eloText({ vor: eloStand(art).elo, nach: eloNach(art, elo, 'n') })
+      ) + eloText({ vor: eloStand(o).elo, nach: eloNach(o, o.elo, 'n') })
     : L('Deine angefangene Partie geht dabei verloren.', 'Your unfinished game will be lost.');
   $('fja').textContent = gewertet
     ? L('Aufgeben und neu starten', 'Resign and start new')
