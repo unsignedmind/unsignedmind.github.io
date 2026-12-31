@@ -3,7 +3,6 @@ import * as engine from '../../engine/index.js';
 import { RAETSEL } from '../../data/tagesraetsel.js';
 import { RTYP } from '../../i18n/sprache.js';
 import { lies, SCHLUESSEL, schreibe } from '../../state/speicher.js';
-import { state } from '../../state/zustand.js';
 
 // Drei Tagesrätsel pro Tag, für alle Spieler dieselben, und die gelösten auf diesem Gerät
 export const geloesteRaetsel = lies(SCHLUESSEL.raetsel, {}); // je Rätsel {am Tag, hilfe, versuch}
@@ -55,9 +54,6 @@ export function serie() {
   }
   return n;
 }
-
-// Zugfelder, schlagbare Figuren und Felder des Gegners anzeigen?
-export const hilfenAn = () => state.partie.rhilfen !== false;
 
 export function merkeLoesung({ tag, typ, hilfe, versuch }) {
   const k = raetselSchluessel(tag, typ);

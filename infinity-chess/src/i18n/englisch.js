@@ -86,8 +86,8 @@ export const ENGLISCH = {
     'After every game you see where it turned, and the three strongest options for each move. “Good move” means almost as strong as the best one. You can play on from any position, against the bot with the coach on. Older games are under Statistics, Past games.',
   'Jeden Tag drei Aufgaben. Kurz: gewinne in 2 oder 3 Zügen. Lang: gewinne in 4 oder 5 Zügen. Beide haben genau einen richtigen ersten Zug. Bei der ganzen Partie spielst du von einem vollen Brett aus gegen den Bot auf Mittel.':
     'Three challenges every day. Short: win in 2 or 3 moves. Long: win in 4 or 5 moves. Both have exactly one correct first move. In the full game you play from a full board against the medium bot.',
-  'Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert.':
-    '“Markers off” stops highlighting moves and pieces you can capture.',
+  'Mit „Hilfen aus“ werden Zugfelder und schlagbare Figuren nicht mehr markiert, und das Brett lässt sich nicht rauszoomen. Sonst zoomst du mit der Lupe oben rechts oder mit zwei Fingern.':
+    '“Markers off” stops highlighting moves and pieces you can capture, and turns off zooming out. Otherwise, zoom with the magnifier at the top right or with two fingers.',
   'Besten Zug immer zeigen': 'Always show the best move',
   'Bedrohte Figuren markieren': 'Mark threatened pieces',
   'Koordinaten am Brett': 'Board coordinates',

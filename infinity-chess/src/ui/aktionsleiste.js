@@ -1,8 +1,8 @@
 // Aktionsleiste unter dem Brett
 import { $ } from '../lib/dom.js';
-import { state } from '../state/zustand.js';
+import { zoomAn } from '../state/zustand.js';
 
-const ICONS = {
+export const ICONS = {
   zoom: 'M15.5 15.5L21 21M17 10a7 7 0 11-14 0 7 7 0 0114 0zM7 10h6',
   zoomrein: 'M15.5 15.5L21 21M17 10a7 7 0 11-14 0 7 7 0 0114 0zM7 10h6M10 7v6',
   probeweg: 'M6 6l12 12M18 6L6 18',
@@ -37,7 +37,7 @@ export function zeigeAktionen(l) {
   a.innerHTML = l
     .map(
       ([id, t, zu, h]) =>
-        `<button type="button" id="${id}"${h ? ' class="haupt"' : ''}${zu ? ' disabled' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[id === 'zoom' && state.partie.zoom ? 'zoomrein' : id]}"/></svg>${t}</button>`,
+        `<button type="button" id="${id}"${h ? ' class="haupt"' : ''}${zu ? ' disabled' : ''}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[id === 'zoom' && zoomAn() ? 'zoomrein' : id]}"/></svg>${t}</button>`,
     )
     .join('');
   if (f) $(f)?.focus({ preventScroll: true });

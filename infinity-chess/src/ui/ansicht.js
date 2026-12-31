@@ -21,7 +21,8 @@ export function zeichne() {
   $('status').hidden = name === 'rueckblick';
   if (!partie) for (const id of ['rat', 'uhr', 'vorb', 'aus']) $(id).hidden = true;
   $('spiel').className = `spiel ${ansicht.klasse?.() ?? ''}`.trim();
-  $('mehr').style.visibility = partie ? '' : 'hidden';
+  $('mehr').hidden = !partie;
+  $('rzoom').hidden = true;
   const [titel, unterzeile] = ansicht.titel();
   $('feldtitel').innerHTML = `${titel}<small>${unterzeile}</small>`;
   ansicht.zeichne();
