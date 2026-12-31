@@ -107,7 +107,7 @@
   color: var(--ink);
 }
 #nav [aria-current] svg {
-  color: var(--dunkel);
+  color: var(--auf);
 }
 #nav em:empty {
   display: none;

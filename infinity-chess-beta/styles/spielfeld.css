@@ -205,7 +205,7 @@
   background: #ff5c7a;
 }
 #uhr.knapp {
-  color: #ffb3c2;
+  color: var(--warnung);
 }
 #vorb {
   display: grid;
@@ -268,14 +268,14 @@
   padding: 6px 4px;
   border: 0;
   border-radius: 16px;
-  background: #74204b;
+  background: var(--karte);
   font-weight: 800;
   font-size: 14px;
   line-height: 1.15;
 }
 #aktion button.haupt {
   background: var(--akz);
-  color: var(--dunkel);
+  color: var(--auf);
 }
 #aktion button:disabled {
   opacity: 0.4;

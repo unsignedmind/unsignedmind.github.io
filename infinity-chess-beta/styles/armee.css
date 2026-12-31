@@ -9,7 +9,7 @@
   gap: 8px;
   align-items: center;
   font-weight: 800;
-  background: #74204b;
+  background: var(--karte);
   border-radius: 16px;
   padding: 8px 10px;
 }

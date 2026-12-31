@@ -19,6 +19,7 @@ import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { tippText } from '../coach/text.js';
 import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
 import { zeigeDecke, zeigeEnde } from './ende.js';
+import { zeigeLohn } from './lohn.js';
 import { wartet, zeigeUhr, zeigeVor } from './uhr.js';
 
 // Vorschau beim Aufstellen: Brett mit der Figur darauf und alle Felder, die sie von dort angreift oder deckt
@@ -307,7 +308,8 @@ export function zeichnePartie() {
   if (wartezeit) zeigeVorbereitung(schaut ? text : gleichText(g));
   zeigeOverlay(e);
   const blase = e || schaut || pv || wartezeit ? null : coachBlase(g, text[1]);
-  $('status').hidden = !!blase || wartezeit;
+  const lohn = zeigeLohn(!!e && !state.endeZu);
+  $('status').hidden = !!blase || wartezeit || lohn;
   zeigeCoachOptionen();
   zeigeAktionen(partieAktionen(e, setz, pv));
   zeigeBlase(blase);

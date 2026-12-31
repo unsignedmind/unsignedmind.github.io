@@ -91,7 +91,7 @@ async function raetselZug(m) {
         ),
       );
     r.zustand = 'geloest';
-    merkeLoesung(r);
+    r.kronen = merkeLoesung(r);
     return zeichne();
   }
   if (r.n && !r.rest) return falsch(noch());

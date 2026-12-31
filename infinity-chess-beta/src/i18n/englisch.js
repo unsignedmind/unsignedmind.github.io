@@ -11,6 +11,18 @@ export const ENGLISCH = {
   Sprache: 'Language',
   'Was ist neu?': "What's new?",
   'Modus wählen': 'Choose a mode',
+  Abteilung: 'Section',
+  'Zurück zum Shop': 'Back to the shop',
+  Kronen: 'Crowns',
+  'So viel bringt ein Sieg': 'What a win earns',
+  'Je höher die Elo des Bots, desto mehr Kronen.': "The higher the bot's Elo, the more crowns.",
+  'Die stärksten Bots gibt es nicht in jedem Modus.':
+    'The strongest bots are not available in every mode.',
+  'Das gibt mehr': 'This earns more',
+  'Das gibt die Hälfte': 'This earns half',
+  'Niederlagen kosten nichts und Kronen verfallen nicht. Für Partien zu zweit gibt es keine. Kronen und Gekauftes liegen nur auf diesem Gerät.':
+    'Losing costs nothing and crowns never expire. Two-player games earn none. Crowns and purchases are stored on this device only.',
+  'Zum Shop': 'To the shop',
   Gegner: 'Opponent',
   'Zu zweit': 'Two players',
   Brett: 'Board',

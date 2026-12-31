@@ -21,6 +21,7 @@ import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
 import { zeichnePartie } from './ansicht.js';
 import { holeRat, naechsterTipp, verwirfRat, wendeGesucht } from './coach.js';
 import { initKneifen, kneifKlasse } from './kneifen.js';
+import { initLohn } from './lohn.js';
 
 // Tipp auf ein Feld: aufstellen, auswählen, ziehen oder mit Coach eine Figur ansehen
 function tippePartie(s) {
@@ -80,6 +81,7 @@ export function initPartie() {
   });
 
   initKneifen();
+  initLohn();
 
   AKTIONEN.tipp = naechsterTipp;
   AKTIONEN.probeja = () => {
@@ -114,6 +116,7 @@ export function initPartie() {
     } while (state.partie.hist.length && istBot());
     state.partie.aus = '';
     state.partie.verloren = false;
+    state.partie.kronen = null; // gezählt ist die Partie schon, ein zweites Mal gibt es nichts
     sichern();
     zeichne();
     weiter();

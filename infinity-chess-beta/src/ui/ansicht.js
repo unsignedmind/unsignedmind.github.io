@@ -19,7 +19,7 @@ export function zeichne() {
   const partie = name === 'partie';
   $('tafel').hidden = partie;
   $('status').hidden = name === 'rueckblick';
-  if (!partie) for (const id of ['rat', 'uhr', 'vorb', 'aus']) $(id).hidden = true;
+  if (!partie) for (const id of ['rat', 'uhr', 'vorb', 'aus', 'lohn']) $(id).hidden = true;
   $('spiel').className = `spiel ${ansicht.klasse?.() ?? ''}`.trim();
   $('mehr').hidden = !partie;
   $('rzoom').hidden = true;
