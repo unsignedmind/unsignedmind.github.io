@@ -35,12 +35,6 @@
     transform: none;
   }
 }
-#s-menue {
-  padding-top: calc(10px + env(safe-area-inset-top, 0px));
-}
-#s-menue > .konto {
-  align-self: flex-end;
-}
 #s-menue > h1 {
   text-align: center;
   font-size: clamp(40px, 12.5vw, 58px);

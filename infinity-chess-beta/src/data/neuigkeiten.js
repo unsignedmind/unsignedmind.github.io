@@ -120,11 +120,11 @@ export const NEUIGKEITEN = [
     nr: 12,
     de: [
       'Neue Bretter und App-Designs',
-      'Im Shop tauschst du Kronen gegen neue Bretter und Farben für die ganze App. Tippe dafür auf der Startseite oben rechts auf deine Kronen. Du kannst alles vorher ansehen.',
+      'Im Shop unten in der Leiste tauschst du Kronen gegen neue Bretter und Farben für die ganze App. Du kannst alles vorher ansehen.',
     ],
     en: [
       'New boards and app designs',
-      'Trade crowns in the shop for new boards and colours for the whole app. Tap your crowns at the top right of the start screen. You can preview everything first.',
+      'Trade crowns for new boards and colours for the whole app in the shop, now in the bar at the bottom. You can preview everything first.',
     ],
   },
   {

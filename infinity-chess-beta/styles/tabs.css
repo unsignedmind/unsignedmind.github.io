@@ -1,4 +1,4 @@
-/* Vier Bereiche nebeneinander und die Leiste darunter */
+/* Fünf Bereiche nebeneinander und die Leiste darunter */
 :root {
   --nav: calc(66px + env(safe-area-inset-bottom, 0px));
 }
@@ -59,14 +59,14 @@
   height: var(--nav);
   padding: 6px max(6px, calc(50% - 274px)) env(safe-area-inset-bottom, 0px);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   background: var(--deep);
 }
 #nav > i {
   position: absolute;
   top: 7px;
   left: max(6px, calc(50% - 274px));
-  width: calc((100% - 2 * max(6px, calc(50% - 274px))) / 4);
+  width: calc((100% - 2 * max(6px, calc(50% - 274px))) / 5);
   height: 32px;
   transform: translateX(calc(var(--p, 0) * 100%));
 }

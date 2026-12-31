@@ -7,7 +7,6 @@ export const ENGLISCH = {
   Profil: 'Profile',
   Brettgröße: 'Board size',
   Verlauf: 'History',
-  Einstellungen: 'Settings',
   Sprache: 'Language',
   'Was ist neu?': "What's new?",
   'Modus wählen': 'Choose a mode',
