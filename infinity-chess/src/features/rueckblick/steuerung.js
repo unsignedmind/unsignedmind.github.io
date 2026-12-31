@@ -85,6 +85,7 @@ export function initRueckblick() {
         gezaehlt: true,
         pid: null,
         variante: true,
+        remisBei: null,
         wertung: null,
         kronen: null,
         verloren: false,

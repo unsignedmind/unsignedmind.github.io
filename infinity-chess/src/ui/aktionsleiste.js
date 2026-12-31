@@ -8,6 +8,8 @@ export const ICONS = {
   probeweg: 'M6 6l12 12M18 6L6 18',
   probeja: 'M4 13l5 5L20 7',
   zurueck: 'M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2',
+  aufgeben: 'M6 21V4h13l-4 4 4 4H6',
+  remis: 'M5 9h14M5 15h14',
   rest: 'M4 4h16v16H4zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',
   tipp: 'M9 18h6M10 21h4M8 14a6 6 0 118 0q-1 1-1 2H9q0-1-1-2',
   rueckblick: 'M4 20V10M10 20V4M16 20v-8M21 20H3',
@@ -34,6 +36,7 @@ export function zeigeAktionen(l) {
     f = a.contains(document.activeElement) && document.activeElement.id;
   l = l.filter(Boolean);
   a.hidden = !l.length;
+  a.className = l.length > 3 ? 'voll' : ''; // Aufgeben und Remis bekommen eine eigene Zeile
   a.innerHTML = l
     .map(
       ([id, t, zu, h]) =>

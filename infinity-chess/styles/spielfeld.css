@@ -8,7 +8,10 @@
     100%,
     max(
       270px,
-      calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 340px)
+      calc(
+        100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 340px -
+          var(--zeile2, 0px)
+      )
     )
   );
   display: flex;
@@ -281,13 +284,42 @@
   opacity: 0.4;
   cursor: default;
 }
+#aktion.voll {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+#aktion.voll button {
+  min-width: 0;
+}
+/* Platz für die zweite Zeile. Gilt die ganze Partie über, damit das Brett nicht springt. */
+.spiel.zweizeilig {
+  --zeile2: 50px;
+}
+/* Zeilenumbruch vor Aufgeben und Remis */
+#aktion.voll::after {
+  content: '';
+  order: 1;
+  flex-basis: 100%;
+}
+#aktion.voll :is(#aufgeben, #remis) {
+  order: 2;
+  grid-auto-flow: column;
+  place-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 6px;
+}
 @media (min-width: 700px) {
   .spiel {
     --bw: min(
       100%,
       max(
         300px,
-        calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 330px)
+        calc(
+          100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 330px -
+            var(--zeile2, 0px)
+        )
       )
     );
   }

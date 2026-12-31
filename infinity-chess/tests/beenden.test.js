@@ -89,3 +89,36 @@ test('Eine aufgegebene gewertete Partie kostet genau einmal Elo', () => {
   zaehle();
   assert.deepEqual([eloStand(O).elo, eloStand(O).n, statistik.elo.n], [elo, 1, 1]);
 });
+
+test('Ein vereinbartes Remis gilt als Remis und übersteht Kopie und Archiv', () => {
+  spiele(2);
+  engine.einigeRemis(state.partie.g);
+  const remis = { sieger: -1, grund: 'einigung' };
+  assert.deepEqual(engine.ende(engine.kopie(state.partie.g)), remis);
+  archiv.archiviere();
+  const p = JSON.parse(JSON.stringify(archiv.partien[0]));
+  assert.equal(p.s, -1);
+  assert.deepEqual(engine.ende(archiv.spieleNach(p).g), remis);
+  const vorher = eloStand(O).r;
+  zaehle();
+  zaehle();
+  assert.equal(eloStand(O).r, vorher + 1);
+});
+
+test('Der Bot nimmt Remis nur nach ruhigen Zügen an und wenn er nicht besser steht', () => {
+  // Felder auf 5 × 5, positiv Hell, negativ Dunkel
+  const stelle = (figuren) => {
+    const b = Array(25).fill(0);
+    for (const [s, x] of Object.entries(figuren)) b[s] = x;
+    return engine.stellung(engine.feld(5), b);
+  };
+  const antwort = (g, quiet) => engine.remisAntwort({ ...g, quiet }, 100);
+  const vorn = stelle({ 20: 5, 21: 4, 22: 1, 2: -1, 4: -1 }),
+    hinten = stelle({ 20: 1, 22: 1, 2: -5, 3: -4, 4: -4 });
+  assert.equal(antwort(vorn, 0), 'frueh');
+  assert.equal(antwort(vorn, engine.RUHE_FUER_REMIS - 1), 'frueh');
+  assert.equal(antwort(vorn, engine.RUHE_FUER_REMIS), 'ja');
+  assert.equal(antwort(hinten, engine.RUHE_FUER_REMIS), 'besser');
+  // Beim Auszählen gewänne der Bot
+  assert.equal(antwort({ ...vorn, max: [6, 2] }, engine.RUHE_FUER_REMIS), 'besser');
+});

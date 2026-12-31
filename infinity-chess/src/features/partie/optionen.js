@@ -3,7 +3,6 @@ import { koordAn, sichern, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { zeichne } from '../../ui/ansicht.js';
 import { geheZu, oeffneAnleitung } from '../../router.js';
-import { frageAufgeben, kannAufgeben } from './aufgeben.js';
 import { holeRat, verwirfRat } from './coach.js';
 
 // Dialog „Optionen“ während der Partie
@@ -25,7 +24,6 @@ export function initOptionen() {
   };
   $('mehr').onclick = () => {
     $('koord').checked = koordAn();
-    $('oauf').hidden = !kannAufgeben();
     $('opt').showModal();
   };
   $('koord').onchange = (e) => {
@@ -34,10 +32,6 @@ export function initOptionen() {
     zeichne();
   };
   $('ozu').onclick = () => $('opt').close();
-  $('oauf').onclick = () => {
-    $('opt').close();
-    frageAufgeben();
-  };
   $('oneu').onclick = () => {
     $('opt').close();
     AKTIONEN.nochmal();

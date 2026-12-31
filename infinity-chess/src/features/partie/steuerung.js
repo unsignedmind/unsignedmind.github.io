@@ -3,6 +3,7 @@ import * as engine from '../../engine/index.js';
 import { botStaerke } from '../../data/botelo.js';
 import { MODI } from '../../i18n/sprache.js';
 import {
+  darfZoom,
   erlaubteZuege,
   istBot,
   leereAuswahl,
@@ -19,6 +20,7 @@ import { beschreibe } from '../../ui/beschriftung.js';
 import { registriereRoute } from '../../router.js';
 import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
 import { zeichnePartie } from './ansicht.js';
+import { frageAufgeben, frageRemis } from './beenden.js';
 import { holeRat, naechsterTipp, verwirfRat, wendeGesucht } from './coach.js';
 import { initKneifen, kneifKlasse } from './kneifen.js';
 import { initLohn } from './lohn.js';
@@ -66,7 +68,8 @@ export function initPartie() {
   registriereAnsicht('partie', {
     zeichne: zeichnePartie,
     titel: () => [MODI[state.partie.o.art][0], beschreibe(state.partie.o)],
-    klasse: () => `${state.vorbereitung !== null ? 'vorlauf ' : ''}${kneifKlasse()}`,
+    klasse: () =>
+      `${state.vorbereitung !== null ? 'vorlauf ' : ''}${darfZoom() ? 'zweizeilig ' : ''}${kneifKlasse()}`,
     tippe: tippePartie,
   });
   registriereRoute('partie', {
@@ -84,6 +87,8 @@ export function initPartie() {
   initLohn();
 
   AKTIONEN.tipp = naechsterTipp;
+  AKTIONEN.aufgeben = frageAufgeben;
+  AKTIONEN.remis = frageRemis;
   AKTIONEN.probeja = () => {
     const m = erlaubteZuege().find((m) => m.t === state.hand && m.to === state.probe);
     if (m) ziehe(m);

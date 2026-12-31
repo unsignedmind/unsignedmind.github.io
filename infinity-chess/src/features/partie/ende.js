@@ -3,7 +3,7 @@ import { L } from '../../i18n/sprache.js';
 import { hatZuege, sichern, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { zeichne } from '../../ui/ansicht.js';
-import { aufgabeText, eloText, wer } from '../../ui/beschriftung.js';
+import { eloText, vorzeitigText, wer } from '../../ui/beschriftung.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { knoepfe, konfetti } from '../../ui/overlay.js';
 import { weiter } from './ablauf.js';
@@ -56,8 +56,8 @@ export function zeigeEnde(e) {
           ? L('Gewonnen!', 'You win!')
           : L('Verloren', 'You lose');
   $('austext').textContent =
-    e.grund === 'aufgabe'
-      ? aufgabeText(1 - e.sieger)
+    state.partie.g.auf !== undefined
+      ? vorzeitigText(state.partie.g.auf)
       : e.grund === 'ruhe'
         ? art === 'remis'
           ? L(

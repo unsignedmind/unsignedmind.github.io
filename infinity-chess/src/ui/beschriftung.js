@@ -8,11 +8,15 @@ export const farbe = (p) => (p ? L('Dunkel', 'Dark') : L('Hell', 'Light'));
 export const wer = (p) =>
   (state.rueckblick ? state.rueckblick.q : state.partie).o.sp === 1 ? (p ? 'Bot' : DU) : farbe(p);
 
-// Wer aufgegeben hat, als Satz
-export const aufgabeText = (p) =>
-  wer(p) === DU
-    ? L('Du hast aufgegeben.', 'You resigned.')
-    : wer(p) + L(' hat aufgegeben.', ' resigned.');
+// Warum die Partie vorzeitig endete, auf wie in der Stellung (engine/regeln.js)
+export const vorzeitigText = (auf) =>
+  auf < 0
+    ? wer(1) === 'Bot'
+      ? L('Der Bot hat dein Remis angenommen.', 'The bot accepted your draw offer.')
+      : L('Ihr habt euch auf Remis geeinigt.', 'You agreed to a draw.')
+    : wer(auf) === DU
+      ? L('Du hast aufgegeben.', 'You resigned.')
+      : wer(auf) + L(' hat aufgegeben.', ' resigned.');
 
 // Name der Botstärke. STUFE beginnt mit Leicht, Anfänger steht am Ende.
 export const stufenName = (o) => STUFE[(Math.min(3, Math.round(botStaerke(o))) + 3) % 4];

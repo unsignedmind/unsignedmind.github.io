@@ -4,11 +4,23 @@ import * as regeln from './regeln.js';
 
 export { QUIET, WIN, SATZ, PREIS, BUDGET, MAXFIG, KOMP, STAERKE } from './konstanten.js';
 export { feld } from './brett.js';
-export { neu, kopie, stellung, gibAuf, ende, setzen, zahl, rest, leereHaende } from './regeln.js';
+export {
+  neu,
+  kopie,
+  stellung,
+  gibAuf,
+  einigeRemis,
+  ende,
+  setzen,
+  zahl,
+  rest,
+  leereHaende,
+} from './regeln.js';
 export { liesFiguren } from './notation.js';
 export { bot, verdeckt } from './bot.js';
 export { beste } from './analyse.js';
 export { rate, beurteile } from './coach.js';
+export { remisAntwort, RUHE_FUER_REMIS } from './remis.js';
 export { folgen } from './folgen.js';
 export { armee } from './armee.js';
 export { weglauf, wege } from './wege.js';
