@@ -8,6 +8,7 @@ export const SCHLUESSEL = {
   raetsel: 'infinity-raetsel',
   statistik: 'infinity-statistik',
   sprache: 'infinity-sprache',
+  neuigkeiten: 'infinity-neuigkeiten',
   ersteFassung: 'rundum-schach-1',
 };
 

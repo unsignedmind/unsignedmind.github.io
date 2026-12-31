@@ -45,14 +45,28 @@ function erreichbareModule(einstieg) {
   return [...gefunden].sort();
 }
 
+// Adresse mit Prüfsumme. Safari behält Module und Stylesheets über das Neuladen hinweg im Arbeitsspeicher und fragt
+// den Service Worker gar nicht erst. Bei gleicher Adresse liefe nach einem Update alter Code in der neuen Seite.
+const mitSumme = (datei) =>
+  `${datei}?v=${createHash('sha256').update(lies(datei)).digest('hex').slice(0, 10)}`;
+
 function baueSeite(version) {
   const seite = liesText('index.html')
     .replace(VERSION, `id="version">${BETA ? 'Beta' : 'Version'} ${version}`)
     .replace(/<title>[^<]*/, `<title>${NAME}`)
-    .replace(/(name="apple-mobile-web-app-title" content=")[^"]*/, `$1${NAME}`);
-  const links = erreichbareModule('src/main.js')
-    .map((datei) => `    <link rel="modulepreload" href="${datei}" />\n`)
-    .join('');
+    .replace(/(name="apple-mobile-web-app-title" content=")[^"]*/, `$1${NAME}`)
+    .replace(/(?<=<link rel="stylesheet" href=")([^"?]+)[^"]*/g, (_, datei) => mitSumme(datei))
+    .replace(/(?<=<script type="module" src=")([^"?]+)[^"]*/, (_, datei) => mitSumme(datei));
+  const module = erreichbareModule('src/main.js');
+  // Die Import-Map gibt auch den Importen in den Modulen diese Adressen, sie muss vor dem ersten Modul stehen
+  const karte = JSON.stringify(
+    { imports: Object.fromEntries(module.map((d) => [`./${d}`, `./${mitSumme(d)}`])) },
+    null,
+    2,
+  ).replace(/^/gm, '      ');
+  const links =
+    `    <script type="importmap">\n${karte}\n    </script>\n` +
+    module.map((datei) => `    <link rel="modulepreload" href="${mitSumme(datei)}" />\n`).join('');
   return ersetzeAbschnitt(
     seite,
     '<!-- modulepreload:start -->',

@@ -23,7 +23,11 @@ export function wartet() {
 }
 
 const pause = () =>
-  state.bildschirm !== 'partie' || document.hidden || $('opt').open || state.partie.decke;
+  state.bildschirm !== 'partie' ||
+  document.hidden ||
+  $('opt').open ||
+  $('neues').open ||
+  state.partie.decke;
 
 export function vorbereiten(danach) {
   state.vorbereitung = VORMS;

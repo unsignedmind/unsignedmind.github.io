@@ -21,6 +21,9 @@ npm run release  # Version, Vorladeliste und Prüfsummen in index.html und sw.js
 npm run check
 ```
 
+Bringt der Stand etwas, das Spieler bemerken, vorher einen Eintrag in `src/data/neuigkeiten.js` anhängen. Nach dem
+Update zeigt die App alle Einträge, die auf dem Gerät noch nicht zu sehen waren. Ohne neuen Eintrag erscheint nichts.
+
 Danach committen. GitHub Pages liefert den Stand auf `main` direkt aus. **Ohne `npm run release` bekommen
 installierte Apps die Änderung nicht**, die CI schlägt dann fehl.
 

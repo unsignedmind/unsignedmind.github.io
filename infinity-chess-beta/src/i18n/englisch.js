@@ -92,4 +92,6 @@ export const ENGLISCH = {
   'Deine angefangene Partie geht dabei verloren.': 'Your unfinished game will be lost.',
   'Neue Partie starten': 'Start new game',
   Abbrechen: 'Cancel',
+  'Das ist neu': "What's new",
+  Schließen: 'Close',
 };

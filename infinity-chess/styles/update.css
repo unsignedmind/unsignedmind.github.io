@@ -60,3 +60,32 @@
   color: #06343a;
   padding: 0 8px;
 }
+
+/* Liste der Neuigkeiten nach einem Update */
+#neues header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+#neues h2 {
+  margin: 0;
+}
+#neuliste {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+#neuliste li {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--deep);
+  line-height: 1.4;
+}
+#neuliste b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+}
