@@ -94,7 +94,3 @@ form {
   color: var(--soft);
   font-weight: 700;
 }
-#modi {
-  display: grid;
-  gap: 12px;
-}
