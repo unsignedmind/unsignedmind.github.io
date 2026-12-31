@@ -24,11 +24,29 @@ npm run check
 Danach committen. GitHub Pages liefert den Stand auf `main` direkt aus. **Ohne `npm run release` bekommen
 installierte Apps die Änderung nicht**, die CI schlägt dann fehl.
 
-### Beta
+## Neue Funktionen als Beta testen
 
-Eine Kopie dieses Ordners namens `infinity-chess-beta/`, in der einmal `npm run release` läuft, ist eine Beta neben der
-App: Name, Spielstände und Offline-Speicher richten sich nach dem Ordnernamen und bleiben getrennt. Zum Übernehmen
-ersetzt der Beta-Ordner diesen hier, danach läuft wieder `npm run release`.
+Entwickelt wird immer in `infinity-chess/` auf einem eigenen Branch. Die Beta ist nur eine erzeugte Kopie davon unter
+https://unsignedmind.github.io/infinity-chess-beta/, mit eigenem Namen, eigenen Spielständen und eigenem
+Offline-Speicher.
+
+1. Funktion auf einem Branch bauen, zum Beispiel `feature-x`, dann `npm run release` und committen.
+2. Beta erzeugen und veröffentlichen. `main` enthält danach nur den Beta-Ordner, die App bleibt unverändert:
+
+   ```sh
+   git switch -c beta-x main
+   npm run beta -- feature-x
+   git add ../infinity-chess-beta
+   git commit -m "Infinity Chess: beta for feature x"
+   ```
+
+   Diesen Branch nach `main` mergen. Für Korrekturen `feature-x` ändern und den Schritt wiederholen.
+
+3. Passt alles: `main` in `feature-x` holen, `npm run release`, committen und `feature-x` nach `main` mergen. Bei
+   Konflikten in `index.html` oder `sw.js` nur die eigenen Änderungen auflösen, Version und Prüfsummen schreibt
+   `npm run release` neu.
+4. Den Beta-Ordner mit `git rm -r ../infinity-chess-beta` entfernen. Eine installierte Beta aktualisiert sich, sobald
+   dort wieder eine liegt.
 
 ## Aufbau
 
@@ -47,7 +65,7 @@ src/
   engine/       Spielregeln und Bot, ohne DOM, läuft auch im Worker
   lib/          kleine Helfer
 tests/          Tests mit node:test
-tools/          Entwicklungsserver und Release
+tools/          Entwicklungsserver, Release und Beta
 ```
 
 Regeln, die `tests/projekt.test.js` und ESLint prüfen:
