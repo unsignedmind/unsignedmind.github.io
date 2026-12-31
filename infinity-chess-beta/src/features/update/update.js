@@ -82,7 +82,7 @@ function aktualisiere() {
 
 export async function initUpdate() {
   if (!sw || lokal()) {
-    $('upd').hidden = true;
+    $('updsuch').hidden = true;
     return;
   }
   $('updsuch').onclick = sucheUpdate;

@@ -3,7 +3,7 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
 import { L } from '../../i18n/sprache.js';
-import { darfZoom, sichern, state } from '../../state/zustand.js';
+import { darfZoom, setzeZoom, state, zoomAn } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
 import { nahFaktor } from '../../ui/brett.js';
 import { zeigeMeldung } from '../../ui/seiten.js';
@@ -13,7 +13,10 @@ const DAUER = 160; // Einrasten in ms
 
 let geste = null; // {ids, ziele, abstand, start, nah, faktor}, beim Einrasten ohne ids
 
-const laeuft = () => !state.raetsel && !state.rueckblick && !engine.ende(state.partie.g);
+const laeuft = () =>
+  state.raetsel
+    ? state.raetsel.zustand !== 'geloest'
+    : !state.rueckblick && !engine.ende(state.partie.g);
 const moeglich = () => darfZoom() && laeuft();
 
 // Ist die ganze Seite vergrößert, gehören zwei Finger dem Browser, sonst käme man schlecht wieder heraus
@@ -57,17 +60,19 @@ function beginne(e) {
   if (!moeglich())
     return zeigeMeldung(
       L('Rauszoomen ist hier aus', 'Zooming out is off here'),
-      L(
-        'Einschalten kannst du es beim Einrichten der nächsten Partie',
-        'You can allow it when you set up the next game',
-      ),
+      state.raetsel
+        ? L('Mit „Hilfen an“ kannst du es einschalten', 'Turn it on with “Markers on”')
+        : L(
+            'Einschalten kannst du es beim Einrichten der nächsten Partie',
+            'You can allow it when you set up the next game',
+          ),
     );
-  const nah = nahFaktor(state.partie.g.f.n);
+  const nah = nahFaktor((state.raetsel ?? state.partie).g.f.n);
   geste = {
     ids: beide.map((t) => t.identifier),
     ziele: new Set(beide.map((t) => t.target)),
     abstand: Math.max(1, abstand(beide)),
-    start: state.partie.zoom ? 1 : nah,
+    start: zoomAn() ? 1 : nah,
     nah,
   };
   // Der Umbau entfernt die berührten Felder. Ihre Ereignisse kommen dann nur noch bei ihnen selbst an.
@@ -103,10 +108,7 @@ function beende(e) {
   zeige(weit ? 1 : nah);
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fertig = () => {
-    if (moeglich() && wechselt) {
-      state.partie.zoom = weit;
-      sichern();
-    }
+    if (moeglich() && wechselt) setzeZoom(weit);
     raeumeAuf();
   };
   $('brett').animate(

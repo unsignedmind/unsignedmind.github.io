@@ -52,7 +52,18 @@ export const istBot = () => state.partie.o.sp === 1 && state.partie.g.turn === 1
 export const mitCoach = () => state.partie.o.sp === 1 && !!state.partie.o.hilfe;
 
 // Vor der Partie festgelegt, im Coach immer dabei
-export const darfZoom = () => mitCoach() || !!state.partie.o.zoom;
+export const darfZoom = () => (state.raetsel ? hilfenAn() : mitCoach() || !!state.partie.o.zoom);
+
+// Tagesrätsel: Zugfelder, schlagbare Figuren und Felder des Gegners anzeigen, Rauszoomen erlauben?
+export const hilfenAn = () => state.partie.rhilfen !== false;
+
+// Rausgezoomt? Partie und Tagesrätsel merken sich das getrennt.
+const zoomFeld = () => (state.raetsel ? 'rzoom' : 'zoom');
+export const zoomAn = () => !!state.partie[zoomFeld()];
+export function setzeZoom(an) {
+  state.partie[zoomFeld()] = an;
+  sichern();
+}
 
 export const partieLaeuft = () => !!state.partie.da && !engine.ende(state.partie.g);
 

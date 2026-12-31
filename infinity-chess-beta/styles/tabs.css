@@ -1,0 +1,121 @@
+/* Vier Bereiche nebeneinander und die Leiste darunter */
+:root {
+  --nav: calc(66px + env(safe-area-inset-bottom, 0px));
+}
+#tabs {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow: hidden auto;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) max(16px, calc(50% - 264px))
+    calc(var(--nav) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tab > * {
+  flex: none;
+}
+.tab > h1 {
+  font-size: 36px;
+  outline: none;
+}
+.tab h2 {
+  font-size: 23px;
+}
+.tab > h2,
+.tab > .reihe {
+  margin-top: 10px;
+}
+.mitnav .bild {
+  padding-bottom: calc(var(--nav) + 20px);
+}
+
+#nav {
+  position: fixed;
+  z-index: 10;
+  inset: auto 0 0;
+  height: var(--nav);
+  padding: 6px max(6px, calc(50% - 274px)) env(safe-area-inset-bottom, 0px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--deep);
+}
+#nav > i {
+  position: absolute;
+  top: 7px;
+  left: max(6px, calc(50% - 274px));
+  width: calc((100% - 2 * max(6px, calc(50% - 274px))) / 4);
+  height: 32px;
+  transform: translateX(calc(var(--p, 0) * 100%));
+}
+#nav > i::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 100%;
+  margin: auto;
+  border-radius: 16px;
+  background: var(--akz);
+}
+#nav button {
+  position: relative;
+  display: grid;
+  grid-template-rows: 34px 1fr;
+  justify-items: center;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--soft);
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+#nav svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#nav [aria-current] {
+  color: var(--ink);
+}
+#nav [aria-current] svg {
+  color: var(--dunkel);
+}
+#nav em:empty {
+  display: none;
+}
+#nav em {
+  position: absolute;
+  top: -1px;
+  left: calc(50% + 10px);
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #b3003f;
+  color: #fff;
+  font:
+    800 13px/20px Nunito,
+    sans-serif;
+  text-align: center;
+}

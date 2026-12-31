@@ -1,0 +1,30 @@
+/* Einstellungen */
+#lang {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--deep);
+}
+#lang button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-weight: 800;
+}
+#lang button[aria-pressed='true'] {
+  background: var(--akz);
+  color: var(--dunkel);
+}
+#upd {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+  font-weight: 700;
+}
+#wasneu {
+  background: var(--deep);
+}

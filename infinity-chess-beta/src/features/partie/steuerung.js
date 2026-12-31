@@ -6,8 +6,10 @@ import {
   istBot,
   leereAuswahl,
   mitCoach,
+  setzeZoom,
   sichern,
   state,
+  zoomAn,
 } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
@@ -63,8 +65,7 @@ export function initPartie() {
     if (m) ziehe(m);
   };
   AKTIONEN.zoom = () => {
-    state.partie.zoom = !state.partie.zoom;
-    sichern();
+    setzeZoom(!zoomAn());
     zeichne();
   };
   AKTIONEN.probeweg = () => {
