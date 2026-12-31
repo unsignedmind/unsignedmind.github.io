@@ -78,6 +78,9 @@ export function setzeZoom(an) {
 // Ohne Coach, Rückgängig, Zeitlimit und „Rest zufällig“, das Ergebnis ändert die Elo
 export const istGewertet = () => state.partie.o.sp === 1 && !!state.partie.o.gewertet;
 
+// Wurde nach dem Aufstellen noch gezogen? Sonst gibt es nichts zurückzublicken.
+export const hatZuege = ({ hist }) => hist.some((h) => !engine.setzen(h.g));
+
 export const partieLaeuft = () => !!state.partie.da && !engine.ende(state.partie.g);
 
 // Züge, die ein Mensch gerade machen darf

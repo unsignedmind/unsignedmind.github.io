@@ -2,7 +2,7 @@ import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
 import { wann } from '../../i18n/format.js';
 import { L, MODI } from '../../i18n/sprache.js';
-import { sichern, state } from '../../state/zustand.js';
+import { hatZuege, sichern, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht } from '../../ui/ansicht.js';
 import { beschreibe } from '../../ui/beschriftung.js';
@@ -28,7 +28,8 @@ export function initRueckblick() {
   registriereRoute('rueckblick', {
     pruefe() {
       if (state.rueckblick) return null;
-      if (!engine.ende(state.partie.g) || !state.partie.da) return 'menue';
+      if (!engine.ende(state.partie.g) || !state.partie.da || !hatZuege(state.partie))
+        return 'menue';
       rueckblick(); // kommt mit fertiger Vorbereitung hierher zurück
       return false;
     },

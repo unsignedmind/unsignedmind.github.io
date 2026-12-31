@@ -149,6 +149,17 @@ export const NEUIGKEITEN = [
       'Practise where knights, bishops and the others capture across the edge. After every answer you see the way there. Edge training then keeps going with new positions. Find both under “Learn” on the start page.',
     ],
   },
+  {
+    nr: 15,
+    de: [
+      'Partie aufgeben',
+      'Aussichtslos? Unter „Optionen“ kannst du eine laufende Partie jetzt aufgeben und dir gleich den Rückblick ansehen.',
+    ],
+    en: [
+      'Resign a game',
+      'No way back? You can now resign the current game under “Options” and go straight to the review.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

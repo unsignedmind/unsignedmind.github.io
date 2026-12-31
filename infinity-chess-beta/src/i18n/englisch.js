@@ -117,6 +117,7 @@ export const ENGLISCH = {
   'Besten Zug immer zeigen': 'Always show the best move',
   'Bedrohte Figuren markieren': 'Mark threatened pieces',
   'Koordinaten am Brett': 'Board coordinates',
+  'Partie aufgeben': 'Resign',
   'Neue Partie einrichten': 'Set up a new game',
   'Zum Startmenü': 'Main menu',
   Weiterspielen: 'Continue',

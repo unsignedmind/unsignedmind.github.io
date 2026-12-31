@@ -26,6 +26,7 @@ const pause = () =>
   state.bildschirm !== 'partie' ||
   document.hidden ||
   $('opt').open ||
+  $('frage').open ||
   $('neues').open ||
   state.partie.decke;
 

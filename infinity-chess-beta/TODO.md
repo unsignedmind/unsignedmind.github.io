@@ -6,13 +6,13 @@ Jeder Abschnitt ist ein eigenes Feature für einen eigenen Chat. Erst die README
 Handygröße ansehen (Deutsch und Englisch), dann als Beta zeigen. Ist es veröffentlicht, den Abschnitt löschen. Immer nur
 ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, nicht der Chat.
 
-| Nr. | Feature             | Stand                  | Aufwand |
-| --- | ------------------- | ---------------------- | ------- |
-| 2   | Aufgeben            | frei                   | klein   |
-| 3   | Elo-Kurve im Profil | frei                   | klein   |
-| 4   | Ton                 | frei                   | mittel  |
-| 5   | Bots mit Charakter  | frei                   | mittel  |
-| 6   | Erfolge             | frei, am besten nach 2 | groß    |
+| Nr. | Feature             | Stand                                        | Aufwand |
+| --- | ------------------- | -------------------------------------------- | ------- |
+| 2   | Aufgeben            | in Arbeit, Branch `claude/epic-fermi-o0838q` | klein   |
+| 3   | Elo-Kurve im Profil | frei                                         | klein   |
+| 4   | Ton                 | frei                                         | mittel  |
+| 5   | Bots mit Charakter  | frei                                         | mittel  |
+| 6   | Erfolge             | frei, am besten nach 2                       | groß    |
 
 ## 2. Aufgeben
 
