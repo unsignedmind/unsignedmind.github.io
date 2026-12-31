@@ -282,6 +282,11 @@
 .weit .ko {
   font-size: 13px;
 }
+.statt .in {
+  outline: 4px dashed #b3003f;
+  outline-offset: -6px;
+  border-radius: 14px;
+}
 
 /* Zoom mit zwei Fingern: --nah läuft von 0 (Übersicht) bis 1 (Nahansicht) */
 @property --nah {

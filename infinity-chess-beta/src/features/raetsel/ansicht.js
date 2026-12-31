@@ -4,12 +4,38 @@ import { DU, L } from '../../i18n/sprache.js';
 import { state } from '../../state/zustand.js';
 import { zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, farbe } from '../../ui/beschriftung.js';
+import { zeigeBlase } from '../../ui/blase.js';
 import { maleBrett } from '../../ui/brett.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { knoepfe, konfetti } from '../../ui/overlay.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { geheZu } from '../../router.js';
+import { tippText } from '../coach/text.js';
+import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
 import { hilfenAn, serie } from './raetsel.js';
+
+// Was noch zu tun ist
+const stand = (r) =>
+  r.n
+    ? L(
+        `Noch ${r.rest} ${r.rest === 1 ? 'Zug' : 'Züge'}`,
+        `${r.rest} ${r.rest === 1 ? 'move' : 'moves'} left`,
+      )
+    : L(
+        `Dunkel hat noch ${engine.zahl(r.g, 1)} Figuren`,
+        `Dark still has ${engine.zahl(r.g, 1)} pieces`,
+      );
+
+const falschTitel = (r) =>
+  r.n ? L('Das war es noch nicht', 'Not quite') : L('Nicht geschafft', 'Not this time');
+
+// Sprechblase des Coaches, null wenn er gerade nichts sagt
+function coachBlase(r) {
+  if (state.blick !== null || r.zustand === 'geloest') return null;
+  if (r.zustand === 'falsch') return { titel: falschTitel(r), text: r.warum };
+  if (r.rat) return { ...tippText(r.g, r.rat, r.rest), fuss: stand(r), knopf: 'rhilf' };
+  return r.kommentar && { ...r.kommentar, fuss: stand(r) };
+}
 
 export function zeichneRaetsel() {
   const r = state.raetsel,
@@ -19,7 +45,7 @@ export function zeichneRaetsel() {
   if (state.blick !== null && (g.b[state.blick] >= 0 || !hilfenAn())) state.blick = null;
   maleBrett(g, {
     letzt: r.letzt,
-    rat: r.rat,
+    ...tippMarken(r.rat),
     wahl: state.auswahl,
     blick: state.blick,
     ziel: new Set(
@@ -45,23 +71,10 @@ export function zeichneRaetsel() {
           ? L('Im ersten Versuch, stark!', 'First try, impressive!')
           : L(r.versuch + '. Versuch', 'Attempt ' + r.versuch),
     );
-  else if (r.zustand === 'falsch')
-    zeigeMeldung(
-      r.n ? L('Das war es noch nicht', 'Not quite') : L('Nicht geschafft', 'Not this time'),
-      r.warum,
-    );
   else
     zeigeMeldung(
       g.turn ? L('Dunkel antwortet …', 'Dark is replying …') : L('Du bist am Zug', 'Your move'),
-      r.n
-        ? L(
-            `Noch ${r.rest} ${r.rest === 1 ? 'Zug' : 'Züge'}`,
-            `${r.rest} ${r.rest === 1 ? 'move' : 'moves'} left`,
-          )
-        : L(
-            `Dunkel hat noch ${engine.zahl(g, 1)} Figuren`,
-            `Dark still has ${engine.zahl(g, 1)} pieces`,
-          ),
+      stand(r),
     );
   const s = serie();
   $('tafel').innerHTML =
@@ -76,15 +89,14 @@ export function zeichneRaetsel() {
     ['rneu', L('Von vorn', 'Restart'), r.zustand === 'spiel' && !r.letzt],
     r.zustand === 'spiel' && [
       'rhilf',
-      r.sucht
-        ? L('Moment …', 'One moment …')
-        : r.rat?.to === -1
-          ? L('Zug zeigen', 'Show move')
-          : L('Hinweis', 'Hint'),
-      !frei || !!r.sucht,
+      r.sucht ? L('Moment …', 'One moment …') : tippKnopf(r.rat, L('Hinweis', 'Hint')),
+      !frei || !!r.sucht || (!!r.rat && r.rat.stufe >= letzteStufe(r.rat)),
     ],
     ['rauge', hilfenAn() ? L('Hilfen aus', 'Markers off') : L('Hilfen an', 'Markers on'), false],
   ]);
+  const blase = coachBlase(r);
+  $('status').hidden = $('tafel').hidden = !!blase;
+  zeigeBlase(blase);
   if (r.zustand === 'geloest' && !r.gefeiert) {
     r.gefeiert = true;
     $('ausbild').innerHTML = figurSvg(5, 0);

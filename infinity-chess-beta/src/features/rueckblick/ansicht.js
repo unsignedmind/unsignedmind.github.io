@@ -8,7 +8,7 @@ import { wer } from '../../ui/beschriftung.js';
 import { maleBrett } from '../../ui/brett.js';
 import { feldname, wegname } from '../../ui/feldnamen.js';
 import { figurSvg } from '../../ui/figuren.js';
-import { begruende } from '../partie/coach.js';
+import { begruende } from '../coach/text.js';
 import { chance } from './chance.js';
 
 // „ e2 nach e4“, wenn Koordinaten eingeschaltet sind
