@@ -13,7 +13,7 @@ export function setzeFrist(ms) {
   bis = Date.now() + ms;
 }
 
-function pruefeZeit() {
+export function pruefeZeit() {
   // Ein Signal, kein Fehler: Ein Error-Objekt samt Stacktrace wäre hier unnötig
   if ((++knoten & 511) === 0 && Date.now() > bis) throw ZEIT_ABGELAUFEN;
 }
