@@ -1,9 +1,10 @@
+import { $ } from '../../lib/dom.js';
 import { heute, warte } from '../../lib/zeit.js';
 import * as engine from '../../engine/index.js';
 import { rechne } from '../../engine/rechner.js';
 import { datum } from '../../i18n/format.js';
 import { L, RTYP } from '../../i18n/sprache.js';
-import { leereAuswahl, sichern, state } from '../../state/zustand.js';
+import { hilfenAn, leereAuswahl, setzeZoom, sichern, state, zoomAn } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
 import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
@@ -11,8 +12,9 @@ import { geheZu, registriereRoute } from '../../router.js';
 import { kommentar, lobImRaetsel, tadelImRaetsel } from '../coach/text.js';
 import { letzteStufe } from '../coach/tipp.js';
 import { verwirfRat } from '../partie/coach.js';
+import { kneifKlasse } from '../partie/kneifen.js';
 import { zeichneRaetsel } from './ansicht.js';
-import { hilfenAn, merkeLoesung, raetselVom } from './raetsel.js';
+import { merkeLoesung, raetselVom } from './raetsel.js';
 
 export function raetselStart(tag, typ) {
   state.rueckblick = null;
@@ -146,7 +148,7 @@ export function initRaetsel() {
         datum(tag),
       ];
     },
-    klasse: () => 'ra',
+    klasse: () => `ra ${kneifKlasse()}`,
     tippe: raetselTipp,
   });
   registriereRoute('aufgabe', {
@@ -179,6 +181,10 @@ export function initRaetsel() {
     r.kommentar = null;
     state.blick = null;
     state.auswahl = r.rat.m.from;
+    zeichne();
+  };
+  $('rzoom').onclick = () => {
+    setzeZoom(!zoomAn());
     zeichne();
   };
   AKTIONEN.rauge = () => {
