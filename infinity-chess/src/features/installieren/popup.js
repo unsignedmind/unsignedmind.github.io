@@ -14,6 +14,7 @@ const WEGE = {
 };
 
 let angebot = null; // Ereignis des Browsers, mit dem er die App selbst installieren kann
+let fragt = false; // die Nachfrage des Browsers ist offen
 let installiert = false;
 let weg = 'teilen';
 let nr = 0;
@@ -154,17 +155,35 @@ function zeige(neuerWeg, neueNr = 0) {
 const zeigeAndroid = () => zeige(angebot ? 'direkt' : 'android');
 const zeigeIphone = () => zeige(teiltUeberPunkte(navigator.userAgent) ? 'punkte' : 'teilen');
 
+function oeffne() {
+  if (!$('inst').open) $('inst').showModal();
+  $('inst').scrollTop = 0; // der Fokus auf „Weiter“ kann nach unten rollen
+}
+
+// Lässt den Browser nachfragen. Wer zustimmt, sieht danach, wo das Spiel liegt.
 async function installiere() {
-  if (!angebot) return zeige('android');
+  if (fragt) return;
   const frage = angebot;
   angebot = null; // gilt nur für eine Nachfrage
-  frage.prompt();
-  const { outcome } = await frage.userChoice;
-  if (outcome === 'accepted') {
-    installiert = true;
-    zeige('direkt', 1);
-  } else $('inst').close();
-  zeigeKnopf();
+  fragt = true;
+  try {
+    await frage.prompt();
+    const { outcome } = await frage.userChoice;
+    if (outcome === 'accepted') {
+      installiert = true;
+      zeige('direkt', 1);
+      oeffne();
+    } else $('inst').close();
+  } catch {
+    // Der Browser wollte doch nicht: dann von Hand
+    if (system !== 'pc') {
+      zeige('android');
+      oeffne();
+    }
+  } finally {
+    fragt = false;
+    zeigeKnopf();
+  }
 }
 
 function weiter() {
@@ -178,6 +197,8 @@ export function initInstallieren() {
     e.preventDefault(); // sonst zeigt der Browser von sich aus einen Hinweis
     angebot = e;
     zeigeKnopf();
+    // Kommt das Angebot erst, während die Anleitung offen ist, geht es ab hier mit einem Tipp
+    if ($('inst').open && weg === 'android' && nr < WEGE.android.length - 1) zeige('direkt');
   });
   addEventListener('appinstalled', () => {
     installiert = true;
@@ -185,10 +206,11 @@ export function initInstallieren() {
     zeigeKnopf();
   });
   $('instauf').onclick = () => {
+    if (fragt) return;
+    if (angebot) return installiere();
     if (system === 'ios') zeigeIphone();
-    else zeigeAndroid();
-    $('inst').showModal();
-    $('inst').scrollTop = 0; // der Fokus auf „Weiter“ kann nach unten rollen
+    else zeige('android');
+    oeffne();
   };
   $('instwahl').onclick = (e) => {
     const sys = e.target.closest('button')?.dataset.sys;
