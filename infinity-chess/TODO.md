@@ -6,28 +6,10 @@ Jeder Abschnitt ist ein eigenes Feature für einen eigenen Chat. Erst die README
 Handygröße ansehen (Deutsch und Englisch), dann als Beta zeigen. Ist es veröffentlicht, den Abschnitt löschen. Immer nur
 ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, nicht der Chat.
 
-| Nr. | Feature             | Stand                                     | Aufwand |
-| --- | ------------------- | ----------------------------------------- | ------- |
-| 3   | Elo-Kurve im Profil | in Arbeit: `claude/gifted-johnson-6d8mu5` | klein   |
-| 4   | Ton                 | frei                                      | mittel  |
-| 6   | Erfolge             | frei                                      | groß    |
-
-## 3. Elo-Kurve im Profil
-
-**Warum:** Der Verlauf wird schon gespeichert, zu sehen ist nur der letzte Wert.
-
-**Was:** Ein Tipp auf eine Zeile unter „Elo“ öffnet eine Seite für diesen Modus und dieses Brett: Kurve, aktueller Wert,
-Bestwert, Siege, Remis, Niederlagen.
-
-**Einbau:**
-
-- Daten: `eloStand({ art, n }).verlauf`, höchstens 50 Werte samt Anfang, ohne Datum. Die waagrechte Achse zählt also
-  Partien, nicht Tage. Mehr als „letzte 50 Partien“ darf die Beschriftung nicht versprechen.
-- Eigene Route unter `profil` in `ELTERN` (`router.js`), Zeichnung als SVG ohne Bibliothek, Farben nur aus Variablen.
-  Alle App-Designs prüfen, besonders das helle „Papier“.
-- Nach einer einzigen Partie gibt es zwei Punkte. Ab dann zeichnen, davor den Hinweis „Noch nicht gewertet“ lassen.
-- Die senkrechte Achse nicht auf wenige Punkte strecken, sonst sieht +8 wie ein Sprung aus. Mindestens 100 Elo zeigen.
-- Für Screenreader reicht ein Satz mit Anfang, Ende und Bestwert.
+| Nr. | Feature | Stand | Aufwand |
+| --- | ------- | ----- | ------- |
+| 4   | Ton     | frei  | mittel  |
+| 6   | Erfolge | frei  | groß    |
 
 ## 4. Ton
 
