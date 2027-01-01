@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '01.01.2027, 13:54';
+const VERSION = '01.01.2027, 13:57';
 const DATEIEN = {
-  './': 'sha256-HlCQzYppexwXTwxYeDI+6h8/actbTbd8QI+kod7NRP0=',
+  './': 'sha256-cuj7P+ry7gYlPm88jrp/eSTpkA1l5J58VhoL2W73yhE=',
   'manifest.webmanifest': 'sha256-OWuYScs9X24VpWCvw5HwvsshZrktK7AYD/nd0CWMcRI=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
