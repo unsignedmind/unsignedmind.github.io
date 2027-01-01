@@ -62,6 +62,18 @@ npm run elo                         # alles, oder nur einzelne: npm run elo -- a
 npm run elo -- --pruefe klassisch-5 # Abstände benachbarter Bots nachmessen, sollten bei +200 liegen
 ```
 
+## Strategie-Lektionen
+
+Texte und Beispiele stehen in `src/data/strategielektionen.js`, die Aufgaben in `src/data/strategieaufgaben.js`. Die
+Aufgaben sind erzeugt: Jeder mögliche Zug ist von der Suche benotet, samt Antwort des Gegners. Neue entstehen in drei
+Schritten, `benotet.jsonl` sammelt alle bisherigen:
+
+```sh
+node tools/strategie/suchen.mjs 120 schau stark > gefunden.jsonl
+node tools/strategie/benoten.mjs gefunden.jsonl 0 1 >> tools/strategie/benotet.jsonl
+node tools/strategie/einbauen.mjs tools/strategie/benotet.jsonl
+```
+
 ## Kronen und Shop
 
 `src/lib/kronen.js` legt fest, was eine Partie oder ein Rätsel bringt, `src/data/shop.js`, was es zu kaufen gibt. Ein neues

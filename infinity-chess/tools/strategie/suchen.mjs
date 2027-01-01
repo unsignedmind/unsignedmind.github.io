@@ -1,6 +1,8 @@
 // Sucht Aufgaben für das Strategie-Training auf 5 × 5 in Bot-Partien und prüft jede mit der Suche des Coaches.
 //   node tools/strategie/suchen.mjs <sekunden> <art> ...    schreibt je Aufgabe eine Zeile JSON
-// Arten: setzen, laufen, schau, stark, hinten, vorsprung. Immer spielt der Nutzer Hell.
+// Arten: setzen, laufen, umwandeln, schau, stark, falle, hinten, stellen, vorsprung, remis.
+// Immer spielt der Nutzer Hell.
+// Die Ausgabe ist nur eine Vorauswahl, benoten.mjs macht daraus die Aufgaben der App.
 import * as engine from '../../src/engine/index.js';
 import { zufallsstart } from '../../src/features/partie/zufallsstart.js';
 
@@ -48,6 +50,22 @@ function ausPartie() {
   }
 }
 
+// Ein heller Bauer steht vor dem gegnerischen Rand und kann hinüber. In Partien kommt das selten vor, deshalb wird er
+// dorthin gesetzt.
+function vorDerDame() {
+  for (;;) {
+    const g = ausPartie(),
+      frei = g.b.flatMap((x, s) => (!x && s < N ? [s] : [])),
+      bauer = g.b.indexOf(1),
+      s = frei[(Math.random() * frei.length) | 0];
+    if (bauer < 0 || s === undefined) continue;
+    g.b[bauer] = 0;
+    g.b[s] = 1;
+    const m = engine.zuege(g).find((z) => z.from === s && !g.b[z.to]);
+    if (m) return { g: neu(g.b), m };
+  }
+}
+
 // Bester Wert je geschlagener Figur
 function jeOpfer(g, liste) {
   const l = new Map();
@@ -76,44 +94,48 @@ const ARTEN = {
         engine.mach(g, engine.bot(x, 1));
       }
     },
+    // Es braucht ein gutes Feld, eins, auf dem der Turm geschlagen wird, und noch ein schlechtes
     pruefe({ g }, ms) {
-      const l = g.b
-        .flatMap((x, s) => {
-          if (x) return [];
-          const danach = engine.kopie(g);
-          engine.mach(danach, { from: -1, to: s, t: 4 });
-          return [{ s, w: -engine.beste(danach, 1, null, ms / 8).liste[0].w }];
-        })
-        .sort((a, b) => b.w - a.w);
-      const k = [1, 2, 3].find((i) => l[i - 1].w - l[i].w >= 150);
-      if (!k || l[0].w < 0) return null;
-      return {
-        gut: l
-          .slice(0, k)
-          .map((x) => x.s)
-          .sort((a, b) => a - b),
-        von: l.length,
-      };
+      const l = g.b.flatMap((x, s) => {
+        if (x) return [];
+        const danach = engine.kopie(g);
+        engine.mach(danach, { from: -1, to: s, t: 4 });
+        const a = engine.beste(danach, 1, null, ms / 8).liste[0];
+        return [{ w: -a.w, turm: a.to === s }];
+      });
+      const schlecht = l.filter((x) => x.w <= -100);
+      return l.some((x) => x.w >= 100) && schlecht.length > 1 && schlecht.some((x) => x.turm)
+        ? {}
+        : null;
     },
   },
+  // Der Bauer zieht besser nicht, weil er dort geschlagen wird
   laufen: {
     stelle() {
-      const g = ausPartie(),
-        reihen = Math.random() < 0.7 ? 1 : 2, // Umwandlungen kommen sonst zu selten vor
-        m = engine.zuege(g).find((z) => z.t === 1 && z.from < reihen * N && !g.b[z.to]);
-      return m ? { g: neu(g.b), m } : null;
+      return vorDerDame();
     },
     pruefe({ g, m }, ms) {
       const l = werte(g, ms),
-        bauer = l.find((z) => z.from === m.from && z.to === m.to).w,
-        sonst = Math.max(...l.filter((z) => z.from !== m.from || z.to !== m.to).map((z) => z.w));
-      if (bauer > 100 && bauer - sonst >= 100) return { von: m.from, nach: m.to, ja: true };
-      if (sonst - bauer < 250 || sonst < -100) return null;
+        bauer = l.find((z) => z.from === m.from && z.to === m.to).w;
+      if (l[0].w - bauer < 250 || l[0].w < 0) return null;
       const danach = engine.kopie(g);
       engine.mach(danach, m);
-      const antwort = engine.beste(danach, 1, null, ms / 2).liste[0];
-      if (antwort.to !== m.to) return null; // nur wenn wirklich der Bauer geschlagen wird
-      return { von: m.from, nach: m.to, ja: false, antwort: [antwort.from, antwort.to] };
+      if (engine.beste(danach, 1, null, ms / 2).liste[0].to !== m.to) return null;
+      return { von: m.from, nach: m.to };
+    },
+  },
+  // Der Bauer wird zur Dame, niemand kann sie schlagen, und es ist der beste Zug
+  umwandeln: {
+    stelle() {
+      const { g, m } = vorDerDame(),
+        danach = engine.kopie(g);
+      engine.mach(danach, m);
+      return gedeckt(danach, m.to) ? null : { g, m };
+    },
+    pruefe({ g, m }, ms) {
+      const [a, b] = werte(g, ms);
+      if (a.from !== m.from || a.to !== m.to || a.w < 100 || a.w - b.w < 120) return null;
+      return { von: m.from, nach: m.to };
     },
   },
   schau: {
@@ -131,23 +153,39 @@ const ARTEN = {
       return { loesung: frei, falsch: o.filter((x) => x.s !== frei).map((x) => x.s) };
     },
   },
+  // Mehrere Figuren sind gefahrlos zu schlagen, die stärkste bringt am meisten
   stark: {
     stelle() {
       const g = ausPartie(),
-        o = [...offen(g)].map((s) => WERT[-g.b[s]]);
-      return o.length > 1 && Math.max(...o) - Math.min(...o) >= 100 ? { g: neu(g.b) } : null;
+        o = [...offen(g)],
+        max = Math.max(...o.map((s) => WERT[-g.b[s]])),
+        frei = o.filter((s) => !gedeckt(g, s)),
+        top = frei.filter((s) => WERT[-g.b[s]] === max);
+      return top.length === 1 && frei.some((s) => WERT[-g.b[s]] < max - 50)
+        ? { g: neu(g.b), loesung: top[0] }
+        : null;
     },
-    pruefe({ g }, ms) {
+    pruefe({ g, loesung }, ms) {
       const l = werte(g, ms),
         [a, b] = jeOpfer(g, l); // l ist sortiert, also auch die Opfer
-      if (a.w < l[0].w - 20 || a.w < -100 || a.w - b.w < 150) return null;
-      const o = [...offen(g)],
-        max = Math.max(...o.map((s) => WERT[-g.b[s]]));
-      return {
-        loesung: a.s,
-        falsch: o.filter((s) => s !== a.s),
-        falle: WERT[-g.b[a.s]] < max - 50,
-      };
+      return a.s === loesung && a.w >= l[0].w - 20 && a.w >= 100 && a.w - b.w >= 120
+        ? { loesung }
+        : null;
+    },
+  },
+  // Die stärkste Figur ist gedeckt, eine schwächere gibt es umsonst
+  falle: {
+    stelle() {
+      const g = ausPartie(),
+        o = [...offen(g)],
+        max = Math.max(...o.map((s) => WERT[-g.b[s]])),
+        frei = o.filter((s) => !gedeckt(g, s));
+      return frei.length === 1 && WERT[-g.b[frei[0]]] < max - 50
+        ? { g: neu(g.b), loesung: frei[0] }
+        : null;
+    },
+    pruefe(a, ms) {
+      return ARTEN.stark.pruefe(a, ms);
     },
   },
   hinten: {
@@ -161,19 +199,61 @@ const ARTEN = {
       return { von: a.from, nach: a.to };
     },
   },
+  // Schlagen geht, aber ein ruhiger Zug ist besser: Die Figur steht danach sicher und bedroht zwei zugleich
+  stellen: {
+    stelle() {
+      const g = ausPartie(),
+        z = engine.zuege(g);
+      return offen(g).size && z.some((m) => !g.b[m.to] && engine.gabel(g, m))
+        ? { g: neu(g.b) }
+        : null;
+    },
+    pruefe({ g }, ms) {
+      const l = werte(g, ms),
+        schlag = l.find((m) => g.b[m.to]);
+      return l[0].w >= 100 && !g.b[l[0].to] && engine.gabel(g, l[0]) && l[0].w - schlag.w >= 150
+        ? {}
+        : null;
+    },
+  },
   vorsprung: {
     stelle() {
       const g = ausPartie(),
         verlust = (p) => g.max[p] - figuren(g, !p);
-      if (verlust(1) - verlust(0) !== 1) return null;
+      if (verlust(1) - verlust(0) !== 1 || figuren(g, false) < 4) return null;
       g.quiet = 12; // noch 4 Züge je Seite
+      return { g };
+    },
+    // Ruhige Züge müssen zum sicheren Sieg reichen, aber nicht jeder
+    pruefe({ g }, ms) {
+      const l = werte(g, ms),
+        gut = l.filter((m) => m.w > SICHER),
+        anteil = gut.length / l.length;
+      if (anteil < 0.1 || anteil > 0.6 || !gut.some((m) => !g.b[m.to])) return null;
+      return { max: g.max, ruhe: g.quiet };
+    },
+  },
+  // Gleich viel verloren, der Gegner steht stärker: Gewinnen geht nicht, aber die letzten Züge lassen sich überstehen
+  remis: {
+    stelle() {
+      const g = ausPartie(),
+        verlust = (p) => g.max[p] - figuren(g, !p),
+        wert = (hell) => g.b.reduce((w, x) => w + (x > 0 === hell && x ? WERT[Math.abs(x)] : 0), 0);
+      if (verlust(0) !== verlust(1) || !verlust(0) || wert(false) - wert(true) < 100) return null;
+      if (figuren(g, true) < 3) return null;
+      g.quiet = 14; // noch 3 Züge je Seite
       return { g };
     },
     pruefe({ g }, ms) {
       const l = werte(g, ms),
-        gut = l.filter((m) => m.w > SICHER).length;
-      if (!gut || gut / l.length > 0.6 || (gut < l.length && l[gut].w > SICHER)) return null;
-      return { max: g.max, ruhe: g.quiet, gewinnen: gut, zuege: l.length };
+        gut = l.filter((m) => m.w >= 0),
+        anteil = gut.length / l.length;
+      // In der kurzen Zeit reicht die Suche noch nicht bis zum Auszählen
+      if (ms < LANG) return Math.abs(l[0].w) < 200 ? {} : null;
+      if (l[0].w > 100 || anteil < 0.1 || anteil > 0.6) return null;
+      if (!gut.some((m) => !g.b[m.to] && m.w === 0)) return null;
+      if (l.some((m) => m.w < 0 && m.w > -100)) return null;
+      return { max: g.max, ruhe: g.quiet };
     },
   },
 };
