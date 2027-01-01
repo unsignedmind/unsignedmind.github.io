@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '01.01.2027, 15:51';
+const VERSION = '01.01.2027, 16:06';
 const DATEIEN = {
-  './': 'sha256-I5Sxvgyu9B4lgVQNEHYCxERvNLA+j4IXS6hOsG1dbTs=',
+  './': 'sha256-Td98wJ63RM1t6dDfaqGmNX35BD7bNQ9VDqMmI2vLz3Y=',
   'manifest.webmanifest': 'sha256-QZdOQmOygMaqJo+IHmFJCKSKBtiVgTj0kNB21s2WuJ0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -140,7 +140,7 @@ const DATEIEN = {
   'src/ui/figuren.js': 'sha256-GQHAs/SVdhzRn9M6fjT6pWMSfAHOurRBiovn1CWgqCo=',
   'src/ui/gesicht.js': 'sha256-dN9Ss212ll4DoAlcRT0oC1ItlEL9Juh6hAQ1Qq1Pg0E=',
   'src/ui/kennzahlen.js': 'sha256-0VO1Cz19o6p/SLpDaQVn+FUT6o6aspZ2HWJjB93F380=',
-  'src/ui/klaenge.js': 'sha256-GhL+mGb4LBtizHgZGD4JC3i1M5UagP5Vls7OxNDDlk4=',
+  'src/ui/klaenge.js': 'sha256-BTQkVg7ctjiMWyHKy7GQ7Q/FtaGzzZ3a56AKixSVrYM=',
   'src/ui/lernbrett.js': 'sha256-jxQs3wcAzVEA82x+vSg9H425Ws3hKDhgAPEazIkzlDA=',
   'src/ui/muenze.js': 'sha256-hycz1C0I7DGCRSuz7kEOf1RVv+10Knvs4C3jJ4yqLyQ=',
   'src/ui/overlay.js': 'sha256-74dSSdsGOQEkohz6Ar+K8e9GoVsWXRKJHLLMepdldxU=',

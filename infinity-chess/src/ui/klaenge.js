@@ -75,15 +75,11 @@ export const KLAENGE = {
       stab(k, 0.1, E6, 0.5, 0.16);
     },
   ],
-  // Drei weiche Schritte abwärts, die auf einem ruhigen Grundton enden
+  // Ruhiger Mollakkord
   niederlage: [
-    0.8,
+    0.9,
     (k) =>
-      [
-        [0, G5, 0.3],
-        [0.15, E5, 0.3],
-        [0.3, C5, 0.5],
-      ].forEach(([t, f, d], i) => ton(k, t, { f, d, g: 0.3 - i * 0.03, an: 0.02 })),
+      [392, 466.16, 587.33].forEach((f, i) => ton(k, i * 0.035, { f, d: 0.85, g: 0.2, an: 0.02 })),
   ],
   remis: [0.6, (k) => [0, 0.2].forEach((t) => stab(k, t, G5, 0.38, 0.28))],
   tick: [0.03, (k) => ton(k, 0, { f: 1900, d: 0.03, g: 0.28, an: 0.001 })],

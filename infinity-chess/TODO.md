@@ -37,7 +37,9 @@ Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Kla
 **Entschieden:** Ton ist von Anfang an ein, aber leise. Die Bots melden sich nur bei besonderen Momenten, nicht bei ruhigen
 Zügen. Züge über den Rand haben einen eigenen Klang.
 
-**Stand:** Gebaut. Als Nächstes die Klänge mit dem Besitzer anhören und anpassen, dann die Beta auf dem iPhone testen.
+**Stand:** Eingebaut sind Klänge, Schalter und vorläufige Bot-Laute. Der Besitzer möchte statt der Tierlaute eine menschliche
+Stimme je Bot: kurze Ausrufe, die auf Deutsch und Englisch passen, als Dateien aus Kokoro (Apache 2.0). Er wählt gerade aus
+je zwei Stimmen und drei Klängen fürs Ziehen. Danach die Dateien einbauen und die Beta auf dem iPhone testen.
 
 ## 6. Erfolge
 
