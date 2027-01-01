@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as engine from '../src/engine/index.js';
-import { BOTS } from '../src/data/bots.js';
-import { SPRUECHE } from '../src/data/sprueche.js';
 import { KLAENGE } from '../src/ui/klaenge.js';
-import { STIMMEN } from '../src/ui/stimmen.js';
-import { endklang, STIMMUNG, zugklang } from '../src/ui/zugklang.js';
+import { endklang, zugklang } from '../src/ui/zugklang.js';
 
 // Stellung auf 5 × 5 aus {Feld: Figur}, dunkle Figuren negativ
 function stelle(figuren, dran = 0) {
@@ -69,13 +66,6 @@ test('Das Ende klingt gegen den Bot nach Sieg oder Niederlage, zu zweit immer na
   assert.equal(endklang({ sieger: 1 }, true), 'niederlage');
   assert.equal(endklang({ sieger: 1 }, false), 'sieg');
   assert.equal(endklang({ sieger: -1 }, true), 'remis');
-});
-
-test('Jeder Bot hat eine kurze Stimme und schweigt bei ruhigen Zügen', () => {
-  assert.deepEqual(Object.keys(STIMMEN).sort(), BOTS.map((b) => b.name).sort());
-  for (const [d] of Object.values(STIMMEN)) assert.ok(d <= 0.3);
-  const anlaesse = Object.keys(Object.values(SPRUECHE)[0]);
-  assert.deepEqual(Object.keys(STIMMUNG).sort(), anlaesse.filter((a) => a !== 'ruhig').sort());
 });
 
 test('Alle Klänge, die das Spiel aufruft, gibt es', () => {

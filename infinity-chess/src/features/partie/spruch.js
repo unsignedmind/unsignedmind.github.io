@@ -6,7 +6,6 @@ import { botVon } from '../../data/bots.js';
 import { SPRUECHE } from '../../data/sprueche.js';
 import { L } from '../../i18n/sprache.js';
 import { spruecheAn, state } from '../../state/zustand.js';
-import { spieleStimme } from '../../ui/ton.js';
 
 const DAUER = 4500; // ms, danach sind Name und Figurenzahl wieder zu sehen
 
@@ -53,7 +52,6 @@ export function sprich() {
   schweig();
   $('spruch').querySelector('span').textContent = L(...waehleSpruch(bot.name, was));
   $('spruch').hidden = false;
-  spieleStimme(bot.name, was);
   // Am Ende bleibt das letzte Wort stehen
   if (!engine.ende(partie.g)) uhr = setTimeout(schweig, DAUER);
 }

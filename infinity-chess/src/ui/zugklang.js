@@ -25,16 +25,3 @@ export function zugklang(g, m) {
 // Klang zum Ende e aus engine.ende. Zu zweit gewinnt immer jemand, der zuhört.
 export const endklang = (e, gegenBot) =>
   e.sieger < 0 ? 'remis' : gegenBot && e.sieger === 1 ? 'niederlage' : 'sieg';
-
-// Stimmung des Bots je ereignis aus features/partie/spruch.js: 1 froh, 0 neutral, -1 geknickt. Was fehlt, bleibt stumm,
-// sonst gäbe es nach jedem ruhigen Zug einen Laut.
-export const STIMMUNG = {
-  beginn: 0,
-  schlaegt: 1,
-  rand: 1,
-  dame: 1,
-  verlust: -1,
-  sieg: 1,
-  niederlage: -1,
-  remis: 0,
-};

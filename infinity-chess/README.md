@@ -71,9 +71,8 @@ Stylesheets, nicht als fester Wert. `tests/shop.test.js` prüft, ob alles lesbar
 
 ## Ton
 
-Alle Klänge entstehen mit Web Audio, es gibt keine Dateien: `src/ui/klaenge.js` für das Spiel, `src/ui/stimmen.js` für die
-Bots. Welcher Zug wie klingt, steht in `src/ui/zugklang.js`. Abgespielt wird über `src/ui/ton.js`, immer dort, wo etwas
-geschieht, und nie in `zeichne()`.
+Alle Klänge entstehen mit Web Audio in `src/ui/klaenge.js`, es gibt keine Dateien. Welcher Zug wie klingt, steht in
+`src/ui/zugklang.js`. Abgespielt wird über `src/ui/ton.js`, immer dort, wo etwas geschieht, und nie in `zeichne()`.
 
 ## Aufbau
 

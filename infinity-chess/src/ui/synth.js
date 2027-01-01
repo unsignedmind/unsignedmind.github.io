@@ -1,4 +1,4 @@
-// Bausteine der Klänge. k ist eine Spielfläche {ctx, ziel, t Beginn, r Tonhöhe als Faktor, biege Cent bis zum Ende, d Dauer dafür}.
+// Bausteine der Klänge. k ist eine Spielfläche {ctx, ziel, t Beginn, r Tonhöhe als Faktor}.
 
 // Lautstärke: schnell auf g, dann ausklingend. ab: so lange bleibt sie vorher stehen.
 function huelle(k, t, { d, g, an = 0.003, ab = 0 }) {
@@ -24,10 +24,6 @@ function schwinger(k, t, { f, d, typ = 'sine' }) {
   const o = k.ctx.createOscillator();
   o.type = typ;
   verlauf(o.frequency, f, t, d, k.r);
-  if (k.biege) {
-    o.detune.setValueAtTime((k.biege * (t - k.t)) / k.d, t);
-    o.detune.linearRampToValueAtTime((k.biege * (t + d - k.t)) / k.d, t + d);
-  }
   o.start(t);
   o.stop(t + d + 0.02);
   return o;

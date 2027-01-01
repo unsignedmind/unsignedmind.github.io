@@ -1,11 +1,9 @@
 // Spielt die Klänge ab. Aufrufen, wo etwas geschieht, nie in zeichne(): Das läuft auch ohne neuen Zug.
 import { liesText, SCHLUESSEL, schreibeText } from '../state/speicher.js';
 import { KLAENGE } from './klaenge.js';
-import { STIMMEN } from './stimmen.js';
-import { endklang, STIMMUNG, zugklang } from './zugklang.js';
+import { endklang, zugklang } from './zugklang.js';
 
 const LAUTSTAERKE = 0.8;
-const STIMME = 0.5; // die Bots sind leiser als die Züge
 const LANDET = 0.2; // Animation in styles/brett.css, kurz vor deren Ende
 const LANDET_LANG = 0.45; // dieselbe im Rückblick
 const GEDULD = 400; // ms, so spät darf ein Klang nach dem Aufwecken noch kommen
@@ -51,16 +49,15 @@ export function initTon() {
   });
 }
 
-function spieleJetzt([d, klang, pegel = 1], { nach = 0, r = 1, laut = 1, biege = 0, ...zusatz }) {
+function spieleJetzt([d, klang], { nach = 0, r = 1, ...zusatz }) {
   if (!ausgang) {
     ausgang = ctx.createGain();
     ausgang.gain.value = LAUTSTAERKE;
     ausgang.connect(ctx.destination);
   }
   const ziel = ctx.createGain();
-  ziel.gain.value = laut * pegel;
   ziel.connect(ausgang);
-  klang({ ctx, ziel, t: ctx.currentTime + 0.01 + nach, r, biege, d }, zusatz);
+  klang({ ctx, ziel, t: ctx.currentTime + 0.01 + nach, r }, zusatz);
   setTimeout(() => ziel.disconnect(), (nach + d) * 1000 + 1500);
 }
 
@@ -94,16 +91,3 @@ export function spieleZug(g, m, lang) {
 // Ende e der Partie, mitZug: erst landet noch die letzte Figur
 export const spieleEnde = (e, gegenBot, mitZug) =>
   spiele(endklang(e, gegenBot), { nach: mitZug ? 0.5 : 0 });
-
-// Laut eines Bots. Er wartet, bis der Zug oder der Klang zum Ende vorbei ist.
-const WARTE = { beginn: 0.15, dame: 0.85, sieg: 1.4, niederlage: 1.8, remis: 1.2 };
-export function spieleStimme(name, was) {
-  const s = STIMMUNG[was];
-  if (s === undefined) return;
-  starte(STIMMEN[name], {
-    laut: STIMME,
-    nach: WARTE[was] ?? 0.45,
-    r: streue() * [0.88, 1, 1.08][s + 1],
-    biege: s * 250,
-  });
-}

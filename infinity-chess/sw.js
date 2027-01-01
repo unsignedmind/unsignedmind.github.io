@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '01.01.2027, 16:06';
+const VERSION = '01.01.2027, 16:09';
 const DATEIEN = {
-  './': 'sha256-Td98wJ63RM1t6dDfaqGmNX35BD7bNQ9VDqMmI2vLz3Y=',
+  './': 'sha256-bU72LMF7HxtZzXgrjuG9MupnM6fZOCaZBKfqgXQPxSo=',
   'manifest.webmanifest': 'sha256-QZdOQmOygMaqJo+IHmFJCKSKBtiVgTj0kNB21s2WuJ0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -38,7 +38,7 @@ const DATEIEN = {
   'src/data/bots.js': 'sha256-y3UhaqO0yjh4k1TjUTsG53SH8V0aCgLBKnptZP3Clhc=',
   'src/data/figuren.js': 'sha256-/y+Z5wPpOsG9MXR1oSNS/dNxZwcBi1nR5k3hpwo7/9E=',
   'src/data/lektionen.js': 'sha256-Wq05noh9byxc0wFsvuNgGL+6qFdIBJSKUEhJZjAihbs=',
-  'src/data/neuigkeiten.js': 'sha256-JD1HfzYqj7GUQApeNHaJ5wR2/WkLwAUfIqgrCjKlxk4=',
+  'src/data/neuigkeiten.js': 'sha256-issLZKwKcUh8XkL1O0Uohu0fL8yUljX8U15UAkzt2Fg=',
   'src/data/shop.js': 'sha256-mvzAEzHK4TD8YPBdN5ycPMCa6j11j0ZKten5hlXxmSY=',
   'src/data/sprueche.js': 'sha256-aVPEJeMQv+n6sCgT448Y1H6ECtVKyTswS7db8KGPN38=',
   'src/data/startstellungen.js': 'sha256-kWZW8tU9TZV7C70O34I8WYPJP1jHiDmrEb+3BNdH5qU=',
@@ -88,7 +88,7 @@ const DATEIEN = {
   'src/features/partie/neu.js': 'sha256-wY5aYY2xhlGZ7Qa+hcjU/9NCFeqOnEUVDH6DTz4db8g=',
   'src/features/partie/optionen.js': 'sha256-Pu8F320F+arRG6zL7JXUXt1/liw8h0JhTodNEkZFscA=',
   'src/features/partie/rueckfrage.js': 'sha256-XANzLa9uag5ycJK/eNh6Z/pIa/u+1HYD86gM8PnZ/Ds=',
-  'src/features/partie/spruch.js': 'sha256-MtHQY+1+h/qA0nFkRkotxN7xkeF3vGykTwcq9IkmU7c=',
+  'src/features/partie/spruch.js': 'sha256-F8luEy7Nz+VGJDX/5Wu0m568DLfpGh1oJZ3TE3emDtk=',
   'src/features/partie/steuerung.js': 'sha256-7cOJMjEhKsiENzWotdRDKDo9XTImj/vMlrFPoN6skVQ=',
   'src/features/partie/uhr.js': 'sha256-WPYISYwQEXix2X7xT1GonvTwndlZfhuKN0JkVGPGKd8=',
   'src/features/partie/zufallsstart.js': 'sha256-wMsI/k7jjAzHoOwUhCVFfc9ekFtnXatF90bSMA+U1IQ=',
@@ -112,7 +112,7 @@ const DATEIEN = {
   'src/features/ton/schalter.js': 'sha256-X8KpuXe6CWx1YgYT2JV1GChPKcqVVm1rUmUbfn7+a10=',
   'src/features/update/neuigkeiten.js': 'sha256-QN4PMasu3B9aQeGbAhQEJU6xUxOwQC89YsAQ3B3DOXI=',
   'src/features/update/update.js': 'sha256-sVqr7Wszvq/b2Gg5ylfgtJjpQ5Ld8JMxWK04AOLXXzw=',
-  'src/i18n/englisch.js': 'sha256-JlwxXsoDSSXTQB8D7WwMNxDyUCl7R1vv6LMwz62lTQo=',
+  'src/i18n/englisch.js': 'sha256-gB/mwDEODW7hUiPDLfbIDQPh0MePW6GRgx4fCNsZWOo=',
   'src/i18n/format.js': 'sha256-Tc03f0KpbnwEo0pPR7L4a6O3SNHUXKPMfK0PVuqd+Bo=',
   'src/i18n/seitentexte.js': 'sha256-Y1MLhGGQUU5goVeQOnHJVUWjqJwUOMl2E2cKJCdaxvI=',
   'src/i18n/sprache.js': 'sha256-qQsQZE8Tdo8WWAHmeKTBbkEj0RpOJ8GwaMNjwkDo1ro=',
@@ -145,11 +145,10 @@ const DATEIEN = {
   'src/ui/muenze.js': 'sha256-hycz1C0I7DGCRSuz7kEOf1RVv+10Knvs4C3jJ4yqLyQ=',
   'src/ui/overlay.js': 'sha256-74dSSdsGOQEkohz6Ar+K8e9GoVsWXRKJHLLMepdldxU=',
   'src/ui/seiten.js': 'sha256-6viafyeJZIOrBEYL3dLzxTyAADt5VRq9k6OFgb/sUQY=',
-  'src/ui/stimmen.js': 'sha256-g+jMH6c4vMyaWMMrKjudGiXjVD9XMqSFyY1Um0Z6HAo=',
-  'src/ui/synth.js': 'sha256-u2P6bYuc6b2wmyzREQZx0VWGJTRXOtbCKD9y7MtQ088=',
+  'src/ui/synth.js': 'sha256-9nT9XQKXhJDY1vbrckjb2uXqyFa+CaReFwrHbbDUwNo=',
   'src/ui/tabs.js': 'sha256-cTqqkuMVu1oQsL4pO3PjtodX+1pQiITDIDhtbwMjemA=',
-  'src/ui/ton.js': 'sha256-cPF3jDTRL/MKvgd2B0Hvwusrzwmr6HZJDfDvNruhIX4=',
-  'src/ui/zugklang.js': 'sha256-srxOtLELxfOGyBvZjxBeZCtaON+KuhWQBURkk3zeOQA=',
+  'src/ui/ton.js': 'sha256-60Ey+fpB2N1QwfJGM1CCHrU515WL/Kzp0h9gE2fQPBY=',
+  'src/ui/zugklang.js': 'sha256-gQeJSo9SSiemXwqnWED6yDfMA7ikMOJg7txe6KJ6iyE=',
 };
 // release:end
 

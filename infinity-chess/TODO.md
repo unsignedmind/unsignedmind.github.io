@@ -29,17 +29,11 @@ entschieden.
 - Eigener Schlüssel in `state/speicher.js`. Das Aufdecken im Blind-Modus und „Rest zufällig“ dürfen nicht zehn Klänge
   auf einmal auslösen.
 
-**Bots mit eigener Stimme:** Die Töne sollen die Persönlichkeit der Bots (`data/bots.js`) vertiefen, etwa ein kurzer Laut je
-Figur, wenn ein Spruch erscheint: Piep fiepst, Grimm knurrt, Olga ruft „Schuhu“, Infinity klingt sphärisch. Aufrufen in
-`sprich` in `partie/spruch.js`, dort steht mit `ereignis` auch schon fest, was gerade passiert ist. Keine gesprochene Sprache.
-Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Klang des Zugs nicht überdecken.
+**Entschieden:** Ton ist von Anfang an ein, Lautstärke mittel. Züge über den Rand haben einen eigenen Klang, die Niederlage
+ist ein ruhiger Akkord. Die Bots bekommen keine Töne.
 
-**Entschieden:** Ton ist von Anfang an ein, aber leise. Die Bots melden sich nur bei besonderen Momenten, nicht bei ruhigen
-Zügen. Züge über den Rand haben einen eigenen Klang.
-
-**Stand:** Eingebaut sind Klänge, Schalter und vorläufige Bot-Laute. Der Besitzer möchte statt der Tierlaute eine menschliche
-Stimme je Bot: kurze Ausrufe, die auf Deutsch und Englisch passen, als Dateien aus Kokoro (Apache 2.0). Er wählt gerade aus
-je zwei Stimmen und drei Klängen fürs Ziehen. Danach die Dateien einbauen und die Beta auf dem iPhone testen.
+**Stand:** Gebaut. Offen ist, welcher von drei Klängen es fürs Ziehen wird, eingebaut ist Holz. Dann die Beta auf dem iPhone
+testen.
 
 ## 6. Erfolge
 
@@ -148,4 +142,6 @@ Nachgemessen (Siege, in Klammern Partien): Bauernarmee 5 × 5 gegen 1000 30 % (1
 ## Entschieden: nicht bauen
 
 - Vibration.
+- Töne oder Stimmen für die Bots. Erzeugte Tierlaute, verspielte Töne und menschliche Stimmen aus Sprachsynthese hat der
+  Besitzer angehört und verworfen.
 - Etwas, wofür man Kronen ausgibt, wenn alles gekauft ist. Erst wenn das jemand erreicht.

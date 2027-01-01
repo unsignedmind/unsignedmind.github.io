@@ -122,7 +122,7 @@ export const ENGLISCH = {
   'Koordinaten am Brett': 'Board coordinates',
   Ton: 'Sound',
   Klänge: 'Sounds',
-  'Züge, Partieende und Stimmen der Gegner': 'Moves, end of the game and opponent voices',
+  'Züge, Partieende, Rätsel und Uhr': 'Moves, end of the game, puzzles and clock',
   'Neue Partie einrichten': 'Set up a new game',
   'Zum Startmenü': 'Main menu',
   Weiterspielen: 'Continue',
