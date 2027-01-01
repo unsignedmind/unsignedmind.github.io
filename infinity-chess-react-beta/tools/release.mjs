@@ -7,6 +7,7 @@ import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } 
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ORDNER, WURZEL, fassungVon } from '../fassung.config.js';
+import { baueManifest } from './manifest.mjs';
 
 const BAU = path.join(WURZEL, '.bau');
 // Nur das wird ersetzt, sonst rührt das Release nichts an
@@ -14,42 +15,6 @@ const AUSGABE = ['index.html', 'sw.js', 'manifest.webmanifest', 'app'];
 const VERSION = /(?<=<meta name="version" content=")[^"]*/;
 
 const pruefsumme = (inhalt) => 'sha256-' + createHash('sha256').update(inhalt).digest('base64');
-
-export const baueManifest = (ordner) => {
-  const { name } = fassungVon(ordner);
-  const bild = (px, mehr) => ({
-    src: `app/icon-${px}.png`,
-    sizes: `${px}x${px}`,
-    type: 'image/png',
-    ...mehr,
-  });
-  return (
-    JSON.stringify(
-      {
-        name,
-        short_name: name,
-        description: 'Schach auf einem Brett ohne Rand',
-        lang: 'de',
-        id: `/${ordner}/`,
-        start_url: './',
-        scope: './',
-        display: 'standalone',
-        background_color: '#4a0d2e',
-        theme_color: '#4a0d2e',
-        icons: [bild(192), bild(512), bild(512, { purpose: 'maskable' })],
-        // Der Verweis auf sich selbst: Nur damit verrät Android der Seite, ob die App installiert ist
-        related_applications: [
-          {
-            platform: 'webapp',
-            url: `https://unsignedmind.github.io/${ordner}/manifest.webmanifest`,
-          },
-        ],
-      },
-      null,
-      2,
-    ) + '\n'
-  );
-};
 
 // dateien: {Pfad: Inhalt} alles, was offline gebraucht wird, './' ist die Seite
 export function baueServiceWorker(vorlage, { ordner, version, dateien }) {

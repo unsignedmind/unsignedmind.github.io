@@ -185,7 +185,7 @@ function versteckteSeite({ g, o }: Partie): Seite | null {
   return g.blind && engine.setzen(g) && o.sp === 2 ? (g.turn ? 0 : 1) : null;
 }
 
-export interface Partieansicht {
+interface Partieansicht {
   g: Stellung; // in der Vorschau steht die Figur schon auf dem Brett
   e: Ausgang | null;
   marken: Marken;

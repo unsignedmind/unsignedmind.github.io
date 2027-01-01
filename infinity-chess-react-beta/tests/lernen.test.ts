@@ -1,8 +1,10 @@
 // Abläufe von Übung und Strategie: was ein Tipp am Zustand und am gespeicherten Stand ändert
 import assert from 'node:assert/strict';
-import { beforeEach, test } from 'node:test';
+import { beforeEach, test, type TestContext } from 'node:test';
 import { LEKTIONEN } from '../src/data/lektionen.js';
+import { STRATEGIEAUFGABEN } from '../src/data/strategieaufgaben.js';
 import { STRATEGIEN } from '../src/data/strategielektionen.js';
+import type { Haltespiel } from '../src/features/lernen/halten.ts';
 import { baueBrowser } from './hilfen/browser.ts';
 
 const browser = baueBrowser();
@@ -14,6 +16,9 @@ const haken = await import('../src/features/lernen/route.ts');
 const ue = await import('../src/features/lernen/uebung.ts');
 const st = await import('../src/features/lernen/strategie.ts');
 const { klasse, verschiebung, zellen } = await import('../src/features/lernen/lernbrett.ts');
+const { beginne, tipp, ziehe } = await import('../src/features/lernen/halten.ts');
+const { entpacke } = await import('../src/features/lernen/strategieaufgabe.ts');
+const engine = await import('../src/engine/index.js');
 
 starteRouter({
   uebung: haken.uebungHaken,
@@ -85,7 +90,16 @@ test('Falsch entschieden: Es kommt eine Aufgabe dazu, und nur die erste Antwort 
   assert.equal(l.aufgaben.length, 5);
 });
 
-test('Jede Strategie-Lektion lässt sich bis zum Ende durchspielen', () => {
+// Nächster Zug, der die Übung „Halten“ noch schafft. Der Tipp zeigt nur den stärksten Zug der Partie, der reicht nicht immer.
+const rettung = (s: Haltespiel): readonly [number, number] | null => {
+  for (const m of engine.zuege(s.g)) {
+    const neu = ziehe({ ...s, wahl: m.from }, m.to);
+    if (neu.ergebnis === 'gut' || (!neu.ergebnis && rettung(neu))) return [m.from, m.to];
+  }
+  return null;
+};
+
+function spieleAlleLektionen(): void {
   for (const lektion of STRATEGIEN) {
     st.starteErklaerung(lektion);
     st.starteStrategieuebung();
@@ -100,16 +114,62 @@ test('Jede Strategie-Lektion lässt sich bis zum Ende durchspielen', () => {
           st.gibTipp();
           const { a } = aufgabe();
           assert.ok(a.was === 'spiel' && a.spiel.zeig !== null);
-          st.tippeStrategie(a.spiel.zeig);
-          const neu = aufgabe().a;
-          if (neu.was === 'spiel' && neu.spiel.ergebnis === 'weg') st.beginneVonVorn();
+          const zug = rettung(a.spiel);
+          if (zug) zug.forEach(st.tippeStrategie);
+          else st.beginneVonVorn(); // der Bot hat anders geantwortet als bei der Suche
         }
       assert.ok(aufgabe().a.geloest, lektion.id);
       st.weiterStrategie();
     }
     assert.ok(istFertig(lektion.id), lektion.id);
   }
+}
+
+// Bot und Tipp suchen nach Zeit, mit der echten Uhr hinge ihr Zug von der Last des Rechners ab. Hier läuft sie je Abfrage
+// weiter, und der Zufall ist gesät.
+const stelleUhr = (t: TestContext, schritt: number): void => {
+  let uhr = 0;
+  let saat = 1;
+  t.mock.method(Date, 'now', () => (uhr += schritt));
+  t.mock.method(Math, 'random', () => (saat = (saat * 16807) % 2147483647) / 2147483647);
+};
+
+test('Jede Strategie-Lektion lässt sich bis zum Ende durchspielen', (t) => {
+  stelleUhr(t, 1);
+  // Mehrere Runden, weil jede Lektion ihre Aufgaben auslost
+  for (let runde = 0; runde < 3; runde++) spieleAlleLektionen();
 });
+
+const mitTippGeschafft = (art: 'vorsprung' | 'remis', nr: number): boolean => {
+  let s = beginne(entpacke(art, STRATEGIEAUFGABEN[art][nr]));
+  while (!s.ergebnis) {
+    s = tipp(s);
+    assert.ok(s.zeig !== null);
+    s = ziehe(s, s.zeig);
+  }
+  return s.ergebnis === 'gut';
+};
+// Hier zeigt der Tipp einen starken Zug, nach dem das Remis verloren ist. Lösbar sind die Aufgaben.
+const B8 = [9, 15, 19, 20];
+
+test('Wer beim Halten den Tipps folgt, schafft die Aufgabe', (t) => {
+  stelleUhr(t, 4);
+  for (const art of ['vorsprung', 'remis'] as const)
+    for (const nr of STRATEGIEAUFGABEN[art].keys())
+      if (art !== 'remis' || !B8.includes(nr)) assert.ok(mitTippGeschafft(art, nr), `${art} ${nr}`);
+});
+
+test(
+  'B8: Auch in den Remis-Aufgaben 9, 15, 19 und 20 rettet der Tipp das Remis',
+  { todo: 'Der Tipp sucht den stärksten Zug, nicht den, der das Remis rettet' },
+  (t) => {
+    stelleUhr(t, 4);
+    assert.deepEqual(
+      B8.filter((nr) => !mitTippGeschafft('remis', nr)),
+      [],
+    );
+  },
+);
 
 test('Strategie-Training: Lösung zeigen bricht die Serie, richtige Züge zählen', () => {
   st.starteStrategietraining();

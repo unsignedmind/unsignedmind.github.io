@@ -22,7 +22,7 @@ interface Geste {
   faktor: number;
 }
 
-export interface Kneifoptionen {
+interface Kneifoptionen {
   n: number; // Brettgröße
   laeuft: boolean; // Partie oder Rätsel läuft, dann soll nie die ganze Seite zoomen
   darf: boolean;

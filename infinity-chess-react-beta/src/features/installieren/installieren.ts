@@ -21,7 +21,7 @@ const WEGE = {
 export type Weg = keyof typeof WEGE;
 export type Schritt = (typeof WEGE)[Weg][number];
 
-export interface Installationsstand {
+interface Installationsstand {
   readonly angebot: Angebot | null;
   readonly fragt: boolean; // die Nachfrage des Browsers ist offen
   readonly wartet: boolean; // Android installiert gerade
@@ -109,9 +109,10 @@ async function warteAufApp(): Promise<void> {
 // Lässt den Browser nachfragen. Wer zustimmt, sieht danach, wie weit es ist.
 async function installiere(): Promise<void> {
   const { fragt, angebot } = lies();
-  if (fragt || !angebot) return;
+  if (fragt) return;
   setze({ angebot: null, fragt: true }); // ein Angebot gilt nur für eine Nachfrage
   try {
+    if (!angebot) throw new Error('Das Angebot ist inzwischen verfallen');
     await angebot.prompt();
     const { outcome } = await angebot.userChoice;
     if (outcome !== 'accepted') schliesse('inst');

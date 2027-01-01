@@ -73,7 +73,7 @@ export const FELD: readonly Route[] = ['partie', 'rueckblick', 'aufgabe'];
 // Von der Einrichtung an verschwindet die untere Leiste
 export const OHNE_LEISTE: readonly Route[] = [...FELD, 'einrichten', 'armee', 'uebung', 'lektion'];
 
-export interface Routenstand {
+interface Routenstand {
   readonly route: Route | ''; // leer nur vor dem Start
   readonly vorher: Route | '';
   readonly tab: Tab; // zuletzt offener Bereich der unteren Leiste

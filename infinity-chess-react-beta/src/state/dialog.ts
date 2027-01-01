@@ -9,7 +9,7 @@ export interface Frage {
   readonly nein?: string | null; // fehlt: „Abbrechen“, null: nur ein Hinweis ohne zweiten Knopf
   readonly danach?: () => void; // läuft nur nach einem Ja
 }
-export interface Dialogstand {
+interface Dialogstand {
   readonly offen: Readonly<Partial<Record<Dialogname, true>>>;
   readonly frage: Frage | null;
   readonly erfolgId: string | null;

@@ -41,7 +41,7 @@ export interface Zugstand extends Gemeinsam {
   readonly fehler: number;
   readonly gezeigt: boolean;
 }
-export interface Figurstand extends Gemeinsam {
+interface Figurstand extends Gemeinsam {
   readonly was: 'figur';
   readonly aufgabe: Reihenfolge;
   readonly figur: number | null;

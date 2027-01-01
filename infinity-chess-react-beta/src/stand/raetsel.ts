@@ -6,7 +6,7 @@ import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/spei
 import type { Raetsel, Raetseltyp } from '../state/typen.ts';
 import { belohneRaetsel } from './konto.ts';
 
-export interface Loesung {
+interface Loesung {
   readonly am: number; // Tag
   readonly hilfe: number;
   readonly versuch: number;
@@ -26,7 +26,7 @@ export const loesungen = baueSpeicherstand<Loesungen>({
       : null,
 });
 
-export const raetselSchluessel = (tag: number, typ: Raetseltyp): string =>
+const raetselSchluessel = (tag: number, typ: Raetseltyp): string =>
   typ === 'kurz' ? String(tag) : tag + '-' + typ;
 
 export const loesungVon = (

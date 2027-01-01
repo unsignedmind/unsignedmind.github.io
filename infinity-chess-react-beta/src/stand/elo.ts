@@ -4,7 +4,7 @@ import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/spei
 import type { Einstellung, Wertung } from '../state/typen.ts';
 
 // s Siege, n Niederlagen, r Remis, verlauf: letzte Werte samt Anfang
-export interface Eloeintrag {
+interface Eloeintrag {
   readonly elo: number;
   readonly best: number;
   readonly s: number;

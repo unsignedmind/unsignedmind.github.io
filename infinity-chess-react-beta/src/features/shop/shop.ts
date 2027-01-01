@@ -7,7 +7,7 @@ import { baueLager } from '../../state/lager.ts';
 import { partieLager } from '../../state/partie.ts';
 import { wendeAussehenAn } from '../../ui/aussehen.ts';
 
-export interface Shopstand {
+interface Shopstand {
   readonly regal: Warenart; // offene Abteilung
   readonly ware: Ware | null; // in der Vorschau
   readonly frisch: boolean; // gerade gekauft

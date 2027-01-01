@@ -2,14 +2,14 @@
 import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/speicher.ts';
 import type { Groesse } from '../state/typen.ts';
 
-export interface Lernstand {
+interface Lernstand {
   readonly fertig: readonly string[];
   readonly best: Readonly<Record<string, number>>; // längste Serie je Trainingsart
   readonly brett: Groesse;
 }
 
 // Nummer der Figur, 0 steht für gemischt, oder das Strategie-Training
-export type Trainingsart = number | 'strategie';
+type Trainingsart = number | 'strategie';
 
 const ersatz = (): Lernstand => ({ fertig: [], best: {}, brett: 5 });
 

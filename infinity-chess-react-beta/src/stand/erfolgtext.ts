@@ -31,7 +31,7 @@ export const fortschritt = (e: Erfolg): [ist: number, soll: number] | null =>
 export const vonText = ([ist, soll]: readonly [number, number]): string =>
   `${ist} ${L('von', 'of')} ${soll}`;
 
-export const abElo = (elo: number): string => L(`Ab ${elo} Elo`, `From ${elo} Elo`);
+const abElo = (elo: number): string => L(`Ab ${elo} Elo`, `From ${elo} Elo`);
 
 // Welche Bots zählen, leer wenn jeder
 export function grenzeText(e: Erfolg): string {

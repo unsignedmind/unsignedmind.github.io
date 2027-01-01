@@ -15,6 +15,8 @@ import { Schalter } from '../../ui/Schalter.tsx';
 import {
   aendereSekunden,
   formularLager,
+  istGewertet,
+  mitZeitlimit,
   schickeFormularAb,
   setzeFormular,
   waehleGroesse,
@@ -162,6 +164,8 @@ const Zeitlimit = ({ f, zu }: { f: Formular; zu: boolean }) => (
         min="3"
         max="300"
         value={f.sek}
+        // Ein verstecktes Feld mit unzulässiger Zahl hielte sonst das Absenden auf, ohne dass der Browser sagt, warum
+        disabled={!mitZeitlimit(f)}
         aria-label={L('Sekunden pro Zug', 'Seconds per move')}
         onChange={(e) => setzeFormular({ sek: e.target.value })}
       />
@@ -182,7 +186,7 @@ export function EinrichtenSchirm() {
   const f = useLager(formularLager, (z) => z.f);
   if (!f) return null;
   const zuZweit = f.sp === 2;
-  const gewertet = !zuZweit && f.gewertet;
+  const gewertet = istGewertet(f);
   return (
     <Bildschirm route="einrichten">
       <Kopf titelId="eintitel" titel={MODI[f.art][0]} />

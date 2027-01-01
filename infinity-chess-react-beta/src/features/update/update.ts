@@ -2,7 +2,7 @@
 import { baueLager } from '../../state/lager.ts';
 
 export type Suchmeldung = 'sucht' | 'gesperrt' | 'offline' | 'gefunden' | 'laedt' | 'aktuell';
-export interface Updatestand {
+interface Updatestand {
   readonly moeglich: boolean; // läuft hier überhaupt ein Service Worker?
   readonly meldung: Suchmeldung | null; // steht kurz auf dem Suchknopf
   readonly hinweis: boolean;

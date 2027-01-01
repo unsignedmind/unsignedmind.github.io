@@ -17,7 +17,7 @@ export const SCHLUESSEL = {
   neuigkeiten: 'infinity-neuigkeiten',
   ersteFassung: 'rundum-schach-1',
 } as const;
-export type Schluessel = (typeof SCHLUESSEL)[keyof typeof SCHLUESSEL];
+type Schluessel = (typeof SCHLUESSEL)[keyof typeof SCHLUESSEL];
 
 // Ohne Zugriff, etwa im privaten Modus, spielt sich alles normal, es bleibt nur nichts gespeichert
 export function liesText(schluessel: Schluessel): string | null {
@@ -62,6 +62,7 @@ export interface Speicherstand<T> extends Pick<Lager<{ wert: T }>, 'abonniere'> 
   warDa(): boolean; // stand beim letzten Laden etwas Brauchbares im Speicher?
 }
 
+// Was ein anderer Tab geschrieben hat, je Schlüssel übernehmen
 const alle = new Map<string, () => void>();
 
 // pruefe liefert null, wenn sich mit dem Gespeicherten nichts anfangen lässt. Überschrieben wird es erst bei der nächsten
@@ -90,7 +91,9 @@ export function baueSpeicherstand<T>({
     schreibtNicht = false;
     mein().setze({ wert: wert ?? ersatz() });
   };
-  alle.set(schluessel, lade);
+  alle.set(schluessel, () => {
+    if (!schreibtNicht) lade();
+  });
 
   return {
     lies: () => mein().lies().wert,
@@ -112,7 +115,7 @@ export function baueSpeicherstand<T>({
 // Änderungen aus anderen Tabs übernehmen. Die laufende Partie gehört nicht dazu, dort gilt der letzte Schreiber.
 export function hoereAufAndereTabs(): () => void {
   const beiAenderung = (e: StorageEvent) => {
-    if (e.key === null) for (const lade of alle.values()) lade();
+    if (e.key === null) for (const uebernimm of alle.values()) uebernimm();
     else if (e.key.startsWith(FASSUNG.speicher)) alle.get(e.key.slice(FASSUNG.speicher.length))?.();
   };
   addEventListener('storage', beiAenderung);

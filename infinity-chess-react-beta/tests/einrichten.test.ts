@@ -106,6 +106,19 @@ test('Sekunden gelten erst beim Lesen als 3 bis 300, die Knöpfe gehen in Fünfe
   );
 });
 
+test('Das Zeitfeld ist nur gefragt, solange es gilt, sonst hält ein unzulässiger Wert nichts auf', () => {
+  e.waehleModus('klassisch');
+  e.setzeFormular({ mitzeit: true, sek: '999' });
+  assert.equal(e.mitZeitlimit(formular()), true);
+  e.setzeFormular({ gewertet: true });
+  assert.equal(e.mitZeitlimit(formular()), false);
+  e.setzeFormular({ gewertet: false, mitzeit: false });
+  assert.equal(e.mitZeitlimit(formular()), false);
+  e.schickeFormularAb();
+  assert.equal(routeLager.lies().route, 'partie');
+  assert.equal(partieLager.lies().partie.o.zeit, 0);
+});
+
 test('Ein anderes Brett bringt den Bot, der zur eigenen Elo dort passt', () => {
   eloWerte.aendere(() => ({
     'klassisch-7': { elo: 1290, best: 1290, s: 1, n: 0, r: 0, verlauf: [800, 1290] },

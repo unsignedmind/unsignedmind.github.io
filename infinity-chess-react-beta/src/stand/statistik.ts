@@ -14,7 +14,7 @@ export interface Zaehler {
   readonly c: number;
 }
 // Partien aus der Zeit vor der Elo stehen unter 0 bis 3, der damaligen Stufe des Bots
-export type Statistik = { readonly [stufe in 'elo' | '0' | '1' | '2' | '3']?: Zaehler } & {
+type Statistik = { readonly [stufe in 'elo' | '0' | '1' | '2' | '3']?: Zaehler } & {
   readonly serie?: number;
   readonly best?: number;
 };

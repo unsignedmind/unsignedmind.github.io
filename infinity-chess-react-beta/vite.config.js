@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { fassungVon, ORDNER } from './fassung.config.js';
+import { baueManifest } from './tools/manifest.mjs';
 
 const fassung = fassungVon(ORDNER);
 
@@ -26,6 +27,13 @@ export default defineConfig(({ command }) => ({
           .replaceAll('%NAME%', fassung.name)
           .replaceAll('%ORDNER%', ORDNER)
           .replaceAll('%VERSION%', version),
+      // Im Release schreibt es tools/release.mjs
+      configureServer: (server) => {
+        server.middlewares.use('/manifest.webmanifest', (_, antwort) => {
+          antwort.setHeader('Content-Type', 'application/manifest+json');
+          antwort.end(baueManifest(ORDNER));
+        });
+      },
     },
   ],
   build: {

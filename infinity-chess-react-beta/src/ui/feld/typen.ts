@@ -3,7 +3,7 @@ import type { Einstellung, Seite, Stellung } from '../../state/typen.ts';
 import type { SYMBOLE } from './symbole.ts';
 
 export type Meldung = readonly [titel: string, unterzeile: string];
-export type AktionsId = Exclude<keyof typeof SYMBOLE, 'zoomrein'>;
+type AktionsId = Exclude<keyof typeof SYMBOLE, 'zoomrein'>;
 
 // Knopf unter dem Brett
 export interface Aktion {

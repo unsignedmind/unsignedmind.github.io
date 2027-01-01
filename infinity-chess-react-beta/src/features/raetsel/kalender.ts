@@ -12,7 +12,7 @@ interface Kalender {
 export const kalenderLager = baueLager<Kalender>(() => ({ tag: null, monat: null, am: null }));
 
 // Der Monat eines Tages: erster Tag, Zahl der Tage und wie viele Felder davor leer bleiben
-export function monatVon(tag: number): { erster: number; tage: number; leer: number } {
+function monatVon(tag: number): { erster: number; tage: number; leer: number } {
   const d = new Date(tag * 864e5);
   const j = d.getUTCFullYear();
   const m = d.getUTCMonth();

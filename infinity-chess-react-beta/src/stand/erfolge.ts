@@ -6,14 +6,14 @@ import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/spei
 import type { Erfolgsbuchung, Modus, Partie, Spielverlauf, Stufe } from '../state/typen.ts';
 
 // am Zeitpunkt, dazu die Partie, in der es gelang
-export interface Verdienst {
+interface Verdienst {
   readonly stufe: number;
   readonly am: number;
   readonly art?: Modus;
   readonly n?: number;
   readonly elo?: number;
 }
-export interface Erfolgsstand {
+interface Erfolgsstand {
   readonly hat: Readonly<Record<string, Verdienst>>;
   readonly reise: readonly string[]; // gewonnene Bretter wie armee-5
 }

@@ -121,7 +121,7 @@ const antwortAuf = async (r: Raetsel): Promise<{ m: Zug; ok: boolean }> =>
     : { m: await rechne('bot', r.g, engine.STAERKE.mittel), ok: true };
 
 // Eigener Zug, dann die Antwort von Dunkel
-export async function raetselZug(m: Zug): Promise<void> {
+async function raetselZug(m: Zug): Promise<void> {
   const davor = raetsel();
   if (!davor) return;
   const gilt = lauf.beginne();

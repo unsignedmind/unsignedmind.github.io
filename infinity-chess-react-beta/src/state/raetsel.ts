@@ -2,7 +2,7 @@
 import { baueLager } from './lager.ts';
 import type { Auswahl, Bewegung, Raetsel } from './typen.ts';
 
-export interface Raetseltisch {
+interface Raetseltisch {
   readonly r: Raetsel | null;
   readonly wahl: Pick<Auswahl, 'auswahl' | 'blick'>;
   readonly bewegung: Bewegung | null;

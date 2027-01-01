@@ -4,7 +4,8 @@ Schach auf einem Brett ohne Rand, als installierbare Web-App mit React, TypeScri
 https://unsignedmind.github.io/infinity-chess-react-beta/
 
 Die Neufassung von `../infinity-chess/` mit gleichem Aussehen und Verhalten. Name, Spielstände und Offline-Speicher sind
-eigene, beide Apps lassen sich nebeneinander installieren.
+eigene, beide Apps lassen sich nebeneinander installieren. Warum sie so gebaut ist und wo sie bewusst abweicht, steht in
+[MIGRATION.md](MIGRATION.md).
 
 ## Entwickeln
 
@@ -32,12 +33,30 @@ die CI schlägt dann fehl.
 Bringt der Stand etwas, das Spieler bemerken, vorher einen Eintrag in `src/data/neuigkeiten.js` anhängen. Nach dem Update
 zeigt die App alle Einträge, die auf dem Gerät noch nicht zu sehen waren.
 
-## Fassung
+## Speicher und Vorsätze
 
-`fassung.config.js` sagt je Ordnername, wie die App heißt und welche Vorsätze sie im localStorage und im Cache benutzt. Alle
-Apps liegen auf derselben Domain und teilen sich beides. Soll diese Fassung die heutige App ersetzen, kommt der Ordner nach
-`infinity-chess/`: Damit gelten deren Name und Vorsätze, alle Spielstände bleiben, und installierte Apps steigen von selbst
-um. Danach `npm run release`.
+Alle Apps liegen auf derselben Domain und teilen sich localStorage und Caches. `fassung.config.js` gibt deshalb jedem
+Ordner eigene Vorsätze, ein unbekannter Ordnername bricht den Build ab:
+
+| Ordner                      | localStorage            | Cache            |
+| --------------------------- | ----------------------- | ---------------- |
+| `infinity-chess-react-beta` | `react-beta-infinity-…` | `react-beta-ic-` |
+| `infinity-chess`            | `infinity-…`            | `ic-`            |
+
+Kein Vorsatz darf mit dem einer anderen App beginnen, `tests/release.test.js` prüft das. Schlüssel und Formate sind
+dieselben wie in `../infinity-chess/` und dürfen sich nicht ändern, sie stehen in den Browsern der Spieler. Die Liste steht in
+`src/state/speicher.ts`.
+
+## Zur Haupt-App machen
+
+1. Den Inhalt dieses Ordners anstelle des heutigen nach `infinity-chess/` legen, auch die Dateien mit Punkt am Anfang.
+2. Den Namen in `package.json` ändern und diese README samt Adresse anpassen. In `.github/workflows/infinity-chess.yml` den
+   alten Ordner streichen.
+3. In `src/data/neuigkeiten.js` einen Eintrag anhängen, wenn Spieler den Wechsel bemerken sollen.
+4. Dort `npm install`, `npm run release` und `npm run check` ausführen.
+
+Der Ordnername schaltet Name und Vorsätze um, mehr ist im Code nicht zu ändern. Die Spielstände der heutigen App bleiben,
+installierte Apps bekommen die neue Fassung als gewöhnliches Update. Spielstände der React-Beta wandern nicht mit.
 
 ## Elo der Bots
 
@@ -66,8 +85,8 @@ node tools/strategie/einbauen.mjs tools/strategie/benotet.jsonl
 
 `src/lib/kronen.js` legt fest, was eine Partie oder ein Rätsel bringt, `src/data/shop.js`, was es zu kaufen gibt. Ein neues
 Brett oder App-Design ist dort nur ein weiterer Eintrag mit seinen Farben. Die Formen der Figurensets stehen in
-`src/data/figuren.js`. Farben gehören deshalb als Variable in die
-Stylesheets, nicht als fester Wert. `tests/shop.test.js` prüft, ob alles lesbar bleibt.
+`src/data/figuren.js`. Farben gehören deshalb als Variable in die Stylesheets, nicht als fester Wert. `tests/shop.test.js`
+prüft, ob alles lesbar bleibt.
 
 ## Ton
 
@@ -103,7 +122,8 @@ src/                Quellen
   sw.js             Vorlage des Service Workers
   statisch/         unverändert ausgelieferte Dateien
 tests/              Tests mit node:test
-tools/              Server, Release und Elo-Messung
+tools/              Server, Release, Manifest, Elo-Messung und Strategie-Aufgaben
+index.html sw.js manifest.webmanifest app/    erzeugt von npm run release
 ```
 
 Regeln, die `tests/projekt.test.js`, ESLint und TypeScript prüfen:
@@ -114,9 +134,19 @@ Regeln, die `tests/projekt.test.js`, ESLint und TypeScript prüfen:
   Lagern eingefroren.
 - Aktionen stehen ohne React in `.ts`, damit die Tests sie direkt laden.
 
-Zustand liegt in kleinen Lagern (`state/lager.ts`). Aktionen ändern sie, Komponenten lesen mit `useLager`, nie umgekehrt. Wer
-auf den Rechner wartet, fragt danach mit einem `Gilt` aus `lib/lauf.ts`, ob die Antwort noch gebraucht wird, und liest den
-Zustand neu.
+## Zustand
+
+Zustand liegt in kleinen Lagern (`state/lager.ts`), je Bereich eins: Partie, Vorlieben, Tisch (Auswahl, Bewegung, Rat), Uhr,
+Rätsel, Rückblick, Route, Dialog. Was nur ein Bereich braucht, aber den Wechsel des Bildschirms überlebt, steht in einem Lager
+in seinem Ordner unter `features/`.
+
+- Nur Aktionen ändern Lager. Komponenten lesen mit `useLager` und ändern beim Zeichnen und in Effekten nichts.
+- `waehle` in `useLager` liefert vorhandene Werte, nie neue Objekte. Abgeleitetes danach berechnen, etwa mit `partieAnsicht`.
+- Dauerhaftes (`stand/`) liegt in `baueSpeicherstand`: geprüft beim Laden, frisch gelesen vor jeder Änderung, abgeglichen mit
+  anderen Tabs. Die laufende Partie schreibt `sichern()`, und zwar nur, wo es ausdrücklich steht.
+- Wer auf den Rechner wartet, fragt danach mit einem `Gilt` aus `lib/lauf.ts`, ob die Antwort noch gebraucht wird, und liest
+  den Zustand neu.
+- Zufall und Ton gehören in Aktionen, sonst spielt sie StrictMode doppelt.
 
 Namen und Kommentare im Code sind deutsch. Texte stehen als `L('deutsch', 'englisch')` an Ort und Stelle, nie in Konstanten,
 die schon beim Laden ausgewertet werden.

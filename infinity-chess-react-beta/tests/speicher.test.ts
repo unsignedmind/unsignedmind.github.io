@@ -100,6 +100,20 @@ test('Ein Stand ohne Verlauf bleibt spielbar, ein unbrauchbarer wird ersetzt', (
   }
 });
 
+test('Kaputte Zusätze einer sonst brauchbaren Partie fallen weg, gute bleiben', () => {
+  const { g, o } = gespielt(2);
+  lade({ 'infinity-schach-2': { g, o, aus: {}, erfolge: {} } });
+  start.ladeSpielstand();
+  assert.equal(partieLager.lies().partie.aus, undefined);
+  assert.equal(partieLager.lies().partie.erfolge, undefined);
+  for (const erfolge of [null, { neu: [], knapp: null }]) {
+    lade({ 'infinity-schach-2': { g, o, aus: 'Du schlägst', erfolge } });
+    start.ladeSpielstand();
+    assert.equal(partieLager.lies().partie.aus, 'Du schlägst');
+    assert.deepEqual(partieLager.lies().partie.erfolge, erfolge);
+  }
+});
+
 test('Die erste Fassung wird übernommen', () => {
   const g = {
     b: Array(25).fill(0),
@@ -206,6 +220,11 @@ test('Ist der Speicher gesperrt, gilt der Arbeitsspeicher', () => {
   assert.equal(kaufe(ware), false);
   belohneRaetsel();
   assert.ok(konto.lies().stand > 900 - ware.preis);
+  // Auch ein anderer Tab nimmt den Kauf nicht zurück
+  const beende = hoereAufAndereTabs();
+  browser.melde('infinity-kronen');
+  assert.ok(konto.lies().gekauft.length);
+  beende();
   assert.equal(gespeichert('infinity-kronen').stand, 900);
   browser.gesperrt = false;
   belohneRaetsel();

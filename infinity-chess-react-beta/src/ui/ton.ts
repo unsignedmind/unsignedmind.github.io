@@ -25,7 +25,7 @@ const lager = baueLager(() => ({ an: liesText(SCHLUESSEL.ton) !== 'aus' }));
 let ctx: AudioContext | null = null;
 let ausgang: GainNode | null = null; // alle laufenden Klänge, lässt sich im Ganzen abklemmen
 
-export const tonAn = (): boolean => lager.lies().an;
+const tonAn = (): boolean => lager.lies().an;
 export const useTon = (): boolean => useLager(lager, (z) => z.an);
 
 export function schalteTon(an: boolean): void {

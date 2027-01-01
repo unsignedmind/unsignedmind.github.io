@@ -87,8 +87,11 @@ export function aendereSekunden(richtung: 1 | -1): void {
 }
 
 // Gewertet geht es nur gegen den Bot, dann ohne Zeitlimit und Coach
+export const istGewertet = (f: Formular): boolean => f.sp === 1 && f.gewertet;
+export const mitZeitlimit = (f: Formular): boolean => f.mitzeit && !istGewertet(f);
+
 export const einstellungAus = (f: Formular): Einstellung => {
-  const gewertet = f.sp === 1 && f.gewertet;
+  const gewertet = istGewertet(f);
   return {
     sp: f.sp,
     art: f.art,
@@ -96,7 +99,7 @@ export const einstellungAus = (f: Formular): Einstellung => {
     elo: f.elo,
     gewertet,
     start: f.start,
-    zeit: !gewertet && f.mitzeit ? liesSekunden(f.sek) : 0,
+    zeit: mitZeitlimit(f) ? liesSekunden(f.sek) : 0,
     hilfe: !gewertet && f.hilfe,
     wahl: f.hilfe,
     zoom: f.zoom,

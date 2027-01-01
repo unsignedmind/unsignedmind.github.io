@@ -92,6 +92,18 @@ test('Von Hand führt jeder Weg Schritt für Schritt bis „Fertig“ und schlie
   }
 });
 
+test('Verfällt das Angebot, während „Jetzt installieren“ dasteht, geht es von Hand weiter', async () => {
+  const { m, biete, fenster, weg } = await starte({ kennung: ANDROID });
+  m.oeffneAnleitung();
+  const angebot = biete('accepted');
+  assert.equal(weg(), 'direkt');
+  fenster.dispatchEvent(new Event('appinstalled'));
+  m.weiter();
+  await ruhe();
+  assert.equal(angebot.gefragt, 0);
+  assert.equal(weg(), 'android');
+});
+
 test('Am Computer gibt es den Knopf nur mit einem Angebot, nach der Installation keinen mehr', async () => {
   const { m, biete, bietetAn, weg } = await starte({ kennung: MAC, finger: 0 });
   assert.ok(!bietetAn());

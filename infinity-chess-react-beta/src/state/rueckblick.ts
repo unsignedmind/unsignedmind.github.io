@@ -1,7 +1,7 @@
 import { baueLager } from './lager.ts';
 import type { Bewegung, Rueckblick } from './typen.ts';
 
-export interface Rueckblicktisch {
+interface Rueckblicktisch {
   readonly r: Rueckblick | null;
   readonly bewegung: Bewegung | null;
 }

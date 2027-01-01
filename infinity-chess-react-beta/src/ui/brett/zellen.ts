@@ -25,7 +25,7 @@ export interface Marken {
   readonly statt?: readonly number[] | null; // Vergleichszug
   readonly letzt?: { readonly from: number; readonly to: number } | null;
 }
-export interface Zellbild {
+interface Zellbild {
   readonly r: number; // Zeile, außerhalb des Bretts negativ oder ab n
   readonly c: number;
   readonly s: number; // Feld, am Rand das gegenüberliegende

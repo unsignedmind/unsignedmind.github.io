@@ -54,7 +54,7 @@ const VORLIEBEN: readonly (keyof Vorlieben)[] = [
 ];
 
 // Trennt Partie und Vorlieben. null, wenn die Partie unbrauchbar ist.
-export function liesSpielstand(x: unknown): { partie: Partie; v: Vorlieben } | null {
+function liesSpielstand(x: unknown): { partie: Partie; v: Vorlieben } | null {
   if (!istObjekt(x) || !istStellung(x.g) || !istEinstellung(x.o)) return null;
   const partie: Record<string, unknown> = {};
   const v: Record<string, unknown> = {};
@@ -64,6 +64,9 @@ export function liesSpielstand(x: unknown): { partie: Partie; v: Vorlieben } | n
   if (!istVerlauf(partie.hist)) partie.hist = [];
   if (!istWeg(partie.weg)) partie.weg = [[], []];
   if (!istLetzterZug(partie.letzt)) partie.letzt = null;
+  if (typeof partie.aus !== 'string') delete partie.aus;
+  const { erfolge } = partie; // null, wenn es nichts zu buchen gab
+  if (erfolge && !(istObjekt(erfolge) && Array.isArray(erfolge.neu))) delete partie.erfolge;
   return { partie: partie as unknown as Partie, v };
 }
 

@@ -3,8 +3,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { FASSUNGEN, fassungVon, ORDNER, WURZEL } from '../fassung.config.js';
-import { baueManifest, baueServiceWorker } from '../tools/release.mjs';
+import { FASSUNGEN, fassungVon, WURZEL } from '../fassung.config.js';
+import { baueManifest } from '../tools/manifest.mjs';
+import { baueServiceWorker } from '../tools/release.mjs';
 
 const lies = (datei) => readFileSync(path.join(WURZEL, datei), 'utf8');
 const vorlage = lies('src/sw.js');
@@ -24,7 +25,7 @@ test('Jede Fassung hat eigene Vorsätze, keine räumt bei einer anderen auf', ()
 test('Der Cache wechselt mit jedem Inhalt, auch bei gleicher Version', () => {
   const baue = (inhalt) =>
     baueServiceWorker(vorlage, {
-      ordner: ORDNER,
+      ordner: 'infinity-chess-react-beta',
       version: 'heute',
       dateien: { './': inhalt, 'app/a.js': 'x' },
     });

@@ -9,7 +9,7 @@ import { baueLager } from '../../state/lager.ts';
 import type { Stufe } from '../../state/typen.ts';
 import { spiele } from '../../ui/ton.ts';
 
-export interface Blickaufgabe extends engine.Uebung {
+interface Blickaufgabe extends engine.Uebung {
   readonly nr: number;
   readonly zeig: boolean; // die Lösung ist markiert
   readonly weit: boolean;

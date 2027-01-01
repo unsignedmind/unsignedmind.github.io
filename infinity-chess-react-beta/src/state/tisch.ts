@@ -15,7 +15,7 @@ export interface Tisch extends Auswahl {
   readonly spruch: string | null;
 }
 
-export const KEINE_AUSWAHL: Auswahl = { auswahl: null, blick: null, probe: null };
+const KEINE_AUSWAHL: Auswahl = { auswahl: null, blick: null, probe: null };
 
 export const tischLager = baueLager<Tisch>(() => ({
   ...KEINE_AUSWAHL,
