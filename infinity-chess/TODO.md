@@ -6,10 +6,10 @@ Jeder Abschnitt ist ein eigenes Feature für einen eigenen Chat. Erst die README
 Handygröße ansehen (Deutsch und Englisch), dann als Beta zeigen. Ist es veröffentlicht, den Abschnitt löschen. Immer nur
 ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, nicht der Chat.
 
-| Nr. | Feature | Stand | Aufwand |
-| --- | ------- | ----- | ------- |
-| 4   | Ton     | frei  | mittel  |
-| 6   | Erfolge | frei  | groß    |
+| Nr. | Feature | Stand                                       | Aufwand |
+| --- | ------- | ------------------------------------------- | ------- |
+| 4   | Ton     | in Arbeit (`claude/gracious-darwin-83rajo`) | mittel  |
+| 6   | Erfolge | frei                                        | groß    |
 
 ## 4. Ton
 
