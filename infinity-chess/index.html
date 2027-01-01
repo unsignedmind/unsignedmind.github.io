@@ -127,10 +127,10 @@
           "./src/features/sprachwahl/sprachwahl.js": "./src/features/sprachwahl/sprachwahl.js?v=7be7b308c0",
           "./src/features/statistik/daten.js": "./src/features/statistik/daten.js?v=4c9eb8e114",
           "./src/features/statistik/elo.js": "./src/features/statistik/elo.js?v=c1b057e7bd",
-          "./src/features/ton/schalter.js": "./src/features/ton/schalter.js?v=5fc2a9b977",
+          "./src/features/ton/schalter.js": "./src/features/ton/schalter.js?v=8681d13a6c",
           "./src/features/update/neuigkeiten.js": "./src/features/update/neuigkeiten.js?v=40de0f31ab",
           "./src/features/update/update.js": "./src/features/update/update.js?v=b15aabed6b",
-          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=22c9177b49",
+          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=81da249a92",
           "./src/i18n/format.js": "./src/i18n/format.js?v=4dcd377f42",
           "./src/i18n/seitentexte.js": "./src/i18n/seitentexte.js?v=63530b8461",
           "./src/i18n/sprache.js": "./src/i18n/sprache.js?v=a90b10644f",
@@ -253,10 +253,10 @@
     <link rel="modulepreload" href="src/features/sprachwahl/sprachwahl.js?v=7be7b308c0" />
     <link rel="modulepreload" href="src/features/statistik/daten.js?v=4c9eb8e114" />
     <link rel="modulepreload" href="src/features/statistik/elo.js?v=c1b057e7bd" />
-    <link rel="modulepreload" href="src/features/ton/schalter.js?v=5fc2a9b977" />
+    <link rel="modulepreload" href="src/features/ton/schalter.js?v=8681d13a6c" />
     <link rel="modulepreload" href="src/features/update/neuigkeiten.js?v=40de0f31ab" />
     <link rel="modulepreload" href="src/features/update/update.js?v=b15aabed6b" />
-    <link rel="modulepreload" href="src/i18n/englisch.js?v=22c9177b49" />
+    <link rel="modulepreload" href="src/i18n/englisch.js?v=81da249a92" />
     <link rel="modulepreload" href="src/i18n/format.js?v=4dcd377f42" />
     <link rel="modulepreload" href="src/i18n/seitentexte.js?v=63530b8461" />
     <link rel="modulepreload" href="src/i18n/sprache.js?v=a90b10644f" />
@@ -375,13 +375,15 @@
           <h2>Ton</h2>
           <div class="block">
             <label class="schalter"
-              ><span>Klänge<small>Züge, Partieende, Rätsel und Uhr</small></span
+              ><span
+                >Klänge<small>Züge, Partieende, Rätsel und Uhr</small
+                ><small data-lautlos hidden>Auf lautlos gestellt bleibt auch das Spiel stumm</small></span
               ><input type="checkbox" data-ton
             /></label>
           </div>
           <h2>Version</h2>
           <div class="block" id="upd">
-            <span id="version">Version 01.01.2027, 16:25</span>
+            <span id="version">Version 01.01.2027, 16:42</span>
             <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
             <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
           </div>
@@ -833,7 +835,10 @@
           <label class="schalter"><span>Koordinaten am Brett</span><input type="checkbox" id="koord" /></label>
         </div>
         <div class="block">
-          <label class="schalter"><span>Ton</span><input type="checkbox" data-ton /></label>
+          <label class="schalter"
+            ><span>Ton<small data-lautlos hidden>Auf lautlos gestellt bleibt auch das Spiel stumm</small></span
+            ><input type="checkbox" data-ton
+          /></label>
         </div>
         <div class="block" id="spruchzeile">
           <label class="schalter"><span>Sprüche des Gegners</span><input type="checkbox" id="sprueche" /></label>

@@ -30,6 +30,7 @@ entschieden.
 
 **Entschieden:** Ton ist von Anfang an ein, Lautstärke mittel. Züge über den Rand haben einen eigenen Klang, die Niederlage
 ist ein ruhiger Akkord. Die Bots bekommen keine Töne.
+Steht das iPhone auf lautlos, bleibt das Spiel stumm, ein Hinweis in den Optionen sagt das.
 
 **Stand:** Gebaut. Offen ist, welcher von drei Klängen es fürs Ziehen wird, eingebaut ist Holz. Dann die Beta auf dem iPhone
 testen.
