@@ -65,16 +65,19 @@ Offen ist nur, was unten unter „Offen“ steht. Die Serien für „Scharfer Bl
 ersten drei Zeilen, sonst 40. Die Zahlen zeigen die Größenordnung, nicht mehr. Siege in Prozent aller Partien gegen Bots mit 400 / 800 /
 1200 Elo:
 
-| Ziel (gemessen in) | ----------------------------------------------------- | ------------ | ------------- | ------------- |
-| Armee nur aus Bauern, Damen erlaubt (Armee) | 92 / 62 / 5 | 100 / 78 / 35 | 100 / 97 / 63 |
-| Nur Bauern ziehen und die Damen daraus (Klassisch) | 43 / 28 / 7 | 77 / 55 / 30 | 65 / 50 / – |
-| Nur Bauern ziehen, nie eine Dame (Klassisch) | Keine Figur verloren (Klassisch) | 3 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / – |
-| Mit nur zwei Figuren gewonnen (Klassisch) | 13 / 23 / 33 | 0 / 8 / 8 | 0 / 3 / – |
-| Zwei Figuren Rückstand aufgeholt (Klassisch) | 0 / 3 / 3 | 0 / 0 / 3 | 0 / 8 / – |
-| Mit dem Springer über den Rand geschlagen (Klassisch) | 40 / 33 / 38 | 30 / 30 / 38 | 48 / 43 / – |
-| Über zwei Ränder zugleich geschlagen (Klassisch) | 20 / 20 / 18 | 35 / 33 / 18 | 35 / 38 / – |
-| Drei Schläge über den Rand (Klassisch) | 25 / 15 / 23 | 48 / 45 / 45 | 70 / 68 / – |
-| Zwei Damen aus Bauern (Klassisch) | 3 / 0 / 3 | Höchstens 6 eigene Züge (Klassisch) | 98 / 58 / 30 | 18 / 0 / 0 | 0 / 0 / – |
+| Ziel (gemessen in)                                    | 5 × 5        | 6 × 6         | 7 × 7         |
+| ----------------------------------------------------- | ------------ | ------------- | ------------- |
+| Armee nur aus Bauern, Damen erlaubt (Armee)           | 92 / 62 / 5  | 100 / 78 / 35 | 100 / 97 / 63 |
+| Nur Bauern ziehen und die Damen daraus (Klassisch)    | 43 / 28 / 7  | 77 / 55 / 30  | 65 / 50 / –   |
+| Nur Bauern ziehen, nie eine Dame (Klassisch)          | 5 / 0 / 0    | 2 / 0 / 0     | 0 / 0 / –     |
+| Keine Figur verloren (Klassisch)                      | 3 / 0 / 0    | 0 / 0 / 0     | 0 / 0 / –     |
+| Mit nur zwei Figuren gewonnen (Klassisch)             | 13 / 23 / 33 | 0 / 8 / 8     | 0 / 3 / –     |
+| Zwei Figuren Rückstand aufgeholt (Klassisch)          | 0 / 3 / 3    | 0 / 0 / 3     | 0 / 8 / –     |
+| Mit dem Springer über den Rand geschlagen (Klassisch) | 40 / 33 / 38 | 30 / 30 / 38  | 48 / 43 / –   |
+| Über zwei Ränder zugleich geschlagen (Klassisch)      | 20 / 20 / 18 | 35 / 33 / 18  | 35 / 38 / –   |
+| Drei Schläge über den Rand (Klassisch)                | 25 / 15 / 23 | 48 / 45 / 45  | 70 / 68 / –   |
+| Zwei Damen aus Bauern (Klassisch)                     | 3 / 0 / 3    | 5 / 13 / 20   | 3 / 13 / –    |
+| Höchstens 6 eigene Züge (Klassisch)                   | 98 / 58 / 30 | 18 / 0 / 0    | 0 / 0 / –     |
 
 Daraus folgt: **Nur mit Bauern geht**, sofern sie zur Dame werden dürfen. Ohne Umwandlung ist es praktisch unmöglich.
 Ohne Verlust gelingt es fast nur gegen den schwächsten Bot auf 5 × 5. Der Strich heißt: nicht gemessen.
@@ -94,23 +97,25 @@ hergibt, schafft „Comeback“ viel leichter, als die Zahlen vermuten lassen. A
 
 **Vorschlag:**
 
-| Erfolg           | Bedingung                                                      | Zählt ab Bot-Elo | Schwer                                       |
-| ---------------- | -------------------------------------------------------------- | ---------------- | -------------------------------------------- |
-| Grenzgänger      | Schlage zum ersten Mal über den Rand                           | egal             | leicht                                       |
-| Um die Ecke      | Schlage über zwei Ränder zugleich                              | egal             | leicht                                       |
-| Hintertür        | Schlage mit dem Springer über den Rand                         | egal             | leicht                                       |
-| Durchs Portal    | Schlage durch ein Portal                                       | egal             | leicht                                       |
-| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie          | 800              | mittel                                       |
-| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen                         | 1000             | mittel                                       |
-| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern                | Letzte Reserve   | Gewinne mit nur noch zwei Figuren            | 1000 | mittel |
-| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus | Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst | 1000 | schwer |
-| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame         | 1000             | schwer                                       |
-| Unberührt        | Gewinne, ohne eine Figur zu verlieren                          | egal             | sehr schwer                                  |
-| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)              | 800              | lang                                         |
-| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht         | eigene Elo + 400 | schwer                                       |
-| Gipfel           | Besiege den stärksten Bot eines Modus                          | der stärkste     | sehr schwer                                  |
-| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                | lang                                         |
-| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                | mittel                                       |
+| Erfolg           | Bedingung                                                      | Zählt ab Bot-Elo       | Schwer      |
+| ---------------- | -------------------------------------------------------------- | ---------------------- | ----------- |
+| Grenzgänger      | Schlage zum ersten Mal über den Rand                           | egal                   | leicht      |
+| Um die Ecke      | Schlage über zwei Ränder zugleich                              | egal                   | leicht      |
+| Hintertür        | Schlage mit dem Springer über den Rand                         | egal                   | leicht      |
+| Durchs Portal    | Schlage durch ein Portal                                       | egal                   | leicht      |
+| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie          | 800                    | mittel      |
+| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen                         | 1000                   | mittel      |
+| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern                | 5 × 5: 800, sonst 1200 | mittel      |
+| Letzte Reserve   | Gewinne mit nur noch zwei Figuren                              | 1000                   | mittel      |
+| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus | 5 × 5: 800, sonst 1200 | schwer      |
+| Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst                   | 1000                   | schwer      |
+| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame         | 1000                   | schwer      |
+| Unberührt        | Gewinne, ohne eine Figur zu verlieren                          | egal                   | sehr schwer |
+| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)              | 800                    | lang        |
+| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht         | eigene Elo + 400       | schwer      |
+| Gipfel           | Besiege den stärksten Bot eines Modus                          | der stärkste           | sehr schwer |
+| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                      | lang        |
+| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                      | mittel      |
 
 **Stufen:** Entschieden ist, dass nur manche Erfolge Stufen haben. Sinnvoll sind sie, wo dieselbe Leistung gegen stärkere
 Bots oder über längere Zeit klar schwerer wird. „Weltreise“, die ersten Male, „Riesentöter“, „Gipfel“ und „Unberührt“ haben
