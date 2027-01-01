@@ -67,6 +67,7 @@ export const ERFOLGE = [
     gruppe: 1,
     de: ['Bauernarmee', 'Gewinne im Armee-Modus nur mit gekauften Bauern'],
     en: ['Pawn army', 'Win in Army mode having bought only pawns'],
+    // Gemessen mit Bots als Spieler, nur die Grenze 1400 ist geschätzt
     stufen: { 5: [800, 1000, 1200], 6: [1000, 1200, 1400], 7: [1200, 1400, 1600] },
     wenn: (p) => p.sieg && p.art === 'armee' && p.nurBauern,
   },
