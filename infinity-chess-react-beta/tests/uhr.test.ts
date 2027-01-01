@@ -68,14 +68,35 @@ test('Die Uhr steht bei Menü, Dialog und verstecktem Fenster und holt nichts na
   assert.equal(uhr().restMs, 6000);
 });
 
-test('Nach Ablauf zieht der Zufall, dann ist der Bot dran und die Uhr steht', async () => {
+// Spielt jeden Zug durch, den der Zufall wählen kann. Einer davon schlägt die vorletzte Figur und beendet die Partie.
+test('Nach Ablauf zieht der Zufall, dann ist der Bot dran und die Uhr steht', async (t) => {
+  let wert = 0;
+  t.mock.method(Math, 'random', () => wert);
   stelleHin();
-  weiter();
-  await vor(10000);
-  assert.equal(partie().hist.length, 1);
-  assert.match(partie().aus ?? '', /^(Zeit abgelaufen|Time's up)/);
-  assert.equal(uhr().laeuft, false);
-  assert.equal(auftraege[0].fn, 'bot');
+  const { g } = partie();
+  const zuege = engine.zuege(g);
+  let beendet = 0;
+  for (const [i, m] of zuege.entries()) {
+    brichAb();
+    auftraege.length = 0;
+    stelleHin({}, { g });
+    weiter();
+    wert = (i + 0.5) / zuege.length;
+    await vor(10000);
+    const name = `${m.from} -> ${m.to}`;
+    assert.equal(partie().hist.length, 1, name);
+    assert.deepEqual([partie().letzt?.from, partie().letzt?.to], [m.from, m.to], name);
+    assert.match(partie().aus ?? '', /^(Zeit abgelaufen|Time's up)/, name);
+    assert.equal(uhr().laeuft, false, name);
+    const ende = !!engine.ende(partie().g);
+    if (ende) beendet++;
+    assert.deepEqual(
+      auftraege.map((a) => a.fn),
+      ende ? [] : ['bot'],
+      name,
+    );
+  }
+  assert.equal(beendet, 1);
 });
 
 test('Nach Ablauf wird eine offene Vorschau gesetzt', async () => {
