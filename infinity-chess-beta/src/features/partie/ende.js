@@ -3,7 +3,9 @@ import { L } from '../../i18n/sprache.js';
 import { hatZuege, sichern, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { zeichne } from '../../ui/ansicht.js';
-import { eloText, vorzeitigText, wer } from '../../ui/beschriftung.js';
+import { derBot, eloText, vorzeitigText, wer } from '../../ui/beschriftung.js';
+import { botVon } from '../../data/bots.js';
+import { gesicht } from '../../ui/gesicht.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { knoepfe, konfetti } from '../../ui/overlay.js';
 import { weiter } from './ablauf.js';
@@ -46,6 +48,7 @@ export function zeigeDecke() {
 // Ergebnis der beendeten Partie
 export function zeigeEnde(e) {
   const bot = state.partie.o.sp === 1,
+    figur = botVon(state.partie.o),
     art = e.sieger < 0 ? 'remis' : bot && e.sieger ? 'verloren' : 'sieg';
   $('austitel').textContent =
     art === 'remis'
@@ -53,8 +56,12 @@ export function zeigeEnde(e) {
       : !bot
         ? wer(e.sieger) + L(' gewinnt!', ' wins!')
         : art === 'sieg'
-          ? L('Gewonnen!', 'You win!')
-          : L('Verloren', 'You lose');
+          ? figur
+            ? L(`${figur.name} besiegt!`, `You beat ${figur.name}!`)
+            : L('Gewonnen!', 'You win!')
+          : figur
+            ? L(`${figur.name} gewinnt`, `${figur.name} wins`)
+            : L('Verloren', 'You lose');
   $('austext').textContent =
     state.partie.g.auf !== undefined
       ? vorzeitigText(state.partie.g.auf)
@@ -65,14 +72,14 @@ export function zeigeEnde(e) {
               'No captures for a while, and both lost the same number of pieces.',
             )
           : L(
-              (bot ? (e.sieger ? 'Der Bot hat' : 'Du hast') : wer(e.sieger) + ' hat') +
+              (bot ? (e.sieger ? derBot() + ' hat' : 'Du hast') : wer(e.sieger) + ' hat') +
                 ' weniger Figuren verloren.',
-              (bot ? (e.sieger ? 'The bot' : 'You') : wer(e.sieger)) + ' lost fewer pieces.',
+              (bot ? (e.sieger ? derBot() : 'You') : wer(e.sieger)) + ' lost fewer pieces.',
             )
         : !bot
           ? wer(1 - e.sieger) + L(' hat nur noch eine Figur.', ' has only one piece left.')
           : art === 'sieg'
-            ? L('Der Bot hat nur noch eine Figur.', 'The bot has only one piece left.')
+            ? derBot() + L(' hat nur noch eine Figur.', ' has only one piece left.')
             : L('Du hast nur noch eine Figur.', 'You have only one piece left.');
   if (state.partie.wertung) {
     const b = document.createElement('b');
@@ -83,8 +90,8 @@ export function zeigeEnde(e) {
     art === 'remis'
       ? figurSvg(4, 0) + figurSvg(4, 1)
       : art === 'sieg'
-        ? figurSvg(5, e.sieger)
-        : figurSvg(1, 0);
+        ? figurSvg(5, e.sieger) + gesicht(state.partie.o)
+        : gesicht(state.partie.o) || figurSvg(1, 0);
   if (art === 'sieg') konfetti();
   else $('konfetti').innerHTML = '';
   knoepfe(

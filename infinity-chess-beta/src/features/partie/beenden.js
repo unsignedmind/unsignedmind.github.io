@@ -4,12 +4,13 @@ import { rechne } from '../../engine/rechner.js';
 import { L } from '../../i18n/sprache.js';
 import { istBot, istGewertet, partieLaeuft, sichern, state } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
-import { eloText, wer } from '../../ui/beschriftung.js';
+import { derBot, eloText, wer } from '../../ui/beschriftung.js';
 import { archiviere } from '../archiv/daten.js';
 import { zaehle } from '../statistik/daten.js';
 import { eloNach, eloStand } from '../statistik/elo.js';
 import { brichAb } from './ablauf.js';
 import { frage, hatGezogen } from './rueckfrage.js';
+import { sprich } from './spruch.js';
 
 // Gegen den Bot gibt immer der Spieler auf, zu zweit wer am Zug ist
 const werGibtAuf = () => (state.partie.o.sp === 1 ? 0 : state.partie.g.turn);
@@ -46,6 +47,7 @@ function beende(beendeStellung) {
   archiviere();
   sichern();
   zeichne();
+  sprich();
 }
 
 export function frageAufgeben() {
@@ -56,7 +58,7 @@ export function frageAufgeben() {
     o.sp === 2
       ? L(`${wer(1 - p)} gewinnt dann.`, `${wer(1 - p)} will win.`)
       : gezaehlt
-        ? L('Der Bot gewinnt dann.', 'The bot will win.')
+        ? derBot() + L(' gewinnt dann.', ' will win.')
         : L('Das zählt als Niederlage.', 'This counts as a loss.');
   frage({
     titel:
@@ -77,8 +79,10 @@ export function frageRemis() {
     return frage({
       titel: L('Remis anbieten?', 'Offer a draw?'),
       text:
-        L('Nimmt der Bot an, endet die Partie sofort.', 'If the bot accepts, the game ends now.') +
-        eloBei('r'),
+        L(
+          `Nimmt ${derBot(true)} an, endet die Partie sofort.`,
+          `If ${derBot(true)} accepts, the game ends now.`,
+        ) + eloBei('r'),
       ja: L('Anbieten', 'Offer'),
       danach: bieteBotRemis,
     });
@@ -111,14 +115,14 @@ async function bieteBotRemis() {
   if (antwort === 'ja') return beende(engine.einigeRemis);
   const n = engine.RUHE_FUER_REMIS / 2;
   frage({
-    titel: L('Der Bot lehnt ab', 'The bot declines'),
+    titel: derBot() + L(' lehnt ab', ' declines'),
     text:
       antwort === 'frueh'
         ? L(
-            `Er denkt erst darüber nach, wenn ${n} Züge pro Seite nichts geschlagen wurde.`,
-            `It will only consider a draw after ${n} moves each without a capture.`,
+            `${derBot()} denkt erst darüber nach, wenn ${n} Züge pro Seite nichts geschlagen wurde.`,
+            `${derBot()} will only consider a draw after ${n} moves each without a capture.`,
           )
-        : L('Er glaubt, dass er besser steht.', 'It thinks it has the better position.'),
+        : derBot() + L(' glaubt, besser zu stehen.', ' expects to win.'),
     ja: L('Weiterspielen', 'Keep playing'),
     nein: null,
   });

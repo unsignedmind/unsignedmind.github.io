@@ -10,7 +10,6 @@ ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, n
 | --- | ------------------- | ----- | ------- |
 | 3   | Elo-Kurve im Profil | frei  | klein   |
 | 4   | Ton                 | frei  | mittel  |
-| 5   | Bots mit Charakter  | frei  | mittel  |
 | 6   | Erfolge             | frei  | groß    |
 
 ## 3. Elo-Kurve im Profil
@@ -48,43 +47,12 @@ entschieden.
 - Eigener Schlüssel in `state/speicher.js`. Das Aufdecken im Blind-Modus und „Rest zufällig“ dürfen nicht zehn Klänge
   auf einmal auslösen.
 
+**Bots mit eigener Stimme:** Die Töne sollen die Persönlichkeit der Bots (`data/bots.js`) vertiefen, etwa ein kurzer Laut je
+Figur, wenn ein Spruch erscheint: Piep fiepst, Grimm knurrt, Olga ruft „Schuhu“, Infinity klingt sphärisch. Aufrufen in
+`sprich` in `partie/spruch.js`, dort steht mit `ereignis` auch schon fest, was gerade passiert ist. Keine gesprochene Sprache.
+Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Klang des Zugs nicht überdecken.
+
 **Offen:** Ist Ton von Anfang an ein? Vorschlag: ja, aber leise.
-
-## 5. Bots mit Charakter
-
-**Warum:** „Ich habe Grimm besiegt“ erzählt sich besser als „Bot 1600“.
-
-**Was:** Je Elo-Schritt eine Figur mit Namen, Gesicht und einem Satz dazu. **Die Elo bleibt die Grundlage**, das ist
-entschieden: Der Charakter ist nur das Gesicht zur gemessenen Stärke aus `data/botelo.js` und ändert nichts am Spiel.
-Eigene Spielstile würden die Elo verschieben und müssten je Bot über Stunden neu gemessen werden (`npm run elo`). Das
-wäre später ein eigener Schritt.
-
-Vorschlag für die zehn Schritte:
-
-| Elo  | Name     | Wer       | Satz                                   |
-| ---- | -------- | --------- | -------------------------------------- |
-| 400  | Piep     | Küken     | Zieht, was gerade lustig aussieht.     |
-| 600  | Quentin  | Frosch    | Hüpft gern und übersieht viel.         |
-| 800  | Hoppel   | Hase      | Schnell dabei, manchmal zu schnell.    |
-| 1000 | Minka    | Katze     | Wartet, bis du etwas stehen lässt.     |
-| 1200 | Ferdi    | Fuchs     | Vergisst selten eine gedeckte Figur.   |
-| 1400 | Olga     | Eule      | Schaut einen Zug weiter als du denkst. |
-| 1600 | Grimm    | Wolf      | Verzeiht keine Fehler.                 |
-| 1800 | Okto     | Krake     | Hat jeden Rand im Griff.               |
-| 2000 | Smilla   | Drachin   | Rechnet, während du noch schaust.      |
-| 2200 | Infinity | Sternbild | Kennt kein Ende.                       |
-
-**Einbau:**
-
-- `data/bots.js` mit `{ elo, name, satz, bild }`, Test: zu jedem Schritt aus `BOT_ELO` gibt es genau einen Bot. Wie weit es
-  geht, hängt von Modus und Brett ab (`botMax`), 2200 gibt es nur in Zufallsstart 7 × 7.
-- Bilder als SVG im Stil der Figuren (`data/figuren.js`: 48 × 48, dicker Strich), lesbar bei 44 px.
-- Beim Einrichten bleibt der Regler, darüber stehen Bild, Name und Satz. Die Elo bleibt immer sichtbar.
-- In der Partie Bild und Name in der Leiste oben. `wer()` in `ui/beschriftung.js` liefert heute „Bot“. Die vielen Sätze mit
-  „Der Bot …“ einzeln durchgehen, ein Name braucht keinen Artikel.
-- Alte Partien ohne `elo` (`level`, siehe `botStaerke`) behalten „Bot“.
-
-**Offen:** Namen und Tiere absegnen lassen, bevor zehn Bilder gezeichnet werden. Am besten erst zwei zeigen.
 
 ## 6. Erfolge
 
@@ -97,19 +65,16 @@ Offen ist nur, was unten unter „Offen“ steht. Die Serien für „Scharfer Bl
 ersten drei Zeilen, sonst 40. Die Zahlen zeigen die Größenordnung, nicht mehr. Siege in Prozent aller Partien gegen Bots mit 400 / 800 /
 1200 Elo:
 
-| Ziel (gemessen in)                                    | 5 × 5        | 6 × 6         | 7 × 7         |
-| ----------------------------------------------------- | ------------ | ------------- | ------------- |
-| Armee nur aus Bauern, Damen erlaubt (Armee)           | 92 / 62 / 5  | 100 / 78 / 35 | 100 / 97 / 63 |
-| Nur Bauern ziehen und die Damen daraus (Klassisch)    | 43 / 28 / 7  | 77 / 55 / 30  | 65 / 50 / –   |
-| Nur Bauern ziehen, nie eine Dame (Klassisch)          | 5 / 0 / 0    | 2 / 0 / 0     | 0 / 0 / –     |
-| Keine Figur verloren (Klassisch)                      | 3 / 0 / 0    | 0 / 0 / 0     | 0 / 0 / –     |
-| Mit nur zwei Figuren gewonnen (Klassisch)             | 13 / 23 / 33 | 0 / 8 / 8     | 0 / 3 / –     |
-| Zwei Figuren Rückstand aufgeholt (Klassisch)          | 0 / 3 / 3    | 0 / 0 / 3     | 0 / 8 / –     |
-| Mit dem Springer über den Rand geschlagen (Klassisch) | 40 / 33 / 38 | 30 / 30 / 38  | 48 / 43 / –   |
-| Über zwei Ränder zugleich geschlagen (Klassisch)      | 20 / 20 / 18 | 35 / 33 / 18  | 35 / 38 / –   |
-| Drei Schläge über den Rand (Klassisch)                | 25 / 15 / 23 | 48 / 45 / 45  | 70 / 68 / –   |
-| Zwei Damen aus Bauern (Klassisch)                     | 3 / 0 / 3    | 5 / 13 / 20   | 3 / 13 / –    |
-| Höchstens 6 eigene Züge (Klassisch)                   | 98 / 58 / 30 | 18 / 0 / 0    | 0 / 0 / –     |
+| Ziel (gemessen in) | ----------------------------------------------------- | ------------ | ------------- | ------------- |
+| Armee nur aus Bauern, Damen erlaubt (Armee) | 92 / 62 / 5 | 100 / 78 / 35 | 100 / 97 / 63 |
+| Nur Bauern ziehen und die Damen daraus (Klassisch) | 43 / 28 / 7 | 77 / 55 / 30 | 65 / 50 / – |
+| Nur Bauern ziehen, nie eine Dame (Klassisch) | Keine Figur verloren (Klassisch) | 3 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / – |
+| Mit nur zwei Figuren gewonnen (Klassisch) | 13 / 23 / 33 | 0 / 8 / 8 | 0 / 3 / – |
+| Zwei Figuren Rückstand aufgeholt (Klassisch) | 0 / 3 / 3 | 0 / 0 / 3 | 0 / 8 / – |
+| Mit dem Springer über den Rand geschlagen (Klassisch) | 40 / 33 / 38 | 30 / 30 / 38 | 48 / 43 / – |
+| Über zwei Ränder zugleich geschlagen (Klassisch) | 20 / 20 / 18 | 35 / 33 / 18 | 35 / 38 / – |
+| Drei Schläge über den Rand (Klassisch) | 25 / 15 / 23 | 48 / 45 / 45 | 70 / 68 / – |
+| Zwei Damen aus Bauern (Klassisch) | 3 / 0 / 3 | Höchstens 6 eigene Züge (Klassisch) | 98 / 58 / 30 | 18 / 0 / 0 | 0 / 0 / – |
 
 Daraus folgt: **Nur mit Bauern geht**, sofern sie zur Dame werden dürfen. Ohne Umwandlung ist es praktisch unmöglich.
 Ohne Verlust gelingt es fast nur gegen den schwächsten Bot auf 5 × 5. Der Strich heißt: nicht gemessen.
@@ -129,25 +94,23 @@ hergibt, schafft „Comeback“ viel leichter, als die Zahlen vermuten lassen. A
 
 **Vorschlag:**
 
-| Erfolg           | Bedingung                                                      | Zählt ab Bot-Elo       | Schwer      |
-| ---------------- | -------------------------------------------------------------- | ---------------------- | ----------- |
-| Grenzgänger      | Schlage zum ersten Mal über den Rand                           | egal                   | leicht      |
-| Um die Ecke      | Schlage über zwei Ränder zugleich                              | egal                   | leicht      |
-| Hintertür        | Schlage mit dem Springer über den Rand                         | egal                   | leicht      |
-| Durchs Portal    | Schlage durch ein Portal                                       | egal                   | leicht      |
-| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie          | 800                    | mittel      |
-| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen                         | 1000                   | mittel      |
-| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern                | 5 × 5: 800, sonst 1200 | mittel      |
-| Letzte Reserve   | Gewinne mit nur noch zwei Figuren                              | 1000                   | mittel      |
-| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus | 5 × 5: 800, sonst 1200 | schwer      |
-| Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst                   | 1000                   | schwer      |
-| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame         | 1000                   | schwer      |
-| Unberührt        | Gewinne, ohne eine Figur zu verlieren                          | egal                   | sehr schwer |
-| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)              | 800                    | lang        |
-| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht         | eigene Elo + 400       | schwer      |
-| Gipfel           | Besiege den stärksten Bot eines Modus                          | der stärkste           | sehr schwer |
-| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                      | lang        |
-| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                      | mittel      |
+| Erfolg           | Bedingung                                                      | Zählt ab Bot-Elo | Schwer                                       |
+| ---------------- | -------------------------------------------------------------- | ---------------- | -------------------------------------------- |
+| Grenzgänger      | Schlage zum ersten Mal über den Rand                           | egal             | leicht                                       |
+| Um die Ecke      | Schlage über zwei Ränder zugleich                              | egal             | leicht                                       |
+| Hintertür        | Schlage mit dem Springer über den Rand                         | egal             | leicht                                       |
+| Durchs Portal    | Schlage durch ein Portal                                       | egal             | leicht                                       |
+| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie          | 800              | mittel                                       |
+| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen                         | 1000             | mittel                                       |
+| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern                | Letzte Reserve   | Gewinne mit nur noch zwei Figuren            | 1000 | mittel |
+| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus | Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst | 1000 | schwer |
+| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame         | 1000             | schwer                                       |
+| Unberührt        | Gewinne, ohne eine Figur zu verlieren                          | egal             | sehr schwer                                  |
+| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)              | 800              | lang                                         |
+| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht         | eigene Elo + 400 | schwer                                       |
+| Gipfel           | Besiege den stärksten Bot eines Modus                          | der stärkste     | sehr schwer                                  |
+| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                | lang                                         |
+| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                | mittel                                       |
 
 **Stufen:** Entschieden ist, dass nur manche Erfolge Stufen haben. Sinnvoll sind sie, wo dieselbe Leistung gegen stärkere
 Bots oder über längere Zeit klar schwerer wird. „Weltreise“, die ersten Male, „Riesentöter“, „Gipfel“ und „Unberührt“ haben

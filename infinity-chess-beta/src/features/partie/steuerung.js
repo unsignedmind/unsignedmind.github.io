@@ -19,6 +19,7 @@ import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
 import { beschreibe } from '../../ui/beschriftung.js';
 import { registriereRoute } from '../../router.js';
 import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
+import { schweig } from './spruch.js';
 import { zeichnePartie } from './ansicht.js';
 import { frageAufgeben, frageRemis } from './beenden.js';
 import { holeRat, naechsterTipp, verwirfRat, wendeGesucht } from './coach.js';
@@ -74,6 +75,7 @@ export function initPartie() {
   });
   registriereRoute('partie', {
     pruefe: () => (state.partie.da ? null : 'menue'),
+    verlasse: schweig,
     danach() {
       if (state.rat && state.rat.m.from >= 0) {
         state.auswahl = state.rat.m.from;

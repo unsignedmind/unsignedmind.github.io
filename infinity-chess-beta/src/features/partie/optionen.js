@@ -1,9 +1,11 @@
 import { $ } from '../../lib/dom.js';
-import { koordAn, sichern, state } from '../../state/zustand.js';
+import { botVon } from '../../data/bots.js';
+import { koordAn, sichern, spruecheAn, state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { zeichne } from '../../ui/ansicht.js';
 import { geheZu, oeffneAnleitung } from '../../router.js';
 import { holeRat, verwirfRat } from './coach.js';
+import { schweig } from './spruch.js';
 
 // Dialog „Optionen“ während der Partie
 export function initOptionen() {
@@ -24,12 +26,19 @@ export function initOptionen() {
   };
   $('mehr').onclick = () => {
     $('koord').checked = koordAn();
+    $('sprueche').checked = spruecheAn();
+    $('spruchzeile').hidden = !botVon(state.partie.o);
     $('opt').showModal();
   };
   $('koord').onchange = (e) => {
     state.partie.koord = e.target.checked;
     sichern();
     zeichne();
+  };
+  $('sprueche').onchange = (e) => {
+    state.partie.sprueche = e.target.checked;
+    if (!e.target.checked) schweig();
+    sichern();
   };
   $('ozu').onclick = () => $('opt').close();
   $('oneu').onclick = () => {

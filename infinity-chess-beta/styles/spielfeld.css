@@ -43,6 +43,56 @@
   background: var(--deep);
   border: 2px solid transparent;
 }
+.gegner {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+.gegner .gesicht + b {
+  margin-right: auto;
+}
+.gegner .seite:has(.gesicht) {
+  padding-left: 6px;
+}
+.gegner .hand span:not(.weg) {
+  width: 36px;
+}
+/* Spruch des Bots, verdeckt Name und Figuren neben dem Gesicht */
+#spruch {
+  position: absolute;
+  inset: 2px 2px 2px 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 10px;
+  border-radius: 14px;
+  background: var(--deep);
+  animation: spruch 0.25s ease-out;
+}
+#spruch span {
+  position: relative;
+  padding: 6px 12px;
+  border-radius: 13px;
+  background: #fff1f4;
+  color: #2a0619;
+  font-weight: 800;
+  line-height: 1.2;
+}
+#spruch span::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% - 1px);
+  margin-top: -7px;
+  border: 7px solid transparent;
+  border-right-color: #fff1f4;
+  border-left: 0;
+}
+@keyframes spruch {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
 .seite.dran {
   border-color: var(--akz);
 }

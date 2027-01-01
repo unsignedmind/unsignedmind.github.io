@@ -2,6 +2,7 @@ import * as engine from '../../engine/index.js';
 import { sichern, state } from '../../state/zustand.js';
 import { geheZu } from '../../router.js';
 import { brichAb, weiter } from './ablauf.js';
+import { sprich } from './spruch.js';
 import { zufallsstart } from './zufallsstart.js';
 
 // Beginnt eine Partie mit den Einstellungen o, im Armee-Modus mit den gekauften Figuren
@@ -35,5 +36,6 @@ export function neuesSpiel(o, armeen) {
   state.einkauf = null;
   sichern();
   geheZu('partie');
+  sprich();
   weiter();
 }

@@ -6,9 +6,10 @@ import { botStaerke } from '../../data/botelo.js';
 import { L } from '../../i18n/sprache.js';
 import { erlaubteZuege, istBot, leereAuswahl, sichern, state } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
-import { wer } from '../../ui/beschriftung.js';
+import { derBot, wer } from '../../ui/beschriftung.js';
 import { archiviere } from '../archiv/daten.js';
 import { holeRat, kommentiere, verwirfRat, willKommentieren } from './coach.js';
+import { schweig, sprich } from './spruch.js';
 import { uhrAn, uhrAus, vorAus, vorbereiten } from './uhr.js';
 import { zaehle } from '../statistik/daten.js';
 
@@ -35,7 +36,7 @@ export function ziehe(m, hinweis) {
       state.partie.o.sp === 2
         ? wer(p) + L(' musste aussetzen', ' had to pass')
         : p
-          ? L('Der Bot musste aussetzen', 'The bot had to pass')
+          ? derBot() + L(' musste aussetzen', ' had to pass')
           : L('Du musstest aussetzen', 'You had to pass');
   else state.animation = { to: m.to, d: m.from >= 0 ? engine.weglauf(g, m) : null };
   const alt = m.to >= 0 ? g.b[m.to] : 0;
@@ -55,6 +56,7 @@ export function ziehe(m, hinweis) {
   archiviere();
   sichern();
   zeichne();
+  sprich();
   // Vor weiter(), damit der Kommentar gerechnet ist, bevor der Bot antwortet
   if (kommentieren && !engine.ende(g)) kommentiere(state.partie.hist.at(-1).g, m);
   weiter();
@@ -139,6 +141,7 @@ function zieheZufaellig() {
 // Hält Bot, Uhr und Coach an, bevor eine andere Stellung an die Stelle der jetzigen tritt
 export function brichAb() {
   state.lauf++;
+  schweig();
   state.botDenkt = false;
   vorAus();
   uhrAus();

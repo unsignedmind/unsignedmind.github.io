@@ -1,9 +1,11 @@
 import { $ } from '../../lib/dom.js';
 import { botMax, naechsterBot } from '../../data/botelo.js';
+import { botVon } from '../../data/bots.js';
 import { DU, L, MODI } from '../../i18n/sprache.js';
 import { state } from '../../state/zustand.js';
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { mitVorzeichen, stufenName } from '../../ui/beschriftung.js';
+import { gesicht } from '../../ui/gesicht.js';
 import { modusBild } from '../../ui/figuren.js';
 import { geheZu, registriereRoute } from '../../router.js';
 import { beginneEinkauf } from './armee.js';
@@ -26,9 +28,14 @@ function zeigeStaerke() {
     r = $('elo');
   r.max = botMax(art, n);
   const elo = +r.value,
-    name = stufenName({ art, n, elo });
-  r.setAttribute('aria-valuetext', `${elo}, ${name}`);
-  $('eloname').textContent = `${elo} · ${name}`;
+    stufe = stufenName({ art, n, elo }),
+    bot = botVon({ sp: 1, elo });
+  r.setAttribute('aria-valuetext', `${bot.name}, ${elo}, ${stufe}`);
+  $('botbild').innerHTML = gesicht({ sp: 1, elo });
+  $('botname').textContent = bot.name;
+  $('eloname').textContent = `${elo} · ${stufe}`;
+  $('botsatz').textContent = L(...bot.satz);
+  if (rad('sp') === '1') $('n1').textContent = bot.name;
   $('elomin').textContent = r.min;
   $('elomax').textContent = r.max;
   const eigene = eloStand({ art, n }).elo,
@@ -51,14 +58,14 @@ function waehleBot(n) {
 }
 
 function aktualisiereFormular() {
-  zeigeStaerke();
   const z = rad('sp') === '2';
   $('staerke').hidden = $('wertzeile').hidden = z;
   const gewertet = !z && $('gewertet').checked;
   $('zeitzeile').hidden = gewertet;
   $('hilfezeile').hidden = z || gewertet;
   $('n0').textContent = z ? L('Hell', 'Light') : DU;
-  $('n1').textContent = z ? L('Dunkel', 'Dark') : 'Bot';
+  if (z) $('n1').textContent = L('Dunkel', 'Dark');
+  zeigeStaerke();
   $('sekunden').hidden = !$('mitzeit').checked;
   $('weitzeile').hidden = !z && !gewertet && $('hilfe').checked; // im Coach enthalten
 }

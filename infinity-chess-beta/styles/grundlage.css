@@ -187,6 +187,23 @@ body {
   border-radius: 50%;
   background: var(--karte);
 }
+.gesicht {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 27%;
+  background: #ffc2d1; /* wie die Farben der Gesichter fest, damit sie in jedem Design lesbar sind */
+}
+.gesicht svg {
+  width: 86%;
+  height: 86%;
+  stroke: #2a0619;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
 .ic {
   width: 24px;
   height: 24px;

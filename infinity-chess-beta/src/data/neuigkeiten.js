@@ -160,6 +160,17 @@ export const NEUIGKEITEN = [
       'You can now resign the current game or offer a draw below the board. The bot accepts if nothing has been captured for a while and it is not ahead.',
     ],
   },
+  {
+    nr: 16,
+    de: [
+      'Deine Gegner haben Gesichter',
+      'Von Piep, dem Küken, bis Infinity, dem Sternbild: Jede Bot-Stärke ist jetzt eine eigene Figur und sagt zu jedem Zug etwas. Die Sprüche kannst du während der Partie in den Optionen ausschalten.',
+    ],
+    en: [
+      'Your opponents have faces',
+      'From Piep the chick to Infinity the constellation: every bot strength is now a character of its own, with something to say about every move. You can turn the chatter off in the options during a game.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

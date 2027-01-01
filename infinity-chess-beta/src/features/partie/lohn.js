@@ -2,6 +2,7 @@
 import { $ } from '../../lib/dom.js';
 import { L } from '../../i18n/sprache.js';
 import { state } from '../../state/zustand.js';
+import { botName } from '../../ui/beschriftung.js';
 import { muenze } from '../../ui/muenze.js';
 import { geheZu } from '../../router.js';
 import { kontostand } from '../shop/konto.js';
@@ -18,11 +19,12 @@ export function zeigeLohn(sichtbar) {
   const an = sichtbar && !!k;
   $('lohn').hidden = !an;
   if (!an) return false;
+  const name = botName({ sp: 1, elo: k.elo });
   const zeilen = [
     [
       k.ausgang === 's'
-        ? L(`Sieg gegen Bot ${k.elo}`, `Win against bot ${k.elo}`)
-        : L(`Partie gegen Bot ${k.elo}`, `Game against bot ${k.elo}`),
+        ? L(`Sieg gegen ${name} (${k.elo})`, `Win against ${name} (${k.elo})`)
+        : L(`Partie gegen ${name} (${k.elo})`, `Game against ${name} (${k.elo})`),
       k.grund,
     ],
     k.wertung && [L('Gewertete Partie', 'Rated game'), k.wertung],

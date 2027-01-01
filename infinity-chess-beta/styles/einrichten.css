@@ -50,13 +50,34 @@ form {
 .seg input:focus-visible + span {
   outline: 3px solid var(--ink);
 }
-.regler output {
+.gegenueber {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+.gegenueber .gesicht {
+  width: 96px;
+}
+.gegenueber b {
   display: block;
-  text-align: center;
   font:
-    400 25px/1.2 'Lilita One',
+    400 30px/1.05 'Lilita One',
     Nunito,
     sans-serif;
+}
+.regler output {
+  display: block;
+  font-weight: 800;
+  color: var(--akz);
+}
+.gegenueber p {
+  margin: 0;
+  min-height: 2.7em; /* zwei Zeilen, damit beim Schieben nichts springt */
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--soft);
 }
 .regler input {
   display: block;
