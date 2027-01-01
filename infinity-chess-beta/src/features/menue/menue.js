@@ -1,5 +1,5 @@
 import { $ } from '../../lib/dom.js';
-import { heute } from '../../lib/zeit.js';
+import { beiNeuemTag, heute } from '../../lib/zeit.js';
 import * as engine from '../../engine/index.js';
 import { L, MODI } from '../../i18n/sprache.js';
 import { partieLaeuft, state } from '../../state/zustand.js';
@@ -29,6 +29,7 @@ function zeigeOffene() {
 export function initMenue() {
   registriereRoute('menue', { betrete: zeigeMenue });
   zeigeOffene();
+  beiNeuemTag(zeigeOffene);
   // Laufband unter dem Titel
   $('lauf').innerHTML = Array.from({ length: 40 }, (_, i) => {
     const c = i >> 1,

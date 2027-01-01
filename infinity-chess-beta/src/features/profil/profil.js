@@ -7,6 +7,7 @@ import { keinePartien, partieKarte } from '../archiv/archiv.js';
 import { partien } from '../archiv/daten.js';
 import { statistik } from '../statistik/daten.js';
 import { initElo, zeigeElo } from './elo.js';
+import { initKurve } from './kurve.js';
 
 const LETZTE = 5; // so viele Partien stehen direkt im Profil
 
@@ -29,4 +30,5 @@ function zeigeProfil() {
 export function initProfil() {
   registriereRoute('profil', { betrete: zeigeProfil });
   initElo();
+  initKurve();
 }

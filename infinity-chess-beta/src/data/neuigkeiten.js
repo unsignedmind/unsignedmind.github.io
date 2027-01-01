@@ -171,6 +171,17 @@ export const NEUIGKEITEN = [
       'From Piep the chick to Infinity the constellation: every bot strength is now a character of its own, with something to say about every move. You can turn the chatter off in the options during a game.',
     ],
   },
+  {
+    nr: 17,
+    de: [
+      'Deine Elo als Kurve',
+      'Tippe im Profil auf eine Elo, um zu sehen, wie sie sich entwickelt hat, dazu Siege, Remis und Niederlagen.',
+    ],
+    en: [
+      'Your Elo as a chart',
+      'Tap an Elo in your profile to see how it has changed, along with wins, draws and losses.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));
