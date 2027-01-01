@@ -49,6 +49,8 @@ export const ENGLISCH = {
   'Nächster Monat': 'Next month',
   'Tippe einen Tag an, um seine Aufgaben zu sehen. Jeder Punkt ist eine gelöste. Für die Serie reicht eine am selben Tag.':
     'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
+  'Hier zählen nur gewertete Partien. Die Kurve zeigt höchstens die letzten 49.':
+    'Only rated games count here. The chart shows the last 49 at most.',
   'Vergangene Partien': 'Past games',
   'Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Alles liegt auf diesem Gerät.':
     'The totals count all games against the bot, Elo only rated ones. Everything is stored on this device.',

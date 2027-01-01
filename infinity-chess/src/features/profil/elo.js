@@ -1,10 +1,11 @@
-// Elo je Modus im Profil, umschaltbar nach Brettgröße
+// Elo je Modus im Profil, umschaltbar nach Brettgröße. Ein Tipp auf eine Zeile öffnet die Kurve dazu.
 import { $ } from '../../lib/dom.js';
 import { anzahl } from '../../i18n/format.js';
 import { L, MODI } from '../../i18n/sprache.js';
 import { modusBild } from '../../ui/figuren.js';
 import { partien } from '../archiv/daten.js';
 import { eloStand } from '../statistik/elo.js';
+import { oeffneKurve } from './kurve.js';
 
 let brett = 5, // gezeigte Größe
   zuletzt = null; // danach gilt die Größe der neuesten Partie
@@ -15,7 +16,7 @@ function zeile([art, [name]]) {
   if (!n)
     return `<div class="elo nie">${modusBild(art)}<span><b>${name}</b><small>${L('Noch nicht gewertet', 'Not rated yet')}</small></span></div>`;
   const plus = x.elo - (x.verlauf.at(-2) ?? x.elo); // durch die letzte Partie
-  return `<div class="elo">${modusBild(art)}<span><b>${name}</b><small>${anzahl(n, L('Partie', 'game'), L('Partien', 'games'))} · ${L('Bestwert', 'Best')} ${x.best}</small></span><strong>${x.elo}<small class="${plus < 0 ? 'ab' : 'auf'}">${plus < 0 ? '−' : plus ? '+' : '±'}${Math.abs(plus)}</small></strong></div>`;
+  return `<button type="button" class="elo" data-art="${art}">${modusBild(art)}<span><b>${name}</b><small>${anzahl(n, L('Partie', 'game'), L('Partien', 'games'))}</small></span><strong>${x.elo}<small class="${plus < 0 ? 'ab' : 'auf'}">${plus < 0 ? '−' : plus ? '+' : '±'}${Math.abs(plus)}</small></strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>`;
 }
 
 export function zeigeElo() {
@@ -39,5 +40,9 @@ export function initElo() {
     brett = +b.dataset.n;
     zeigeElo();
     $('elobrett').querySelector('[aria-pressed=true]').focus();
+  });
+  $('elos').addEventListener('click', (e) => {
+    const art = e.target.closest('[data-art]')?.dataset.art;
+    if (art) oeffneKurve({ art, n: brett });
   });
 }

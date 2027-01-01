@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="styles/bausteine.css?v=e425346d6c" />
     <link rel="stylesheet" href="styles/tabs.css?v=987ff4f1be" />
     <link rel="stylesheet" href="styles/menue.css?v=8574f75ec0" />
-    <link rel="stylesheet" href="styles/profil.css?v=8efc6c9caa" />
+    <link rel="stylesheet" href="styles/profil.css?v=621e223ff7" />
     <link rel="stylesheet" href="styles/einstellungen.css?v=b302bcc475" />
     <link rel="stylesheet" href="styles/einrichten.css?v=b249cc0d31" />
     <link rel="stylesheet" href="styles/armee.css?v=3550d61423" />
@@ -48,7 +48,7 @@
           "./src/data/bots.js": "./src/data/bots.js?v=cb75216aa3",
           "./src/data/figuren.js": "./src/data/figuren.js?v=ff2f99e703",
           "./src/data/lektionen.js": "./src/data/lektionen.js?v=5aad399e88",
-          "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=ef1899dae2",
+          "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=a7c27ca3e2",
           "./src/data/shop.js": "./src/data/shop.js?v=9afcc01331",
           "./src/data/sprueche.js": "./src/data/sprueche.js?v=6953c425e3",
           "./src/data/startstellungen.js": "./src/data/startstellungen.js?v=916656f2d5",
@@ -101,8 +101,9 @@
           "./src/features/partie/steuerung.js": "./src/features/partie/steuerung.js?v=b5396caf30",
           "./src/features/partie/uhr.js": "./src/features/partie/uhr.js?v=77882c01a6",
           "./src/features/partie/zufallsstart.js": "./src/features/partie/zufallsstart.js?v=c0cb08fe4e",
-          "./src/features/profil/elo.js": "./src/features/profil/elo.js?v=4280b9c8a5",
-          "./src/features/profil/profil.js": "./src/features/profil/profil.js?v=91924166ab",
+          "./src/features/profil/elo.js": "./src/features/profil/elo.js?v=2e7c3e2a58",
+          "./src/features/profil/kurve.js": "./src/features/profil/kurve.js?v=3a20eeea8a",
+          "./src/features/profil/profil.js": "./src/features/profil/profil.js?v=3a54b56885",
           "./src/features/raetsel/ansicht.js": "./src/features/raetsel/ansicht.js?v=c62b97e572",
           "./src/features/raetsel/kalender.js": "./src/features/raetsel/kalender.js?v=822dab1188",
           "./src/features/raetsel/raetsel.js": "./src/features/raetsel/raetsel.js?v=6aa09755bc",
@@ -119,7 +120,7 @@
           "./src/features/statistik/elo.js": "./src/features/statistik/elo.js?v=c1b057e7bd",
           "./src/features/update/neuigkeiten.js": "./src/features/update/neuigkeiten.js?v=40de0f31ab",
           "./src/features/update/update.js": "./src/features/update/update.js?v=b15aabed6b",
-          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=2b0cbc53a3",
+          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=beb8177954",
           "./src/i18n/format.js": "./src/i18n/format.js?v=4dcd377f42",
           "./src/i18n/seitentexte.js": "./src/i18n/seitentexte.js?v=63530b8461",
           "./src/i18n/sprache.js": "./src/i18n/sprache.js?v=a90b10644f",
@@ -127,10 +128,11 @@
           "./src/lib/elo.js": "./src/lib/elo.js?v=a20499437d",
           "./src/lib/embla-carousel.js": "./src/lib/embla-carousel.js?v=582b2b148a",
           "./src/lib/kronen.js": "./src/lib/kronen.js?v=9a3ac9fbae",
+          "./src/lib/kurve.js": "./src/lib/kurve.js?v=ea4c7445a5",
           "./src/lib/zeit.js": "./src/lib/zeit.js?v=9308359029",
           "./src/lib/zufall.js": "./src/lib/zufall.js?v=250c2614be",
           "./src/main.js": "./src/main.js?v=cce58e129b",
-          "./src/router.js": "./src/router.js?v=c8634fcc05",
+          "./src/router.js": "./src/router.js?v=6285228884",
           "./src/state/altbestand.js": "./src/state/altbestand.js?v=da0de6b15a",
           "./src/state/speicher.js": "./src/state/speicher.js?v=861f04829f",
           "./src/state/zustand.js": "./src/state/zustand.js?v=0c0d854e86",
@@ -158,7 +160,7 @@
     <link rel="modulepreload" href="src/data/bots.js?v=cb75216aa3" />
     <link rel="modulepreload" href="src/data/figuren.js?v=ff2f99e703" />
     <link rel="modulepreload" href="src/data/lektionen.js?v=5aad399e88" />
-    <link rel="modulepreload" href="src/data/neuigkeiten.js?v=ef1899dae2" />
+    <link rel="modulepreload" href="src/data/neuigkeiten.js?v=a7c27ca3e2" />
     <link rel="modulepreload" href="src/data/shop.js?v=9afcc01331" />
     <link rel="modulepreload" href="src/data/sprueche.js?v=6953c425e3" />
     <link rel="modulepreload" href="src/data/startstellungen.js?v=916656f2d5" />
@@ -211,8 +213,9 @@
     <link rel="modulepreload" href="src/features/partie/steuerung.js?v=b5396caf30" />
     <link rel="modulepreload" href="src/features/partie/uhr.js?v=77882c01a6" />
     <link rel="modulepreload" href="src/features/partie/zufallsstart.js?v=c0cb08fe4e" />
-    <link rel="modulepreload" href="src/features/profil/elo.js?v=4280b9c8a5" />
-    <link rel="modulepreload" href="src/features/profil/profil.js?v=91924166ab" />
+    <link rel="modulepreload" href="src/features/profil/elo.js?v=2e7c3e2a58" />
+    <link rel="modulepreload" href="src/features/profil/kurve.js?v=3a20eeea8a" />
+    <link rel="modulepreload" href="src/features/profil/profil.js?v=3a54b56885" />
     <link rel="modulepreload" href="src/features/raetsel/ansicht.js?v=c62b97e572" />
     <link rel="modulepreload" href="src/features/raetsel/kalender.js?v=822dab1188" />
     <link rel="modulepreload" href="src/features/raetsel/raetsel.js?v=6aa09755bc" />
@@ -229,7 +232,7 @@
     <link rel="modulepreload" href="src/features/statistik/elo.js?v=c1b057e7bd" />
     <link rel="modulepreload" href="src/features/update/neuigkeiten.js?v=40de0f31ab" />
     <link rel="modulepreload" href="src/features/update/update.js?v=b15aabed6b" />
-    <link rel="modulepreload" href="src/i18n/englisch.js?v=2b0cbc53a3" />
+    <link rel="modulepreload" href="src/i18n/englisch.js?v=beb8177954" />
     <link rel="modulepreload" href="src/i18n/format.js?v=4dcd377f42" />
     <link rel="modulepreload" href="src/i18n/seitentexte.js?v=63530b8461" />
     <link rel="modulepreload" href="src/i18n/sprache.js?v=a90b10644f" />
@@ -237,10 +240,11 @@
     <link rel="modulepreload" href="src/lib/elo.js?v=a20499437d" />
     <link rel="modulepreload" href="src/lib/embla-carousel.js?v=582b2b148a" />
     <link rel="modulepreload" href="src/lib/kronen.js?v=9a3ac9fbae" />
+    <link rel="modulepreload" href="src/lib/kurve.js?v=ea4c7445a5" />
     <link rel="modulepreload" href="src/lib/zeit.js?v=9308359029" />
     <link rel="modulepreload" href="src/lib/zufall.js?v=250c2614be" />
     <link rel="modulepreload" href="src/main.js?v=cce58e129b" />
-    <link rel="modulepreload" href="src/router.js?v=c8634fcc05" />
+    <link rel="modulepreload" href="src/router.js?v=6285228884" />
     <link rel="modulepreload" href="src/state/altbestand.js?v=da0de6b15a" />
     <link rel="modulepreload" href="src/state/speicher.js?v=861f04829f" />
     <link rel="modulepreload" href="src/state/zustand.js?v=0c0d854e86" />
@@ -336,7 +340,7 @@
           </div>
           <h2>Version</h2>
           <div class="block" id="upd">
-            <span id="version">Version 01.01.2027, 04:08</span>
+            <span id="version">Version 01.01.2027, 04:55</span>
             <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
             <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
           </div>
@@ -534,6 +538,19 @@
         <div class="tafel" id="tafel" hidden></div>
         <div id="aktion"></div>
       </div>
+    </section>
+    <section class="bild" id="s-elokurve" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1" id="kurvenname"></h1>
+        <span></span>
+      </header>
+      <dl class="zahlen" id="kurvenstand"></dl>
+      <div class="block" id="kurvenbild"></div>
+      <dl class="zahlen" id="kurvenbilanz"></dl>
+      <p class="leise">Hier zählen nur gewertete Partien. Die Kurve zeigt höchstens die letzten 49.</p>
     </section>
     <section class="bild" id="s-partien" hidden>
       <header class="kopf">
