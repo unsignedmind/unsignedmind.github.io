@@ -69,6 +69,12 @@ export const ENGLISCH = {
     'Always new positions. How long can your streak get?',
   'Finde den Schlag über den Rand, deinen oder den des Gegners. Ein Fehler beendet die Serie.':
     "Find the capture across the edge, yours or your opponent's. One mistake ends your streak.",
+  'Besser spielen': 'Play better',
+  Strategie: 'Strategy',
+  'Acht Regeln, mit denen du öfter gewinnst': 'Eight rules that help you win more often',
+  'Gleich starke Bots haben tausende Partien gespielt. Diese Regeln haben den Unterschied gemacht.':
+    'Equally strong bots have played thousands of games. These rules made the difference.',
+  Ansicht: 'View',
   Grundregeln: 'Basics',
   Figuren: 'Pieces',
   Modi: 'Modes',

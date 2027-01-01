@@ -18,6 +18,7 @@ function zeigeLektionen() {
     return kachel(`data-lektion="${l.id}"`, bild, titel, unterzeile, istFertig(l.id));
   }).join('');
   $('trainingsbild').innerHTML = figurSvg(2, 0);
+  $('strategiebild').innerHTML = figurSvg(1, 0) + figurSvg(5, 0);
 }
 
 function zeigeTraining() {

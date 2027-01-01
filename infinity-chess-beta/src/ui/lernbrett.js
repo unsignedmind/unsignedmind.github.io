@@ -55,14 +55,21 @@ function baue(el, g, tippe) {
   );
 }
 
-// Ausschnitt als [links, oben, Seitenlänge] in Feldern: nah wie in der Partie, weit alles, sonst Brett und Punkt p
-function ausschnitt(n, weit, p) {
-  if (!p) return weit ? [-WEIT, -WEIT, n + 2 * WEIT] : [-0.5, -0.5, n + 1];
-  const von = (x) => Math.max(-WEIT, Math.min(-0.4, x - 0.4)),
-    bis = (x) => Math.min(n + WEIT, Math.max(n + 0.4, x + 1.4)),
-    seite = Math.max(...p.map((x) => bis(x) - von(x))),
-    [oben, links] = p.map((x) =>
-      Math.min(n + WEIT - seite, Math.max(-WEIT, (von(x) + bis(x) - seite) / 2)),
+// Ausschnitt als [links, oben, Seitenlänge] in Feldern: nah wie in der Partie, weit alles, sonst Brett und die Punkte
+function ausschnitt(n, weit, punkte, rand) {
+  const nah = rand ?? 0.5,
+    saum = Math.max(0.4, rand ?? 0);
+  if (!punkte.length) return weit ? [-WEIT, -WEIT, n + 2 * WEIT] : [-nah, -nah, n + 2 * nah];
+  const spanne = [0, 1].map((i) => {
+      const l = punkte.map((p) => p[i]);
+      return [
+        Math.max(-WEIT, Math.min(-saum, Math.min(...l) - 0.4)),
+        Math.min(n + WEIT, Math.max(n + saum, Math.max(...l) + 1.4)),
+      ];
+    }),
+    seite = Math.max(...spanne.map(([von, bis]) => bis - von)),
+    [oben, links] = spanne.map(([von, bis]) =>
+      Math.min(n + WEIT - seite, Math.max(-WEIT, (von + bis - seite) / 2)),
     );
   return [links, oben, seite];
 }
@@ -74,7 +81,7 @@ function verschiebe(n, [links, oben, seite]) {
 }
 
 // Pfeil von einem Feld zum anderen, beim Springer erst zwei geradeaus, dann eins zur Seite
-function pfeil(von, [dr, dc], springer) {
+function pfeil(von, [dr, dc], springer, art = '') {
   const [r, c] = von,
     ziel = [r + dr, c + dc],
     knick = !springer ? [] : [Math.abs(dr) === 2 ? [ziel[0], c] : [r, ziel[1]]],
@@ -89,8 +96,8 @@ function pfeil(von, [dr, dc], springer) {
       .map((p) => p.join(' '))
       .join('L')}L${bei(0.58)}`;
   return (
-    `<path class="saum" pathLength="1" d="${weg}"/><path class="linie" pathLength="1" d="${weg}"/>` +
-    `<path class="spitze" d="M${bei(0.18)}L${bei(0.6, 0.25)}L${bei(0.6, -0.25)}z"/>`
+    `<g class="${art}"><path class="saum" pathLength="1" d="${weg}"/><path class="linie" pathLength="1" d="${weg}"/>` +
+    `<path class="spitze" d="M${bei(0.18)}L${bei(0.6, 0.25)}L${bei(0.6, -0.25)}z"/></g>`
   );
 }
 
@@ -99,28 +106,36 @@ function pfeil(von, [dr, dc], springer) {
 //   zeig     Feld, auf das getippt werden soll
 //   falsch   falsch getipptes Feld, sperre die Figur, die dort im Weg steht
 //   weit     ganze Umgebung zeigen
+//   felder   Felder, zwischen denen zu wählen ist
+//   rand     so viele Felder der Umgebung sind auch in der Nähe zu sehen, sonst ein halbes
 //   loesung  {von, nach, weg}: Doppelgänger vor dem Brett und Pfeil zum Ziel
+//   bedroht  Felder, die statt der Pfeilziele eingekreist sind
+//   pfeile   mehrere davon, dazu springer und art: '' eigener Zug, 'rot' schlechter Zug, 'gegner' Antwort darauf
 export function zeigeLernbrett(el, g, o, tippe) {
   const { n } = g.f,
-    { loesung } = o;
-  if (gebaut !== g) baue(el, g, tippe);
-  const doppel = loesung && ort(n, loesung.nach).map((x, i) => x - loesung.weg[i]);
+    { loesung } = o,
+    pfeile = o.pfeile ?? (loesung ? [loesung] : []),
+    start = pfeile.map(({ nach, weg }) => ort(n, nach).map((x, i) => x - weg[i]));
+  if (gebaut !== g || !el.firstChild) baue(el, g, tippe);
   for (const z of zellen) {
     let k = z.grund;
-    if (!z.rand && (o.wahl === z.s || loesung?.von === z.s)) k += ' wahl';
-    if (doppel && z.ort === doppel.join()) k += ' wahl doppel';
-    if (!z.rand && o.zeig === z.s) k += ' rat nach';
+    const i = start.findIndex((p) => p.join() === z.ort);
+    if (!z.rand && (o.wahl === z.s || pfeile.some((p) => p.von === z.s && p.art !== 'gegner')))
+      k += ' wahl';
+    if (i >= 0 && z.rand) k += pfeile[i].art === 'gegner' ? ' doppel' : ' wahl doppel';
+    if (!z.rand && (o.zeig === z.s || o.felder?.includes(z.s))) k += ' rat nach';
     if (!z.rand && o.falsch === z.s) k += ' statt';
     if (!z.rand && o.sperre === z.s) k += ' sperre';
-    if (!z.rand && loesung?.nach === z.s) k += ' trifft';
+    if (!z.rand && (o.bedroht ?? pfeile.filter((p) => !p.art).map((p) => p.nach)).includes(z.s))
+      k += ' trifft';
     z.el.className = k;
   }
   const welt = el.firstChild;
-  welt.style.transform = verschiebe(n, ausschnitt(n, o.weit, doppel));
-  welt.classList.toggle('nah', !o.weit && !loesung);
-  welt.lastChild.innerHTML = doppel
-    ? pfeil(doppel, loesung.weg, Math.abs(g.b[loesung.von]) === 2)
-    : '';
+  welt.style.transform = verschiebe(n, ausschnitt(n, o.weit, start, o.rand));
+  welt.classList.toggle('nah', !o.weit && !o.rand && !pfeile.length);
+  welt.lastChild.innerHTML = pfeile
+    .map((p, i) => pfeil(start[i], p.weg, p.springer ?? Math.abs(g.b[p.von]) === 2, p.art))
+    .join('');
 }
 
 // Lässt den Pfeil noch einmal laufen

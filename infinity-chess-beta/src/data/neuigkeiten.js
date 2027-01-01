@@ -204,6 +204,17 @@ export const NEUIGKEITEN = [
       'You can now hear moves, captures and wins, and there is a sound for crossing the edge. You can turn sound off in the options.',
     ],
   },
+  {
+    nr: 20,
+    de: [
+      'Strategie lernen',
+      'Acht Regeln, mit denen du öfter gewinnst, mit Beispielen, Übungen und einem gemischten Training. Du findest sie unter „Lernen“ bei „Besser spielen“.',
+    ],
+    en: [
+      'Learn strategy',
+      'Eight rules that help you win more often, with examples, exercises and mixed training. You will find them under “Learn” in “Play better”.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

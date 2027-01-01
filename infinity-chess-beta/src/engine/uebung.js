@@ -1,6 +1,7 @@
 // Aufgaben zum Blick über den Rand: erzeugen und erklären. Gefragt ist immer genau eine dunkle Figur, und der Schlag
 // geht nur über den Rand.
 import { aktiviereFeld, at, feld, fuerJedesZiel } from './brett.js';
+import { erzeugeZuege, fuehreAus, kopie } from './regeln.js';
 import { wege } from './wege.js';
 
 const WEIT = 3; // so viele Felder jenseits des Randes zeigt das Lernbrett
@@ -15,6 +16,24 @@ export function trifft(g, s, z) {
   let ja = false;
   fuerJedesZiel(g.b, s, (q) => (ja ||= q === z));
   return ja;
+}
+
+// Welche Figuren bedroht die Figur nach dem ruhigen Zug m zugleich? Liefert ihre Felder, wenn es mindestens zwei sind,
+// niemand die Figur schlagen kann und der Gegner mit keinem Zug alle rettet, sonst null.
+export function gabel(g, m) {
+  aktiviereFeld(g.f);
+  const sg = g.turn ? -1 : 1,
+    x = kopie(g);
+  fuehreAus(x, m);
+  const bedroht = (y) => y.b.flatMap((v, z) => (v * sg < 0 && trifft(y, m.to, z) ? [z] : []));
+  const ziele = bedroht(x);
+  if (ziele.length < 2 || x.b.some((v, s) => v * sg < 0 && trifft(x, s, m.to))) return null;
+  for (const r of erzeugeZuege(x)) {
+    const y = kopie(x);
+    fuehreAus(y, r);
+    if (!bedroht(y).length) return null;
+  }
+  return ziele;
 }
 
 // Alle Wege der Figur auf s, mit denen sie z schlägt, als [Zeilen, Spalten], der kürzeste zuerst
