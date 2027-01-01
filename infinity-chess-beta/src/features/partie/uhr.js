@@ -1,12 +1,16 @@
 import { $ } from '../../lib/dom.js';
 import * as engine from '../../engine/index.js';
 import { istBot, state } from '../../state/zustand.js';
+import { spiele } from '../../ui/ton.js';
 
 // Zeitlimit: läuft nur, wenn ein Mensch am Zug ist und nichts davor liegt.
 // Was nach Ablauf geschieht, geben die Aufrufer als Funktion mit.
 let uhr = null;
 let restMs = 0;
 let tick = 0;
+
+const KNAPP = 3000; // ab hier ist die Uhr rot und tickt
+let getickt = null; // Sekunde, zu der es zuletzt getickt hat
 
 // Vorbereitung: 5 Sekunden aufs fertige Brett schauen, gilt für beide Seiten, gezogen wird erst danach
 const VORMS = 5000;
@@ -63,6 +67,7 @@ export function uhrAn(beiAblauf) {
   if (wartet()) return uhrAus();
   restMs = state.partie.o.zeit * 1000;
   tick = Date.now();
+  getickt = null;
   if (!uhr) uhr = setInterval(() => uhrTick(beiAblauf), 200);
   zeigeUhr();
 }
@@ -82,7 +87,12 @@ function uhrTick(beiAblauf) {
   zeigeUhr();
   if (restMs <= 0) {
     uhrAus();
-    beiAblauf();
+    return beiAblauf();
+  }
+  const sek = Math.ceil(restMs / 1000);
+  if (restMs <= KNAPP && sek !== getickt) {
+    getickt = sek;
+    spiele('tick');
   }
 }
 
@@ -98,5 +108,5 @@ export function zeigeUhr() {
   const ms = uhr ? Math.max(0, restMs) : state.partie.o.zeit * 1000;
   u.querySelector('b').style.width = ms / state.partie.o.zeit / 10 + '%';
   u.querySelector('span').textContent = Math.ceil(ms / 1000) + ' s';
-  u.className = uhr && ms <= 3000 ? 'knapp' : '';
+  u.className = uhr && ms <= KNAPP ? 'knapp' : '';
 }

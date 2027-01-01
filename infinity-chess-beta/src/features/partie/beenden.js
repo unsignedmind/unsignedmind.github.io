@@ -6,6 +6,7 @@ import { istBot, istGewertet, partieLaeuft, sichern, state } from '../../state/z
 import { zeichne } from '../../ui/ansicht.js';
 import { derBot, eloText, wer } from '../../ui/beschriftung.js';
 import { archiviere } from '../archiv/daten.js';
+import { spieleEnde } from '../../ui/ton.js';
 import { pruefePartie } from '../erfolge/stand.js';
 import { zaehle } from '../statistik/daten.js';
 import { eloNach, eloStand } from '../statistik/elo.js';
@@ -49,6 +50,7 @@ function beende(beendeStellung) {
   archiviere();
   sichern();
   zeichne();
+  spieleEnde(engine.ende(state.partie.g), state.partie.o.sp === 1);
   sprich();
 }
 

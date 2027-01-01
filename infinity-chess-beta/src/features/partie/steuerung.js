@@ -17,6 +17,7 @@ import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
 import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
 import { beschreibe } from '../../ui/beschriftung.js';
+import { spiele } from '../../ui/ton.js';
 import { registriereRoute } from '../../router.js';
 import { brichAb, merkeStellung, weiter, ziehe } from './ablauf.js';
 import { schweig } from './spruch.js';
@@ -155,6 +156,7 @@ export function initPartie() {
     if (state.partie.g.blind && state.partie.o.sp === 2)
       state.partie.decke = engine.setzen(state.partie.g) ? 'gib' : 'auf';
     state.partie.aus = '';
+    spiele('setzen'); // einer für alle Figuren
     sichern();
     zeichne();
     weiter();

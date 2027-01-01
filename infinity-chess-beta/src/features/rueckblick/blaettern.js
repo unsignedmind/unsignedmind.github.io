@@ -2,6 +2,7 @@ import { warte } from '../../lib/zeit.js';
 import * as engine from '../../engine/index.js';
 import { state } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
+import { spieleZug } from '../../ui/ton.js';
 
 let sprungNr = 0;
 
@@ -14,8 +15,8 @@ function bewege(g, mv, rueck) {
     : { to: mv.to, d, lang: true, opfer: g.b[mv.to] };
 }
 
-// Springt zu Zug i: kurz die Stellung davor, dann wird der Zug gespielt
-export async function springe(i, alt = null) {
+// Springt zu Zug i: kurz die Stellung davor, dann wird der Zug gespielt. Zu hören ist er nur beim Vorwärtsblättern.
+export async function springe(i, alt = null, hoerbar = false) {
   const ich = state.rueckblick,
     nr = ++sprungNr;
   state.rueckblick.i = i;
@@ -28,6 +29,7 @@ export async function springe(i, alt = null) {
   const p = state.rueckblick.pos[i];
   state.rueckblick.vorher = false;
   state.animation = bewege(p.g, alt === null ? p.m : state.rueckblick.ana[i].liste[alt]);
+  if (hoerbar) spieleZug(p.g, p.m, true);
   zeichne();
 }
 
@@ -36,13 +38,14 @@ export function blaettere(schritt) {
     k = i + schritt,
     ende = state.rueckblick.pos.length - 1;
   if (k < 0 || k > ende) return;
-  if (state.rueckblick.alt != null || state.rueckblick.vorher) return springe(k); // Brett zeigt gerade nicht den gespielten Zug
+  if (state.rueckblick.alt != null || state.rueckblick.vorher) return springe(k, null, schritt > 0); // Brett zeigt gerade nicht den gespielten Zug
   sprungNr++;
   state.rueckblick.i = k;
-  if (schritt > 0)
-    state.animation =
-      k < ende ? bewege(state.rueckblick.pos[k].g, state.rueckblick.pos[k].m) : null;
-  else
+  if (schritt > 0) {
+    const p = state.rueckblick.pos[k];
+    state.animation = k < ende ? bewege(p.g, p.m) : null;
+    if (k < ende) spieleZug(p.g, p.m, true);
+  } else
     state.animation =
       i < ende ? bewege(state.rueckblick.pos[i].g, state.rueckblick.pos[i].m, true) : null;
   zeichne();

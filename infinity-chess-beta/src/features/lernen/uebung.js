@@ -5,6 +5,7 @@ import { LEKTIONEN } from '../../data/lektionen.js';
 import { L } from '../../i18n/sprache.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { wiederholePfeil, zeigeLernbrett } from '../../ui/lernbrett.js';
+import { spiele } from '../../ui/ton.js';
 import { geheZu, registriereRoute } from '../../router.js';
 import { pruefeDauer } from '../erfolge/stand.js';
 import { erfolgHinweis } from '../erfolge/text.js';
@@ -54,6 +55,7 @@ function tippe(s) {
   if (s === u.loesung) {
     u.geloest = true;
     u.falsch = null;
+    spiele('richtig');
     if (!lauf.lektion && !u.fehler) {
       merkeSerie(lauf.art, ++lauf.serie);
       u.erfolg = pruefeDauer('blick', lauf.serie);
@@ -62,6 +64,7 @@ function tippe(s) {
     const [von, nach] = u.wer ? [s, u.nach] : [u.von, s];
     u.falsch = { s, sperre: engine.versperrt(u.g, von, nach) };
     u.fehler++;
+    spiele('falsch');
     if (!lauf.lektion) lauf.serie = 0;
   }
   zeichne();
