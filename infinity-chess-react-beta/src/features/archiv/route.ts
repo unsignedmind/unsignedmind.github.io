@@ -1,4 +1,4 @@
 import type { Routenhaken } from '../../router.ts';
 
-// Platzhalter, füllt das Paket, dem dieser Ordner gehört. Die Namen stehen in routen.tsx.
+// Die Liste folgt dem Archiv von selbst
 export const partienHaken: Routenhaken = {};

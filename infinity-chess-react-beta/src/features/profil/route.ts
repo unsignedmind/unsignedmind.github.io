@@ -1,6 +1,8 @@
 import type { Routenhaken } from '../../router.ts';
+import { elowahlLager } from './elo.ts';
 
-// Platzhalter, füllt das Paket, dem dieser Ordner gehört. Die Namen stehen in routen.tsx.
 export const profilHaken: Routenhaken = {};
-// Ohne gewähltes Brett geht es zum Profil
-export const elokurveHaken: Routenhaken = { pruefe: () => 'profil' };
+// Nach dem Neuladen ist die Auswahl weg, dann geht es zum Profil
+export const elokurveHaken: Routenhaken = {
+  pruefe: () => (elowahlLager.lies().kurve ? null : 'profil'),
+};

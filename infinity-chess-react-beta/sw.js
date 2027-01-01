@@ -1,12 +1,12 @@
 // Erzeugt von tools/release.mjs aus src/sw.js
 // Vorlage des Service Workers: offline spielen und Updates auf Knopfdruck.
 
-const VERSION = "01.01.2027, 23:16";
+const VERSION = "01.01.2027, 23:32";
 const VORSATZ = "react-beta-ic-";
 const ALTE_VORSAETZE = [];
-const SPEICHER = "react-beta-ic-01.01.2027, 23:16-df9066af";
+const SPEICHER = "react-beta-ic-01.01.2027, 23:32-ef973b59";
 const DATEIEN = {
-  './': 'sha256-oxsasGCtqgPSe26qEZtjDlhgULeUHKZXxiXeulDO4+Q=',
+  './': 'sha256-9pmRtBVV/JAN9KNccYW+bsn8GcyCS2erC5G8SU+tURY=',
   'app/apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'app/datei-index-B_FmjqRd.css': 'sha256-Czx6lywM82/10tKgfkATuUAloWCTJyF9QvL6f7GRrqI=',
   'app/datei-lilita-one-DJTEF1DC.woff2': 'sha256-JQ/75na8jPWqdfd/f9KIVP1YxJWaG+bwZQK2ToqswCA=',
@@ -15,7 +15,7 @@ const DATEIEN = {
   'app/datei-nunito-800-LYciruku.woff2': 'sha256-M5PUuhi5iMZDlUnLQRacZODk9UXd8ZJbV2QPlShLQMI=',
   'app/icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
   'app/icon-512.png': 'sha256-SniX7vg8jHqrQcoBE2fNQnZx+WFNtqB46/o+uTMXFAs=',
-  'app/start-xvUKwiuY.js': 'sha256-Q3p0UIY0CjzxZueOE6YH8nxxYgbGXQ4PbEzzkM5Csio=',
+  'app/start-DaTb4JP2.js': 'sha256-sLCDeNLpYxSyX9Sn1+64C/cCJQwSX9QoapaF0gMFTjc=',
   'app/worker-C8nB1AYC.js': 'sha256-zRza9r8InEsgdUcFChxNV7l9Kb80JfD+8kNxgFwc4/A=',
   'manifest.webmanifest': 'sha256-drdCljDE2/7ouVCmZf0lF9G5Wh+dTJWewBsX+oyozvc=',
 };

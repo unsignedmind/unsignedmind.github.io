@@ -1,7 +1,12 @@
 import type { Routenhaken } from '../../router.ts';
+import { shopLager, verlasseWare, zeigeAussehen } from './shop.ts';
 
-// Platzhalter, füllt das Paket, dem dieser Ordner gehört. Die Namen stehen in routen.tsx.
 export const shopHaken: Routenhaken = {};
 export const kronenHaken: Routenhaken = {};
-// Ohne gewählte Ware geht es zum Shop
-export const wareHaken: Routenhaken = { pruefe: () => 'shop' };
+export const wareHaken: Routenhaken = {
+  // Ohne gewählte Ware geht es zum Shop
+  pruefe: () => (shopLager.lies().ware ? null : 'shop'),
+  // Der ganze Bildschirm zeigt sich schon im neuen Aussehen
+  betrete: zeigeAussehen,
+  verlasse: verlasseWare,
+};

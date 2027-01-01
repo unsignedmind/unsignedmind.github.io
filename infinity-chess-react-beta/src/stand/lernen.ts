@@ -4,9 +4,12 @@ import type { Groesse } from '../state/typen.ts';
 
 export interface Lernstand {
   readonly fertig: readonly string[];
-  readonly best: Readonly<Record<string, number>>; // längste Serie je Figur, 0 steht für gemischt
+  readonly best: Readonly<Record<string, number>>; // längste Serie je Trainingsart
   readonly brett: Groesse;
 }
+
+// Nummer der Figur, 0 steht für gemischt, oder das Strategie-Training
+export type Trainingsart = number | 'strategie';
 
 const ersatz = (): Lernstand => ({ fertig: [], best: {}, brett: 5 });
 
@@ -33,11 +36,11 @@ export const istFertig = (id: string, s = lernstand.lies()): boolean => s.fertig
 export const merkeFertig = (id: string): void =>
   void lernstand.aendere((s) => (istFertig(id, s) ? s : { ...s, fertig: [...s.fertig, id] }));
 
-export const bestwert = (art: number, s = lernstand.lies()): number => s.best[art] || 0;
+export const bestwert = (art: Trainingsart, s = lernstand.lies()): number => s.best[art] || 0;
 
 export const besterBlick = (s = lernstand.lies()): number => Math.max(0, ...Object.values(s.best));
 
-export const merkeSerie = (art: number, serie: number): void =>
+export const merkeSerie = (art: Trainingsart, serie: number): void =>
   void lernstand.aendere((s) =>
     serie <= bestwert(art, s) ? s : { ...s, best: { ...s.best, [art]: serie } },
   );

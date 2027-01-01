@@ -27,12 +27,14 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import { starteInstallieren } from './features/installieren/installieren.ts';
 import { weiter } from './features/partie/ablauf.ts';
+import { zeigeAussehen } from './features/shop/shop.ts';
 import { zeigeNeuigkeiten } from './features/update/neuigkeiten.ts';
 import { starteUpdate } from './features/update/update.ts';
 import { sprache } from './i18n/sprache.ts';
 import { starteRechner } from './rechner/rechner.ts';
 import { geheZu, starteRouter } from './router.ts';
 import { HAKEN } from './routen.tsx';
+import { konto } from './stand/konto.ts';
 import { holeErfolgeNach, ladeSpielstand, ladeStaende } from './stand/start.ts';
 import { partieLager } from './state/partie.ts';
 import { hoereAufAndereTabs } from './state/speicher.ts';
@@ -46,6 +48,7 @@ function starte() {
   ladeStaende();
   document.documentElement.lang = sprache();
   wendeAussehenAn(); // vor dem ersten Zeichnen, damit die Seite gleich in den gewählten Farben erscheint
+  konto.abonniere(zeigeAussehen); // ein anderer Tab kann etwas einstellen
   holeErfolgeNach();
   ladeSpielstand();
   starteRouter(HAKEN);

@@ -1,4 +1,10 @@
 import type { Routenhaken } from '../../router.ts';
 
-// Platzhalter, füllt das Paket, dem dieser Ordner gehört. Die Namen stehen in routen.tsx.
-export const erfolgeHaken: Routenhaken = {};
+let von: 'partie' | 'profil' = 'profil';
+
+export const erfolgeHaken: Routenhaken = {
+  betrete(vorher) {
+    von = vorher === 'partie' ? 'partie' : 'profil';
+  },
+  zurueck: () => von,
+};

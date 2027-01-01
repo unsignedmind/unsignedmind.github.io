@@ -138,7 +138,10 @@ export function armee(n: number, budget: number, staerke: number): number[];
 export function weglauf(
   g: Pick<Stellung, 'f' | 'b'>,
   m: Zug,
-): [zeilen: number, spalten: number, schritte?: number] | null;
+):
+  | readonly [zeilen: number, spalten: number]
+  | readonly [zeilen: number, spalten: number, schritte: number]
+  | null;
 export function wege(g: Pick<Stellung, 'f' | 'b'>, s: number): [number, number][];
 export function loesungen(g: Stellung, n: number): Zug[];
 export function raetselantwort(g: Stellung, n: number): { m: Zug; ok: boolean };
