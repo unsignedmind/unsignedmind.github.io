@@ -4,7 +4,7 @@ import { KLAENGE } from './klaenge.js';
 import { STIMMEN } from './stimmen.js';
 import { endklang, STIMMUNG, zugklang } from './zugklang.js';
 
-const LAUTSTAERKE = 0.4;
+const LAUTSTAERKE = 0.8;
 const STIMME = 0.5; // die Bots sind leiser als die Züge
 const LANDET = 0.2; // Animation in styles/brett.css, kurz vor deren Ende
 const LANDET_LANG = 0.45; // dieselbe im Rückblick
@@ -86,7 +86,7 @@ export function spieleZug(g, m, lang) {
   const z = an && zugklang(g, m);
   if (!z) return;
   const landet = lang ? LANDET_LANG : LANDET;
-  spiele(z.name, { landet, r: streue() * (z.tief ? 0.84 : 1) });
+  spiele(z.name, { landet, art: m.t, r: streue() * (z.tief ? 0.84 : 1) });
   if (z.rand) spiele('rand', { seite: z.rand, nach: lang ? 0.12 : 0 });
   if (z.dame) spiele('dame', { nach: landet + 0.08 });
 }

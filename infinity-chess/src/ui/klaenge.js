@@ -1,12 +1,17 @@
 // Klänge des Spiels, alle aus Web Audio und ohne Dateien. Grundlage ist ein trockenes Holzbrett.
 import { rausch, ton } from './synth.js';
 
-// Holz auf Holz: ein kurzes Klacken und zwei schnell gedämpfte Eigentöne
+// Holz auf Holz: ein kurzes Klacken und zwei schnell gedämpfte Eigentöne. Jeder Anschlag fällt etwas anders aus,
+// wie bei einer echten Figur, die nie zweimal gleich aufkommt.
+const um = (x, breite) => x * (1 - breite + Math.random() * 2 * breite);
 function tock(k, nach, { g = 1, f = 1 } = {}) {
-  rausch(k, nach, { f: 2100 * f, q: 1.2, d: 0.018, g: 0.5 * g, an: 0.001 });
-  ton(k, nach, { f: [500 * f, 455 * f], d: 0.11, g: 0.5 * g, an: 0.001 });
-  ton(k, nach, { f: 1230 * f, d: 0.045, g: 0.2 * g, an: 0.001 });
+  rausch(k, nach, { f: um(2100 * f, 0.15), q: 1.2, d: 0.018, g: um(0.42 * g, 0.3), an: 0.001 });
+  ton(k, nach, { f: [500 * f, 455 * f], d: um(0.1, 0.15), g: 0.5 * g, an: 0.001 });
+  ton(k, nach, { f: um(1230 * f, 0.06), d: 0.045, g: um(0.18 * g, 0.5), an: 0.001 });
 }
+
+// Tonhöhe je Art: Der Bauer klingt leicht, die Dame schwer. So wiederholt sich der Klang seltener.
+const GEWICHT = [1, 1.2, 1.1, 1, 0.9, 0.82];
 
 // Warmer Ton für Melodien, etwa wie ein Xylophon
 function stab(k, nach, f, d, g = 0.3) {
@@ -18,29 +23,22 @@ function stab(k, nach, f, d, g = 0.3) {
 const C5 = 523.25,
   E5 = 659.25,
   G5 = 783.99,
-  A4 = 440,
   C6 = 1046.5,
   E6 = 1318.5,
   G6 = 1568;
 
 // Jeder Eintrag: [Dauer in s, Funktion(k, zusatz)]
 export const KLAENGE = {
-  setzen: [0.1, (k) => tock(k, 0, { g: 0.9 })],
+  setzen: [0.1, (k, { art = 0 }) => tock(k, 0, { g: 0.85, f: GEWICHT[art] })],
   // landet: wann die Figur in der Animation ankommt
-  ziehen: [
-    0.3,
-    (k, { landet = 0.2 }) => {
-      rausch(k, 0, { f: [700, 1100], q: 0.9, d: landet, g: 0.11, an: landet * 0.4 });
-      tock(k, landet);
-    },
-  ],
+  ziehen: [0.3, (k, { landet = 0.2, art = 0 }) => tock(k, landet, { g: 0.8, f: GEWICHT[art] })],
   schlagen: [
     0.35,
-    (k, { landet = 0.2 }) => {
-      rausch(k, 0, { f: [700, 1300], q: 0.9, d: landet, g: 0.11, an: landet * 0.4 });
-      tock(k, landet, { g: 1.15, f: 0.78 });
-      tock(k, landet + 0.06, { g: 0.95, f: 0.66 });
-      ton(k, landet, { f: [260, 170], d: 0.13, g: 0.45, typ: 'triangle', an: 0.001 });
+    (k, { landet = 0.2, art = 0 }) => {
+      const f = GEWICHT[art];
+      tock(k, landet, { g: 1.1, f: 0.8 * f });
+      tock(k, landet + um(0.06, 0.15), { g: 0.85, f: 0.68 * f });
+      ton(k, landet, { f: [260, 170], d: 0.13, g: 0.4, typ: 'triangle', an: 0.001 });
     },
   ],
   // seite: Verlauf im Stereobild, am einen Rand hinaus und am anderen herein
@@ -77,12 +75,15 @@ export const KLAENGE = {
       stab(k, 0.1, E6, 0.5, 0.16);
     },
   ],
+  // Drei weiche Schritte abwärts, die auf einem ruhigen Grundton enden
   niederlage: [
     0.8,
-    (k) => {
-      stab(k, 0, C5, 0.4, 0.34);
-      stab(k, 0.26, A4, 0.54, 0.36);
-    },
+    (k) =>
+      [
+        [0, G5, 0.3],
+        [0.15, E5, 0.3],
+        [0.3, C5, 0.5],
+      ].forEach(([t, f, d], i) => ton(k, t, { f, d, g: 0.3 - i * 0.03, an: 0.02 })),
   ],
   remis: [0.6, (k) => [0, 0.2].forEach((t) => stab(k, t, G5, 0.38, 0.28))],
   tick: [0.03, (k) => ton(k, 0, { f: 1900, d: 0.03, g: 0.28, an: 0.001 })],

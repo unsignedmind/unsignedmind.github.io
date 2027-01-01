@@ -72,35 +72,3 @@ export function rausch(k, nach, o) {
   quelle.start(t, Math.random() * 0.5);
   quelle.stop(t + o.d + 0.02);
 }
-
-// Laut aus einer Kehle: ein obertonreicher Ton durch bewegliche Resonanzen wie im Mund.
-// mund: Liste [Verlauf der Frequenz, Lautstärke, Schärfe], rau: [Schläge pro Sekunde, Tiefe 0 bis 1]
-export function kehle(k, nach, o) {
-  const { ctx } = k,
-    t = k.t + nach,
-    h = huelle(k, t, o);
-  const s = schwinger(k, t, { ...o, typ: o.typ || 'sawtooth' });
-  let quelle = s;
-  if (o.rau) {
-    const [takt, tiefe] = o.rau,
-      wackel = ctx.createOscillator(),
-      staerke = ctx.createGain();
-    quelle = ctx.createGain();
-    quelle.gain.value = 1 - tiefe / 2;
-    staerke.gain.value = tiefe / 2;
-    wackel.frequency.value = takt;
-    wackel.connect(staerke).connect(quelle.gain);
-    wackel.start(t);
-    wackel.stop(t + o.d + 0.02);
-    s.connect(quelle);
-  }
-  for (const [f, laut, q = 6] of o.mund) {
-    const filter = ctx.createBiquadFilter(),
-      g = ctx.createGain();
-    filter.type = 'bandpass';
-    filter.Q.value = q;
-    verlauf(filter.frequency, f, t, o.d);
-    g.gain.value = laut;
-    quelle.connect(filter).connect(g).connect(h);
-  }
-}
