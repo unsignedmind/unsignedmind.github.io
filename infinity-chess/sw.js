@@ -4,7 +4,7 @@
 // release:start
 const VERSION = '01.01.2027, 04:55';
 const DATEIEN = {
-  './': 'sha256-F7vptDyctH6zZ1KfLWHweSQCYPQSimQVZikmrK1R6ek=',
+  './': 'sha256-rhlEgEY4D0lQdyfVeo1rmZcfAwZXflIOB9fLkXMp9Bg=',
   'manifest.webmanifest': 'sha256-QZdOQmOygMaqJo+IHmFJCKSKBtiVgTj0kNB21s2WuJ0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -26,7 +26,7 @@ const DATEIEN = {
   'styles/lernen.css': 'sha256-wA6S00cLs5p+J3Fz0E0yV6is95WSGu3/FPc0/K+mMBM=',
   'styles/menue.css': 'sha256-hXT3XsDFtq2aCZj+hxYxdA5SwsXpxtO7gmVSur21D40=',
   'styles/overlay.css': 'sha256-qwLvyzYXljSTvOkYxyDsMi7zBgZ2J5En0oX0UghHP9E=',
-  'styles/profil.css': 'sha256-Yh4iP/fnUlVF16CjQb7VVLyLkmbAJUudkBffqhhwnWU=',
+  'styles/profil.css': 'sha256-p54xC3DJQDo+wgPJTO1w1fwb8JvMuvDv03M3GfPx77s=',
   'styles/raetsel.css': 'sha256-I6cFRLsKKrtVDDtSFP0/30vLTSVgIhZBBN64av4ZuUg=',
   'styles/rueckblick.css': 'sha256-vKJY8Uehb73xAKQr4Qx0rfYYmIQJr4tj0TU7bvqo6bo=',
   'styles/schriften.css': 'sha256-ovNQuOyYpqXGw75dUOAm5Gu0rf+Z5Lwp2ih/lKO7RW8=',

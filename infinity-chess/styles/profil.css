@@ -72,6 +72,20 @@ button.elo:focus-visible {
 .elo.nie .mini {
   opacity: 0.45;
 }
+/* Schmale Handys: Platz für lange Namen neben vierstelligen Zahlen */
+@media (max-width: 379px) {
+  button.elo {
+    grid-template-columns: 44px 1fr auto;
+    gap: 8px;
+  }
+  button.elo .ic {
+    display: none;
+  }
+  button.elo strong {
+    gap: 4px;
+    font-size: 26px;
+  }
+}
 #kurvenbild svg {
   display: block;
   width: 100%;
