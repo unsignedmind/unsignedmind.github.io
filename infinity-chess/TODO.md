@@ -34,7 +34,10 @@ Figur, wenn ein Spruch erscheint: Piep fiepst, Grimm knurrt, Olga ruft „Schuhu
 `sprich` in `partie/spruch.js`, dort steht mit `ereignis` auch schon fest, was gerade passiert ist. Keine gesprochene Sprache.
 Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Klang des Zugs nicht überdecken.
 
-**Offen:** Ist Ton von Anfang an ein? Vorschlag: ja, aber leise.
+**Entschieden:** Ton ist von Anfang an ein, aber leise. Die Bots melden sich nur bei besonderen Momenten, nicht bei ruhigen
+Zügen. Züge über den Rand haben einen eigenen Klang.
+
+**Stand:** Gebaut. Als Nächstes die Klänge mit dem Besitzer anhören und anpassen, dann die Beta auf dem iPhone testen.
 
 ## 6. Erfolge
 

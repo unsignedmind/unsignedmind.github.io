@@ -22,6 +22,7 @@ import { initKalender } from './features/raetsel/kalender.js';
 import { initRaetsel } from './features/raetsel/steuerung.js';
 import { initRueckblick } from './features/rueckblick/steuerung.js';
 import { initShop } from './features/shop/shop.js';
+import { initTonschalter } from './features/ton/schalter.js';
 import { initSprachwahl } from './features/sprachwahl/sprachwahl.js';
 import { initProfil } from './features/profil/profil.js';
 import { initNeuigkeiten, zeigeNeuigkeiten } from './features/update/neuigkeiten.js';
@@ -48,6 +49,7 @@ initAnleitung();
 initLernen();
 initUebung();
 initSprachwahl();
+initTonschalter();
 initUpdate();
 initNeuigkeiten();
 

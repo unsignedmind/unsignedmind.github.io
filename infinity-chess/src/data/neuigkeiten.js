@@ -182,6 +182,17 @@ export const NEUIGKEITEN = [
       'Tap an Elo in your profile to see how it has changed, along with wins, draws and losses.',
     ],
   },
+  {
+    nr: 18,
+    de: [
+      'Infinity Chess klingt',
+      'Züge, Schläge und Siege sind jetzt zu hören, und wer über den Rand zieht, hört auch das. Jeder Bot hat seine eigene Stimme. Ausschalten kannst du den Ton in den Optionen.',
+    ],
+    en: [
+      'Infinity Chess has sound',
+      'You can now hear moves, captures and wins, and there is a sound for crossing the edge. Every bot has a voice of its own. You can turn sound off in the options.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

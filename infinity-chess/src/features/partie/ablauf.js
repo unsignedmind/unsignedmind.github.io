@@ -7,6 +7,7 @@ import { L } from '../../i18n/sprache.js';
 import { erlaubteZuege, istBot, leereAuswahl, sichern, state } from '../../state/zustand.js';
 import { zeichne } from '../../ui/ansicht.js';
 import { derBot, wer } from '../../ui/beschriftung.js';
+import { spiele, spieleEnde, spieleZug } from '../../ui/ton.js';
 import { archiviere } from '../archiv/daten.js';
 import { holeRat, kommentiere, verwirfRat, willKommentieren } from './coach.js';
 import { schweig, sprich } from './spruch.js';
@@ -41,6 +42,7 @@ export function ziehe(m, hinweis) {
   else state.animation = { to: m.to, d: m.from >= 0 ? engine.weglauf(g, m) : null };
   const alt = m.to >= 0 ? g.b[m.to] : 0;
   if (alt) state.partie.weg[alt < 0 ? 1 : 0].push(Math.abs(alt));
+  spieleZug(g, m);
   engine.mach(g, m);
   state.partie.letzt = m.from === -2 ? null : { from: m.from, to: m.to, t: m.t };
   if (g.blind && vorher && state.partie.o.sp === 2) {
@@ -56,9 +58,11 @@ export function ziehe(m, hinweis) {
   archiviere();
   sichern();
   zeichne();
+  const e = engine.ende(g);
+  if (e) spieleEnde(e, state.partie.o.sp === 1, true);
   sprich();
   // Vor weiter(), damit der Kommentar gerechnet ist, bevor der Bot antwortet
-  if (kommentieren && !engine.ende(g)) kommentiere(state.partie.hist.at(-1).g, m);
+  if (kommentieren && !e) kommentiere(state.partie.hist.at(-1).g, m);
   weiter();
 }
 
@@ -94,6 +98,7 @@ export async function weiter() {
     }
     state.partie.letzt = null;
     state.partie.aus = L('Aufgedeckt!', 'Revealed!');
+    spiele('setzen'); // einer für alle Figuren
     sichern();
     zeichne();
     return weiter();

@@ -69,6 +69,12 @@ Brett oder App-Design ist dort nur ein weiterer Eintrag mit seinen Farben. Die F
 `src/data/figuren.js`. Farben gehören deshalb als Variable in die
 Stylesheets, nicht als fester Wert. `tests/shop.test.js` prüft, ob alles lesbar bleibt.
 
+## Ton
+
+Alle Klänge entstehen mit Web Audio, es gibt keine Dateien: `src/ui/klaenge.js` für das Spiel, `src/ui/stimmen.js` für die
+Bots. Welcher Zug wie klingt, steht in `src/ui/zugklang.js`. Abgespielt wird über `src/ui/ton.js`, immer dort, wo etwas
+geschieht, und nie in `zeichne()`.
+
 ## Aufbau
 
 ```
@@ -78,7 +84,7 @@ styles/         ein Stylesheet je Bereich, Reihenfolge wie in index.html
 src/
   main.js       Einstieg
   router.js     Bildschirme und Wege dazwischen
-  features/     je Bereich ein Ordner: partie, rueckblick, raetsel, einrichten, archiv, profil, shop, …
+  features/     je Bereich ein Ordner: partie, rueckblick, raetsel, einrichten, archiv, profil, shop, ton, …
   ui/           gemeinsame Teile der Oberfläche: Brett, Figuren, untere Leiste, Aktionsleiste, Overlay
   i18n/         Deutsch und Englisch
   state/        gemeinsamer Zustand und einziger Zugang zum localStorage

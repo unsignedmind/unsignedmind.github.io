@@ -8,6 +8,7 @@ import { hilfenAn, leereAuswahl, setzeZoom, sichern, state, zoomAn } from '../..
 import { AKTIONEN } from '../../ui/aktionsleiste.js';
 import { registriereAnsicht, zeichne } from '../../ui/ansicht.js';
 import { betrachteGegner, waehleFigur } from '../../ui/auswahl.js';
+import { spiele, spieleZug } from '../../ui/ton.js';
 import { geheZu, registriereRoute } from '../../router.js';
 import { kommentar, lobImRaetsel, tadelImRaetsel, aussichtslos, wendeText } from '../coach/text.js';
 import { letzteStufe } from '../coach/tipp.js';
@@ -39,6 +40,7 @@ function fuehreRaetselzugAus(m) {
   state.animation = m.from >= 0 ? { to: m.to, d: engine.weglauf(state.raetsel.g, m) } : null;
   const alt = m.to >= 0 ? state.raetsel.g.b[m.to] : 0;
   if (alt) state.raetsel.weg[alt < 0 ? 1 : 0].push(Math.abs(alt));
+  spieleZug(state.raetsel.g, m);
   engine.mach(state.raetsel.g, m);
   state.raetsel.letzt = m;
   state.raetsel.rat = null;
@@ -92,6 +94,7 @@ async function raetselZug(m) {
       );
     r.zustand = 'geloest';
     r.kronen = merkeLoesung(r);
+    spiele('geloest', { nach: 0.5 });
     return zeichne();
   }
   if (r.n && !r.rest) return falsch(noch());

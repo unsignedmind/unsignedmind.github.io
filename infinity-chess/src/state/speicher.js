@@ -11,6 +11,7 @@ export const SCHLUESSEL = {
   kronen: 'infinity-kronen',
   lernen: 'infinity-lernen',
   sprache: 'infinity-sprache',
+  ton: 'infinity-ton',
   neuigkeiten: 'infinity-neuigkeiten',
   ersteFassung: 'rundum-schach-1',
 };
