@@ -125,6 +125,7 @@ export const ENGLISCH = {
   'Koordinaten am Brett': 'Board coordinates',
   Ton: 'Sound',
   Klänge: 'Sounds',
+  'Auf lautlos gestellt bleibt auch das Spiel stumm': 'In silent mode the game stays silent too',
   'Züge, Partieende, Rätsel und Uhr': 'Moves, end of the game, puzzles and clock',
   'Neue Partie einrichten': 'Set up a new game',
   'Zum Startmenü': 'Main menu',
