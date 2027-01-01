@@ -2,9 +2,9 @@
 // und wartet, bis jemand „Aktualisieren“ drückt. Version und Dateiliste schreibt `npm run release`.
 
 // release:start
-const VERSION = '01.01.2027, 04:55';
+const VERSION = '01.01.2027, 13:52';
 const DATEIEN = {
-  './': 'sha256-rhlEgEY4D0lQdyfVeo1rmZcfAwZXflIOB9fLkXMp9Bg=',
+  './': 'sha256-ZkIQtagYjxucG2XidTf4dIi8JeSrDDuZWDZcS6Zaiyc=',
   'manifest.webmanifest': 'sha256-QZdOQmOygMaqJo+IHmFJCKSKBtiVgTj0kNB21s2WuJ0=',
   'apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
@@ -77,7 +77,7 @@ const DATEIEN = {
   'src/features/lernen/stand.js': 'sha256-QPoaZtNLVBsB5euNOvxGIwdNv7+xUfWnQQf9SuckwfM=',
   'src/features/lernen/text.js': 'sha256-C9gRELEoQmxpO0EbMWzMEoEfG1FhyXR0XFjSKLFRDwM=',
   'src/features/lernen/uebung.js': 'sha256-iVd/HFqmRr2b6XeCqHJXq54SLJOxgN9GOibOAKirDQM=',
-  'src/features/menue/menue.js': 'sha256-LAdxp9cGAwvqntx9Nf8UaQsYi1VmOo3X4OdzLR8BWrI=',
+  'src/features/menue/menue.js': 'sha256-bIIssOkmQm/Kr+V4YzI4wsgyQDtWD2YRkOLL5BYZGwM=',
   'src/features/partie/ablauf.js': 'sha256-oia52IycGdLuFND5O5lEHeGhMX4b7EhiuiKIKC+GXI8=',
   'src/features/partie/ansicht.js': 'sha256-f8A9MXez4VJ5ywohYHU13Y9laSjijfHv86Utw2khDFQ=',
   'src/features/partie/beenden.js': 'sha256-leZBd1sXIQ8yOO3TFX4Gw2mEMci17pe/Brddca7btlA=',
@@ -96,7 +96,7 @@ const DATEIEN = {
   'src/features/profil/kurve.js': 'sha256-OiDu6oowe3uHFjfDiNYMKzq1WiuS7ELGyGZFZihop5Q=',
   'src/features/profil/profil.js': 'sha256-OlS1aIU3zTttReupDKa9xzDArEHQA4ZwLHfsXCETVOw=',
   'src/features/raetsel/ansicht.js': 'sha256-xiuX5XKYyby3lFNJ3s8xP84zveSDZ01qLNMIqsTkgQc=',
-  'src/features/raetsel/kalender.js': 'sha256-gi2rEYjhISf0ne/WEg5Fcv7W8nCb6NYLvyzemo/qQ9k=',
+  'src/features/raetsel/kalender.js': 'sha256-Y9I6cdeB2dz7JnfAP39RIiuXCAzsn3iuKlEmJ3GPZPg=',
   'src/features/raetsel/raetsel.js': 'sha256-aqCXVbwSE3zDjJlYATzuyyj5kL/MH+zT5ybm4HY0m9Q=',
   'src/features/raetsel/steuerung.js': 'sha256-QOLImJJPDjgmBSy9mtmpylWqgAzy+OVjNQpnT4Te+KA=',
   'src/features/rueckblick/analyse.js': 'sha256-1wICCfOjJo2HXlgxZPifoiVtQIhBFeDBySJ43KQRnLs=',
@@ -120,7 +120,7 @@ const DATEIEN = {
   'src/lib/embla-carousel.js': 'sha256-WCsrFIrVcMscAkgF7VCSN9if5M1Q8nZomIiGZRU+CWw=',
   'src/lib/kronen.js': 'sha256-mjrJ+65URmvs325HGa6rBnEIUeUV33qe9JQ4CLPKPfM=',
   'src/lib/kurve.js': 'sha256-6kx0RaVcCH61IJZF6ln5ClRweAT7f4K7FjzkQF3UiEs=',
-  'src/lib/zeit.js': 'sha256-kwg1kCnVHIKjEZteHzZgrpUDXYOwahxGtWM1fC0/s/4=',
+  'src/lib/zeit.js': 'sha256-LQkqFDrv2NWoc1o+eXA84iKDb+FMz1vOHFvxmWYl85s=',
   'src/lib/zufall.js': 'sha256-JQwmFL4uB6OtPZbPXE0aYyuul0m/skmgvadRmWpDK28=',
   'src/main.js': 'sha256-zOWOEpt4v3b1/ZWTBkN6k9PtuOxrwcclDptfLK6xM4Y=',
   'src/router.js': 'sha256-YoUiiISeIjXRWQgXKYwodSr5FU3W4693tczMk8lv8vU=',
