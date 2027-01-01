@@ -1,0 +1,8 @@
+package-lock.json
+# Erzeugt von tools/release.mjs
+/app/
+/index.html
+/sw.js
+*.webmanifest
+.bau/
+src/fonts/

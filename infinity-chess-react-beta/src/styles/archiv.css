@@ -1,0 +1,22 @@
+/* Vergangene Partien */
+.partie {
+  grid-template-columns: 76px 1fr;
+  padding: 12px 14px;
+}
+.partie small {
+  font-size: 14px;
+}
+.partie.s {
+  border-left: 8px solid var(--akz);
+}
+.partie.n {
+  border-left: 8px solid var(--b);
+}
+#pliste {
+  display: grid;
+  gap: 12px;
+}
+.leer {
+  text-align: center;
+  margin: 40px 0;
+}

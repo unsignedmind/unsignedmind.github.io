@@ -1,0 +1,8 @@
+/* Das Element, in das React zeichnet, soll für das Layout nicht da sein */
+#wurzel {
+  display: contents;
+}
+/* Bekommt den Fokus, wenn das Ergebnis erscheint, wie die Überschriften der Bildschirme */
+#austitel {
+  outline: none;
+}

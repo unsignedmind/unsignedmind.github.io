@@ -2,9 +2,9 @@ name: Infinity Chess
 
 on:
   push:
-    paths: ['infinity-chess/**', 'infinity-chess-beta/**', '.github/workflows/infinity-chess.yml']
+    paths: ['infinity-chess/**', 'infinity-chess-beta/**', 'infinity-chess-react-beta/**', '.github/workflows/infinity-chess.yml']
   pull_request:
-    paths: ['infinity-chess/**', 'infinity-chess-beta/**', '.github/workflows/infinity-chess.yml']
+    paths: ['infinity-chess/**', 'infinity-chess-beta/**', 'infinity-chess-react-beta/**', '.github/workflows/infinity-chess.yml']
 
 permissions:
   contents: read
@@ -16,10 +16,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ordner: [infinity-chess, infinity-chess-beta]
+        ordner: [infinity-chess, infinity-chess-beta, infinity-chess-react-beta]
     env:
-      # Eine Beta gibt es nicht immer. Die App selbst muss da sein.
-      PRUEFEN: ${{ matrix.ordner == 'infinity-chess' }}
+      # Die Beta gibt es nicht immer. Die App selbst und die React-Fassung müssen da sein.
+      PRUEFEN: ${{ matrix.ordner != 'infinity-chess-beta' }}
     steps:
       - uses: actions/checkout@v4
       - name: Beta suchen

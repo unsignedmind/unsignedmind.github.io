@@ -1,0 +1,157 @@
+/* Als App installieren: Knopf auf der Startseite und Pop-up mit der Anleitung */
+#instauf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 16px;
+  border: 2px solid var(--a);
+  border-radius: 18px;
+  background: none;
+  text-align: left;
+  line-height: 1.25;
+}
+#instauf span {
+  flex: 1;
+}
+#instauf b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+}
+#instauf small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+#instauf .ic {
+  flex: none;
+}
+#instauf .ic:first-child {
+  width: 30px;
+  height: 30px;
+  color: var(--akz);
+}
+#inst {
+  padding-top: 16px;
+  padding-bottom: 0;
+}
+#inst header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#inst header h2 {
+  margin: 0;
+}
+#instwahl {
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 12px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--deep);
+}
+#instwahl button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-weight: 800;
+}
+#instwahl button[aria-pressed='true'] {
+  background: var(--a);
+  color: var(--dunkel);
+}
+#instbild {
+  margin-top: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--a);
+}
+/* Auf niedrigen Bildschirmen schrumpft das Bild, damit die Knöpfe zu sehen bleiben */
+#instbild svg {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 100dvh - 442px, 290px);
+  font-family: system-ui, sans-serif;
+}
+/* Feste Höhe, damit die Knöpfe von Schritt zu Schritt nicht springen */
+#instschritt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 178px;
+  padding: 10px 0 12px;
+}
+/* Platz für den Link zur Anleitung */
+#instschritt:has(+ #instselbst:not([hidden])) {
+  min-height: 128px;
+}
+#instnr {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--akz);
+}
+#insttitel {
+  font-size: 22px;
+}
+#insttext {
+  margin: 0;
+  line-height: 1.35;
+}
+#insthilfe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-top: 3px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 14px;
+  background: var(--karte);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+#insthilfe span {
+  flex: 1;
+}
+#insthilfe .ic {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  vertical-align: -3px;
+}
+#instanders {
+  background: var(--deep);
+}
+/* Bleibt auch dann sichtbar, wenn der Dialog scrollt */
+#instknoepfe {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 10px;
+  padding: 6px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--dialog);
+}
+@media (max-height: 640px) {
+  #instschritt {
+    min-height: 0;
+    padding-top: 6px;
+  }
+}
+#instknoepfe .knopf {
+  min-height: 52px;
+}
+#instweiter {
+  flex: 1;
+  font-size: 18px;
+}
+#instselbst {
+  width: 100%;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

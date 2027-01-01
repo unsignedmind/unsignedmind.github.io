@@ -1,0 +1,434 @@
+/* Erfolge: Abzeichen, Vitrine im Profil, Liste, Fenster und die Zeile nach der Partie */
+:root {
+  --bronze: #d98b4f;
+  --silber: #cdd5e2;
+  --gold: #ffd23f;
+}
+/* Farben fest wie bei den Gesichtern der Bots, damit die Motive in jedem Design lesbar sind */
+.abzeichen {
+  --kontur: #2a0619;
+  --licht: #fffaf2;
+  --rosa: #f0567f;
+  --gelb: #ffd23f;
+  --petrol: #4fc4bd;
+  display: block;
+  flex: none;
+  width: var(--s, 56px);
+  height: var(--s, 56px);
+  border-radius: 27%;
+}
+.abzeichen > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--s, 56px) * 0.27);
+  background: var(--grund);
+}
+.abzeichen.gr0 {
+  --grund: #ffc2d1;
+}
+.abzeichen.gr1 {
+  --grund: #ffe39a;
+}
+.abzeichen.gr2 {
+  --grund: #cdbdfb;
+}
+.abzeichen.offen {
+  --grund: var(--deep);
+  --kontur: var(--soft);
+  --licht: var(--deep);
+  --rosa: var(--deep);
+  --gelb: var(--deep);
+  --petrol: var(--deep);
+  opacity: 0.8;
+}
+.abzeichen.st1,
+.abzeichen.st2,
+.abzeichen.st3 {
+  padding: calc(var(--s, 56px) * 0.085);
+}
+.abzeichen:is(.st1, .st2, .st3) > svg {
+  border-radius: calc(var(--s, 56px) * 0.185);
+}
+.st1 {
+  background: var(--bronze);
+}
+.st2 {
+  background: var(--silber);
+}
+.st3 {
+  background: var(--gold);
+}
+.abzeichen svg * {
+  stroke: var(--kontur);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.abzeichen svg svg * {
+  stroke-width: 2.4;
+}
+.abzeichen .m-h {
+  fill: var(--licht);
+}
+.abzeichen .m-d {
+  fill: var(--kontur);
+}
+.abzeichen .m-r {
+  fill: var(--rosa);
+}
+.abzeichen .m-g {
+  fill: var(--gelb);
+}
+.abzeichen .m-t {
+  fill: var(--petrol);
+}
+.abzeichen .m-l {
+  fill: none;
+}
+.abzeichen .ohne {
+  stroke: none;
+}
+.abzeichen .m-p {
+  fill: none;
+  stroke-width: 10;
+}
+.abzeichen .innen {
+  stroke: var(--gelb);
+  stroke-width: 4.5;
+}
+.abzeichen .breit .m-p {
+  stroke-width: 13;
+}
+.abzeichen .breit .innen {
+  stroke-width: 7;
+}
+.abzeichen .au,
+.abzeichen .um {
+  fill: var(--kontur);
+  stroke: none;
+}
+.abzeichen svg .m-d * {
+  stroke: var(--licht);
+}
+.abzeichen .m-d .au,
+.abzeichen .m-d .um {
+  fill: var(--licht);
+}
+
+.plakette {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 9px;
+  color: #2a0619;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.balken {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--deep);
+  overflow: hidden;
+}
+.balken i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--akz);
+}
+.fortschritt {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+}
+
+/* Vitrine im Profil */
+#vitrine {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--karte);
+  text-align: left;
+}
+.regal {
+  --s: clamp(44px, 14vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#vitrine .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--soft);
+}
+.ziel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ziel small {
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--soft);
+}
+.ziel > small,
+.ziel .balken {
+  grid-column: 1 / -1;
+}
+
+/* Liste */
+#erfolgstand {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px 16px;
+  border-radius: 20px;
+  background: var(--karte);
+  font-weight: 800;
+}
+#erfolgstand > b {
+  font:
+    400 44px/1 'Lilita One',
+    Nunito,
+    sans-serif;
+  color: var(--akz);
+}
+#erfolgstand div {
+  display: grid;
+  gap: 6px;
+}
+#erfolgliste {
+  display: grid;
+  gap: 14px;
+}
+#erfolgliste .reihe {
+  margin-top: 10px;
+}
+#erfolgliste h2 {
+  font-size: 23px;
+}
+.erfolge {
+  border-radius: 20px;
+  background: var(--karte);
+  overflow: hidden;
+}
+.erfolge button {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px 12px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.erfolge button + button {
+  border-top: 2px solid var(--bg);
+}
+.erfolge button:focus-visible {
+  outline-offset: -3px; /* .erfolge schneidet außen ab */
+}
+.erfolge button > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.erfolge b {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.erfolge small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.erfolge strong {
+  font-weight: 800;
+}
+.erfolge .ic {
+  color: var(--akz);
+}
+
+/* Fenster zu einem Erfolg */
+#erfolgdetail {
+  --s: 96px;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+#erfolgdetail header {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+#erfolgdetail h2 {
+  margin-bottom: 6px;
+  font-size: 28px;
+}
+#erfolgdetail p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+#erfolgdetail header p {
+  color: var(--soft);
+}
+#erfolgdetail header b {
+  font-weight: 800;
+}
+#erfolgdetail table {
+  width: calc(100% + 12px);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 6px;
+  margin: -6px;
+}
+#erfolgdetail th {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--soft);
+}
+#erfolgdetail th:first-child {
+  width: 30%;
+  text-align: left;
+}
+#erfolgdetail .reise th:first-child {
+  width: 36%;
+}
+#erfolgdetail .dauer th {
+  width: auto;
+  text-align: center;
+}
+#erfolgdetail .reise tbody th {
+  font-size: 16px;
+  color: var(--ink);
+}
+#erfolgdetail td {
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--deep);
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+}
+#erfolgdetail td.da {
+  background: var(--akz);
+  color: var(--auf);
+}
+#erfolgdetail td span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+#erfolgdetail td .ic {
+  width: 16px;
+  height: 16px;
+}
+#erfolgdetail .reise td .ic {
+  width: 20px;
+  height: 20px;
+}
+.nurhoeren {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Nach der Partie */
+#erfolgzeile {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 14px 10px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--karte);
+  text-align: left;
+}
+#erfolgzeile > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+#erfolgzeile small {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--soft);
+}
+#erfolgzeile.neu small {
+  color: var(--akz);
+}
+#erfolgzeile b {
+  font:
+    400 23px/1.1 'Lilita One',
+    Nunito,
+    sans-serif;
+}
+#erfolgzeile .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--soft);
+}
+.stapelbild {
+  display: flex;
+}
+.stapelbild .abzeichen + .abzeichen {
+  margin-left: -18px;
+  box-shadow: 0 0 0 3px var(--karte);
+}
+@media (max-height: 740px) {
+  #erfolgzeile {
+    --s: 44px;
+    padding-block: 6px;
+  }
+  #erfolgzeile > span > span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+.erfolghinweis {
+  --s: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 16px;
+  background: var(--karte);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.erfolghinweis small {
+  display: block;
+  font-size: 14px;
+  color: var(--akz);
+}
