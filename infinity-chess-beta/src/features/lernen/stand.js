@@ -15,6 +15,8 @@ export function merkeFertig(id) {
 // Längste Serie mit einer Figur, 0 steht für gemischt
 export const bestwert = (art) => stand.best[art] || 0;
 
+export const besterBlick = () => Math.max(0, ...Object.values(stand.best));
+
 export function merkeSerie(art, serie) {
   if (serie <= bestwert(art)) return;
   stand.best[art] = serie;

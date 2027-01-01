@@ -182,6 +182,17 @@ export const NEUIGKEITEN = [
       'Tap an Elo in your profile to see how it has changed, along with wins, draws and losses.',
     ],
   },
+  {
+    nr: 18,
+    de: [
+      'Erfolge',
+      'Im Profil warten 17 Abzeichen auf dich, manche in Bronze, Silber und Gold. Was deine gespeicherten Partien schon hergeben, ist gutgeschrieben.',
+    ],
+    en: [
+      'Achievements',
+      'There are 17 badges to earn in your profile, some in bronze, silver and gold. Anything your saved games already qualify for has been credited.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

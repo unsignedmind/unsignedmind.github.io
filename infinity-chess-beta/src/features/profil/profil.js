@@ -5,6 +5,7 @@ import { zahlen } from '../../ui/kennzahlen.js';
 import { registriereRoute } from '../../router.js';
 import { keinePartien, partieKarte } from '../archiv/archiv.js';
 import { partien } from '../archiv/daten.js';
+import { zeigeVitrine } from '../erfolge/erfolge.js';
 import { statistik } from '../statistik/daten.js';
 import { initElo, zeigeElo } from './elo.js';
 import { initKurve } from './kurve.js';
@@ -19,6 +20,7 @@ function zeigeProfil() {
     [L('Siege', 'Wins'), summe('s')],
     [L('Beste Serie', 'Best streak'), statistik.best || 0],
   ]);
+  zeigeVitrine();
   zeigeElo();
   $('alle').textContent = L(`Alle ${partien.length} ansehen`, `View all ${partien.length}`);
   $('alle').hidden = partien.length <= LETZTE;
