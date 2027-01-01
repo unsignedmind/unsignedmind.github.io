@@ -215,6 +215,17 @@ export const NEUIGKEITEN = [
       'Eight rules that help you win more often, with examples, exercises and mixed training. You will find them under “Learn” in “Play better”.',
     ],
   },
+  {
+    nr: 21,
+    de: [
+      'Coach wegklicken',
+      'Verdeckt die Sprechblase des Coaches etwas, schließt du sie mit dem X. Der Knopf „Tipp“ holt einen Tipp wieder zurück.',
+    ],
+    en: [
+      'Dismiss the coach',
+      'If the coach’s speech bubble covers something, close it with the X. The “Hint” button brings a hint back.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

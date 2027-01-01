@@ -4,6 +4,7 @@ import { DU, L } from '../../i18n/sprache.js';
 import { darfZoom, hilfenAn, state, zoomAn } from '../../state/zustand.js';
 import { ICONS, zeigeAktionen } from '../../ui/aktionsleiste.js';
 import { blickText, farbe } from '../../ui/beschriftung.js';
+import { zeichne } from '../../ui/ansicht.js';
 import { zeigeBlase } from '../../ui/blase.js';
 import { maleBrett } from '../../ui/brett.js';
 import { figurSvg } from '../../ui/figuren.js';
@@ -11,7 +12,7 @@ import { knoepfe, konfetti } from '../../ui/overlay.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { geheZu } from '../../router.js';
 import { tippText } from '../coach/text.js';
-import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
+import { tippFertig, tippKnopf, tippMarken } from '../coach/tipp.js';
 import { erfolgHinweis } from '../erfolge/text.js';
 import { serie } from './raetsel.js';
 
@@ -38,9 +39,18 @@ function coachBlase(r) {
       titel: L('Ich suche den entscheidenden Zug …', 'Looking for the decisive move …'),
       knopf: 'rwende',
     };
-  if (r.zustand === 'falsch') return { titel: falschTitel(r), text: r.warum };
-  if (r.rat) return { ...tippText(r.g, r.rat, r.rest), fuss: stand(r), knopf: 'rhilf' };
-  return r.kommentar && { ...r.kommentar, fuss: stand(r) };
+  const zu = () => {
+    if (r.zustand === 'falsch') r.warum = null;
+    else if (r.rat) r.rat.zu = true;
+    r.kommentar = null;
+    zeichne();
+  };
+  if (r.zustand === 'falsch') return r.warum && { titel: falschTitel(r), text: r.warum, zu };
+  if (r.rat)
+    return r.rat.zu
+      ? null
+      : { ...tippText(r.g, r.rat, r.rest), fuss: stand(r), knopf: 'rhilf', zu };
+  return r.kommentar && { ...r.kommentar, fuss: stand(r), zu };
 }
 
 // Oben rechts, unten ist neben vier Knöpfen kein Platz mehr
@@ -88,6 +98,8 @@ export function zeichneRaetsel() {
           ? L('Im ersten Versuch, stark!', 'First try, impressive!')
           : L(r.versuch + '. Versuch', 'Attempt ' + r.versuch),
     );
+  else if (r.zustand === 'falsch')
+    zeigeMeldung(falschTitel(r), L('Versuch es noch einmal', 'Give it another try'));
   else
     zeigeMeldung(
       g.turn ? L('Dunkel antwortet …', 'Dark is replying …') : L('Du bist am Zug', 'Your move'),
@@ -110,7 +122,7 @@ export function zeichneRaetsel() {
     r.zustand === 'spiel' && [
       'rhilf',
       r.sucht ? L('Moment …', 'One moment …') : tippKnopf(r.rat, L('Hinweis', 'Hint')),
-      !frei || !!r.sucht || !!r.wendeSucht || (!!r.rat && r.rat.stufe >= letzteStufe(r.rat)),
+      !frei || !!r.sucht || !!r.wendeSucht || tippFertig(r.rat),
     ],
     ['rauge', hilfenAn() ? L('Hilfen aus', 'Markers off') : L('Hilfen an', 'Markers on'), false],
   ]);

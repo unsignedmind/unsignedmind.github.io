@@ -15,6 +15,7 @@ export function initOptionen() {
     sichern();
     zeichne();
     if (state.partie.coach && state.rat) {
+      state.rat.zu = false;
       state.rat.stufe = Math.max(2, state.rat.stufe);
       zeichne();
     } else if (state.partie.coach) holeRat();

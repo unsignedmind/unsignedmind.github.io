@@ -36,7 +36,7 @@ export const state = {
   kneift: false, // Zoom mit zwei Fingern läuft gerade
   endeZu: false, // Overlay zum Partieende weggetippt
 
-  rat: null, // Coach: aktueller Vorschlag {m Zug, statt Vergleichszug, stufe 1 bis 3}
+  rat: null, // Coach: aktueller Vorschlag {m Zug, statt Vergleichszug, stufe 1 bis 3, zu Sprechblase weggeklickt}
   kommentar: null, // Coach: {titel, text} zum letzten eigenen Zug
   ratSucht: false,
   wendeSucht: false, // Coach sucht den entscheidenden Zug
