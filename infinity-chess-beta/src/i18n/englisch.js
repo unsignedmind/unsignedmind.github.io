@@ -51,6 +51,9 @@ export const ENGLISCH = {
     'Tap a day to see its challenges. Each dot is a solved one. One a day keeps your streak going.',
   'Hier zählen nur gewertete Partien. Die Kurve zeigt höchstens die letzten 49.':
     'Only rated games count here. The chart shows the last 49 at most.',
+  Erfolge: 'Achievements',
+  'Partien zählen nur gegen den Bot, ohne Coach und ohne Rückgängig.':
+    'Games only count against the bot, without coach and without undo.',
   'Vergangene Partien': 'Past games',
   'Oben zählen alle Partien gegen den Bot, bei der Elo nur gewertete. Alles liegt auf diesem Gerät.':
     'The totals count all games against the bot, Elo only rated ones. Everything is stored on this device.',

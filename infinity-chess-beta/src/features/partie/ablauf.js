@@ -8,6 +8,7 @@ import { erlaubteZuege, istBot, leereAuswahl, sichern, state } from '../../state
 import { zeichne } from '../../ui/ansicht.js';
 import { derBot, wer } from '../../ui/beschriftung.js';
 import { archiviere } from '../archiv/daten.js';
+import { pruefePartie } from '../erfolge/stand.js';
 import { holeRat, kommentiere, verwirfRat, willKommentieren } from './coach.js';
 import { schweig, sprich } from './spruch.js';
 import { uhrAn, uhrAus, vorAus, vorbereiten } from './uhr.js';
@@ -53,6 +54,7 @@ export function ziehe(m, hinweis) {
     }
   }
   zaehle();
+  pruefePartie();
   archiviere();
   sichern();
   zeichne();

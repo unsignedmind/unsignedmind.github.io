@@ -10,6 +10,7 @@ export const SCHLUESSEL = {
   elo: 'infinity-elo',
   kronen: 'infinity-kronen',
   lernen: 'infinity-lernen',
+  erfolge: 'infinity-erfolge',
   sprache: 'infinity-sprache',
   neuigkeiten: 'infinity-neuigkeiten',
   ersteFassung: 'rundum-schach-1',

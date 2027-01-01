@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="styles/tabs.css?v=987ff4f1be" />
     <link rel="stylesheet" href="styles/menue.css?v=8574f75ec0" />
     <link rel="stylesheet" href="styles/profil.css?v=a79e310b70" />
+    <link rel="stylesheet" href="styles/erfolge.css?v=86459f2648" />
     <link rel="stylesheet" href="styles/einstellungen.css?v=b302bcc475" />
     <link rel="stylesheet" href="styles/einrichten.css?v=b249cc0d31" />
     <link rel="stylesheet" href="styles/armee.css?v=3550d61423" />
@@ -39,16 +40,18 @@
     <link rel="stylesheet" href="styles/dialog.css?v=0f7fe3000e" />
     <link rel="stylesheet" href="styles/installieren.css?v=2f1d6ddfde" />
     <link rel="stylesheet" href="styles/update.css?v=aa34a18404" />
-    <link rel="stylesheet" href="styles/shop.css?v=17c2bf9ae0" />
+    <link rel="stylesheet" href="styles/shop.css?v=d8c56b7709" />
     <!-- modulepreload:start -->
     <script type="importmap">
       {
         "imports": {
+          "./src/data/abzeichen.js": "./src/data/abzeichen.js?v=9c8f494eb8",
           "./src/data/botelo.js": "./src/data/botelo.js?v=8d9e01350b",
           "./src/data/bots.js": "./src/data/bots.js?v=cb75216aa3",
+          "./src/data/erfolge.js": "./src/data/erfolge.js?v=bc420ee29a",
           "./src/data/figuren.js": "./src/data/figuren.js?v=ff2f99e703",
           "./src/data/lektionen.js": "./src/data/lektionen.js?v=5aad399e88",
-          "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=a7c27ca3e2",
+          "./src/data/neuigkeiten.js": "./src/data/neuigkeiten.js?v=086c2b7275",
           "./src/data/shop.js": "./src/data/shop.js?v=9afcc01331",
           "./src/data/sprueche.js": "./src/data/sprueche.js?v=6953c425e3",
           "./src/data/startstellungen.js": "./src/data/startstellungen.js?v=916656f2d5",
@@ -60,8 +63,9 @@
           "./src/engine/brett.js": "./src/engine/brett.js?v=858a996f66",
           "./src/engine/coach.js": "./src/engine/coach.js?v=0b58b1afb5",
           "./src/engine/folgen.js": "./src/engine/folgen.js?v=864aeb4f1e",
-          "./src/engine/index.js": "./src/engine/index.js?v=6632916cc6",
+          "./src/engine/index.js": "./src/engine/index.js?v=a9a8019783",
           "./src/engine/konstanten.js": "./src/engine/konstanten.js?v=80620ff820",
+          "./src/engine/merkmale.js": "./src/engine/merkmale.js?v=743a20383f",
           "./src/engine/notation.js": "./src/engine/notation.js?v=106cd6895f",
           "./src/engine/raetsel.js": "./src/engine/raetsel.js?v=8574424bd4",
           "./src/engine/rechner.js": "./src/engine/rechner.js?v=df44a8c3aa",
@@ -73,46 +77,51 @@
           "./src/engine/wege.js": "./src/engine/wege.js?v=53c073cfdb",
           "./src/features/anleitung/anleitung.js": "./src/features/anleitung/anleitung.js?v=20f0ab3850",
           "./src/features/archiv/archiv.js": "./src/features/archiv/archiv.js?v=db2f522cf0",
-          "./src/features/archiv/daten.js": "./src/features/archiv/daten.js?v=40cb4d549d",
+          "./src/features/archiv/daten.js": "./src/features/archiv/daten.js?v=563bc6289c",
           "./src/features/coach/text.js": "./src/features/coach/text.js?v=9f94f70f25",
           "./src/features/coach/tipp.js": "./src/features/coach/tipp.js?v=1bbd377bfb",
           "./src/features/coach/wende.js": "./src/features/coach/wende.js?v=9197e7cb8a",
           "./src/features/einrichten/armee.js": "./src/features/einrichten/armee.js?v=f453145a22",
           "./src/features/einrichten/einrichten.js": "./src/features/einrichten/einrichten.js?v=ac895987b7",
+          "./src/features/erfolge/detail.js": "./src/features/erfolge/detail.js?v=06452e147a",
+          "./src/features/erfolge/erfolge.js": "./src/features/erfolge/erfolge.js?v=fbd1d9e03a",
+          "./src/features/erfolge/stand.js": "./src/features/erfolge/stand.js?v=7153dca6cf",
+          "./src/features/erfolge/text.js": "./src/features/erfolge/text.js?v=77b2c68a77",
+          "./src/features/erfolge/zeile.js": "./src/features/erfolge/zeile.js?v=f1f2f3435e",
           "./src/features/installieren/bilder.js": "./src/features/installieren/bilder.js?v=40ee1e5f83",
           "./src/features/installieren/geraet.js": "./src/features/installieren/geraet.js?v=11f7095a03",
           "./src/features/installieren/popup.js": "./src/features/installieren/popup.js?v=43cfb8781d",
           "./src/features/lernen/lernen.js": "./src/features/lernen/lernen.js?v=23462b5a61",
-          "./src/features/lernen/stand.js": "./src/features/lernen/stand.js?v=40fa1a66d3",
+          "./src/features/lernen/stand.js": "./src/features/lernen/stand.js?v=2a4cc2f8d2",
           "./src/features/lernen/text.js": "./src/features/lernen/text.js?v=0bd81110b1",
-          "./src/features/lernen/uebung.js": "./src/features/lernen/uebung.js?v=89577f1c5a",
+          "./src/features/lernen/uebung.js": "./src/features/lernen/uebung.js?v=451c6a6fda",
           "./src/features/menue/menue.js": "./src/features/menue/menue.js?v=6c822cb0e9",
-          "./src/features/partie/ablauf.js": "./src/features/partie/ablauf.js?v=a226b9d88c",
-          "./src/features/partie/ansicht.js": "./src/features/partie/ansicht.js?v=7fc03d3177",
-          "./src/features/partie/beenden.js": "./src/features/partie/beenden.js?v=95e641775b",
+          "./src/features/partie/ablauf.js": "./src/features/partie/ablauf.js?v=c35cd3347c",
+          "./src/features/partie/ansicht.js": "./src/features/partie/ansicht.js?v=15561500c3",
+          "./src/features/partie/beenden.js": "./src/features/partie/beenden.js?v=6a26966226",
           "./src/features/partie/coach.js": "./src/features/partie/coach.js?v=780e0943ca",
           "./src/features/partie/ende.js": "./src/features/partie/ende.js?v=a6c2483bc2",
           "./src/features/partie/kneifen.js": "./src/features/partie/kneifen.js?v=81d9e9fd4c",
           "./src/features/partie/lohn.js": "./src/features/partie/lohn.js?v=3d4052a633",
-          "./src/features/partie/neu.js": "./src/features/partie/neu.js?v=c18e5a618d",
+          "./src/features/partie/neu.js": "./src/features/partie/neu.js?v=0885216758",
           "./src/features/partie/optionen.js": "./src/features/partie/optionen.js?v=3eef05df6d",
           "./src/features/partie/rueckfrage.js": "./src/features/partie/rueckfrage.js?v=5c03732daf",
           "./src/features/partie/spruch.js": "./src/features/partie/spruch.js?v=17c96e132e",
-          "./src/features/partie/steuerung.js": "./src/features/partie/steuerung.js?v=b5396caf30",
+          "./src/features/partie/steuerung.js": "./src/features/partie/steuerung.js?v=15b7c2754e",
           "./src/features/partie/uhr.js": "./src/features/partie/uhr.js?v=77882c01a6",
           "./src/features/partie/zufallsstart.js": "./src/features/partie/zufallsstart.js?v=c0cb08fe4e",
           "./src/features/profil/elo.js": "./src/features/profil/elo.js?v=2e7c3e2a58",
           "./src/features/profil/kurve.js": "./src/features/profil/kurve.js?v=3a20eeea8a",
-          "./src/features/profil/profil.js": "./src/features/profil/profil.js?v=3a54b56885",
-          "./src/features/raetsel/ansicht.js": "./src/features/raetsel/ansicht.js?v=c62b97e572",
+          "./src/features/profil/profil.js": "./src/features/profil/profil.js?v=9988b19b54",
+          "./src/features/raetsel/ansicht.js": "./src/features/raetsel/ansicht.js?v=c97ca2c306",
           "./src/features/raetsel/kalender.js": "./src/features/raetsel/kalender.js?v=63d23a71d7",
-          "./src/features/raetsel/raetsel.js": "./src/features/raetsel/raetsel.js?v=6aa09755bc",
-          "./src/features/raetsel/steuerung.js": "./src/features/raetsel/steuerung.js?v=40e2c89892",
+          "./src/features/raetsel/raetsel.js": "./src/features/raetsel/raetsel.js?v=2f93974209",
+          "./src/features/raetsel/steuerung.js": "./src/features/raetsel/steuerung.js?v=c9ee00a02e",
           "./src/features/rueckblick/analyse.js": "./src/features/rueckblick/analyse.js?v=d7020209f3",
           "./src/features/rueckblick/ansicht.js": "./src/features/rueckblick/ansicht.js?v=d468a0dbb0",
           "./src/features/rueckblick/blaettern.js": "./src/features/rueckblick/blaettern.js?v=0aef192d36",
           "./src/features/rueckblick/chance.js": "./src/features/rueckblick/chance.js?v=45312738e9",
-          "./src/features/rueckblick/steuerung.js": "./src/features/rueckblick/steuerung.js?v=ef3e9fb6a8",
+          "./src/features/rueckblick/steuerung.js": "./src/features/rueckblick/steuerung.js?v=c7ef9569f9",
           "./src/features/shop/konto.js": "./src/features/shop/konto.js?v=a54e15b933",
           "./src/features/shop/shop.js": "./src/features/shop/shop.js?v=0c57914b52",
           "./src/features/sprachwahl/sprachwahl.js": "./src/features/sprachwahl/sprachwahl.js?v=7be7b308c0",
@@ -120,7 +129,7 @@
           "./src/features/statistik/elo.js": "./src/features/statistik/elo.js?v=c1b057e7bd",
           "./src/features/update/neuigkeiten.js": "./src/features/update/neuigkeiten.js?v=40de0f31ab",
           "./src/features/update/update.js": "./src/features/update/update.js?v=b15aabed6b",
-          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=beb8177954",
+          "./src/i18n/englisch.js": "./src/i18n/englisch.js?v=ce716e7ce4",
           "./src/i18n/format.js": "./src/i18n/format.js?v=4dcd377f42",
           "./src/i18n/seitentexte.js": "./src/i18n/seitentexte.js?v=63530b8461",
           "./src/i18n/sprache.js": "./src/i18n/sprache.js?v=a90b10644f",
@@ -131,11 +140,12 @@
           "./src/lib/kurve.js": "./src/lib/kurve.js?v=ea4c7445a5",
           "./src/lib/zeit.js": "./src/lib/zeit.js?v=2d092a143a",
           "./src/lib/zufall.js": "./src/lib/zufall.js?v=250c2614be",
-          "./src/main.js": "./src/main.js?v=cce58e129b",
-          "./src/router.js": "./src/router.js?v=6285228884",
+          "./src/main.js": "./src/main.js?v=23fa820f15",
+          "./src/router.js": "./src/router.js?v=5bdaec89e7",
           "./src/state/altbestand.js": "./src/state/altbestand.js?v=da0de6b15a",
-          "./src/state/speicher.js": "./src/state/speicher.js?v=861f04829f",
-          "./src/state/zustand.js": "./src/state/zustand.js?v=0c0d854e86",
+          "./src/state/speicher.js": "./src/state/speicher.js?v=89fde3ede9",
+          "./src/state/zustand.js": "./src/state/zustand.js?v=0f081f4d7f",
+          "./src/ui/abzeichen.js": "./src/ui/abzeichen.js?v=954cf48143",
           "./src/ui/aktionsleiste.js": "./src/ui/aktionsleiste.js?v=d8fa8f8806",
           "./src/ui/ansicht.js": "./src/ui/ansicht.js?v=0b2721adf0",
           "./src/ui/aussehen.js": "./src/ui/aussehen.js?v=9dc5fd4168",
@@ -156,11 +166,13 @@
         }
       }
     </script>
+    <link rel="modulepreload" href="src/data/abzeichen.js?v=9c8f494eb8" />
     <link rel="modulepreload" href="src/data/botelo.js?v=8d9e01350b" />
     <link rel="modulepreload" href="src/data/bots.js?v=cb75216aa3" />
+    <link rel="modulepreload" href="src/data/erfolge.js?v=bc420ee29a" />
     <link rel="modulepreload" href="src/data/figuren.js?v=ff2f99e703" />
     <link rel="modulepreload" href="src/data/lektionen.js?v=5aad399e88" />
-    <link rel="modulepreload" href="src/data/neuigkeiten.js?v=a7c27ca3e2" />
+    <link rel="modulepreload" href="src/data/neuigkeiten.js?v=086c2b7275" />
     <link rel="modulepreload" href="src/data/shop.js?v=9afcc01331" />
     <link rel="modulepreload" href="src/data/sprueche.js?v=6953c425e3" />
     <link rel="modulepreload" href="src/data/startstellungen.js?v=916656f2d5" />
@@ -172,8 +184,9 @@
     <link rel="modulepreload" href="src/engine/brett.js?v=858a996f66" />
     <link rel="modulepreload" href="src/engine/coach.js?v=0b58b1afb5" />
     <link rel="modulepreload" href="src/engine/folgen.js?v=864aeb4f1e" />
-    <link rel="modulepreload" href="src/engine/index.js?v=6632916cc6" />
+    <link rel="modulepreload" href="src/engine/index.js?v=a9a8019783" />
     <link rel="modulepreload" href="src/engine/konstanten.js?v=80620ff820" />
+    <link rel="modulepreload" href="src/engine/merkmale.js?v=743a20383f" />
     <link rel="modulepreload" href="src/engine/notation.js?v=106cd6895f" />
     <link rel="modulepreload" href="src/engine/raetsel.js?v=8574424bd4" />
     <link rel="modulepreload" href="src/engine/rechner.js?v=df44a8c3aa" />
@@ -185,46 +198,51 @@
     <link rel="modulepreload" href="src/engine/wege.js?v=53c073cfdb" />
     <link rel="modulepreload" href="src/features/anleitung/anleitung.js?v=20f0ab3850" />
     <link rel="modulepreload" href="src/features/archiv/archiv.js?v=db2f522cf0" />
-    <link rel="modulepreload" href="src/features/archiv/daten.js?v=40cb4d549d" />
+    <link rel="modulepreload" href="src/features/archiv/daten.js?v=563bc6289c" />
     <link rel="modulepreload" href="src/features/coach/text.js?v=9f94f70f25" />
     <link rel="modulepreload" href="src/features/coach/tipp.js?v=1bbd377bfb" />
     <link rel="modulepreload" href="src/features/coach/wende.js?v=9197e7cb8a" />
     <link rel="modulepreload" href="src/features/einrichten/armee.js?v=f453145a22" />
     <link rel="modulepreload" href="src/features/einrichten/einrichten.js?v=ac895987b7" />
+    <link rel="modulepreload" href="src/features/erfolge/detail.js?v=06452e147a" />
+    <link rel="modulepreload" href="src/features/erfolge/erfolge.js?v=fbd1d9e03a" />
+    <link rel="modulepreload" href="src/features/erfolge/stand.js?v=7153dca6cf" />
+    <link rel="modulepreload" href="src/features/erfolge/text.js?v=77b2c68a77" />
+    <link rel="modulepreload" href="src/features/erfolge/zeile.js?v=f1f2f3435e" />
     <link rel="modulepreload" href="src/features/installieren/bilder.js?v=40ee1e5f83" />
     <link rel="modulepreload" href="src/features/installieren/geraet.js?v=11f7095a03" />
     <link rel="modulepreload" href="src/features/installieren/popup.js?v=43cfb8781d" />
     <link rel="modulepreload" href="src/features/lernen/lernen.js?v=23462b5a61" />
-    <link rel="modulepreload" href="src/features/lernen/stand.js?v=40fa1a66d3" />
+    <link rel="modulepreload" href="src/features/lernen/stand.js?v=2a4cc2f8d2" />
     <link rel="modulepreload" href="src/features/lernen/text.js?v=0bd81110b1" />
-    <link rel="modulepreload" href="src/features/lernen/uebung.js?v=89577f1c5a" />
+    <link rel="modulepreload" href="src/features/lernen/uebung.js?v=451c6a6fda" />
     <link rel="modulepreload" href="src/features/menue/menue.js?v=6c822cb0e9" />
-    <link rel="modulepreload" href="src/features/partie/ablauf.js?v=a226b9d88c" />
-    <link rel="modulepreload" href="src/features/partie/ansicht.js?v=7fc03d3177" />
-    <link rel="modulepreload" href="src/features/partie/beenden.js?v=95e641775b" />
+    <link rel="modulepreload" href="src/features/partie/ablauf.js?v=c35cd3347c" />
+    <link rel="modulepreload" href="src/features/partie/ansicht.js?v=15561500c3" />
+    <link rel="modulepreload" href="src/features/partie/beenden.js?v=6a26966226" />
     <link rel="modulepreload" href="src/features/partie/coach.js?v=780e0943ca" />
     <link rel="modulepreload" href="src/features/partie/ende.js?v=a6c2483bc2" />
     <link rel="modulepreload" href="src/features/partie/kneifen.js?v=81d9e9fd4c" />
     <link rel="modulepreload" href="src/features/partie/lohn.js?v=3d4052a633" />
-    <link rel="modulepreload" href="src/features/partie/neu.js?v=c18e5a618d" />
+    <link rel="modulepreload" href="src/features/partie/neu.js?v=0885216758" />
     <link rel="modulepreload" href="src/features/partie/optionen.js?v=3eef05df6d" />
     <link rel="modulepreload" href="src/features/partie/rueckfrage.js?v=5c03732daf" />
     <link rel="modulepreload" href="src/features/partie/spruch.js?v=17c96e132e" />
-    <link rel="modulepreload" href="src/features/partie/steuerung.js?v=b5396caf30" />
+    <link rel="modulepreload" href="src/features/partie/steuerung.js?v=15b7c2754e" />
     <link rel="modulepreload" href="src/features/partie/uhr.js?v=77882c01a6" />
     <link rel="modulepreload" href="src/features/partie/zufallsstart.js?v=c0cb08fe4e" />
     <link rel="modulepreload" href="src/features/profil/elo.js?v=2e7c3e2a58" />
     <link rel="modulepreload" href="src/features/profil/kurve.js?v=3a20eeea8a" />
-    <link rel="modulepreload" href="src/features/profil/profil.js?v=3a54b56885" />
-    <link rel="modulepreload" href="src/features/raetsel/ansicht.js?v=c62b97e572" />
+    <link rel="modulepreload" href="src/features/profil/profil.js?v=9988b19b54" />
+    <link rel="modulepreload" href="src/features/raetsel/ansicht.js?v=c97ca2c306" />
     <link rel="modulepreload" href="src/features/raetsel/kalender.js?v=63d23a71d7" />
-    <link rel="modulepreload" href="src/features/raetsel/raetsel.js?v=6aa09755bc" />
-    <link rel="modulepreload" href="src/features/raetsel/steuerung.js?v=40e2c89892" />
+    <link rel="modulepreload" href="src/features/raetsel/raetsel.js?v=2f93974209" />
+    <link rel="modulepreload" href="src/features/raetsel/steuerung.js?v=c9ee00a02e" />
     <link rel="modulepreload" href="src/features/rueckblick/analyse.js?v=d7020209f3" />
     <link rel="modulepreload" href="src/features/rueckblick/ansicht.js?v=d468a0dbb0" />
     <link rel="modulepreload" href="src/features/rueckblick/blaettern.js?v=0aef192d36" />
     <link rel="modulepreload" href="src/features/rueckblick/chance.js?v=45312738e9" />
-    <link rel="modulepreload" href="src/features/rueckblick/steuerung.js?v=ef3e9fb6a8" />
+    <link rel="modulepreload" href="src/features/rueckblick/steuerung.js?v=c7ef9569f9" />
     <link rel="modulepreload" href="src/features/shop/konto.js?v=a54e15b933" />
     <link rel="modulepreload" href="src/features/shop/shop.js?v=0c57914b52" />
     <link rel="modulepreload" href="src/features/sprachwahl/sprachwahl.js?v=7be7b308c0" />
@@ -232,7 +250,7 @@
     <link rel="modulepreload" href="src/features/statistik/elo.js?v=c1b057e7bd" />
     <link rel="modulepreload" href="src/features/update/neuigkeiten.js?v=40de0f31ab" />
     <link rel="modulepreload" href="src/features/update/update.js?v=b15aabed6b" />
-    <link rel="modulepreload" href="src/i18n/englisch.js?v=beb8177954" />
+    <link rel="modulepreload" href="src/i18n/englisch.js?v=ce716e7ce4" />
     <link rel="modulepreload" href="src/i18n/format.js?v=4dcd377f42" />
     <link rel="modulepreload" href="src/i18n/seitentexte.js?v=63530b8461" />
     <link rel="modulepreload" href="src/i18n/sprache.js?v=a90b10644f" />
@@ -243,11 +261,12 @@
     <link rel="modulepreload" href="src/lib/kurve.js?v=ea4c7445a5" />
     <link rel="modulepreload" href="src/lib/zeit.js?v=2d092a143a" />
     <link rel="modulepreload" href="src/lib/zufall.js?v=250c2614be" />
-    <link rel="modulepreload" href="src/main.js?v=cce58e129b" />
-    <link rel="modulepreload" href="src/router.js?v=6285228884" />
+    <link rel="modulepreload" href="src/main.js?v=23fa820f15" />
+    <link rel="modulepreload" href="src/router.js?v=5bdaec89e7" />
     <link rel="modulepreload" href="src/state/altbestand.js?v=da0de6b15a" />
-    <link rel="modulepreload" href="src/state/speicher.js?v=861f04829f" />
-    <link rel="modulepreload" href="src/state/zustand.js?v=0c0d854e86" />
+    <link rel="modulepreload" href="src/state/speicher.js?v=89fde3ede9" />
+    <link rel="modulepreload" href="src/state/zustand.js?v=0f081f4d7f" />
+    <link rel="modulepreload" href="src/ui/abzeichen.js?v=954cf48143" />
     <link rel="modulepreload" href="src/ui/aktionsleiste.js?v=d8fa8f8806" />
     <link rel="modulepreload" href="src/ui/ansicht.js?v=0b2721adf0" />
     <link rel="modulepreload" href="src/ui/aussehen.js?v=9dc5fd4168" />
@@ -266,7 +285,7 @@
     <link rel="modulepreload" href="src/ui/seiten.js?v=eaf89a7f27" />
     <link rel="modulepreload" href="src/ui/tabs.js?v=713aaa92e3" />
     <!-- modulepreload:end -->
-    <script type="module" src="src/main.js?v=cce58e129b"></script>
+    <script type="module" src="src/main.js?v=23fa820f15"></script>
   </head>
   <body>
     <main id="tabs" hidden>
@@ -315,6 +334,11 @@
         <section class="tab" id="s-profil">
           <h1 tabindex="-1">Profil</h1>
           <dl class="zahlen" id="szahl"></dl>
+          <div class="reihe">
+            <h2>Erfolge</h2>
+            <span class="leise" id="erfolgzahl"></span>
+          </div>
+          <button type="button" id="vitrine" data-geh="erfolge"></button>
           <div id="elobereich">
             <div class="reihe">
               <h2>Elo</h2>
@@ -340,7 +364,7 @@
           </div>
           <h2>Version</h2>
           <div class="block" id="upd">
-            <span id="version">Beta 01.01.2027, 13:57</span>
+            <span id="version">Beta 01.01.2027, 14:13</span>
             <button type="button" class="knopf haupt" id="updsuch">Nach Updates suchen</button>
             <button type="button" class="knopf" id="wasneu">Was ist neu?</button>
           </div>
@@ -530,6 +554,7 @@
           <i><b></b></i><span></span>
         </div>
         <div id="status" role="status"></div>
+        <button type="button" id="erfolgzeile" hidden></button>
         <div id="lohn" hidden>
           <div id="lohntext" role="status"></div>
           <button type="button" class="knopf haupt" id="zumshop">Zum Shop</button>
@@ -538,6 +563,18 @@
         <div class="tafel" id="tafel" hidden></div>
         <div id="aktion"></div>
       </div>
+    </section>
+    <section class="bild" id="s-erfolge" hidden>
+      <header class="kopf">
+        <button class="rund" data-zu aria-label="Zurück">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <h1 tabindex="-1">Erfolge</h1>
+        <span></span>
+      </header>
+      <div id="erfolgstand"></div>
+      <div id="erfolgliste"></div>
+      <p class="leise">Partien zählen nur gegen den Bot, ohne Coach und ohne Rückgängig.</p>
     </section>
     <section class="bild" id="s-elokurve" hidden>
       <header class="kopf">
@@ -790,6 +827,10 @@
       <h2 id="ft"></h2>
       <p id="ftext"></p>
       <div class="stapel"><button class="knopf haupt" id="fja"></button><button class="knopf" id="fnein"></button></div>
+    </dialog>
+    <dialog id="erfolg" aria-labelledby="erfolgname">
+      <div id="erfolgdetail"></div>
+      <div class="stapel"><button type="button" class="knopf haupt" id="erfolgzu" autofocus>Schließen</button></div>
     </dialog>
     <dialog id="neues" aria-labelledby="neut">
       <header>

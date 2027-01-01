@@ -12,10 +12,11 @@ import { geheZu, registriereRoute } from '../../router.js';
 import { kommentar, lobImRaetsel, tadelImRaetsel, aussichtslos, wendeText } from '../coach/text.js';
 import { letzteStufe } from '../coach/tipp.js';
 import { verwirfRat } from '../partie/coach.js';
+import { pruefeDauer } from '../erfolge/stand.js';
 import { kneifKlasse } from '../partie/kneifen.js';
 import { zeichneRaetsel } from './ansicht.js';
 import { findeWende, istVerloren } from '../coach/wende.js';
-import { merkeLoesung, raetselVom } from './raetsel.js';
+import { merkeLoesung, raetselVom, serie } from './raetsel.js';
 
 export function raetselStart(tag, typ) {
   state.rueckblick = null;
@@ -92,6 +93,7 @@ async function raetselZug(m) {
       );
     r.zustand = 'geloest';
     r.kronen = merkeLoesung(r);
+    r.erfolg = pruefeDauer('dranbleiber', serie());
     return zeichne();
   }
   if (r.n && !r.rest) return falsch(noch());

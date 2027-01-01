@@ -56,6 +56,23 @@ export function serie() {
   return n;
 }
 
+// Längste Serie überhaupt
+export function besteSerie() {
+  const tage = new Set(
+    Object.entries(geloesteRaetsel)
+      .filter(([k, x]) => parseInt(k) === x?.am)
+      .map(([, x]) => x.am),
+  );
+  let best = 0;
+  for (const tag of tage) {
+    if (tage.has(tag - 1)) continue;
+    let n = 1;
+    while (tage.has(tag + n)) n++;
+    best = Math.max(best, n);
+  }
+  return best;
+}
+
 // Liefert die Kronen dafür, für schon gelöste keine
 export function merkeLoesung({ tag, typ, hilfe, versuch }) {
   const k = raetselSchluessel(tag, typ);

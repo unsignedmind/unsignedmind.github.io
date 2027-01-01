@@ -12,6 +12,7 @@ import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { geheZu } from '../../router.js';
 import { tippText } from '../coach/text.js';
 import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
+import { erfolgHinweis } from '../erfolge/text.js';
 import { serie } from './raetsel.js';
 
 // Was noch zu tun ist
@@ -128,6 +129,7 @@ export function zeichneRaetsel() {
       b.textContent = `+${r.kronen} ${L('Kronen', 'crowns')}`;
       $('austext').append(b);
     }
+    if (r.erfolg) $('austext').insertAdjacentHTML('beforeend', erfolgHinweis(r.erfolg));
     konfetti();
     knoepfe([
       [L('Fertig', 'Done'), () => geheZu('raetsel'), 1],
