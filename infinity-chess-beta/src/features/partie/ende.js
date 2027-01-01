@@ -8,6 +8,7 @@ import { botVon } from '../../data/bots.js';
 import { gesicht } from '../../ui/gesicht.js';
 import { figurSvg } from '../../ui/figuren.js';
 import { knoepfe, konfetti } from '../../ui/overlay.js';
+import { spiele } from '../../ui/ton.js';
 import { weiter } from './ablauf.js';
 
 // Verdeckt das Brett im Blind-Modus zu zweit, bis das Gerät übergeben oder alles aufgestellt ist
@@ -34,6 +35,7 @@ export function zeigeDecke() {
       auf ? L('Aufdecken', 'Reveal') : L('Weiter', 'Continue'),
       () => {
         state.partie.decke = null;
+        if (auf) spiele('setzen');
         sichern();
         zeichne();
         weiter();

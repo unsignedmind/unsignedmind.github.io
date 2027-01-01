@@ -193,6 +193,17 @@ export const NEUIGKEITEN = [
       'There are 17 badges to earn in your profile, some in bronze, silver and gold. Anything your saved games already qualify for has been credited.',
     ],
   },
+  {
+    nr: 19,
+    de: [
+      'Infinity Chess klingt',
+      'Züge, Schläge und Siege sind jetzt zu hören, und wer über den Rand zieht, hört auch das. Ausschalten kannst du den Ton in den Optionen.',
+    ],
+    en: [
+      'Infinity Chess has sound',
+      'You can now hear moves, captures and wins, and there is a sound for crossing the edge. You can turn sound off in the options.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));
