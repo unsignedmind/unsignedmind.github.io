@@ -200,12 +200,27 @@
   font-weight: 800;
   font-size: 16px;
 }
+/* Steht rechts oben */
+#ratzu {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: none;
+  color: inherit;
+}
+#rat:has(#ratzu:not([hidden])) {
+  padding-right: 46px;
+}
 /* Klebt über der Aktionsleiste und liegt auf kleinen Bildschirmen über der Leiste „Du“ */
 #rat {
   position: sticky;
   bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   z-index: 4;
   box-shadow: 0 0 0 4px var(--bg);
+}
+/* Aufgeben und Remis stehen in einer zweiten Zeile, auch die erste bleibt frei */
+#rat:has(~ #aktion.voll #aufgeben) {
+  bottom: calc(126px + env(safe-area-inset-bottom, 0px));
 }
 #rat small {
   display: block;

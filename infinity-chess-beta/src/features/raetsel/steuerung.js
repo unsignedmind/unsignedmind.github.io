@@ -205,6 +205,11 @@ export function initRaetsel() {
       r.rat = { ...x, stufe: 0 };
       if (!r.n) r.verloren = istVerloren(x.m.w);
     }
+    if (r.rat.zu) {
+      r.rat.zu = false;
+      state.blick = null;
+      return zeichne();
+    }
     if (r.rat.stufe >= letzteStufe(r.rat)) return;
     r.rat.stufe++;
     r.hilfe++;

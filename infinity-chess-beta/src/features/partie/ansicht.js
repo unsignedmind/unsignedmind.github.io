@@ -19,9 +19,10 @@ import { gesicht } from '../../ui/gesicht.js';
 import { maleBrett } from '../../ui/brett.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { tippText } from '../coach/text.js';
-import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
+import { tippFertig, tippKnopf, tippMarken } from '../coach/tipp.js';
 import { zeigeErfolgszeile } from '../erfolge/zeile.js';
 import { kannAufgeben, kannRemis } from './beenden.js';
+import { schliesseBlase } from './coach.js';
 import { zeigeDecke, zeigeEnde } from './ende.js';
 import { zeigeLohn } from './lohn.js';
 import { wartet, zeigeUhr, zeigeVor } from './uhr.js';
@@ -206,10 +207,13 @@ function coachBlase(g, unterzeile) {
       titel: L('Ich suche den entscheidenden Zug …', 'Looking for the decisive move …'),
       knopf: 'wende',
     };
-  if (state.rat) return { ...tippText(g, state.rat, 0), knopf: 'tipp' };
+  if (state.rat)
+    return state.rat.zu
+      ? null
+      : { ...tippText(g, state.rat, 0), knopf: 'tipp', zu: schliesseBlase };
   if (state.ratSucht)
     return { titel: L('Der Coach überlegt …', 'The coach is thinking …'), knopf: 'tipp' };
-  return state.kommentar && { ...state.kommentar, fuss: unterzeile };
+  return state.kommentar && { ...state.kommentar, fuss: unterzeile, zu: schliesseBlase };
 }
 
 function zeigeCoachOptionen() {
@@ -228,10 +232,7 @@ function partieAktionen(e, setz, pv) {
       ['probeja', L('Hier setzen', 'Place here'), false, 1],
     ];
   const keinTipp =
-    istBot() ||
-    state.ratSucht ||
-    state.vorbereitung !== null ||
-    (!!state.rat && state.rat.stufe >= letzteStufe(state.rat));
+    istBot() || state.ratSucht || state.vorbereitung !== null || tippFertig(state.rat);
   const frei = !istGewertet();
   return [
     zoom,

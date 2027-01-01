@@ -44,10 +44,22 @@ export async function holeRat(stufe = 2) {
 // Knopf „Tipp“: erst ein Denkanstoß, dann Zug und Grund, dann der Vergleich
 export function naechsterTipp() {
   if (!state.rat) return holeRat(1);
+  if (state.rat.zu) {
+    state.rat.zu = false;
+    state.blick = null;
+    return zeichne();
+  }
   if (state.rat.stufe >= letzteStufe(state.rat)) return;
   state.rat.stufe++;
   state.blick = null;
   if (state.rat.m.from >= 0) state.auswahl = state.rat.m.from;
+  zeichne();
+}
+
+// Kreuz in der Sprechblase
+export function schliesseBlase() {
+  if (state.rat) state.rat.zu = true;
+  state.kommentar = null;
   zeichne();
 }
 
