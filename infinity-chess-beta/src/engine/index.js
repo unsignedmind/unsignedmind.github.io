@@ -25,7 +25,7 @@ export { folgen } from './folgen.js';
 export { armee } from './armee.js';
 export { weglauf, wege } from './wege.js';
 export { loesungen, raetselantwort } from './raetsel.js';
-export { raender, uebung, versperrt } from './uebung.js';
+export { gabel, raender, uebung, versperrt } from './uebung.js';
 export { merkmale } from './merkmale.js';
 
 // Die inneren Funktionen setzen voraus, dass das Brett der Stellung aktiv ist. Von außen übernimmt das diese Hülle.

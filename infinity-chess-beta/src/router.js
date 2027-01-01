@@ -24,6 +24,8 @@ const ELTERN = {
   regeln: 'menue',
   training: 'regeln',
   uebung: 'training',
+  strategie: 'regeln',
+  lektion: 'strategie',
   'regeln-basis': 'regeln',
   'regeln-figuren': 'regeln',
   'regeln-modi': 'regeln',
@@ -34,7 +36,7 @@ const ELTERN = {
 const FELD = ['partie', 'rueckblick', 'aufgabe'];
 
 // Von der Einrichtung an verschwindet die untere Leiste
-const OHNE_LEISTE = [...FELD, 'einrichten', 'armee', 'uebung'];
+const OHNE_LEISTE = [...FELD, 'einrichten', 'armee', 'uebung', 'lektion'];
 
 // Verhalten je Route, eingetragen von den Funktionsbereichen:
 //   pruefe()          vor dem Wechsel; ein Routenname leitet um, false bricht ab
