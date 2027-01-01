@@ -10,6 +10,7 @@ import { initArchiv } from './features/archiv/archiv.js';
 import { archiviere } from './features/archiv/daten.js';
 import { initArmee } from './features/einrichten/armee.js';
 import { initEinrichten } from './features/einrichten/einrichten.js';
+import { initErfolge } from './features/erfolge/erfolge.js';
 import { initInstallieren } from './features/installieren/popup.js';
 import { initLernen } from './features/lernen/lernen.js';
 import { initUebung } from './features/lernen/uebung.js';
@@ -42,6 +43,7 @@ initRueckblick();
 initArchiv();
 initRaetsel();
 initKalender();
+initErfolge(); // schreibt früher Geschafftes gut, bevor das Profil es zeigt
 initProfil();
 initMenue();
 initInstallieren();

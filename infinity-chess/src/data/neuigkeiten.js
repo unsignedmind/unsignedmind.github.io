@@ -185,6 +185,17 @@ export const NEUIGKEITEN = [
   {
     nr: 18,
     de: [
+      'Erfolge',
+      'Im Profil warten 17 Abzeichen auf dich, manche in Bronze, Silber und Gold. Was deine gespeicherten Partien schon hergeben, ist gutgeschrieben.',
+    ],
+    en: [
+      'Achievements',
+      'There are 17 badges to earn in your profile, some in bronze, silver and gold. Anything your saved games already qualify for has been credited.',
+    ],
+  },
+  {
+    nr: 19,
+    de: [
       'Infinity Chess klingt',
       'Züge, Schläge und Siege sind jetzt zu hören, und wer über den Rand zieht, hört auch das. Ausschalten kannst du den Ton in den Optionen.',
     ],

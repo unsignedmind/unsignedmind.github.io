@@ -7,6 +7,8 @@ import { figurSvg } from '../../ui/figuren.js';
 import { wiederholePfeil, zeigeLernbrett } from '../../ui/lernbrett.js';
 import { spiele } from '../../ui/ton.js';
 import { geheZu, registriereRoute } from '../../router.js';
+import { pruefeDauer } from '../erfolge/stand.js';
+import { erfolgHinweis } from '../erfolge/text.js';
 import { bestwert, merkeFertig, merkeSerie, trainingsbrett } from './stand.js';
 import { falschText, frageText, loesungTitel, wegText } from './text.js';
 
@@ -54,7 +56,10 @@ function tippe(s) {
     u.geloest = true;
     u.falsch = null;
     spiele('richtig');
-    if (!lauf.lektion && !u.fehler) merkeSerie(lauf.art, ++lauf.serie);
+    if (!lauf.lektion && !u.fehler) {
+      merkeSerie(lauf.art, ++lauf.serie);
+      u.erfolg = pruefeDauer('blick', lauf.serie);
+    }
   } else {
     const [von, nach] = u.wer ? [s, u.nach] : [u.von, s];
     u.falsch = { s, sperre: engine.versperrt(u.g, von, nach) };
@@ -146,7 +151,7 @@ function zeichne() {
   );
   const [titel, text] = u.zeig ? L(lauf.lektion.start.de, lauf.lektion.start.en) : frageText(u);
   $('uetext').innerHTML = geloest
-    ? blase([loesungTitel(u), wegText(u)])
+    ? blase([loesungTitel(u), wegText(u)]) + (u.erfolg ? erfolgHinweis(u.erfolg) : '')
     : falsch
       ? blase(falschText(u, falsch.s, falsch.sperre))
       : `<h2>${titel}</h2><p>${text}</p>`;

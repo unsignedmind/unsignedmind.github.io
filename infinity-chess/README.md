@@ -74,6 +74,12 @@ Stylesheets, nicht als fester Wert. `tests/shop.test.js` prüft, ob alles lesbar
 Alle Klänge entstehen mit Web Audio in `src/ui/klaenge.js`, es gibt keine Dateien. Welcher Zug wie klingt, steht in
 `src/ui/zugklang.js`. Abgespielt wird über `src/ui/ton.js`, immer dort, wo etwas geschieht, und nie in `zeichne()`.
 
+## Erfolge
+
+`src/data/erfolge.js` legt Texte, Bedingungen, Mindest-Elo und Stufen fest, `src/data/abzeichen.js` die Motive. Was in einer
+Partie geschehen ist, liest `src/engine/merkmale.js` aus der fertigen Partie. Ein neuer Erfolg braucht in
+`tests/erfolge.test.js` eine Partie, die ihn verdient, und eine, die knapp daneben liegt.
+
 ## Aufbau
 
 ```

@@ -7,6 +7,7 @@ import { zeichne } from '../../ui/ansicht.js';
 import { derBot, eloText, wer } from '../../ui/beschriftung.js';
 import { archiviere } from '../archiv/daten.js';
 import { spieleEnde } from '../../ui/ton.js';
+import { pruefePartie } from '../erfolge/stand.js';
 import { zaehle } from '../statistik/daten.js';
 import { eloNach, eloStand } from '../statistik/elo.js';
 import { brichAb } from './ablauf.js';
@@ -45,6 +46,7 @@ function beende(beendeStellung) {
   beendeStellung(state.partie.g);
   state.partie.aus = '';
   zaehle();
+  pruefePartie();
   archiviere();
   sichern();
   zeichne();

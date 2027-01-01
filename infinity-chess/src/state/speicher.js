@@ -10,6 +10,7 @@ export const SCHLUESSEL = {
   elo: 'infinity-elo',
   kronen: 'infinity-kronen',
   lernen: 'infinity-lernen',
+  erfolge: 'infinity-erfolge',
   sprache: 'infinity-sprache',
   ton: 'infinity-ton',
   neuigkeiten: 'infinity-neuigkeiten',

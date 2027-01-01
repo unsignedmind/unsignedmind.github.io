@@ -127,6 +127,8 @@ export function initPartie() {
       state.partie.verloren = false;
     }
     state.partie.aus = '';
+    state.partie.zurueck = true;
+    state.partie.erfolge = null;
     state.partie.kronen = null; // gezählt ist die Partie schon, ein zweites Mal gibt es nichts
     sichern();
     zeichne();

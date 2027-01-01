@@ -9,7 +9,6 @@ ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, n
 | Nr. | Feature | Stand | Aufwand |
 | --- | ------- | ----- | ------- |
 | 4   | Ton     | frei  | mittel  |
-| 6   | Erfolge | frei  | groß    |
 
 ## 4. Ton
 
@@ -36,104 +35,6 @@ Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Kla
 
 **Offen:** Ist Ton von Anfang an ein? Vorschlag: ja, aber leise.
 
-## 6. Erfolge
-
-**Stand:** Regeln, Liste, Mindest-Elo und Stufen sind mit dem Besitzer abgestimmt, ein anderer Chat kann das übernehmen.
-Offen ist nur, was unten unter „Offen“ steht. Die Serien für „Scharfer Blick“ stehen in `features/lernen/stand.js`.
-
-**Warum:** Ziele auf lange Sicht. Sie sollen etwas über Spielweise erzählen, nicht nur Partien zählen.
-
-**Nachgerechnet:** Ein Computer mit mittlerer Stärke hat Seite „Du“ gespielt, 60 Partien je Wert in den
-ersten drei Zeilen, sonst 40. Die Zahlen zeigen die Größenordnung, nicht mehr. Siege in Prozent aller Partien gegen Bots mit 400 / 800 /
-1200 Elo:
-
-| Ziel (gemessen in)                                    | 5 × 5        | 6 × 6         | 7 × 7         |
-| ----------------------------------------------------- | ------------ | ------------- | ------------- |
-| Armee nur aus Bauern, Damen erlaubt (Armee)           | 92 / 62 / 5  | 100 / 78 / 35 | 100 / 97 / 63 |
-| Nur Bauern ziehen und die Damen daraus (Klassisch)    | 43 / 28 / 7  | 77 / 55 / 30  | 65 / 50 / –   |
-| Nur Bauern ziehen, nie eine Dame (Klassisch)          | 5 / 0 / 0    | 2 / 0 / 0     | 0 / 0 / –     |
-| Keine Figur verloren (Klassisch)                      | 3 / 0 / 0    | 0 / 0 / 0     | 0 / 0 / –     |
-| Mit nur zwei Figuren gewonnen (Klassisch)             | 13 / 23 / 33 | 0 / 8 / 8     | 0 / 3 / –     |
-| Zwei Figuren Rückstand aufgeholt (Klassisch)          | 0 / 3 / 3    | 0 / 0 / 3     | 0 / 8 / –     |
-| Mit dem Springer über den Rand geschlagen (Klassisch) | 40 / 33 / 38 | 30 / 30 / 38  | 48 / 43 / –   |
-| Über zwei Ränder zugleich geschlagen (Klassisch)      | 20 / 20 / 18 | 35 / 33 / 18  | 35 / 38 / –   |
-| Drei Schläge über den Rand (Klassisch)                | 25 / 15 / 23 | 48 / 45 / 45  | 70 / 68 / –   |
-| Zwei Damen aus Bauern (Klassisch)                     | 3 / 0 / 3    | 5 / 13 / 20   | 3 / 13 / –    |
-| Höchstens 6 eigene Züge (Klassisch)                   | 98 / 58 / 30 | 18 / 0 / 0    | 0 / 0 / –     |
-
-Daraus folgt: **Nur mit Bauern geht**, sofern sie zur Dame werden dürfen. Ohne Umwandlung ist es praktisch unmöglich.
-Ohne Verlust gelingt es fast nur gegen den schwächsten Bot auf 5 × 5. Der Strich heißt: nicht gemessen.
-
-**Mindest-Elo:** Entschieden ist, dass Erfolge eine Elo-Bedingung haben können, sonst holt man sich alle beim schwächsten
-Bot. Vorschlag für die Regeln dazu:
-
-- Es gibt nur eine Untergrenze. Ein Sieg gegen einen stärkeren Bot zählt immer, eine Obergrenze würde Können bestrafen.
-  Was gegen starke Bots kaum geht („Unberührt“), bekommt stattdessen keine Untergrenze.
-- Die Grenze hängt am Brett, wo sich die Werte stark unterscheiden.
-- Was etwas beibringen soll (erster Schlag über den Rand), hat keine Grenze.
-- Gelingt es gegen einen zu schwachen Bot, sagt die App das: „Geschafft gegen 600, zählt ab 800“.
-
-Beim Festlegen beachten: Der Computer oben gewinnt auf 5 × 5 auch gegen 1200 noch drei von vier Partien, ist also stärker
-als viele Spieler. Er spielt aber nur auf Sieg und nie auf den Erfolg. Wer gegen einen schwachen Bot absichtlich Figuren
-hergibt, schafft „Comeback“ viel leichter, als die Zahlen vermuten lassen. Auch deshalb die Grenze.
-
-**Vorschlag:**
-
-| Erfolg           | Bedingung                                                      | Zählt ab Bot-Elo       | Schwer      |
-| ---------------- | -------------------------------------------------------------- | ---------------------- | ----------- |
-| Grenzgänger      | Schlage zum ersten Mal über den Rand                           | egal                   | leicht      |
-| Um die Ecke      | Schlage über zwei Ränder zugleich                              | egal                   | leicht      |
-| Hintertür        | Schlage mit dem Springer über den Rand                         | egal                   | leicht      |
-| Durchs Portal    | Schlage durch ein Portal                                       | egal                   | leicht      |
-| Grenzenlos       | Drei Schläge über den Rand in einer gewonnenen Partie          | 800                    | mittel      |
-| Blitzsieg        | Gewinne auf 5 × 5 in höchstens 6 Zügen                         | 1000                   | mittel      |
-| Bauernarmee      | Gewinne im Armee-Modus nur mit gekauften Bauern                | 5 × 5: 800, sonst 1200 | mittel      |
-| Letzte Reserve   | Gewinne mit nur noch zwei Figuren                              | 1000                   | mittel      |
-| Bauernaufstand   | Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus | 5 × 5: 800, sonst 1200 | schwer      |
-| Comeback         | Gewinne, obwohl du zwei Figuren hinten lagst                   | 1000                   | schwer      |
-| Doppelte Krönung | Zwei Bauern werden in einer gewonnenen Partie zur Dame         | 1000                   | schwer      |
-| Unberührt        | Gewinne, ohne eine Figur zu verlieren                          | egal                   | sehr schwer |
-| Weltreise        | Gewinne in jedem Modus auf jedem Brett (15 Siege)              | 800                    | lang        |
-| Riesentöter      | Besiege gewertet einen Bot, der 400 Elo über dir steht         | eigene Elo + 400       | schwer      |
-| Gipfel           | Besiege den stärksten Bot eines Modus                          | der stärkste           | sehr schwer |
-| Dranbleiber      | 7, 30 und 100 Tage in Folge ein Tagesrätsel                    | –                      | lang        |
-| Scharfer Blick   | 20 richtige Antworten in Folge im Blicktraining                | –                      | mittel      |
-
-**Stufen:** Entschieden ist, dass nur manche Erfolge Stufen haben. Sinnvoll sind sie, wo dieselbe Leistung gegen stärkere
-Bots oder über längere Zeit klar schwerer wird. „Weltreise“, die ersten Male, „Riesentöter“, „Gipfel“ und „Unberührt“ haben
-keine. „Weltreise“ zeigt stattdessen den Fortschritt („9 von 15“).
-
-| Erfolg                          | Bronze      | Silber      | Gold        |
-| ------------------------------- | ----------- | ----------- | ----------- |
-| Bauernarmee, 5 × 5              | 800         | 1000        | 1200        |
-| Bauernarmee, 6 × 6              | 1000        | 1200        | 1400        |
-| Bauernarmee, 7 × 7              | 1200        | 1400        | 1600        |
-| Bauernaufstand, 5 × 5           | 800         | 1000        | 1200        |
-| Bauernaufstand, 6 × 6 und 7 × 7 | 800         | 1200        | 1600        |
-| Dranbleiber                     | 7 Tage      | 30 Tage     | 100 Tage    |
-| Scharfer Blick                  | 10 in Folge | 20 in Folge | 40 in Folge |
-
-Bei diesen Erfolgen gelten die Stufen statt der Grenze in der Tabelle oben. Es zählt die beste Stufe auf irgendeinem Brett.
-Nachgemessen (Siege, in Klammern Partien): Bauernarmee 5 × 5 gegen 1000 30 % (1439), gegen 1600 auf 5 × 5 0 % (21), 6 × 6
-0 % (84), 7 × 7 10 % (58). Bauernaufstand 5 × 5 gegen 1000 19 % (490), 6 × 6 gegen 1600 8 % (72), 7 × 7 gegen 1200 21 %
-(29) und gegen 1600 10 % (20). Bauernarmee gegen 1400 ist geschätzt und noch zu messen.
-
-**Einbau:**
-
-- Regeln als reine Funktionen über die fertige Partie (`hist` und Endstellung), nicht als Zähler, verstreut über den
-  Ablauf. Ob ein Zug über den Rand geht, sagt `engine.weglauf`, `null` heißt Portal.
-- Dieselben Regeln laufen dann beim ersten Start über die bis zu 60 gespeicherten Partien und schreiben Verdientes gut.
-  Partien, die nicht (mehr) genug verraten, zählen nicht.
-- Nur gegen den Bot, ohne Coach und ohne „Rückgängig“, sonst probiert man so lange, bis es klappt. Dafür fehlt bisher ein
-  Merker in der Partie, das Archiv braucht ihn auch.
-- Fortschritt zeigen, wo es einen gibt („9 von 15“), und die Bedingung immer im Klartext. Anzeige im Profil, neue Erfolge
-  am Ende der Partie. Das Fenster dort ist schon voll, lieber eine Zeile wie bei den Kronen.
-- Test je Erfolg mit einer Partie, die ihn verdient, und einer, die knapp daneben liegt.
-
-**Offen:**
-
-- Gibt es Kronen für Erfolge oder nur das Abzeichen?
-
 ## Ideen ohne Entscheidung
 
 - **Spielstand sichern und übertragen:** Alles liegt nur im Browser. Neues Handy heißt heute: alles weg.
@@ -143,4 +44,5 @@ Nachgemessen (Siege, in Klammern Partien): Bauernarmee 5 × 5 gegen 1000 30 % (1
 ## Entschieden: nicht bauen
 
 - Vibration.
+- Kronen für Erfolge. Es gibt nur das Abzeichen.
 - Etwas, wofür man Kronen ausgibt, wenn alles gekauft ist. Erst wenn das jemand erreicht.

@@ -322,6 +322,26 @@
     box-shadow: none;
   }
 }
+/* Und unter einem neuen Erfolg */
+#erfolgzeile:not([hidden]) + #lohn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px 8px 14px;
+}
+#erfolgzeile:not([hidden]) + #lohn #lohntext dl,
+#erfolgzeile:not([hidden]) + #lohn #lohntext > div span {
+  display: none;
+}
+#erfolgzeile:not([hidden]) + #lohn #lohntext > div b {
+  font-size: 22px;
+}
+#erfolgzeile:not([hidden]) + #lohn .knopf {
+  width: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  box-shadow: none;
+}
 /* Helles Design: Als App vom Home-Bildschirm schreibt iOS die Uhrzeit weiß über die Seite, dort braucht sie dunklen Grund */
 html.hell body {
   color-scheme: light;

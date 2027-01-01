@@ -20,6 +20,7 @@ import { maleBrett } from '../../ui/brett.js';
 import { zeigeMeldung, zeigeSeite } from '../../ui/seiten.js';
 import { tippText } from '../coach/text.js';
 import { letzteStufe, tippKnopf, tippMarken } from '../coach/tipp.js';
+import { zeigeErfolgszeile } from '../erfolge/zeile.js';
 import { kannAufgeben, kannRemis } from './beenden.js';
 import { zeigeDecke, zeigeEnde } from './ende.js';
 import { zeigeLohn } from './lohn.js';
@@ -318,8 +319,9 @@ export function zeichnePartie() {
   if (wartezeit) zeigeVorbereitung(schaut ? text : gleichText(g));
   zeigeOverlay(e);
   const blase = e || schaut || pv || wartezeit ? null : coachBlase(g, text[1]);
-  const lohn = zeigeLohn(!!e && !state.endeZu);
-  $('status').hidden = !!blase || wartezeit || lohn;
+  const lohn = zeigeLohn(!!e && !state.endeZu),
+    erfolge = zeigeErfolgszeile(!!e && !state.endeZu);
+  $('status').hidden = !!blase || wartezeit || lohn || erfolge;
   zeigeCoachOptionen();
   zeigeAktionen(partieAktionen(e, setz, pv));
   zeigeBlase(blase);

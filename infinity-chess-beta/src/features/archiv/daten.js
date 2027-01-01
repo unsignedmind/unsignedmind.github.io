@@ -26,6 +26,7 @@ export function archiviere() {
       s: e.sieger,
       auf: state.partie.g.auf, // fehlt, wenn die Partie zu Ende gespielt ist
       v: !!state.partie.variante,
+      zurueck: !!state.partie.zurueck, // mit „Rückgängig“ gespielt, fehlt bei älteren Partien
     },
     ...partien.filter((p) => p.id !== state.partie.pid),
   ].slice(0, HOECHSTENS);
@@ -35,7 +36,7 @@ export function archiviere() {
 // Spielt eine gespeicherte Partie nach und liefert sie im Format von state.partie
 export function spieleNach(p) {
   const g = { ...p.g, b: p.g.b.slice(), hand: engine.leereHaende(), quiet: 0, blind: false },
-    q = { g, o: p.o, hist: [], letzt: null, weg: [[], []] };
+    q = { g, o: p.o, hist: [], letzt: null, weg: [[], []], variante: p.v, zurueck: p.zurueck };
   for (const z of p.z) {
     q.hist.push({ g: engine.kopie(g), letzt: q.letzt, weg: q.weg.map((a) => a.slice()) });
     const m = z ? { from: z[0], to: z[1], t: Math.abs(g.b[z[0]]) } : { from: -2, to: -2, t: 0 },
