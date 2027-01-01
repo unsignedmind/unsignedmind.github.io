@@ -1,5 +1,5 @@
 import { $ } from '../../lib/dom.js';
-import { heute } from '../../lib/zeit.js';
+import { beiNeuemTag, heute } from '../../lib/zeit.js';
 import { datum } from '../../i18n/format.js';
 import { L, RTYP } from '../../i18n/sprache.js';
 import { miniBrett } from '../../ui/figuren.js';
@@ -55,6 +55,10 @@ export function initKalender() {
       if (vorher !== 'aufgabe') monat = gewaehlterTag = null;
       zeigeKalender();
     },
+  });
+  beiNeuemTag(() => {
+    if (gewaehlterTag === null) monat = null; // ein selbst gewählter Tag bleibt stehen
+    zeigeKalender();
   });
   $('mz').onclick = () => {
     monat -= 1;

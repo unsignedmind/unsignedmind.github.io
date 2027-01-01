@@ -19,6 +19,7 @@ const ELTERN = {
   profil: null,
   einstellungen: null,
   partien: 'profil',
+  elokurve: 'profil',
   regeln: 'menue',
   training: 'regeln',
   uebung: 'training',
