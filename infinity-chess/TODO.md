@@ -6,10 +6,10 @@ Jeder Abschnitt ist ein eigenes Feature für einen eigenen Chat. Erst die README
 Handygröße ansehen (Deutsch und Englisch), dann als Beta zeigen. Ist es veröffentlicht, den Abschnitt löschen. Immer nur
 ein Feature auf einmal. Was unter „Offen“ steht, entscheidet der Besitzer, nicht der Chat.
 
-| Nr. | Feature | Stand | Aufwand |
-| --- | ------- | ----- | ------- |
-| 4   | Ton     | frei  | mittel  |
-| 6   | Erfolge | frei  | groß    |
+| Nr. | Feature | Stand                                                     | Aufwand |
+| --- | ------- | --------------------------------------------------------- | ------- |
+| 4   | Ton     | frei                                                      | mittel  |
+| 6   | Erfolge | in Arbeit: `claude/epic-edison-wl5ofy`, als Beta zu sehen | groß    |
 
 ## 4. Ton
 
@@ -38,8 +38,9 @@ Bei einem Spruch pro Zug muss der Laut sehr kurz und leise sein und darf den Kla
 
 ## 6. Erfolge
 
-**Stand:** Regeln, Liste, Mindest-Elo und Stufen sind mit dem Besitzer abgestimmt, ein anderer Chat kann das übernehmen.
-Offen ist nur, was unten unter „Offen“ steht. Die Serien für „Scharfer Blick“ stehen in `features/lernen/stand.js`.
+**Stand:** Gebaut und als Beta zu sehen, es fehlen Rückmeldung und Veröffentlichung. So ist umgesetzt, was die Liste offen
+lässt: „Gipfel“ meint den stärksten Bot des Modus über alle Bretter. „Knapp daneben“ erscheint nur bei Erfolgen, die noch
+fehlen, und nicht bei der „Weltreise“. Alte Partien ohne Merker für „Rückgängig“ zählen nur, wenn sie gewertet waren.
 
 **Warum:** Ziele auf lange Sicht. Sie sollen etwas über Spielweise erzählen, nicht nur Partien zählen.
 
@@ -132,7 +133,7 @@ Nachgemessen (Siege, in Klammern Partien): Bauernarmee 5 × 5 gegen 1000 30 % (1
 
 **Offen:**
 
-- Gibt es Kronen für Erfolge oder nur das Abzeichen?
+- Gibt es Kronen für Erfolge oder nur das Abzeichen? Die Beta hat nur Abzeichen.
 
 ## Ideen ohne Entscheidung
 

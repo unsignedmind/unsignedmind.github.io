@@ -31,6 +31,8 @@ export function neuesSpiel(o, armeen) {
     remisBei: null,
     wertung: null,
     kronen: null,
+    erfolge: null,
+    zurueck: false,
     verloren: false,
   };
   state.einkauf = null;

@@ -88,6 +88,7 @@ export function initRueckblick() {
         remisBei: null,
         wertung: null,
         kronen: null,
+        erfolge: null,
         verloren: false,
       };
       sichern();
