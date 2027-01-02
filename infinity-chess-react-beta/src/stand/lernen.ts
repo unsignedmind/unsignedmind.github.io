@@ -38,7 +38,9 @@ export const merkeFertig = (id: string): void =>
 
 export const bestwert = (art: Trainingsart, s = lernstand.lies()): number => s.best[art] || 0;
 
-export const besterBlick = (s = lernstand.lies()): number => Math.max(0, ...Object.values(s.best));
+// Ohne das Strategie-Training, für den Erfolg „Scharfer Blick“ zählt nur das Blicktraining
+export const besterBlick = (s = lernstand.lies()): number =>
+  Math.max(0, ...Object.entries(s.best).map(([art, serie]) => (art === 'strategie' ? 0 : serie)));
 
 export const merkeSerie = (art: Trainingsart, serie: number): void =>
   void lernstand.aendere((s) =>

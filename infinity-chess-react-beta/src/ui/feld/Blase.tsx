@@ -1,4 +1,4 @@
-import { useState, type Ref } from 'react';
+import type { Ref } from 'react';
 import { flushSync } from 'react-dom';
 import { L } from '../../i18n/sprache.ts';
 import { Pfad } from '../Svg.tsx';
@@ -17,11 +17,8 @@ export function Blase({
   aufZu(): void; // nach dem Kreuz
   ref?: Ref<HTMLDivElement>;
 }) {
-  // Wie in der alten App gilt ohne Blase der letzte Wert weiter. Nach dem Kreuz rückt die Aktionsleiste dadurch nach oben.
-  const [platz, setzePlatz] = useState(zeigt);
-  if (blase && platz !== zeigt) setzePlatz(zeigt);
   return (
-    <div id="rat" ref={ref} hidden={!blase} className={platz ? 'zeigt' : ''}>
+    <div id="rat" ref={ref} hidden={!blase} className={blase && zeigt ? 'zeigt' : ''}>
       <div role="status">
         {blase && (
           <>

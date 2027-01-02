@@ -37,9 +37,19 @@ Laufzeitpakete sind nur React und Embla (Wischen zwischen den Tabs).
 - **B5** Zwei offene Tabs überschrieben sich Kronen, Statistik, Elo, Archiv, Rätsel und Erfolge.
 - **B6** Adressen wie `#constructor` ergaben eine leere Seite.
 - **B7** Sekunden auf 999, dann Zeitlimit aus oder gewertet an: „Los geht’s“ tat nichts.
+- **B8** In „Remis retten“ zeigte der Tipp den stärksten Zug der Partie, in den Aufgaben 9, 15, 19 und 20 (ab 0 gezählt) war das
+  Remis danach oft oder immer verloren. Jetzt rechnet `features/lernen/ausweg.ts` alle Antworten bis zum Ende der Übung durch,
+  auch für „Vorsprung halten“. Nur in der Aufgabe 13 übersteht kein Zug jede Antwort. Dort nimmt der Tipp den mit den wenigsten
+  Widerlegungen, und der Bot findet sie nicht. Engine und Aufgaben sind unverändert. Beim Remis braucht der
+  Tipp rund 0,05 statt 0,4 Sekunden.
 
 ## Gewollte Abweichungen
 
+- „Scharfer Blick“ zählt nur noch das Blicktraining, nicht mehr das Strategie-Training. Das gilt für den angezeigten Fortschritt
+  und beim Nachtragen am Anfang. Gespeichert wird wie bisher, schon verdiente Stufen bleiben.
+- Die Aktionsleiste bleibt beim Schließen der Sprechblase stehen, in Partie und Rätsel. Früher rückte sie bis unter das Brett
+  hoch. Damit sie auf schmalen Handys auch keine dritte Zeile bekommt, sind Abstände und Ränder der Knöpfe enger, wenn „Zum
+  Fehler“ und der Tipp nebeneinanderstehen (`styles/react.css`).
 - Name und Versionszeile.
 - Menükarte und Tabs aktualisieren sich sofort, ein Sprachwechsel erfasst auch offene Formulare, Übungen und Lektionen.
 - Fokus: Erscheinen Ergebnis oder „Gib das Gerät weiter“, liegt er auf deren Überschrift. Angetippte Knöpfe behalten ihn, wo er
@@ -62,12 +72,9 @@ Laufzeitpakete sind nur React und Embla (Wischen zwischen den Tabs).
 - Partie- und Rätselablauf zusammenlegen: Uhr, Blind, Wertung und Zuglimit unterscheiden sich zu sehr.
 - Die laufende Partie zwischen Tabs abgleichen: Wer zuletzt schreibt, gewinnt, wie bisher.
 - Spielstände aus der Haupt-App in die Beta übernehmen.
-- Die Fehler B1 bis B7 in `../infinity-chess/` beheben.
+- Die Fehler B1 bis B8 in `../infinity-chess/` beheben.
 
 ## Offen
 
-- **B8**, wie in der alten App: In „Remis retten“ zeigt der Tipp den stärksten Zug, nicht den, der das Remis rettet. In den
-  Aufgaben 15, 19 und 20, je nach Rechenzeit auch 9 (gezählt ab 0), verliert, wer ihm folgt. Lösbar sind sie. Dazu gibt es einen
-  `todo`-Test in `tests/lernen.test.ts`.
 - Nicht auf echten Geräten geprüft: Safari auf dem iPhone (Kneifen, Ton, Worker aus dem Cache) und die Installation auf
   Android.

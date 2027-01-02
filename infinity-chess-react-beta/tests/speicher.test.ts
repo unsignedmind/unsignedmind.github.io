@@ -14,7 +14,7 @@ const { archiv } = await import('../src/stand/archiv.ts');
 const { konto, kaufe, belohneRaetsel, gewaehlt } = await import('../src/stand/konto.ts');
 const { eloStand, eloWerte } = await import('../src/stand/elo.ts');
 const { statistik } = await import('../src/stand/statistik.ts');
-const { erfolgsstand } = await import('../src/stand/erfolge.ts');
+const { erfolgsstand, pruefeDauer, stufeVon } = await import('../src/stand/erfolge.ts');
 const { lernstand, merkeFertig, merkeSerie } = await import('../src/stand/lernen.ts');
 const { loesungen, merkeLoesung } = await import('../src/stand/raetsel.ts');
 const { WAREN } = await import('../src/data/shop.js');
@@ -147,6 +147,23 @@ test('Eine beendete Partie ohne Archiv wird beim Start abgelegt, Erfolge werden 
   start.holeErfolgeNach();
   assert.ok(erfolgsstand.lies().hat.blick);
   assert.ok(gespeichert('infinity-erfolge').hat.blick);
+
+  // Das Strategie-Training zählt nicht
+  lade({ 'infinity-lernen': { best: { 4: 9, strategie: 25 } } });
+  start.holeErfolgeNach();
+  assert.equal(erfolgsstand.lies().hat.blick, undefined);
+});
+
+test('Ein früher mit dem Strategie-Training verdienter „Scharfer Blick“ bleibt', () => {
+  const blick = { stufe: 2, am: 5 };
+  const lernen = { fertig: [], best: { strategie: 25 }, brett: 5 };
+  lade({ 'infinity-lernen': lernen, 'infinity-erfolge': { hat: { blick }, reise: [] } });
+  start.holeErfolgeNach();
+  assert.equal(stufeVon('blick'), 2);
+  assert.equal(pruefeDauer('blick', 12), null);
+  assert.equal(stufeVon('blick'), 2);
+  assert.deepEqual(gespeichert('infinity-erfolge').hat.blick, blick);
+  assert.deepEqual(gespeichert('infinity-lernen'), lernen);
 });
 
 test('Kaputte Stände verhindern den Start nicht, brauchbare Teile bleiben', () => {

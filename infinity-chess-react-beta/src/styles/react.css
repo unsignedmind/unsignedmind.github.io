@@ -6,3 +6,14 @@
 #austitel {
   outline: none;
 }
+/* Mit „Zum Fehler“ passt „Zug zeigen“ auf schmalen Handys sonst nicht mehr in die erste Zeile, und die Leiste würde beim Öffnen
+   und Schließen der Sprechblase um eine Zeile springen */
+@media (max-width: 400px) {
+  #aktion.voll:has(#wende):has(#tipp) {
+    column-gap: 4px;
+  }
+  #aktion.voll:has(#tipp) #wende,
+  #aktion.voll:has(#wende) :is(#zoom, #zurueck, #tipp) {
+    padding-inline: 1px;
+  }
+}

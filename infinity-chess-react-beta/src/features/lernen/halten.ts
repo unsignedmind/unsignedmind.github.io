@@ -3,7 +3,8 @@
 import * as engine from '../../engine/index.js';
 import { L } from '../../i18n/sprache.ts';
 import { nachZug } from '../../state/stellung.ts';
-import type { Seite, Stellung } from '../../state/typen.ts';
+import type { Stellung } from '../../state/typen.ts';
+import { ausgang, rettenderZug, verloren, vorsprung } from './ausweg.ts';
 import type { Lernpfeil } from './lernbrett.ts';
 import type { Halteaufgabe } from './strategieaufgabe.ts';
 import type { Textpaar } from './text.ts';
@@ -24,9 +25,6 @@ export interface Haltespiel {
   readonly ergebnis: 'gut' | 'weg' | null; // weg: Vorsprung verloren
 }
 
-const verloren = (g: Stellung, p: Seite) => g.max[p] - engine.zahl(g, p);
-const vorsprung = (g: Stellung) => verloren(g, 1) - verloren(g, 0);
-
 export function beginne({ g, max, ruhe }: Halteaufgabe): Haltespiel {
   const neu: Stellung = { ...engine.kopie(g), max, quiet: ruhe };
   return {
@@ -43,12 +41,7 @@ export function beginne({ g, max, ruhe }: Halteaufgabe): Haltespiel {
   };
 }
 
-function ergebnis(s: Haltespiel): Haltespiel['ergebnis'] {
-  const e = engine.ende(s.g);
-  if (e) return e.sieger === 0 || (e.sieger < 0 && !s.soll) ? 'gut' : 'weg';
-  if (s.g.turn === 0 && s.zuege === s.ziel) return vorsprung(s.g) >= s.soll ? 'gut' : 'weg';
-  return null;
-}
+const ergebnis = (s: Haltespiel): Haltespiel['ergebnis'] => ausgang(s.g, s.ziel - s.zuege, s.soll);
 
 function antworte(s: Haltespiel): Haltespiel {
   const r = engine.bot(s.g, STAERKE, 600);
@@ -92,9 +85,9 @@ export function ziehe(s: Haltespiel, z: number): Haltespiel {
   return antworte(neu);
 }
 
-// Markiert den besten Zug
+// Markiert den stärksten Zug, mit dem die Übung noch zu schaffen ist
 export function tipp(s: Haltespiel): Haltespiel {
-  const m = engine.beste(s.g, 1, null, 400).liste[0];
+  const m = rettenderZug(s.g, s.ziel - s.zuege, s.soll);
   return { ...s, wahl: m.from, zeig: m.to, falsch: null };
 }
 

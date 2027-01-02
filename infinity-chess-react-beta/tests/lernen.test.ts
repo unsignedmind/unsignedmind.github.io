@@ -1,22 +1,27 @@
 // Abläufe von Übung und Strategie: was ein Tipp am Zustand und am gespeicherten Stand ändert
 import assert from 'node:assert/strict';
 import { beforeEach, test, type TestContext } from 'node:test';
+import { erfolg } from '../src/data/erfolge.js';
 import { LEKTIONEN } from '../src/data/lektionen.js';
 import { STRATEGIEAUFGABEN } from '../src/data/strategieaufgaben.js';
 import { STRATEGIEN } from '../src/data/strategielektionen.js';
-import type { Haltespiel } from '../src/features/lernen/halten.ts';
+import type { Stellung, Zug } from '../src/state/typen.ts';
 import { baueBrowser } from './hilfen/browser.ts';
 
 const browser = baueBrowser();
 Object.assign(globalThis, { location: { hash: '', pathname: '/' } });
 const { starteRouter } = await import('../src/router.ts');
 const { routeLager } = await import('../src/state/route.ts');
-const { lernstand, bestwert, istFertig } = await import('../src/stand/lernen.ts');
+const { lernstand, besterBlick, bestwert, istFertig, merkeSerie } =
+  await import('../src/stand/lernen.ts');
+const { fortschritt } = await import('../src/stand/erfolgtext.ts');
+const { nachZug } = await import('../src/state/stellung.ts');
 const haken = await import('../src/features/lernen/route.ts');
 const ue = await import('../src/features/lernen/uebung.ts');
 const st = await import('../src/features/lernen/strategie.ts');
 const { klasse, verschiebung, zellen } = await import('../src/features/lernen/lernbrett.ts');
 const { beginne, tipp, ziehe } = await import('../src/features/lernen/halten.ts');
+const { ausgang, rettenderZug } = await import('../src/features/lernen/ausweg.ts');
 const { entpacke } = await import('../src/features/lernen/strategieaufgabe.ts');
 const engine = await import('../src/engine/index.js');
 
@@ -90,15 +95,6 @@ test('Falsch entschieden: Es kommt eine Aufgabe dazu, und nur die erste Antwort 
   assert.equal(l.aufgaben.length, 5);
 });
 
-// Nächster Zug, der die Übung „Halten“ noch schafft. Der Tipp zeigt nur den stärksten Zug der Partie, der reicht nicht immer.
-const rettung = (s: Haltespiel): readonly [number, number] | null => {
-  for (const m of engine.zuege(s.g)) {
-    const neu = ziehe({ ...s, wahl: m.from }, m.to);
-    if (neu.ergebnis === 'gut' || (!neu.ergebnis && rettung(neu))) return [m.from, m.to];
-  }
-  return null;
-};
-
 function spieleAlleLektionen(): void {
   for (const lektion of STRATEGIEN) {
     st.starteErklaerung(lektion);
@@ -114,9 +110,7 @@ function spieleAlleLektionen(): void {
           st.gibTipp();
           const { a } = aufgabe();
           assert.ok(a.was === 'spiel' && a.spiel.zeig !== null);
-          const zug = rettung(a.spiel);
-          if (zug) zug.forEach(st.tippeStrategie);
-          else st.beginneVonVorn(); // der Bot hat anders geantwortet als bei der Suche
+          st.tippeStrategie(a.spiel.zeig);
         }
       assert.ok(aufgabe().a.geloest, lektion.id);
       st.weiterStrategie();
@@ -135,7 +129,7 @@ const stelleUhr = (t: TestContext, schritt: number): void => {
 };
 
 test('Jede Strategie-Lektion lässt sich bis zum Ende durchspielen', (t) => {
-  stelleUhr(t, 1);
+  stelleUhr(t, 10);
   // Mehrere Runden, weil jede Lektion ihre Aufgaben auslost
   for (let runde = 0; runde < 3; runde++) spieleAlleLektionen();
 });
@@ -149,27 +143,50 @@ const mitTippGeschafft = (art: 'vorsprung' | 'remis', nr: number): boolean => {
   }
   return s.ergebnis === 'gut';
 };
-// Hier zeigt der Tipp einen starken Zug, nach dem das Remis verloren ist. Lösbar sind die Aufgaben.
-const B8 = [9, 15, 19, 20];
 
-test('Wer beim Halten den Tipps folgt, schafft die Aufgabe', (t) => {
-  stelleUhr(t, 4);
-  for (const art of ['vorsprung', 'remis'] as const)
-    for (const nr of STRATEGIEAUFGABEN[art].keys())
-      if (art !== 'remis' || !B8.includes(nr)) assert.ok(mitTippGeschafft(art, nr), `${art} ${nr}`);
+test('Wer beim Halten den Tipps folgt, schafft jede Aufgabe', (t) => {
+  // Der stärkste Zug der Partie, von dem der Tipp ausgeht, hängt an der Zeit, die Antwort des Bots am Zufall
+  for (const schritt of [10, 50]) {
+    stelleUhr(t, schritt);
+    for (const art of ['vorsprung', 'remis'] as const)
+      for (const nr of STRATEGIEAUFGABEN[art].keys())
+        assert.ok(mitTippGeschafft(art, nr), `${art} ${nr}, Uhr ${schritt}`);
+    t.mock.restoreAll();
+  }
 });
 
-test(
-  'B8: Auch in den Remis-Aufgaben 9, 15, 19 und 20 rettet der Tipp das Remis',
-  { todo: 'Der Tipp sucht den stärksten Zug, nicht den, der das Remis rettet' },
-  (t) => {
-    stelleUhr(t, 4);
-    assert.deepEqual(
-      B8.filter((nr) => !mitTippGeschafft('remis', nr)),
-      [],
-    );
-  },
-);
+// Nur in der Remis-Aufgabe 13 (ab 0 gezählt) gibt es keinen Zug, der gegen jede Antwort hält
+test('Der Tipp beim Halten übersteht jede Antwort, nicht nur die des Bots', (t) => {
+  stelleUhr(t, 100);
+  const haelt = (g: Stellung, rest: number, soll: number): boolean => {
+    const a = ausgang(g, rest, soll);
+    if (a) return a === 'gut';
+    const m = rettenderZug(g, rest, soll) as Zug;
+    const h = nachZug(g, m);
+    const danach = ausgang(h, rest - 1, soll);
+    if (danach) return danach === 'gut';
+    return engine.zuege(h).every((r) => haelt(nachZug(h, r), rest - 1, soll));
+  };
+  const offen = [...STRATEGIEAUFGABEN.remis.entries()].filter(([, a]) => {
+    const s = beginne(entpacke('remis', a));
+    return !haelt(s.g, s.ziel, s.soll);
+  });
+  assert.deepEqual(
+    offen.map(([nr]) => nr),
+    [13],
+  );
+});
+
+test('Scharfer Blick: Nur das Blicktraining zählt, auch im angezeigten Fortschritt', () => {
+  const blick = erfolg('blick')!;
+  merkeSerie('strategie', 25);
+  assert.equal(bestwert('strategie'), 25);
+  assert.equal(besterBlick(), 0);
+  assert.deepEqual(fortschritt(blick), [0, 10]);
+  merkeSerie(0, 6);
+  merkeSerie(4, 8);
+  assert.deepEqual(fortschritt(blick), [8, 10]);
+});
 
 test('Strategie-Training: Lösung zeigen bricht die Serie, richtige Züge zählen', () => {
   st.starteStrategietraining();
