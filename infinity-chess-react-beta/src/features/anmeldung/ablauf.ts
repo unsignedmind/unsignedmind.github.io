@@ -87,11 +87,15 @@ const LEER = {
   bestaetigt: false,
   anbieter: null,
   werte: {},
+  werteDa: false,
   serie: null,
 };
 
-const vergissAmGeraet = (uid: string | null) =>
-  void geraet.aendere((g) => (uid && g.uid === uid ? { ...g, uid: null, name: null } : g));
+// Ein anderer Tab kann schon jemand anderen angemeldet haben, deshalb auch im frischen Stand nachsehen
+function vergissAmGeraet(uid: string | null): void {
+  if (uid && geraet.lies().uid === uid)
+    geraet.aendere((g) => (g.uid === uid ? { ...g, uid: null, name: null } : g));
+}
 
 // Erst der Stand, damit alle aufhören, das Konto zu beobachten, dann das Gerät: Damit gilt wieder der Gast-Stand
 export function beendeSitzung(): void {
@@ -130,6 +134,7 @@ function uebernimm(k: KontoDienst, nutzer: Nutzer | null, nameVomGeraet = true):
       if (anmeldungLager.lies().uid !== nutzer.uid) return;
       anmeldungLager.setze({
         werte: Object.fromEntries(Object.entries(werte).map(([b, w]) => [b, alsEloeintrag(w)])),
+        werteDa: true,
         serie,
       });
     }),
@@ -140,7 +145,8 @@ function uebernimm(k: KontoDienst, nutzer: Nutzer | null, nameVomGeraet = true):
 function uebernimmNamen(uid: string, name: string | null): void {
   if (haelt || anmeldungLager.lies().uid !== uid) return;
   if (name) {
-    geraet.aendere((g) => (g.uid === uid && g.name === name ? g : { ...g, uid, name }));
+    const g = geraet.lies();
+    if (g.uid !== uid || g.name !== name) geraet.aendere((g) => ({ ...g, uid, name }));
     anmeldungLager.setze({ name, stand: 'angemeldet' });
   } else {
     // Noch nie gewählt, oder ein anderes Gerät hat das Konto gerade gelöscht
