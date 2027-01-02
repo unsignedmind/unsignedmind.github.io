@@ -2,7 +2,7 @@
 import { RAETSEL } from '../data/tagesraetsel.js';
 import * as engine from '../engine/index.js';
 import { heute } from '../lib/zeit.ts';
-import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/speicher.ts';
+import { baueSpeicherstand, istObjekt, istZahl, raumJetzt, SCHLUESSEL } from '../state/speicher.ts';
 import type { Raetsel, Raetseltyp } from '../state/typen.ts';
 import { belohneRaetsel } from './konto.ts';
 
@@ -10,6 +10,7 @@ interface Loesung {
   readonly am: number; // Tag
   readonly hilfe: number;
   readonly versuch: number;
+  readonly kronen?: number; // nur beim Gast: Das Konto darf dasselbe Rätsel nicht noch einmal belohnen
 }
 export type Loesungen = Readonly<Record<string, Loesung>>;
 
@@ -24,6 +25,7 @@ export const loesungen = baueSpeicherstand<Loesungen>({
           Object.entries(x).filter(([, y]) => istObjekt(y) && istZahl(y.am)),
         ) as unknown as Loesungen)
       : null,
+  jeKonto: true,
 });
 
 const raetselSchluessel = (tag: number, typ: Raetseltyp): string =>
@@ -118,5 +120,10 @@ export function merkeLoesung({
     neu = true;
     return { ...l, [raetselSchluessel(tag, typ)]: { am: heute(), hilfe, versuch } };
   });
-  return neu ? belohneRaetsel() : 0;
+  if (!neu) return 0;
+  const schluessel = raetselSchluessel(tag, typ);
+  const kronen = belohneRaetsel(schluessel);
+  if (kronen && raumJetzt() === null)
+    loesungen.aendere((l) => ({ ...l, [schluessel]: { ...l[schluessel], kronen } }));
+  return kronen;
 }

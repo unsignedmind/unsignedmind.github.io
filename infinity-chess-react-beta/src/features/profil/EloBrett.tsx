@@ -1,19 +1,18 @@
 import { anzahl } from '../../i18n/format.ts';
 import { L, MODI } from '../../i18n/sprache.ts';
-import { archiv } from '../../stand/archiv.ts';
-import { eloStand, eloWerte, type Brettart } from '../../stand/elo.ts';
-import { useLager, useStand } from '../../state/hooks.ts';
-import type { Groesse, Modus } from '../../state/typen.ts';
+import { eloStand, type Brettart } from '../../stand/elo.ts';
+import type { Elowerte, Groesse, Modus } from '../../state/typen.ts';
 import { mitVorzeichen } from '../../ui/beschriftung.ts';
 import { ModusBild } from '../../ui/Figur.tsx';
 import { Pfad } from '../../ui/Svg.tsx';
-import { elowahlLager, gezeigteGroesse, oeffneKurve, waehleGroesse } from './elo.ts';
+import { oeffneKurve, waehleGroesse, type Art } from './elo.ts';
+import { Umschalter } from './Umschalter.tsx';
 
-const GROESSEN: readonly Groesse[] = [5, 6, 7];
+const GROESSEN = ([5, 6, 7] as const).map((n) => [n, `${n}\u00a0×\u00a0${n}`] as const);
 
-function Zeile({ brett }: { brett: Brettart }) {
-  const x = useStand(eloWerte, (werte) => eloStand(brett, werte));
+function Zeile({ von, brett, werte }: { von: Art; brett: Brettart; werte: Elowerte | null }) {
   const name = MODI[brett.art][0];
+  const x = eloStand(brett, werte ?? {});
   const n = x.s + x.n + x.r;
   if (!n)
     return (
@@ -21,13 +20,20 @@ function Zeile({ brett }: { brett: Brettart }) {
         <ModusBild art={brett.art} />
         <span>
           <b>{name}</b>
-          <small>{L('Noch nicht gewertet', 'Not rated yet')}</small>
+          <small>
+            {werte ? L('Noch nicht gewertet', 'Not rated yet') : L('Lädt …', 'Loading …')}
+          </small>
         </span>
       </div>
     );
   const plus = x.elo - (x.verlauf.at(-2) ?? x.elo); // durch die letzte Partie
   return (
-    <button type="button" className="elo" data-art={brett.art} onClick={() => oeffneKurve(brett)}>
+    <button
+      type="button"
+      className="elo"
+      data-art={brett.art}
+      onClick={() => oeffneKurve(von, brett)}
+    >
       <ModusBild art={brett.art} />
       <span>
         <b>{name}</b>
@@ -42,34 +48,33 @@ function Zeile({ brett }: { brett: Brettart }) {
   );
 }
 
-// Elo je Modus, umschaltbar nach Brettgröße. Ein Tipp auf eine Zeile öffnet die Kurve dazu.
-export function EloBrett() {
-  const partien = useStand(archiv, (l) => l);
-  const wahl = useLager(elowahlLager, (z) => z);
-  const gezeigt = gezeigteGroesse(wahl, partien);
-  return (
-    <div id="elobereich">
-      <div className="reihe">
-        <h2>Elo</h2>
-        <div className="seg" id="elobrett" role="group" aria-label={L('Brettgröße', 'Board size')}>
-          {GROESSEN.map((n) => (
-            <button
-              key={n}
-              type="button"
-              data-n={n}
-              aria-pressed={n === gezeigt}
-              onClick={() => waehleGroesse(n)}
-            >
-              {`${n} × ${n}`}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div id="elos">
-        {(Object.keys(MODI) as Modus[]).map((art) => (
-          <Zeile key={art} brett={{ art, n: gezeigt }} />
-        ))}
-      </div>
+// Elo je Modus, umschaltbar nach Brettgröße. Ein Tipp auf eine Zeile öffnet die Kurve dazu. werte null: lädt noch
+export const EloBrett = ({
+  titel,
+  von,
+  werte,
+  groesse,
+}: {
+  titel: string;
+  von: Art;
+  werte: Elowerte | null;
+  groesse: Groesse;
+}) => (
+  <div id="elobereich">
+    <div className="reihe">
+      <h2>{titel}</h2>
+      <Umschalter
+        id="elobrett"
+        text={L('Brettgröße', 'Board size')}
+        werte={GROESSEN}
+        wert={groesse}
+        waehle={waehleGroesse}
+      />
     </div>
-  );
-}
+    <div id="elos">
+      {(Object.keys(MODI) as Modus[]).map((art) => (
+        <Zeile key={art} von={von} brett={{ art, n: groesse }} werte={werte} />
+      ))}
+    </div>
+  </div>
+);

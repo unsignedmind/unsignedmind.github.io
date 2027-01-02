@@ -1,6 +1,6 @@
 // Form einer gespeicherten Partie, auf dem Gerät wie im Online-Konto
 import { istObjekt, istZahl } from '../state/speicher.ts';
-import type { Einstellung, Seite, Stellung } from '../state/typen.ts';
+import type { Einstellung, Seite, Stellung, Wertung } from '../state/typen.ts';
 import { istEinstellung, istGrundstellung } from './pruefen.ts';
 
 // Jede beendete Partie, gespeichert als Stellung nach dem Aufstellen plus Züge
@@ -12,6 +12,7 @@ export interface Archivpartie {
   readonly s: -1 | 0 | 1; // Sieger
   readonly auf?: Seite | -1; // fehlt, wenn die Partie zu Ende gespielt ist
   readonly v?: boolean; // aus dem Rückblick weitergespielt
+  readonly wertung?: Wertung; // Bot-Elo vor und nach der Partie, fehlt ungewertet und bei älteren
   readonly zurueck?: boolean; // mit „Rückgängig“ gespielt, fehlt bei älteren Partien
 }
 

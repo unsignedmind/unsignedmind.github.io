@@ -1,4 +1,4 @@
-// Kronen, Gekauftes und das gewählte Aussehen auf diesem Gerät.
+// Kronen, Gekauftes und das gewählte Aussehen, für Gäste auf diesem Gerät, sonst aus dem Online-Konto.
 // Alle Abfragen nehmen auf Wunsch den Wert aus useStand(konto, (k) => k).
 import { DABEI, findeWare, schluessel, type Ware, type Warenart } from '../data/shop.js';
 import {
@@ -10,7 +10,16 @@ import {
   type Lohn,
 } from '../lib/kronen.js';
 import { heute } from '../lib/zeit.ts';
-import { baueSpeicherstand, istObjekt, istZahl, lies, SCHLUESSEL } from '../state/speicher.ts';
+import {
+  baueSpeicherstand,
+  istObjekt,
+  istZahl,
+  lies,
+  raumJetzt,
+  SCHLUESSEL,
+} from '../state/speicher.ts';
+import { buch, bucheKauf, bucheRaetsel, kontostand, merkeAuswahl } from './buchungen.ts';
+import type { Kontostand } from './kontostand.ts';
 
 // siege und raetsel zählen nur für den laufenden Tag
 export interface Konto extends Readonly<Record<Warenart, string>> {
@@ -31,6 +40,24 @@ function eroeffne(): Konto {
   return { stand: startguthaben(siege), gekauft: [], ...DABEI, tag: 0, siege: 0, raetsel: 0 };
 }
 
+// Eingestelltes, das dem Konto nicht gehört, gilt nicht: Ein Kauf ohne Deckung kann noch verfallen
+function ausKonto(k: Kontostand): Konto {
+  const meins = (art: Warenart): string => {
+    const id = k.auswahl?.[art];
+    return id && k.waren?.[schluessel({ art, id })] ? id : DABEI[art];
+  };
+  return {
+    stand: k.stand,
+    gekauft: Object.keys(k.waren ?? {}),
+    brett: meins('brett'),
+    app: meins('app'),
+    figuren: meins('figuren'),
+    tag: k.tag,
+    siege: k.siege,
+    raetsel: k.raetsel,
+  };
+}
+
 export const konto = baueSpeicherstand<Konto>({
   schluessel: SCHLUESSEL.kronen,
   ersatz: eroeffne,
@@ -46,12 +73,14 @@ export const konto = baueSpeicherstand<Konto>({
       : [];
     return neu as unknown as Konto;
   },
+  jeKonto: true,
+  imKonto: { quelle: buch, rechne: () => ausKonto(kontostand()) },
 });
 
 const amHeutigenTag = (k: Konto): Konto =>
   k.tag === heute() ? k : { ...k, tag: heute(), siege: 0, raetsel: 0 };
 
-// Schreibt eine Partie gegen den Bot gut und liefert die Aufstellung, null ohne Kronen
+// Schreibt einem Gast eine Partie gegen den Bot gut und liefert die Aufstellung, null ohne Kronen
 export function belohnePartie(partie: {
   ausgang: Ergebnis;
   elo: number;
@@ -71,8 +100,9 @@ export function belohnePartie(partie: {
   return l;
 }
 
-// Liefert die Kronen für ein neu gelöstes Rätsel
-export function belohneRaetsel(): number {
+// Liefert die Kronen für ein neu gelöstes Rätsel. raetsel ist sein Schlüssel in loesungen.
+export function belohneRaetsel(raetsel: string): number {
+  if (raumJetzt() !== null) return bucheRaetsel(raetsel);
   let kronen = 0;
   konto.aendere((alt) => {
     const k = amHeutigenTag(alt);
@@ -92,11 +122,17 @@ export const gewaehlt = (art: Warenart, k: Konto = konto.lies()): Ware =>
   findeWare(art, k[art]) ?? (findeWare(art, DABEI[art]) as Ware);
 
 export function stelleEin(w: Ware): void {
+  if (raumJetzt() !== null) {
+    if (gehoert(w)) merkeAuswahl({ [w.art]: w.id });
+    return;
+  }
   konto.aendere((k) => (gehoert(w, k) ? { ...k, [w.art]: w.id } : k));
 }
 
 // Kauft und stellt gleich ein
 export function kaufe(w: Ware): boolean {
+  if (raumJetzt() !== null)
+    return !!w.preis && bucheKauf(schluessel(w), w.preis, { [w.art]: w.id });
   let gekauft = false;
   konto.aendere((k) => {
     if (gehoert(w, k) || k.stand < w.preis) return k;

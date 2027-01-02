@@ -111,7 +111,10 @@ function verdienstText(e: Erfolg): string {
     year: 'numeric',
   });
   const was = hatStufen(e) ? stufenText(v.stufe) : L('Geschafft', 'Earned');
-  const gegen = v.elo ? `${botName({ sp: 1, elo: v.elo })} (${v.elo})` : '';
+  const wen = v.online
+    ? L('einen Online-Gegner', 'an online opponent')
+    : botName({ sp: 1, elo: v.elo });
+  const gegen = v.elo ? `${wen} (${v.elo})` : '';
   return (
     L(`${was} am ${am}`, `${was} on ${am}`) +
     (gegen && L(` gegen ${gegen}`, ` against ${gegen}`)) +

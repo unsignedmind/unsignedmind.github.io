@@ -135,17 +135,97 @@ button.elo:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-#elobrett button {
+.umschalter button {
+  flex: 1;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0;
   border: 0;
   border-radius: 10px;
   background: none;
-  font-size: 15px;
   font-weight: 800;
   white-space: nowrap;
 }
-#elobrett [aria-pressed='true'] {
+.umschalter [aria-pressed='true'] {
   background: var(--akz);
   color: var(--auf);
+}
+#elobrett button {
+  flex: none;
+  padding: 0 14px;
+  font-size: 15px;
+}
+#profilart {
+  margin-top: 10px;
+}
+#profilart button {
+  font-size: 17px;
+}
+/* Benutzername, die ganze Fläche führt zum Konto */
+.ich {
+  position: relative;
+}
+.ich button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.ich button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ich button:focus-visible {
+  outline: none;
+}
+.ich button:focus-visible::after {
+  border-radius: 8px;
+  outline: 3px solid var(--akz);
+  outline-offset: 2px;
+}
+.ich button span {
+  overflow: hidden;
+  padding-bottom: 2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ich .ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--soft);
+}
+.ich small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--soft);
+}
+/* Karte mit einem Vorschlag und einem Knopf */
+.aufruf {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px 16px;
+  border-radius: 20px;
+  background: var(--karte);
+}
+.aufruf b {
+  display: block;
+  margin-bottom: 4px;
+  font:
+    400 25px/1.1 'Lilita One',
+    Nunito,
+    sans-serif;
+}
+.aufruf small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--soft);
 }

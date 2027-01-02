@@ -1,1 +1,25 @@
-/* Spielfeld der Online-Partie, was über das gemeinsame hinausgeht */
+/* Online-Partie. Das Spielfeld selbst steht in spielfeld.css. */
+
+/* Punkt vor dem Namen des Gegners: gefüllt mit Verbindung, hohl ohne */
+.online #s1 b::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--akz);
+}
+.online.getrennt #s1 b::before {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--soft);
+}
+.keinnetz svg {
+  width: 52px;
+  height: 52px;
+}
+.onlinelaedt {
+  margin: auto;
+  color: var(--soft);
+  font-weight: 700;
+}

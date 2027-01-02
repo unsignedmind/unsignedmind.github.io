@@ -1,10 +1,36 @@
 /* Vergangene Partien */
 .partie {
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 76px 1fr auto;
   padding: 12px 14px;
 }
 .partie small {
   font-size: 14px;
+}
+.partie .plus {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+  text-align: right;
+}
+.partie .plus strong {
+  font:
+    400 23px/1 'Lilita One',
+    Nunito,
+    sans-serif;
+  color: var(--akz);
+}
+.partie .plus strong.ab {
+  color: var(--soft);
+}
+.partie .plus small {
+  margin: 0;
+  line-height: 1.15;
+}
+.partie .plus .on {
+  color: var(--hinweis);
+}
+.partie[aria-busy] {
+  opacity: 0.6;
 }
 .partie.s {
   border-left: 8px solid var(--akz);
@@ -19,4 +45,14 @@
 .leer {
   text-align: center;
   margin: 40px 0;
+}
+.ladefehler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: var(--deep);
 }

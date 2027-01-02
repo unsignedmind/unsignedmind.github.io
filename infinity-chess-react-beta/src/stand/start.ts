@@ -9,10 +9,11 @@ import {
   sichern,
   vorliebenLager,
 } from '../state/partie.ts';
-import { istObjekt, lies, SCHLUESSEL } from '../state/speicher.ts';
+import { istObjekt, lies, raumJetzt, SCHLUESSEL } from '../state/speicher.ts';
 import { tischLager } from '../state/tisch.ts';
 import type { Partie, Vorlieben } from '../state/typen.ts';
 import { archiv, archiviere, spieleNach } from './archiv.ts';
+import { buch } from './buchungen.ts';
 import { eloWerte } from './elo.ts';
 import { erfolgsstand, holeNach } from './erfolge.ts';
 import { geraet } from './geraet.ts';
@@ -20,16 +21,19 @@ import { konto } from './konto.ts';
 import { besterBlick, lernstand } from './lernen.ts';
 import { istEinstellung, istLetzterZug, istStellung, istVerlauf, istWeg } from './pruefen.ts';
 import { besteSerie, loesungen } from './raetsel.ts';
+import { folgeGeraet } from './raum.ts';
 import { statistik } from './statistik.ts';
 
 export function ladeStaende(): void {
-  for (const s of [statistik, konto, eloWerte, archiv, loesungen, lernstand, erfolgsstand, geraet])
+  geraet.lade(); // zuerst: bestimmt, wessen Stände gelten
+  for (const s of [buch, statistik, konto, eloWerte, archiv, loesungen, lernstand, erfolgsstand])
     s.lade();
+  folgeGeraet();
 }
 
-// Beim ersten Start mit Erfolgen. Ältere Partien verraten nicht, ob „Rückgängig“ im Spiel war, gewertet gibt es das nicht.
+// Beim ersten Start mit Erfolgen, nur für Gäste. Ältere Partien verraten nicht, ob „Rückgängig“ im Spiel war, gewertet gibt es das nicht.
 export function holeErfolgeNach(): void {
-  if (erfolgsstand.warDa()) return;
+  if (raumJetzt() !== null || erfolgsstand.warDa()) return;
   holeNach(
     archiv
       .lies()

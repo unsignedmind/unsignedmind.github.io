@@ -86,7 +86,7 @@ export function ArmeeSchirm() {
     <Bildschirm route="armee">
       <Kopf
         titelId="at"
-        titel={o.sp === 1 ? L('Deine Armee', 'Your army') : L('Armee für ', 'Army for ') + farbe(q)}
+        titel={o.sp === 2 ? L('Armee für ', 'Army for ') + farbe(q) : L('Deine Armee', 'Your army')}
       />
       <p id="punkte" role="status">
         {L(`Noch ${frei} von ${geld} Punkten`, `${frei} of ${geld} points left`)}
@@ -116,7 +116,9 @@ export function ArmeeSchirm() {
         >
           {o.sp === 2 && !q
             ? L('Weiter: Dunkel wählt', 'Next: Dark chooses')
-            : L('Los geht’s', 'Start')}
+            : o.sp === 3
+              ? L('Fertig', 'Done')
+              : L('Los geht’s', 'Start')}
         </button>
       </div>
     </Bildschirm>

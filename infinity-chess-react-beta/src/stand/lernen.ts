@@ -1,8 +1,8 @@
-// Geschaffte Lektionen und Bestwerte im Blicktraining auf diesem Gerät
+// Geschaffte Lektionen und Bestwerte im Blicktraining auf diesem Gerät oder im Online-Konto
 import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/speicher.ts';
 import type { Groesse } from '../state/typen.ts';
 
-interface Lernstand {
+export interface Lernstand {
   readonly fertig: readonly string[];
   readonly best: Readonly<Record<string, number>>; // längste Serie je Trainingsart
   readonly brett: Groesse;
@@ -29,6 +29,7 @@ export const lernstand = baueSpeicherstand<Lernstand>({
           brett: x.brett === 6 || x.brett === 7 ? x.brett : 5,
         }
       : null,
+  jeKonto: true,
 });
 
 export const istFertig = (id: string, s = lernstand.lies()): boolean => s.fertig.includes(id);

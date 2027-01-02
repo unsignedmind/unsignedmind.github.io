@@ -4,7 +4,6 @@ import type { Warenart } from '../data/shop.js';
 import type { Ergebnis } from '../lib/kronen.js';
 import { istObjekt, istZahl } from '../state/speicher.ts';
 import type { Eloeintrag, Elowerte, Modus } from '../state/typen.ts';
-import type { Archivpartie } from './archivpartie.ts';
 import {
   eloMit,
   KEINE,
@@ -26,7 +25,6 @@ export interface Kontostand {
   readonly tag: number; // siege und raetsel gelten für diesen Tag
   readonly siege: number;
   readonly raetsel: number;
-  readonly partien: number; // je abgelegt, bestimmt den Platz der nächsten
   readonly waren?: Readonly<Record<string, true>>;
   readonly auswahl?: Auswahl;
   readonly statistik?: Statistik;
@@ -64,7 +62,6 @@ export type Buchung = Posten &
     | { readonly art: 'online'; readonly tag: number; readonly sieg: boolean } // o-<pid>
     | { readonly art: 'raetsel'; readonly tag: number } // r-<Schlüssel der Lösung>
     | { readonly art: 'ware' } // w-<Schlüssel der Ware>, kronen negativ
-    | { readonly art: 'archiv'; readonly partie: Archivpartie } // a-<gerät>-<Kennung im Archiv>, kronen 0
     | { readonly art: 'gast'; readonly stand: Gaststand } // g-<Kennung des Gast-Stands>
   );
 
@@ -75,7 +72,6 @@ export const LEER: Kontostand = {
   tag: 0,
   siege: 0,
   raetsel: 0,
-  partien: 0,
 };
 
 // ---- Rechnen
@@ -144,8 +140,6 @@ export function nachBuchung(alt: Kontostand | null, b: Buchung): Kontostand | nu
     case 'ware':
       if (k.waren?.[wareAus(b)]) return null;
       return { ...neu, waren: { ...k.waren, [wareAus(b)]: true } };
-    case 'archiv':
-      return { ...neu, partien: k.partien + 1 };
     case 'gast':
       return mitGast(neu, b.stand);
   }
@@ -180,7 +174,6 @@ export function liesKontostand(x: unknown): Kontostand | null {
     tag: zahl(x.tag),
     siege: zahl(x.siege),
     raetsel: zahl(x.raetsel),
-    partien: zahl(x.partien),
     waren: Object.fromEntries(Object.keys(alsObjekt(x.waren)).map((w) => [w, true as const])),
     auswahl: Object.fromEntries(auswahl) as Auswahl,
     statistik: pruefeStatistik(alsObjekt(x.statistik)) ?? {},
@@ -194,7 +187,8 @@ export interface Verdienst {
   readonly am: number; // Zeitpunkt, dazu die Partie, in der es gelang
   readonly art?: Modus;
   readonly n?: number;
-  readonly elo?: number;
+  readonly elo?: number; // des Gegners
+  readonly online?: true; // gegen einen Menschen
 }
 export interface Loesungsstand {
   readonly am: number; // Tag

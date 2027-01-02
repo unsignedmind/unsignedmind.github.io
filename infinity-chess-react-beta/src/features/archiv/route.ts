@@ -1,4 +1,4 @@
 import type { Routenhaken } from '../../router.ts';
+import { betreteListe, verlasseListe } from './laden.ts';
 
-// Die Liste folgt dem Archiv von selbst
-export const partienHaken: Routenhaken = {};
+export const partienHaken: Routenhaken = { betrete: betreteListe, verlasse: verlasseListe };

@@ -1,19 +1,12 @@
-// Verdiente Erfolge auf diesem Gerät
+// Verdiente Erfolge auf diesem Gerät oder im Online-Konto
 import { naechsterBot } from '../data/botelo.js';
 import { auswerten, dauerStufe, erfolg, reiseziel, type Partiebild } from '../data/erfolge.js';
 import * as engine from '../engine/index.js';
 import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/speicher.ts';
-import type { Erfolgsbuchung, Modus, Partie, Spielverlauf, Stufe } from '../state/typen.ts';
+import type { Erfolgsbuchung, Partie, Spielverlauf, Stufe } from '../state/typen.ts';
+import type { Verdienst } from './kontostand.ts';
 
-// am Zeitpunkt, dazu die Partie, in der es gelang
-interface Verdienst {
-  readonly stufe: number;
-  readonly am: number;
-  readonly art?: Modus;
-  readonly n?: number;
-  readonly elo?: number;
-}
-interface Erfolgsstand {
+export interface Erfolgsstand {
   readonly hat: Readonly<Record<string, Verdienst>>;
   readonly reise: readonly string[]; // gewonnene Bretter wie armee-5
 }
@@ -35,6 +28,7 @@ export const erfolgsstand = baueSpeicherstand<Erfolgsstand>({
           reise: Array.isArray(x.reise) ? x.reise.filter((y) => typeof y === 'string') : [],
         }
       : null,
+  jeKonto: true,
 });
 
 export const verdienst = (id: string, s = erfolgsstand.lies()): Verdienst | undefined => s.hat[id];
@@ -60,19 +54,24 @@ function baueBuch(anfang: Erfolgsstand) {
 }
 type Buch = ReturnType<typeof baueBuch>;
 
-// null, wenn die Partie nicht zählt: nur gegen den Bot, ohne Coach und ohne Rückgängig
+// null, wenn die Partie nicht zählt: gegen den Bot ohne Coach und ohne Rückgängig, online nur mit Wertung
 function beschreibePartie(q: Spielverlauf): Partiebild | null {
   const { o, g, hist, letzt } = q;
   const e = engine.ende(g);
-  if (!e || o.sp !== 1 || o.hilfe || q.zurueck || q.variante) return null;
+  const online = o.sp === 3;
+  if (!e || o.sp === 2 || o.hilfe || q.zurueck || q.variante) return null;
+  const gegner = online ? o.online?.elo : o.elo && naechsterBot(o.art, g.f.n, o.elo);
+  if (online && !(q.wertung && gegner)) return null;
   return {
     ...engine.merkmale([...hist, { g, letzt }]),
     sieg: e.sieger === 0,
     art: o.art,
     n: g.f.n,
-    elo: o.elo && naechsterBot(o.art, g.f.n, o.elo),
-    gewertet: !!o.gewertet,
+    elo: gegner,
+    gewertet: online || !!o.gewertet,
     eigene: q.wertung?.vor,
+    online,
+    vorzeitig: g.auf !== undefined,
   };
 }
 
@@ -82,7 +81,8 @@ function buche(buch: Buch, q: Spielverlauf, am: number): Erfolgsbuchung | null {
   const { n, elo } = p;
   const art = q.o.art;
   const treffer = auswerten(p);
-  const neu = treffer.map(({ id, stufe }) => buch.verleihe(id, stufe, am, { art, n, elo }));
+  const partie = { art, n, elo, ...(p.online && { online: true as const }) };
+  const neu = treffer.map(({ id, stufe }) => buch.verleihe(id, stufe, am, partie));
   const ziel = reiseziel(p);
   if (ziel && buch.reise(ziel))
     neu.push(
@@ -98,13 +98,14 @@ function buche(buch: Buch, q: Spielverlauf, am: number): Erfolgsbuchung | null {
   };
 }
 
-// Die Partie, sobald sie zu Ende ist. Nach „Rückgängig“ zählt sie nicht noch einmal.
-export function pruefePartie(partie: Partie): Partie {
+// Die Partie, sobald sie zu Ende ist. Nach „Rückgängig“ zählt sie nicht noch einmal. am ist online der Zeitpunkt des
+// Ergebnisses, damit alle Geräte dasselbe eintragen.
+export function pruefePartie(partie: Partie, am = Date.now()): Partie {
   if (partie.erfolge || !engine.ende(partie.g)) return partie;
   let erfolge: Erfolgsbuchung | null = null;
   erfolgsstand.aendere((alt) => {
     const buch = baueBuch(alt);
-    erfolge = buche(buch, partie, Date.now());
+    erfolge = buche(buch, partie, am);
     return erfolge ? { ...buch.stand() } : alt;
   });
   return erfolge ? { ...partie, erfolge } : partie;
