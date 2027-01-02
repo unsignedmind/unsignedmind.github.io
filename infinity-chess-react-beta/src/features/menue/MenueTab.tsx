@@ -3,6 +3,7 @@ import { L, MODI } from '../../i18n/sprache.ts';
 import { geheUeberLink } from '../../router.ts';
 import { partieLaeuft } from '../../state/abfragen.ts';
 import { useLager } from '../../state/hooks.ts';
+import { onlineLager } from '../../state/online.ts';
 import { partieLager } from '../../state/partie.ts';
 import type { Modus } from '../../state/typen.ts';
 import { beschreibe } from '../../ui/beschriftung.ts';
@@ -10,6 +11,7 @@ import { Figur, figurProps, MiniBrett, ModusBild } from '../../ui/Figur.tsx';
 import { Tab } from '../../ui/rahmen/Tab.tsx';
 import { sofortSpielen, waehleModus } from '../einrichten/einrichten.ts';
 import { InstallKnopf } from '../installieren/InstallKnopf.tsx';
+import { CodeKnopf, istDran, OnlineKarten } from '../lobby/OnlineKarten.tsx';
 
 // Laufband unter dem Titel: zwei Reihen, die sich nach der Hälfte wiederholen
 const BAND: Readonly<Record<number, number>> = {
@@ -40,6 +42,8 @@ function Partiekarten() {
   const partie = useLager(partieLager, (z) => z.partie);
   const { o, g } = partie;
   const laeuft = partieLaeuft(partie);
+  // Nur eine Karte ist gelb, und wer online wartet, geht vor
+  const gelb = useLager(onlineLager, (z) => istDran(z.laufend)) ? '' : ' gelb';
   const unterzeile = (
     <small>
       {MODI[o.art][0]}
@@ -49,10 +53,11 @@ function Partiekarten() {
   );
   return (
     <div id="mliste">
+      <OnlineKarten />
       {laeuft && (
         <button
           type="button"
-          className="karte2 gelb"
+          className={'karte2' + gelb}
           data-geh="partie"
           onClick={() => geheUeberLink('partie')}
         >
@@ -66,7 +71,7 @@ function Partiekarten() {
       )}
       <button
         type="button"
-        className={'karte2' + (laeuft ? '' : ' gelb')}
+        className={'karte2' + (laeuft ? '' : gelb)}
         id="sofort"
         onClick={sofortSpielen}
       >
@@ -114,7 +119,10 @@ export const MenueTab = () => (
     <Laufband />
     <Partiekarten />
     <InstallKnopf />
-    <h2>{L('Modus wählen', 'Choose a mode')}</h2>
+    <div className="reihe">
+      <h2>{L('Modus wählen', 'Choose a mode')}</h2>
+      <CodeKnopf />
+    </div>
     <Moduskacheln />
   </Tab>
 );

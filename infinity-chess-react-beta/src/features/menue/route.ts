@@ -1,4 +1,4 @@
 import type { Routenhaken } from '../../router.ts';
+import { beobachteAngebote, verlasseAngebote } from '../lobby/ablauf.ts';
 
-// Alles auf der Startseite folgt aus dem Zustand, beim Öffnen ist nichts vorzubereiten
-export const menueHaken: Routenhaken = {};
+export const menueHaken: Routenhaken = { betrete: beobachteAngebote, verlasse: verlasseAngebote };

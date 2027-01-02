@@ -3,8 +3,10 @@ import { BOT_MIN, BOT_SCHRITT, botMax } from '../../data/botelo.js';
 import { botVon } from '../../data/bots.js';
 import { DU, L, MODI } from '../../i18n/sprache.ts';
 import type { Ergebnis } from '../../lib/kronen.js';
+import { istOnlineVerfuegbar } from '../../online/konfig.ts';
 import { eloNach, eloStand, eloWerte } from '../../stand/elo.ts';
 import { useLager, useStand } from '../../state/hooks.ts';
+import { anmeldungLager } from '../../state/online.ts';
 import type { Groesse, Seite } from '../../state/typen.ts';
 import { farbe, mitVorzeichen, stufenName } from '../../ui/beschriftung.ts';
 import { ModusBild } from '../../ui/Figur.tsx';
@@ -12,6 +14,8 @@ import { Gesicht } from '../../ui/Gesicht.tsx';
 import { Bildschirm } from '../../ui/rahmen/Bildschirm.tsx';
 import { Kopf } from '../../ui/rahmen/Kopf.tsx';
 import { Schalter } from '../../ui/Schalter.tsx';
+import { lobbyLager } from '../lobby/ablauf.ts';
+import { Meldung } from '../lobby/Meldung.tsx';
 import {
   aendereSekunden,
   formularLager,
@@ -66,7 +70,7 @@ function Gegnerwahl({ f }: { f: Formular }) {
   const stufe = stufenName({ art, n, elo });
   const max = botMax(art, n);
   return (
-    <fieldset id="staerke" hidden={f.sp === 2}>
+    <fieldset id="staerke" hidden={f.sp !== 1}>
       <legend>{L('Wer spielt gegen dich?', 'Who are you playing?')}</legend>
       <div className="block regler">
         <div className="gegenueber">
@@ -109,7 +113,7 @@ function Wertung({ f }: { f: Formular }) {
   const um = (ausgang: Ergebnis) =>
     mitVorzeichen(eloNach({ art, n }, elo, ausgang, werte) - eigene);
   return (
-    <div className="block" id="wertzeile" hidden={f.sp === 2}>
+    <div className="block" id="wertzeile" hidden={f.sp !== 1}>
       <Schalter
         id="gewertet"
         text={L('Gewertet', 'Rated')}
@@ -136,15 +140,53 @@ function Wertung({ f }: { f: Formular }) {
   );
 }
 
+// Online zählt jede Partie, mit eigener Elo je Modus und Brett
+function Onlinehinweis({ f: { art, n } }: { f: Formular }) {
+  const { stand, werte } = useLager(anmeldungLager, (z) => z);
+  return (
+    <div className="block" id="onlinezeile">
+      {!istOnlineVerfuegbar() ? (
+        <p className="leise" role="status">
+          {L(
+            'Online-Partien gibt es in dieser Version noch nicht.',
+            'This version does not have online games yet.',
+          )}
+        </p>
+      ) : stand === 'angemeldet' ? (
+        <p className="leise">
+          {L(
+            `Deine Online-Elo in ${MODI[art][0]}, ${n} × ${n}: ${eloStand({ art, n }, werte).elo}. Jede Online-Partie ist gewertet.`,
+            `Your online Elo in ${MODI[art][0]}, ${n} × ${n}: ${eloStand({ art, n }, werte).elo}. Every online game is rated.`,
+          )}
+        </p>
+      ) : (
+        <p className="leise">
+          {L(
+            'Du lädst jemanden per Link oder Code ein. Dafür braucht ihr beide ein Konto.',
+            'You invite someone with a link or a code. Both of you need an account.',
+          )}
+        </p>
+      )}
+    </div>
+  );
+}
+
 const Zeitlimit = ({ f, zu }: { f: Formular; zu: boolean }) => (
   <div className="block" id="zeitzeile" hidden={zu}>
     <Schalter
       id="mitzeit"
       text={L('Zeitlimit', 'Time limit')}
-      klein={L(
-        'Sekunden pro Zug, danach zieht der Zufall',
-        'Seconds per move, then a random move is played',
-      )}
+      klein={
+        f.sp === 3 && !f.mitzeit
+          ? L(
+              'Ohne Limit hat jeder einen Tag pro Zug, die Partie kann mehrere Tage dauern',
+              'Without a limit each of you has one day per move, so a game can take several days',
+            )
+          : L(
+              'Sekunden pro Zug, danach zieht der Zufall',
+              'Seconds per move, then a random move is played',
+            )
+      }
       an={f.mitzeit}
       setze={(mitzeit) => setzeFormular({ mitzeit })}
     />
@@ -184,8 +226,10 @@ const Zeitlimit = ({ f, zu }: { f: Formular; zu: boolean }) => (
 
 export function EinrichtenSchirm() {
   const f = useLager(formularLager, (z) => z.f);
+  const { arbeit, fehler } = useLager(lobbyLager, (z) => z);
   if (!f) return null;
   const zuZweit = f.sp === 2;
+  const online = f.sp === 3;
   const gewertet = istGewertet(f);
   return (
     <Bildschirm route="einrichten">
@@ -209,6 +253,7 @@ export function EinrichtenSchirm() {
           werte={[
             { wert: 1, id: 'm1', text: 'Bot' },
             { wert: 2, id: 'm2', text: L('Zu zweit', 'Two players') },
+            { wert: 3, id: 'm3', text: 'Online' },
           ]}
         />
         <Auswahl<Groesse>
@@ -224,36 +269,52 @@ export function EinrichtenSchirm() {
         />
         <Gegnerwahl f={f} />
         <Wertung f={f} />
-        <Auswahl<Seite>
+        {online && <Onlinehinweis f={f} />}
+        <Auswahl<Seite | 2>
           name="start"
           titel={L('Wer zieht zuerst?', 'Who moves first?')}
-          wert={f.start}
-          setze={(start) => setzeFormular({ start })}
+          wert={online && f.ausgelost ? 2 : f.start}
+          setze={(wahl) =>
+            setzeFormular(
+              wahl === 2
+                ? { ausgelost: true }
+                : { start: wahl, ...(online && { ausgelost: false }) },
+            )
+          }
           werte={[
             { wert: 0, id: 'b0', textId: 'n0', text: zuZweit ? farbe(0) : DU },
             {
               wert: 1,
               id: 'b1',
               textId: 'n1',
-              text: zuZweit ? farbe(1) : botVon({ sp: 1, elo: f.elo })?.name,
+              text: online
+                ? L('Gegner', 'Opponent')
+                : zuZweit
+                  ? farbe(1)
+                  : botVon({ sp: 1, elo: f.elo })?.name,
             },
+            ...(online ? [{ wert: 2 as const, id: 'b2', text: L('Zufall', 'Random') }] : []),
           ]}
         />
         <Zeitlimit f={f} zu={gewertet} />
         {/* Im Coach ist das Rauszoomen schon enthalten */}
-        <div className="block" id="weitzeile" hidden={!zuZweit && !gewertet && f.hilfe}>
+        <div className="block" id="weitzeile" hidden={f.sp === 1 && !gewertet && f.hilfe}>
           <Schalter
             id="mitzoom"
             text={L('Rauszoomen erlauben', 'Allow zooming out')}
-            klein={L(
-              'Zeigt drei Felder über jeden Rand hinaus',
-              'Shows three squares beyond every edge',
-            )}
+            klein={
+              online
+                ? L('Gilt für euch beide', 'Applies to both of you')
+                : L(
+                    'Zeigt drei Felder über jeden Rand hinaus',
+                    'Shows three squares beyond every edge',
+                  )
+            }
             an={f.zoom}
             setze={(zoom) => setzeFormular({ zoom })}
           />
         </div>
-        <div className="block" id="hilfezeile" hidden={zuZweit || gewertet}>
+        <div className="block" id="hilfezeile" hidden={f.sp !== 1 || gewertet}>
           <Schalter
             id="hilfe"
             text="Coach"
@@ -266,10 +327,20 @@ export function EinrichtenSchirm() {
           />
         </div>
         <div className="unten">
-          <button type="submit" className="knopf haupt gross" id="los">
-            {f.art === 'armee'
-              ? L('Weiter zur Armee', 'Choose your army')
-              : L('Los geht’s', 'Start')}
+          {online && <Meldung fehler={fehler} />}
+          <button
+            type="submit"
+            className="knopf haupt gross"
+            id="los"
+            disabled={online && (!istOnlineVerfuegbar() || !!arbeit)}
+          >
+            {online
+              ? arbeit
+                ? L('Einen Moment …', 'One moment …')
+                : L('Einladung erstellen', 'Create invitation')
+              : f.art === 'armee'
+                ? L('Weiter zur Armee', 'Choose your army')
+                : L('Los geht’s', 'Start')}
           </button>
         </div>
       </form>

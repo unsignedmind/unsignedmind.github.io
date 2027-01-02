@@ -1,10 +1,12 @@
 // Moduswahl und Einstellungen einer neuen Partie
 import { naechsterBot } from '../../data/botelo.js';
+import type { Wunsch } from '../../online/vertrag.ts';
 import { geheZu } from '../../router.ts';
 import { eloStand } from '../../stand/elo.ts';
 import { baueLager } from '../../state/lager.ts';
 import { partieLager, setzeVorlieben, vorliebenLager } from '../../state/partie.ts';
 import type { Einstellung, Groesse, Modus, Seite } from '../../state/typen.ts';
+import { erstelleEinladung } from '../lobby/ablauf.ts';
 import { beginneEinkauf, beginnePartie } from './armee.ts';
 
 // Bleibt beim Verlassen stehen: Wer zurückkommt, findet seine Eingaben wieder
@@ -14,6 +16,7 @@ export interface Formular {
   readonly n: Groesse;
   readonly elo: number;
   readonly start: Seite;
+  readonly ausgelost: boolean; // online entscheidet der Zufall, wer zuerst zieht
   readonly gewertet: boolean;
   readonly hilfe: boolean;
   readonly zoom: boolean;
@@ -45,6 +48,7 @@ function fuelleFormular(art: Modus, elo?: number): void {
       n: o.n,
       elo: elo ? naechsterBot(art, o.n, elo) : passenderBot(art, o.n),
       start: o.start,
+      ausgelost: true,
       gewertet: !!v.gewertet,
       hilfe: o.wahl ?? !!o.hilfe,
       zoom: !!o.zoom,
@@ -106,6 +110,14 @@ export const einstellungAus = (f: Formular): Einstellung => {
   };
 };
 
+export const wunschAus = (f: Formular): Wunsch => ({
+  art: f.art,
+  n: f.n,
+  start: f.ausgelost ? (Math.random() < 0.5 ? 0 : 1) : f.start,
+  zeit: mitZeitlimit(f) ? liesSekunden(f.sek) : 0,
+  zoom: f.zoom,
+});
+
 function starte(o: Einstellung): void {
   if (o.art === 'armee') beginneEinkauf(o);
   else beginnePartie(o);
@@ -116,7 +128,8 @@ export function schickeFormularAb(): void {
   if (!f) return;
   // Merkt sich, was eine gewertete Partie nicht nutzt, für die nächste freie
   setzeVorlieben({ sek: liesSekunden(f.sek), mitzeit: f.mitzeit, gewertet: f.gewertet });
-  starte(einstellungAus(f));
+  if (f.sp === 3) erstelleEinladung(wunschAus(f));
+  else starte(einstellungAus(f));
 }
 
 // Letzte Einstellungen ohne Umweg über das Formular
