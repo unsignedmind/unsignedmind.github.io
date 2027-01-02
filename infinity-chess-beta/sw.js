@@ -1,12 +1,12 @@
 // Erzeugt von tools/release.mjs aus src/sw.js
 // Vorlage des Service Workers: offline spielen und Updates auf Knopfdruck.
 
-const VERSION = "02.01.2027, 01:34";
-const VORSATZ = "ic-";
-const ALTE_VORSAETZE = ["infinity-chess-"];
-const SPEICHER = "ic-02.01.2027, 01:34-5760153b";
+const VERSION = "02.01.2027, 12:40";
+const VORSATZ = "beta-ic-";
+const ALTE_VORSAETZE = [];
+const SPEICHER = "beta-ic-02.01.2027, 12:40-e9e166e5";
 const DATEIEN = {
-  './': 'sha256-9W1O7egs8ZJDkcl6oBdewdtCCGeMhvT/lqR9sZ3RGGk=',
+  './': 'sha256-m3cxc21jzbt8OUG094UekCVHEi25Ej0L80KfzwcUNa4=',
   'app/apple-touch-icon.png': 'sha256-IzimiA93Df7ikwvbPosrEcMvIPOdPuG/z4TrnPQT1MM=',
   'app/datei-index-DB-r5tY5.css': 'sha256-jGvjkbY27DvvpCDOEMmf2fmFzkZDKFQUspa3bW5gGjs=',
   'app/datei-lilita-one-DJTEF1DC.woff2': 'sha256-JQ/75na8jPWqdfd/f9KIVP1YxJWaG+bwZQK2ToqswCA=',
@@ -15,9 +15,9 @@ const DATEIEN = {
   'app/datei-nunito-800-LYciruku.woff2': 'sha256-M5PUuhi5iMZDlUnLQRacZODk9UXd8ZJbV2QPlShLQMI=',
   'app/icon-192.png': 'sha256-LSMleHdgPVI+nGzjzfG9T3PaWpRvV8jvmcRypDDjV9w=',
   'app/icon-512.png': 'sha256-SniX7vg8jHqrQcoBE2fNQnZx+WFNtqB46/o+uTMXFAs=',
-  'app/start-Dnv_NmCp.js': 'sha256-j+DfJ19+x0LIkDs2vkS0XaePiO4vB/CIcPkMKZxwets=',
+  'app/start-DTJqW3vc.js': 'sha256-d9gMCXbte7kqsATw98anBjGrXOsH6jd96GODfJPs80s=',
   'app/worker-C8nB1AYC.js': 'sha256-zRza9r8InEsgdUcFChxNV7l9Kb80JfD+8kNxgFwc4/A=',
-  'manifest.webmanifest': 'sha256-fvMTk+HGNgdSrDnkgToYwMtsOiOLN+/7FgdzRvzly4o=',
+  'manifest.webmanifest': 'sha256-xpSUfJeibNV17tZOZpdcqTzszmc3d+/ocG/zpb8Yjv4=',
 };
 
 // Alle Apps dieser Domain teilen sich die Caches. Jede räumt nur ihre eigenen auf, siehe fassung.config.js.

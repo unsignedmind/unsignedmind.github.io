@@ -264,6 +264,10 @@ Push-Nachrichten, Codes bremsen. Die Pfade bleiben, nur `ergebnis`, `wertung` un
 
 ## Entwickeln
 
+Alles entsteht in `infinity-chess-beta/`. `infinity-chess/` ist die veröffentlichte App und bleibt unverändert, siehe README.
+Einladungslinks und die Links in den Mails zeigen auf den Ordner, in dem die App läuft. Haupt-App und Beta nutzen dieselbe Datenbank,
+aber getrennte Anmeldungen.
+
 ```sh
 npm run dev:online                # Entwicklungsserver gegen leere Emulatoren
 npm run test:emulator             # tests/emulator/*.emulator.ts
@@ -279,7 +283,7 @@ Braucht Java. `tools/emulator.mjs` nimmt freie Ports, mehrere Läufe stören sic
 
 Jeder ändert nur seine Dateien und darf in seinen Ordnern neue anlegen. Alles Übrige ist gemeinsam und fertig: Wer dort etwas
 braucht, fragt FUNDAMENT. Gemeinsam sind vor allem `package.json`, `main.tsx`, `routen.tsx`, `state/` ohne `speicher.ts`,
-`stand/geraet.ts`, `stand/pruefen.ts`, `online/` ohne die unten genannten Dateien, `ui/` und diese Datei. `npm run release` läuft erst am Ende.
+`stand/geraet.ts`, `stand/pruefen.ts`, `online/` ohne die unten genannten Dateien, `ui/` und diese Datei. Alle Pfade gelten in `infinity-chess-beta/`. `npm run release` läuft erst am Ende.
 
 | Agent     | Dateien                                                                                                                                                                                                                             |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

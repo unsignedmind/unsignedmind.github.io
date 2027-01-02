@@ -5,7 +5,7 @@ import { baueBrowser } from './hilfen/browser.ts';
 
 delete process.env.VITE_EMULATOR_DATENBANK;
 baueBrowser();
-const adresse = new URL('https://unsignedmind.github.io/infinity-chess-react-beta/?einladung=T7K4');
+const adresse = new URL('https://unsignedmind.github.io/infinity-chess-beta/?einladung=T7K4');
 Object.assign(globalThis, {
   location: adresse,
   history: {

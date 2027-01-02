@@ -9,13 +9,16 @@ import {
   update,
   type DatabaseReference,
 } from 'firebase/database';
+import { FASSUNG } from '../../lib/fassung.ts';
 import { Onlinefehler } from '../fehler.ts';
 import { EMULATOR, konfig } from '../konfig.ts';
 
 const k = konfig();
 if (!k) throw new Onlinefehler('nicht-verfuegbar');
 
-const app = initializeApp(k);
+// Firebase merkt sich die Anmeldung je Domain. Der Name trennt Haupt-App und Beta, sonst meldete eine die andere mit an, und
+// deren Gast-Stand zöge ungefragt ins Konto um.
+const app = initializeApp(k, FASSUNG.name);
 export const auth = getAuth(app);
 export const db = getDatabase(app);
 

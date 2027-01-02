@@ -9,7 +9,7 @@ const umgebung = process.env;
 umgebung.VITE_EMULATOR_DATENBANK = '127.0.0.1:1'; // schaltet Online ein, angesprochen wird nichts
 umgebung.VITE_EMULATOR_ANMELDUNG = '127.0.0.1:2';
 baueBrowser();
-const adresse = new URL('https://unsignedmind.github.io/infinity-chess-react-beta/');
+const adresse = new URL('https://unsignedmind.github.io/infinity-chess-beta/');
 const geteilt: { url?: string; text?: string }[] = [];
 const kopiert: string[] = [];
 const navi: Record<string, unknown> = {};
@@ -114,7 +114,7 @@ beforeEach(() => {
   ])
     l.zuruecksetzen();
   aufrufe.length = geteilt.length = kopiert.length = 0;
-  adresse.href = 'https://unsignedmind.github.io/infinity-chess-react-beta/';
+  adresse.href = 'https://unsignedmind.github.io/infinity-chess-beta/';
   navi.share = undefined;
   navi.clipboard = { writeText: async (x: string) => void kopiert.push(x) };
   anmeldungLager.setze({ stand: 'angemeldet', uid: 'mika', name: 'Mika' });
@@ -125,7 +125,7 @@ beforeEach(() => {
 test('Der Link bleibt im Unterordner, und der Start übernimmt ihn ohne die Route zu stören', () => {
   adresse.hash = '#einladung';
   const link = lobby.einladungslink('T7K4');
-  assert.equal(link, 'https://unsignedmind.github.io/infinity-chess-react-beta/?einladung=T7K4');
+  assert.equal(link, 'https://unsignedmind.github.io/infinity-chess-beta/?einladung=T7K4');
   adresse.href = link.replace('T7K4', '%20t7k4');
   assert.equal(lobby.uebernimmEinladungslink(), true);
   assert.equal(beitritt().code, 'T7K4');

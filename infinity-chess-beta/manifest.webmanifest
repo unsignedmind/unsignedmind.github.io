@@ -1,9 +1,9 @@
 {
-  "name": "Infinity Chess",
-  "short_name": "Infinity Chess",
+  "name": "Infinity Chess Beta",
+  "short_name": "Infinity Chess Beta",
   "description": "Schach auf einem Brett ohne Rand",
   "lang": "de",
-  "id": "/infinity-chess/",
+  "id": "/infinity-chess-beta/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -30,7 +30,7 @@
   "related_applications": [
     {
       "platform": "webapp",
-      "url": "https://unsignedmind.github.io/infinity-chess/manifest.webmanifest"
+      "url": "https://unsignedmind.github.io/infinity-chess-beta/manifest.webmanifest"
     }
   ]
 }

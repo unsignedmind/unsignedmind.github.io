@@ -1,7 +1,10 @@
-# Infinity Chess
+# Infinity Chess Beta
 
-Schach auf einem Brett ohne Rand, als installierbare Web-App mit React, TypeScript und Vite:
-https://unsignedmind.github.io/infinity-chess/
+Die Beta für den Online-Multiplayer: https://unsignedmind.github.io/infinity-chess-beta/
+
+Grundlage ist die App in `../infinity-chess/` (Stand `210ed1e`). Anders als eine mit `npm run beta` erzeugte Beta liegen die Quellen
+hier: **Entwickelt wird in diesem Ordner, `../infinity-chess/` bleibt unverändert. Dort jetzt nicht `npm run beta` ausführen, das
+ersetzt diesen Ordner ganz.** Name, Spielstände und Offline-Speicher sind eigene, beide Apps lassen sich nebeneinander installieren.
 
 Bis Januar 2027 lief hier eine Fassung ohne Framework. Was sich geändert hat, warum, und wie man zurückkommt, steht in
 [MIGRATION.md](MIGRATION.md).
@@ -11,12 +14,12 @@ Bis Januar 2027 lief hier eine Fassung ohne Framework. Was sich geändert hat, w
 ```sh
 npm install
 npm run dev      # http://localhost:5173/, Änderungen erscheinen sofort
-npm start        # gebaute App unter http://localhost:8080/infinity-chess/, samt Nachbarordnern
+npm start        # gebaute App unter http://localhost:8080/infinity-chess-beta/, samt Nachbarordnern
 npm run check    # Lint, Format, Typen, Tests und Release-Stand prüfen
 ```
 
 `/?feldprobe` zeigt im Entwicklungsserver das Spielfeld in vielen Zuständen ohne laufende Partie. Der Service Worker ist
-lokal aus. Mit `npm start` und `/infinity-chess/?sw` lässt er sich testen.
+lokal aus. Mit `npm start` und `/infinity-chess-beta/?sw` lässt er sich testen.
 
 ## Veröffentlichen
 
@@ -35,29 +38,27 @@ zeigt die App alle Einträge, die auf dem Gerät noch nicht zu sehen waren.
 `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` und `src/main.js` gehören nicht zum Build. Die Adressen stammen aus der
 Fassung ohne Framework und stehen noch in alten Link-Vorschauen und zwischengespeicherten Seiten, deshalb bleiben sie.
 
-## Neue Funktionen als Beta testen
+## Zur Haupt-App machen
 
-Entwickelt wird immer in `infinity-chess/` auf einem eigenen Branch. Die Beta ist nur eine erzeugte Kopie davon unter
-https://unsignedmind.github.io/infinity-chess-beta/, mit eigenem Namen, eigenen Spielständen und eigenem
-Offline-Speicher. Den Ordner gibt es nur, solange etwas getestet wird.
-
-1. Funktion auf einem Branch bauen, zum Beispiel `feature-x`, dann `npm run release` und committen.
-2. Beta erzeugen und veröffentlichen. `main` enthält danach nur den Beta-Ordner zusätzlich, die App bleibt unverändert:
+1. Hat sich `../infinity-chess/` seit `210ed1e` geändert, diese Änderungen zuerst hier übernehmen:
+   `git diff 210ed1e main -- infinity-chess`.
+2. Den Ordner ersetzen, im Ordner darüber:
 
    ```sh
-   git switch -c beta-x main
-   npm install
-   npm run beta -- feature-x
-   git add ../infinity-chess-beta
-   git commit -m "Infinity Chess: beta for feature x"
+   git rm -rq infinity-chess && rm -rf infinity-chess
+   git mv infinity-chess-beta infinity-chess
    ```
 
-   Diesen Branch nach `main` mergen. Für Korrekturen `feature-x` ändern und den Schritt wiederholen.
+3. Diese README wieder auf die Haupt-App umstellen (Name, Adressen, Abschnitt zur Beta: `git show 210ed1e:infinity-chess/README.md`)
+   und einen Eintrag in `src/data/neuigkeiten.js` anhängen.
+4. In `infinity-chess/` `npm install`, `npm run release` und `npm run check` ausführen, dann nach `main` mergen.
 
-3. Passt alles: `main` in `feature-x` holen, `npm run release`, committen und `feature-x` nach `main` mergen. Bei
-   Konflikten in `index.html`, `sw.js` oder `app/` nur die Quellen auflösen, den Rest schreibt `npm run release` neu.
-4. Den Beta-Ordner mit `git rm -r ../infinity-chess-beta` entfernen. Eine installierte Beta startet weiter aus ihrem
-   Offline-Speicher und aktualisiert sich, sobald dort wieder eine liegt.
+**Die Spielstände der Haupt-App bleiben.** Der Ordnername schaltet Name und Vorsätze um, mehr ist im Code nicht zu ändern. Schlüssel
+und Formate sind dieselben, neue Felder fehlen in alten Ständen einfach. Installierte Apps bekommen die Fassung als gewöhnliches Update.
+Wer sich dort zum ersten Mal anmeldet, nimmt seine Stände ins Konto mit.
+
+Was nicht mitkommt: Gast-Stände der Beta, ihre Anmeldung und Einladungslinks auf ihre Adresse. Das Online-Konto ist in beiden dasselbe,
+was Tester dort sammeln, bleibt also.
 
 ## Speicher und Vorsätze
 
@@ -68,6 +69,10 @@ Ordner eigene Vorsätze, ein unbekannter Ordnername bricht den Build ab:
 | --------------------- | ----------------- | ---------- |
 | `infinity-chess`      | `infinity-…`      | `ic-`      |
 | `infinity-chess-beta` | `beta-infinity-…` | `beta-ic-` |
+
+Die Vorsätze der Beta sind dieselben wie bei den früheren Betas in diesem Ordner. Eine noch installierte aktualisiert sich deshalb wie
+gewohnt, räumt deren alte Caches auf und behält ihre Spielstände. Firebase speichert die Anmeldung dagegen je Domain: Dort trennt der
+Name der Firebase-App in `src/online/firebase/app.ts` beide voneinander.
 
 Kein Cache-Vorsatz darf mit dem einer anderen App beginnen, `tests/release.test.js` prüft das. Schlüssel und Formate stehen in
 den Browsern der Spieler und dürfen sich nicht ändern. Die Liste steht in `src/state/speicher.ts`.
