@@ -1,6 +1,6 @@
 // Schnittstellen zu Firebase. Sie kennen weder Lager noch Bildschirme, und außerhalb von firebase/ kennt niemand Firebase.
 // Geladen werden sie über dienste.ts. Alle Funktionen scheitern mit einem Onlinefehler.
-import type { Buchung } from '../stand/buchungen.ts';
+import type { Buchung, Fortschritt, Kontostand } from '../stand/kontostand.ts';
 import type {
   Behauptung,
   Endegrund,
@@ -112,28 +112,8 @@ export interface PartieDienst {
 }
 
 // ---- firebase/abgleich.ts
-// konto/$uid, der Stand des Online-Kontos. statistik und elo haben die Form aus stand/ und werden dort geprüft.
-export interface Kontostand {
-  readonly stand: number; // Kronen, nie unter 0
-  readonly letzte: string; // id der letzten Buchung
-  readonly nr: number; // so viele Buchungen gab es, +1 je Buchung
-  readonly tag: number; // siege und raetsel gelten für diesen Tag
-  readonly siege: number;
-  readonly raetsel: number;
-  readonly partien: number; // je abgelegt, bestimmt den Platz der nächsten
-  readonly waren?: Readonly<Record<string, true>>;
-  readonly auswahl?: Readonly<Partial<Record<'brett' | 'app' | 'figuren', string>>>;
-  readonly statistik?: unknown;
-  readonly elo?: unknown;
-}
-// fortschritt/$uid, lässt sich in beliebiger Reihenfolge und beliebig oft zusammenführen
-export interface Fortschritt {
-  readonly erfolge?: Readonly<Record<string, unknown>>;
-  readonly reise?: Readonly<Record<string, true>>;
-  readonly raetsel?: Readonly<Record<string, unknown>>;
-  readonly lektionen?: Readonly<Record<string, true>>;
-  readonly best?: Readonly<Record<string, number>>;
-}
+// konto/$uid und fortschritt/$uid, stand/ darf online/ nicht importieren
+export type { Fortschritt, Kontostand };
 // botpartien/$uid/$platz
 export interface Botpartie {
   readonly id: string; // <gerät>-<Kennung im Archiv>
