@@ -83,7 +83,7 @@ Leserechte vererben sich nach unten. Deshalb liegt `verdeckt` nicht unter `parti
 **Rest zufällig** merkt sich die App in `geraet.rest`: Sie setzt dann bei jedem eigenen Zug eine zufällige Figur. Es sind gewöhnliche
 Setzzüge, der Gegner setzt dazwischen weiter. Coach und Rückgängig gibt es nicht.
 
-**Ohne Netz**: Ein eigener Zug steht vor dem Senden in `geraet.zuege[pid]` mit Platz `n`. Nach dem Verbinden, auch nach einem
+**Ohne Netz**: Ein eigener Zug steht vor dem Senden in `geraet.zuege[pid]` mit Platz `n`, eine Aufstellung in `geraet.aufbau[pid]`. Nach dem Verbinden, auch nach einem
 Neustart, geht er noch einmal raus. Steht an Platz `n` schon derselbe Zug, war er angekommen; steht dort ein anderer, kam er von
 einem zweiten Gerät und der eigene verfällt. Wegen des festen Platzes kann keiner doppelt zählen. Remis, Aufgeben und Anspruch
 brauchen Netz.
@@ -255,7 +255,7 @@ Braucht Java. `tools/emulator.mjs` nimmt freie Ports, mehrere Läufe stören sic
 ## Zuteilung
 
 Jeder ändert nur seine Dateien und darf in seinen Ordnern neue anlegen. Alles Übrige ist gemeinsam und fertig: Wer dort etwas
-braucht, fragt den Orchestrator. Gemeinsam sind vor allem `package.json`, `main.tsx`, `routen.tsx`, `state/` ohne `speicher.ts`,
+braucht, fragt FUNDAMENT. Gemeinsam sind vor allem `package.json`, `main.tsx`, `routen.tsx`, `state/` ohne `speicher.ts`,
 `stand/geraet.ts`, `stand/pruefen.ts`, `online/` ohne die unten genannten Dateien, `ui/` und diese Datei. `npm run release` läuft erst am Ende.
 
 | Agent     | Dateien                                                                                                                                                                                                                                         |
@@ -274,7 +274,7 @@ Wo sie sich treffen:
   `features/onlinepartie/*.ts` importiert nichts aus `features/lobby/`, sonst entsteht ein Zyklus.
 - `bucheOnlinepartie` in `stand/buchungen.ts` (ABGLEICH) ruft PARTIE, `reicheNach` in `online/abgleich.ts` ruft KONTO vor dem Abmelden.
 - `onlineLager` schreibt nur PARTIE, `anmeldungLager` nur KONTO. Ausnahme: `offen` setzt `oeffneOnlinepartie`, das auch LOBBY ruft.
-- In `geraet` schreibt KONTO `uid` und `name`, ABGLEICH `gast` und `gastVon`, PARTIE `zuege` und `rest`.
+- In `geraet` schreibt KONTO `uid` und `name`, ABGLEICH `gast` und `gastVon`, PARTIE `zuege`, `aufbau` und `rest`.
 - Wer Firebase-Daten schreibt, deren Regeln noch fehlen, testet bis dahin gegen
   eigene: Der Test lädt sie mit `PUT /.settings/rules.json?ns=<Projekt>-default-rtdb` und `Authorization: Bearer owner` in seinen
   Emulator. `database.rules.json` ändert nur DATENBANK.

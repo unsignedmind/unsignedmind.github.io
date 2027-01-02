@@ -14,8 +14,7 @@ const halbText = (halb: NonNullable<Lohnposten['halb']>): string =>
     viele: L('Schon viele Siege heute, die Hälfte', 'Many wins today, half'),
   })[halb];
 
-function posten(k: Lohnposten): [text: string, wert: string | number][] {
-  const name = botName({ sp: 1, elo: k.elo });
+function posten(k: Lohnposten, name: string): [text: string, wert: string | number][] {
   return [
     [
       k.ausgang === 's'
@@ -32,7 +31,8 @@ function posten(k: Lohnposten): [text: string, wert: string | number][] {
 }
 
 // Kronen nach einer Partie, unter dem Brett. Bleibt eingehängt, damit Screenreader den Lohn melden.
-export function Lohn({ k }: { k: Lohnposten | null }) {
+// gegner: Name des Gegners in einer Online-Partie, sonst war es ein Bot
+export function Lohn({ k, gegner }: { k: Lohnposten | null; gegner?: string }) {
   const stand = useStand(konto, (x) => x.stand);
   return (
     <div id="lohn" hidden={!k}>
@@ -45,7 +45,7 @@ export function Lohn({ k }: { k: Lohnposten | null }) {
               <span>{`${stand} ${L('gesamt', 'total')}`}</span>
             </div>
             <dl>
-              {posten(k).map(([text, wert]) => (
+              {posten(k, gegner ?? botName({ sp: 1, elo: k.elo })).map(([text, wert]) => (
                 <Fragment key={text}>
                   <dt>{text}</dt>
                   <dd>{wert}</dd>

@@ -44,7 +44,7 @@ const PAUSE = 2000;
 
 export const system = () => erkenneSystem(navigator.userAgent, navigator.maxTouchPoints);
 
-const alsApp = () =>
+export const alsApp = () =>
   matchMedia('(display-mode: standalone)').matches ||
   (navigator as Navigator & { standalone?: boolean }).standalone === true; // iPhone
 

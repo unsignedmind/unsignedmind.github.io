@@ -6,7 +6,7 @@ import { baueBrowser } from './hilfen/browser.ts';
 
 baueBrowser();
 const engine = await import('../src/engine/index.js');
-const { zufallsstart } = await import('../src/features/partie/zufallsstart.js');
+const { zufallsstart } = await import('../src/data/zufallsstart.js');
 const { nachZug, aufgegeben } = await import('../src/state/stellung.ts');
 const { istOnlineVerfuegbar } = await import('../src/online/konfig.ts');
 const { dienst, setzeDienste } = await import('../src/online/dienste.ts');

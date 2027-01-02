@@ -4,7 +4,9 @@ import { connectAuthEmulator, getAuth } from 'firebase/auth';
 import {
   connectDatabaseEmulator,
   getDatabase,
+  onValue,
   ref,
+  update,
   type DatabaseReference,
 } from 'firebase/database';
 import { Onlinefehler } from '../fehler.ts';
@@ -23,8 +25,59 @@ if (EMULATOR) {
   connectAuthEmulator(auth, `http://${EMULATOR.anmeldung}`, { disableWarnings: true });
 }
 
-export const pfad = (...teile: readonly (string | number)[]): DatabaseReference =>
-  ref(db, teile.join('/'));
+// Schon der erste Verweis öffnet die Verbindung. Deshalb läuft die Uhr erst mit, wenn jemand die Datenbank braucht.
+let versatz = 0;
+let uhrLaeuft = false;
+function starteUhr(): void {
+  if (uhrLaeuft) return;
+  uhrLaeuft = true;
+  onValue(ref(db, '.info/serverTimeOffset'), (s) => {
+    versatz = Number(s.val()) || 0;
+  });
+}
+// Vor der ersten Verbindung gilt die Uhr des Geräts
+export function serverzeit(): number {
+  starteUhr();
+  return Date.now() + versatz;
+}
+
+export function pfad(...teile: readonly (string | number)[]): DatabaseReference {
+  starteUhr();
+  return ref(db, teile.join('/'));
+}
+
+// Fehler der Datenbank. Die der Anmeldung kennt firebase/konto.ts.
+export function uebersetze(e: unknown): Onlinefehler {
+  if (e instanceof Onlinefehler) return e;
+  const text =
+    e instanceof Error ? `${(e as Error & { code?: string }).code ?? ''} ${e.message}` : '';
+  if (/permission[ _-]denied/i.test(text)) return new Onlinefehler('abgelehnt', e);
+  if (/offline|network|disconnect/i.test(text)) return new Onlinefehler('kein-netz', e);
+  return new Onlinefehler('unbekannt', e);
+}
+
+const FRIST = 10_000;
+// Für jeden einzelnen Zugriff: Ohne Verbindung warten get(), update() und runTransaction() ewig. Übersetzt auch Fehler.
+// Nach „kein-netz“ kann Firebase trotzdem noch schreiben, sobald die Verbindung steht.
+export async function mitFrist<T>(zugriff: Promise<T>): Promise<T> {
+  let wecker: ReturnType<typeof setTimeout> | undefined;
+  const frist = new Promise<never>((_, nein) => {
+    wecker = setTimeout(() => nein(new Onlinefehler('kein-netz')), FRIST);
+  });
+  try {
+    return await Promise.race([zugriff, frist]);
+  } catch (e) {
+    throw uebersetze(e);
+  } finally {
+    clearTimeout(wecker);
+  }
+}
+
+// Mehrere Pfade zugleich, ganz oder gar nicht
+export function schreibe(werte: Record<string, unknown>): Promise<void> {
+  starteUhr();
+  return mitFrist(update(ref(db), werte));
+}
 
 // Wirft, wenn niemand angemeldet ist
 export function meineUid(): string {

@@ -3,6 +3,7 @@
 import { raetselLager, KEINE_WAHL } from './state/raetsel.ts';
 import {
   ELTERN,
+  istArchivquelle,
   istTab,
   OHNE_LEISTE,
   routeLager,
@@ -41,8 +42,7 @@ export function geheZu(ziel: string, sofort = false): void {
     route,
     leiste: !OHNE_LEISTE.includes(route),
     tab: istTab(route) ? route : tab,
-    archivVon:
-      route === 'rueckblick' && (vorher === 'profil' || vorher === 'partien') ? vorher : archivVon,
+    archivVon: route === 'rueckblick' && istArchivquelle(vorher) ? vorher : archivVon,
     ...(neu && {
       vorher,
       nr: nr + 1,
@@ -75,8 +75,9 @@ export function geheUeberLink(ziel: Route): void {
 
 // Öffnet die Anleitung aus einer Partie heraus, „Zurück“ führt wieder dorthin
 export function oeffneAnleitung(): void {
+  const herkunft = routeLager.lies().route === 'onlinepartie' ? 'onlinepartie' : 'partie';
   geheZu('regeln');
-  routeLager.setze({ herkunft: 'partie', leiste: false }); // die Partie läuft noch
+  routeLager.setze({ herkunft, leiste: false }); // die Partie läuft noch
 }
 
 export function geheZurueck(): void {

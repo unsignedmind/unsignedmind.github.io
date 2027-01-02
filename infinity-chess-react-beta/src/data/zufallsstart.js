@@ -1,5 +1,5 @@
-import * as engine from '../../engine/index.js';
-import { STARTS } from '../../data/startstellungen.js';
+import * as engine from '../engine/index.js';
+import { STARTS } from './startstellungen.js';
 
 // Geprüfte Stellung für den Modus „Zufallsstart“. Spalten verschieben und spiegeln ändert auf einem Brett ohne Rand
 // nichts an der Stärke, ergibt aber viele verschiedene Bretter.

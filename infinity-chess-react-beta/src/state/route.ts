@@ -97,6 +97,12 @@ export const OHNE_LEISTE: readonly Route[] = [
   'beitreten',
 ];
 
+// Von hier aus lassen sich vergangene Partien im Rückblick öffnen
+const ARCHIVQUELLEN = ['profil', 'partien', 'onlinepartie'] as const;
+type Archivquelle = (typeof ARCHIVQUELLEN)[number];
+export const istArchivquelle = (route: string): route is Archivquelle =>
+  (ARCHIVQUELLEN as readonly string[]).includes(route);
+
 interface Routenstand {
   readonly route: Route | ''; // leer nur vor dem Start
   readonly vorher: Route | '';
@@ -105,8 +111,8 @@ interface Routenstand {
   readonly richtung: 'vor' | 'rueck' | null; // Animation des Wechsels
   readonly fokus: boolean; // Überschrift fokussieren, beim Start nicht
   readonly leiste: boolean;
-  readonly herkunft: 'partie' | null; // von wo die Anleitung geöffnet wurde
-  readonly archivVon: 'profil' | 'partien'; // von wo eine vergangene Partie geöffnet wurde
+  readonly herkunft: 'partie' | 'onlinepartie' | null; // von wo die Anleitung geöffnet wurde
+  readonly archivVon: Archivquelle; // von wo eine vergangene Partie geöffnet wurde
 }
 
 export const routeLager = baueLager<Routenstand>(() => ({

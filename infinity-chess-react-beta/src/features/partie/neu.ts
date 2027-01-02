@@ -6,7 +6,7 @@ import type { Einstellung } from '../../state/typen.ts';
 import { brichAb, weiter } from './ablauf.ts';
 import { bereinigeAuswahl } from './auswahl.ts';
 import { sprich } from './spruch.ts';
-import { zufallsstart } from './zufallsstart.js';
+import { zufallsstart } from '../../data/zufallsstart.js';
 
 // Beginnt eine Partie mit den Einstellungen o, im Armee-Modus mit den gekauften Figuren je Seite
 export function neuesSpiel(o: Einstellung, armeen?: readonly (readonly number[])[]): void {

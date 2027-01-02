@@ -64,6 +64,7 @@ export interface LobbyDienst {
   erstelle(w: Wunsch): Promise<{ pid: string; code: string }>;
   ziehZurueck(pid: string): Promise<void>; // nur, solange niemand beigetreten ist
   sieheEin(code: string): Promise<Einladung>; // geht auch ohne Anmeldung
+  sieheAn(pid: string): Promise<Einladung>; // wie sieheEin, für das Angebot einer Revanche
   tritBei(pid: string): Promise<void>; // auch für eine Revanche
   // Gibt es schon ein Angebot des Gegners, tritt man dem bei. Wer vorher nicht anfing, fängt an.
   revanche(pid: string): Promise<string>;

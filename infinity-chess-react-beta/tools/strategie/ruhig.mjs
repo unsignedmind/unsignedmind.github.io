@@ -1,6 +1,6 @@
 // Wie oft ist ein ruhiger Zug der beste, obwohl man schlagen könnte? Stellungen aus Partien, Hell am Zug
 import * as E from '../../src/engine/index.js';
-import { zufallsstart } from '../../src/features/partie/zufallsstart.js';
+import { zufallsstart } from '../../src/data/zufallsstart.js';
 const bis = Date.now() + 55000;
 let n = 0,
   r = 0,

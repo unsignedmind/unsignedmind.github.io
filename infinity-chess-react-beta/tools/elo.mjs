@@ -10,7 +10,7 @@ import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 import { format, resolveConfig } from 'prettier';
 import * as engine from '../src/engine/index.js';
 import { BOT_ELO, BOT_MIN, BOT_SCHRITT } from '../src/data/botelo.js';
-import { zufallsstart } from '../src/features/partie/zufallsstart.js';
+import { zufallsstart } from '../src/data/zufallsstart.js';
 
 const ZIEL = path.resolve(import.meta.dirname, '../src/data/botelo.js');
 const PUNKTE = [0, 0.25, 0.5, 0.75, 0.9, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 5];
