@@ -1,1 +1,167 @@
 /* Anmeldung, Registrierung und Kontoverwaltung */
+.formular {
+  display: grid;
+  gap: 14px;
+}
+.formular .mehrlink {
+  justify-self: start;
+}
+.formular > .mehrlink {
+  margin-top: -10px;
+}
+.eingabe {
+  display: grid;
+  gap: 6px;
+}
+.eingabe label {
+  font-weight: 800;
+}
+.eingabe > div {
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--hell);
+  color: var(--dunkel);
+}
+.eingabe > div:focus-within {
+  outline: 3px solid var(--akz);
+  outline-offset: 2px;
+}
+/* Ab 16 px zoomt das iPhone beim Tippen nicht hinein */
+.eingabe input {
+  flex: 1;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  outline: none;
+  background: none;
+  color: inherit;
+  color-scheme: light;
+  font:
+    800 18px Nunito,
+    sans-serif;
+}
+.eingabe > div .mehrlink {
+  flex: none;
+  padding: 0 14px;
+  font-size: 15px;
+}
+.formularfehler {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--warnung);
+}
+/* Bleibt im Dokument, damit Vorleseprogramme ihn bemerken, kostet leer aber keinen Platz */
+.formularfehler:empty {
+  position: absolute;
+}
+.anmeldung [aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
+}
+.oder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--soft);
+}
+.oder::before,
+.oder::after {
+  content: '';
+  flex: 1;
+  border-top: 2px solid var(--karte);
+}
+.google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fff;
+  color: #1f1f1f;
+}
+.google svg {
+  width: 22px;
+  height: 22px;
+}
+.wechsel {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+.anmeldung .block {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.anmeldung.bild h2 {
+  margin-top: 10px;
+  font-size: 23px;
+}
+/* Zeilen einer Karte, als Angabe oder als Knopf */
+.zeilen {
+  border-radius: 20px;
+  background: var(--karte);
+  overflow: hidden;
+}
+.zeilen > * {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 9px 16px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.zeilen > * + * {
+  border-top: 2px solid var(--bg);
+}
+.zeilen > button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 20px;
+}
+.zeilen small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--soft);
+}
+.zeilen b {
+  display: block;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.zeilen .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--soft);
+}
+.loeschen {
+  align-self: center;
+  padding: 0 12px;
+  color: var(--warnung);
+}
+.knopf.gefahr {
+  background: #b3003f;
+  color: #fff;
+}
+dialog.anmeldung ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  font-weight: 700;
+}
+dialog.anmeldung p {
+  margin-bottom: 14px;
+}
+dialog.anmeldung .formular p {
+  margin: 0;
+}
