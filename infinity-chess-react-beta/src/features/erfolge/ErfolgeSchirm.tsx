@@ -65,8 +65,8 @@ export function ErfolgeSchirm() {
       </div>
       <p className="leise">
         {L(
-          'Partien zählen nur gegen den Bot, ohne Coach und ohne Rückgängig.',
-          'Games only count against the bot, without coach and without undo.',
+          'Es zählen gewertete Online-Partien und Partien gegen den Bot ohne Coach und ohne Rückgängig.',
+          'Rated online games count, and games against the bot without coach and without undo.',
         )}
       </p>
     </Bildschirm>

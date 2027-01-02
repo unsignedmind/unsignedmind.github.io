@@ -114,10 +114,10 @@ export interface PartieDienst {
 // ---- firebase/abgleich.ts
 // konto/$uid und fortschritt/$uid, stand/ darf online/ nicht importieren
 export type { Fortschritt, Kontostand };
-// botpartien/$uid/$platz
+// botpartien/$uid/$id, $id ist <gerät>-<Kennung im Archiv>
 export interface Botpartie {
-  readonly id: string; // <gerät>-<Kennung im Archiv>
-  readonly am: number;
+  readonly id: string; // Schlüssel, steht nicht noch einmal in den Daten
+  readonly am: number; // Kennung im Archiv, also der Zeitpunkt der Partie
   readonly d: string; // Archivpartie als JSON
 }
 export interface Buchungsergebnis {
@@ -137,7 +137,11 @@ export interface AbgleichDienst {
   setzeAuswahl(uid: string, auswahl: NonNullable<Kontostand['auswahl']>): Promise<void>;
   // Nur, was über den Stand auf dem Server hinausgeht
   ergaenzeFortschritt(uid: string, x: Fortschritt): Promise<void>;
-  // Gleiche id, neuer Ausgang nach „Rückgängig“. Ist sie nicht mehr da, geschieht nichts.
-  ersetzeBotpartie(uid: string, p: Botpartie): Promise<void>;
-  ladeBotpartien(uid: string, plaetze: readonly number[]): Promise<readonly Botpartie[]>;
+  // Darf mehrfach laufen. Nach „Rückgängig“ ersetzt der neue Ausgang den alten.
+  legeBotpartie(uid: string, p: Botpartie): Promise<void>;
+  // Neueste zuerst. vor: am der letzten schon geladenen
+  ladeBotpartien(
+    uid: string,
+    o: { readonly vor?: number; readonly hoechstens: number },
+  ): Promise<readonly Botpartie[]>;
 }

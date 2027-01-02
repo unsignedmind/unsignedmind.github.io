@@ -7,6 +7,8 @@ export interface Partiebild extends Merkmale {
   readonly elo?: number;
   readonly gewertet: boolean;
   readonly eigene?: number;
+  readonly online?: boolean; // gegen einen Menschen, elo ist dann seine Online-Elo
+  readonly vorzeitig?: boolean; // durch Aufgabe oder Zeit zu Ende
 }
 export interface Erfolg {
   readonly id: string;

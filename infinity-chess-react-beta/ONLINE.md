@@ -39,7 +39,7 @@ verdeckt/$pid/$seite         Verdeckt                  Armee oder Blind-Aufstell
 
 konto/$uid                   Kontostand                Kronen, Waren, Auswahl, Statistik und Bot-Elo
 buchungen/$uid/$id           {kronen, am, nr}          jede genau einmal
-botpartien/$uid/$platz       Botpartie                 Platz 0 bis 99
+botpartien/$uid/$id          {am, d}                   $id ist <gerät>-<archiv-id>, indexOn am
 fortschritt/$uid             Fortschritt               Erfolge, Reise, Rätsel, Lektionen, Bestwerte
 ```
 
@@ -108,7 +108,9 @@ eintragen. Remis bietet man einmal je Stellung an, `nein` setzt der andere.
 
 Wer `ergebnis` schreibt, schreibt im selben Vorgang die Wertung, also genau einmal für beide:
 `ergebnis.wertung = {v0, v1, d}`, `wertung/$uid/$brett` und `wertung/$uid/serie` beider Spieler aus `wertungNach` und `serieNach`.
-War ein Wert veraltet, lehnen die Regeln ab, dann neu lesen und wiederholen.
+War ein Wert veraltet, lehnen die Regeln ab, dann neu lesen und wiederholen. `wertung/$uid/$brett` wird Feld für Feld geschrieben
+(`…/elo`, `…/verlauf/p8`, das alte `…/verlauf/p<n - 50>: null`), nie als ganzes Objekt: Regeln bemerken fehlende Kinder nicht, der
+Gegner könnte sonst den Verlauf kürzen.
 
 - **Je Modus und Brettgröße ein eigener Wert**, getrennt von der Elo gegen Bots, auch der Verlauf. Die Regeln lassen nur
   `$brett === kopf.art + '-' + kopf.n` zu. `alsEloeintrag` bringt ihn in die Form der Bot-Werte, sodass Profil und Kurve mit
@@ -126,12 +128,13 @@ War ein Wert veraltet, lehnen die Regeln ab, dann neu lesen und wiederholen.
 |                                  | mit Zeitlimit        | ohne Zeitlimit |
 | -------------------------------- | -------------------- | -------------- |
 | eigener Zufallszug (`uhrEnde`)   | nach `zeit` Sekunden | nie            |
-| Sieg beanspruchen (`anspruchAb`) | `zeit` + 60 s        | 7 Tage         |
-| Behauptung gilt (`gueltigAb`)    | 5 Minuten            | 3 Tage         |
+| Sieg beanspruchen (`anspruchAb`) | `zeit` + 60 s        | 1 Tag          |
+| Behauptung gilt (`gueltigAb`)    | 5 Minuten            | 12 Stunden     |
 | Einladung und Revanche           | 7 Tage               | 7 Tage         |
 
 Die Uhr läuft auch bei geschlossener App. Der erste eigene Zug hat keine, sonst verlöre, wer nach dem Einladen die App schließt.
-Nach dem Aufstellen gibt es 5 Sekunden dazu. Offline zu sein ist keine Niederlage, es zählt nur die Frist.
+Nach dem Aufstellen gibt es 5 Sekunden dazu. In ms: `anspruchAb` ist `stand.seit` + 86.400.000 ohne Limit, sonst + `zeit` · 1000 +
+60.000. `gueltigAb` ist `behauptung.am` + 43.200.000 ohne Limit, sonst + 300.000. Offline zu sein ist keine Niederlage, es zählt nur die Frist.
 
 ## Abgleich des Kontos
 
@@ -151,14 +154,13 @@ veralteten Stand gerechnet wurde, und Statistik oder Elo eines anderen Geräts g
 `infinity-buchungen@uid`. Angezeigt wird immer der letzte Serverstand mit den offenen Buchungen darauf, gerechnet mit derselben reinen
 Funktion, die auch `buche` bekommt.
 
-| Kennung                 | Wofür                            | Regel                                                                                                                    |
-| ----------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `p-<gerät>-<Zeitpunkt>` | Partie gegen den Bot             | Kronen, Statistik, Bot-Elo                                                                                               |
-| `o-<pid>`               | Online-Partie                    | nur mit `ergebnis.wertung` und als Spieler, gleich welches Gerät zuerst bucht                                            |
-| `r-<Schlüssel>`         | Tagesrätsel, etwa `r-20832-lang` | Schlüssel wie in `stand/raetsel.ts`, auf zwei Geräten also einmal                                                        |
-| `w-<Ware>`              | Kauf                             | negativ, trägt zugleich `waren/<Ware>` ein. Zwei Geräte kaufen dasselbe: bezahlt wird einmal                             |
-| `a-<gerät>-<archiv-id>` | Partie fürs Archiv               | 0 Kronen, erhöht als einzige `partien`. Auch Bot-Partien: Sie kommen erst nach dem Zählen ins Archiv, zusätzlich zu `p-` |
-| `g-<Gast-Kennung>`      | Übernahme des Gast-Stands        | einmal, trägt die Kronen, die nicht als `r-` rausgehen                                                                   |
+| Kennung                 | Wofür                            | Regel                                                                                        |
+| ----------------------- | -------------------------------- | -------------------------------------------------------------------------------------------- |
+| `p-<gerät>-<Zeitpunkt>` | Partie gegen den Bot             | Kronen, Statistik, Bot-Elo                                                                   |
+| `o-<pid>`               | Online-Partie                    | nur mit `ergebnis.wertung` und als Spieler, gleich welches Gerät zuerst bucht                |
+| `r-<Schlüssel>`         | Tagesrätsel, etwa `r-20832-lang` | Schlüssel wie in `stand/raetsel.ts`, auf zwei Geräten also einmal                            |
+| `w-<Ware>`              | Kauf                             | negativ, trägt zugleich `waren/<Ware>` ein. Zwei Geräte kaufen dasselbe: bezahlt wird einmal |
+| `g-<Gast-Kennung>`      | Übernahme des Gast-Stands        | einmal, trägt die Kronen, die nicht als `r-` rausgehen                                       |
 
 - **Kauf ohne Deckung**: Reicht der Stand beim Nachreichen nicht, weil ein anderes Gerät schneller war, verfällt der Kauf. Die Ware
   verschwindet, war sie eingestellt, gilt wieder das Mitgelieferte, und ein Hinweis erklärt es. Gutschriften gehen vor Käufen raus.
@@ -168,10 +170,12 @@ Funktion, die auch `buche` bekommt.
 - **Statistik und Bot-Elo** rechnet jede `p`-Buchung auf den Serverstand. Die Reihenfolge ist die des Eintreffens. Nach dem
   Zusammenführen kann die Elo um wenige Punkte von der angezeigten abweichen, es gilt der Server. Sie hängen nicht an den
   gespeicherten Partien.
-- **Gespeicherte Partien**: die letzten 100 aus Bot und zu zweit, Platz `partien % 100`, je höchstens 6000 Zeichen JSON in der Form aus
-  `stand/archiv.ts`. Üblich ist unter 1 kB, schlimmstenfalls sind es 600 kB je Spieler bei 1 GB im Tarif. Die Zahl liegt fest in
-  den Plätzen, denn zählen können Regeln nicht. Ändert „Rückgängig“ den Ausgang, ersetzt die Partie mit gleicher `id` ihren Platz.
-  Auf dem Gerät bleiben es 60. Online-Partien bleiben alle, `partien` und `fertig` zusammen brauchen etwa 1,5 kB.
+- **Gespeicherte Partien**: alle aus Bot und zu zweit, ohne Obergrenze und ohne Buchung. Der feste Schlüssel `$id` macht das
+  Hochladen wiederholbar, auch für die des Gasts, und nach „Rückgängig“ ersetzt der neue Ausgang den alten. Je Partie höchstens 20.000
+  Zeichen JSON in der Form aus `stand/archivpartie.ts`, üblich ist unter 1 kB. Auf dem Gerät bleiben die letzten 60, mit und ohne
+  Konto. Online-Partien kommen nicht nach `botpartien`, sie stehen in `partien` und `fertig` und brauchen etwa 1,5 kB.
+- **Listen** laden `SEITE` Partien (20), neueste zuerst, und mehr erst auf Wunsch, nie das ganze Archiv. `botpartien` und `fertig` sind
+  beide nach `am` sortiert und werden danach gemischt, `vor` ist das `am` der letzten geladenen. Noch nicht Gesendetes kommt vom Gerät.
 
 **Fortschritt** lässt sich beliebig oft und in jeder Reihenfolge zusammenführen und braucht keine Buchungen. Die Regeln lassen nur
 Zuwachs zu, löschen geht nur mit dem ganzen Konto:
@@ -186,8 +190,21 @@ Zuwachs zu, löschen geht nur mit dem ganzen Konto:
 | Trainingsserien   | je Art der höchste Wert                                                                                                 |
 | Brett beim Lernen | bleibt auf dem Gerät                                                                                                    |
 
-**Erfolge online**: Bis zur Entscheidung des Nutzers zählen nur Bot-Partien. Alles entscheidet `beschreibePartie` in
-`stand/erfolge.ts`. PARTIE ruft trotzdem `pruefePartie` auf, dann genügt dort eine Änderung.
+**Erfolge online**: Gewertete Online-Partien zählen für Erfolge. Alles entscheidet `beschreibePartie` in `stand/erfolge.ts`.
+
+- **Welche Elo**: die Online-Elo des Gegners auf diesem Modus und Brett aus `ergebnis.wertung`, also der Wert, mit dem die Partie
+  gewertet wurde, ungerundet. Ebenso die eigene für „Riesentöter“. Beide stehen für immer in der Partie, jedes Gerät rechnet gleich. Die
+  Elo beim Erstellen steht nirgends und kann sich durch andere Partien inzwischen geändert haben.
+- **Genau einmal**: Ein Erfolg hat keine Zähler. Stufe und Weltreise werden als Maximum und Vereinigung zusammengeführt, und `am` ist
+  `ergebnis.am`, nicht die Zeit am Gerät. Zwei Geräte schreiben deshalb dasselbe, eine zweite Auswertung ändert nichts.
+- **Was zählt**: nur mit `ergebnis.wertung`, also nie nach `abbruch` oder `strittig`. Siege durch Aufgabe oder Zeit zählen, außer bei
+  Blitzsieg, Unberührt, Bauernarmee und Bauernaufstand (`vorzeitig`), sonst genügte eine Aufgabe im ersten Zug. Gipfel verlangt weiter
+  den stärksten Bot.
+- **Aufruf**: PARTIE ruft `pruefePartie(partie, ergebnis.am)` auf. Darin sind `o.online.elo` und `wertung` aus `ergebnis.wertung`,
+  `o.gewertet` ist gesetzt. Ohne `wertung` zählt die Partie nicht.
+- **Anzeige**: Ein online verdienter Erfolg trägt `online: true`, sonst stünde dort der Name eines Bots.
+
+Statistik, Elo und Siegesserie bleiben zwischen Online und Bots getrennt.
 
 **Erste Anmeldung**: Hat der Gast etwas, zieht es sofort auf dem Gerät in den Raum des Kontos um: Fortschritt und alle Buchungen, in
 einem Schreibvorgang. Danach wird der Gast-Stand geleert und bekommt eine neue Kennung, gesendet wird aus dem Raum des Kontos. So kann
@@ -197,7 +214,6 @@ an dieses Konto. Bricht der Umzug ab, läuft er noch einmal, jede Kennung zählt
 - je Rätsel, das dem Gast Kronen brachte, eine `r`-Buchung, zusammen höchstens sein Kronenstand. So zählt jedes Rätsel von selbst
   einmal. Dafür steht in `infinity-raetsel` je belohnter Lösung zusätzlich `kronen`. Für ältere ist das nicht mehr festzustellen, sie
   können einmalig doppelt zählen;
-- je Partie eine `a`-Buchung;
 - die `g`-Buchung mit den übrigen Kronen.
 
 Die `g`-Buchung
@@ -265,13 +281,14 @@ Jeder ändert nur seine Dateien und darf in seinen Ordnern neue anlegen. Alles �
 braucht, fragt FUNDAMENT. Gemeinsam sind vor allem `package.json`, `main.tsx`, `routen.tsx`, `state/` ohne `speicher.ts`,
 `stand/geraet.ts`, `stand/pruefen.ts`, `online/` ohne die unten genannten Dateien, `ui/` und diese Datei. `npm run release` läuft erst am Ende.
 
-| Agent     | Dateien                                                                                                                                                                                                                                         |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DATENBANK | `database.rules.json`, `tests/emulator/regeln*`, `.github/workflows/`                                                                                                                                                                           |
-| KONTO     | `src/online/firebase/konto.ts`, `src/features/anmeldung/`, `src/styles/anmeldung.css`, `tests/anmeldung*`, `tests/emulator/konto*`. Nach Freigabe der Mockups: `src/features/profil/`, `src/features/archiv/`, `src/styles/{profil,archiv}.css` |
-| PARTIE    | `src/online/firebase/partie.ts`, `src/features/onlinepartie/`, `src/features/einrichten/{ArmeeSchirm.tsx,armee.ts}`, `src/styles/onlinepartie.css`, `tests/onlinepartie*`, `tests/emulator/partie*`                                             |
-| LOBBY     | `src/online/firebase/lobby.ts`, `src/features/lobby/`, `src/features/menue/`, `src/features/einrichten/{EinrichtenSchirm.tsx,einrichten.ts}`, `src/styles/{lobby,menue,einrichten}.css`, `tests/lobby*`, `tests/emulator/lobby*`                |
-| ABGLEICH  | `src/stand/` ohne `geraet.ts` und `pruefen.ts`, `src/state/speicher.ts`, `src/online/abgleich.ts`, `src/online/firebase/abgleich.ts`, `src/features/shop/`, `tests/abgleich*`, `tests/speicher.test.ts`, `tests/emulator/abgleich*`             |
+| Agent     | Dateien                                                                                                                                                                                                                             |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DATENBANK | `database.rules.json`, `tests/emulator/regeln*`, `.github/workflows/`                                                                                                                                                               |
+| KONTO     | `src/online/firebase/konto.ts`, `src/features/anmeldung/`, `src/styles/anmeldung.css`, `tests/anmeldung*`, `tests/emulator/konto*`.                                                                                                 |
+| PARTIE    | `src/online/firebase/partie.ts`, `src/features/onlinepartie/`, `src/features/einrichten/{ArmeeSchirm.tsx,armee.ts}`, `src/styles/onlinepartie.css`, `tests/onlinepartie*`, `tests/emulator/partie*`                                 |
+| LOBBY     | `src/online/firebase/lobby.ts`, `src/features/lobby/`, `src/features/menue/`, `src/features/einrichten/{EinrichtenSchirm.tsx,einrichten.ts}`, `src/styles/{lobby,menue,einrichten}.css`, `tests/lobby*`, `tests/emulator/lobby*`    |
+| ABGLEICH  | `src/stand/` ohne `geraet.ts` und `pruefen.ts`, `src/state/speicher.ts`, `src/online/abgleich.ts`, `src/online/firebase/abgleich.ts`, `src/features/shop/`, `tests/abgleich*`, `tests/speicher.test.ts`, `tests/emulator/abgleich*` |
+| PROFIL    | `src/features/profil/`, `src/features/archiv/`, `src/styles/{profil,archiv}.css`, `tests/profil*`, `tests/archiv*`, `tests/kurve.test.js`                                                                                           |
 
 Wo sie sich treffen:
 
@@ -279,6 +296,7 @@ Wo sie sich treffen:
 - `oeffneOnlinepartie`, `ladeVergangene` und `ladeArchivpartie` in `features/onlinepartie/ablauf.ts` (PARTIE) rufen LOBBY und Profil.
 - `OnlineEnde` in `features/lobby/` (LOBBY) setzt PARTIE in `OnlineSchirm` ein. Die Lohnzeile und `partie.wertung` liefert PARTIE mit.
   `features/onlinepartie/*.ts` importiert nichts aus `features/lobby/`, sonst entsteht ein Zyklus.
+- Listen in PROFIL mischen `ladeVergangene` (PARTIE) und `ladeVergangeneBotpartien` in `online/abgleich.ts` (ABGLEICH).
 - `bucheOnlinepartie` in `stand/buchungen.ts` (ABGLEICH) ruft PARTIE, `reicheNach` in `online/abgleich.ts` ruft KONTO vor dem Abmelden.
 - `onlineLager` schreibt nur PARTIE, `anmeldungLager` nur KONTO. Ausnahme: `offen` setzt `oeffneOnlinepartie`, das auch LOBBY ruft.
 - In `geraet` schreibt KONTO `uid` und `name`, ABGLEICH `gast` und `gastVon`, PARTIE `zuege`, `aufbau` und `rest`.
@@ -287,4 +305,4 @@ Wo sie sich treffen:
   Emulator. `database.rules.json` ändert nur DATENBANK.
 
 Mockups: Main, Einrichten, Einladung, Beitreten und Ergebnis gehören zu LOBBY, Aufstellen, Partie, Warten und Offline zu PARTIE, Profil
-zu KONTO nach der Freigabe. Nicht übernommen werden „Du brauchst kein Konto“, „Als Gast online“ und „Du bekommst eine Nachricht“.
+samt Unterseiten zu PROFIL. Nicht übernommen werden „Du brauchst kein Konto“, „Als Gast online“ und „Du bekommst eine Nachricht“.

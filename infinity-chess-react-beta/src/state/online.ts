@@ -97,6 +97,8 @@ export interface FertigeOnlinepartie {
   readonly zuege: number;
   readonly vor?: number; // eigene Elo davor und danach
   readonly nach?: number;
+  readonly gegnerElo?: number; // davor, auf dem Brett der Partie
+  readonly b?: string; // figurenText der Stellung nach dem Aufstellen, schon gespiegelt: eigene Seite hell
 }
 
 // ---- App
@@ -117,6 +119,7 @@ interface Anmeldung {
   readonly anbieter: 'passwort' | 'google' | null;
   readonly werte: Elowerte; // Online-Elo je Brett, dieselbe Form wie eloWerte in stand/elo.ts
   readonly serie: Siegesserie | null;
+  readonly werteDa: boolean; // false: noch nicht geladen, leere werte heißen dann nichts
 }
 
 // Schreibt nur features/anmeldung/
@@ -129,6 +132,7 @@ export const anmeldungLager = baueLager<Anmeldung>(() => ({
   anbieter: null,
   werte: {},
   serie: null,
+  werteDa: false,
 }));
 
 export type Phase =

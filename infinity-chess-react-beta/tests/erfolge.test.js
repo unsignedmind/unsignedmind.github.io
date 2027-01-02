@@ -174,6 +174,22 @@ test('Gipfel ist der stärkste Bot des Modus über alle Bretter', () => {
   verfehlt('gipfel', { sieg: true, n: 5, art: 'armee', elo: botMax('armee', 5) });
 });
 
+test('Online zählt die Elo des Gegners, ein Sieg durch Aufgabe aber nicht für alles', () => {
+  const p = { ...PARTIE, sieg: true, n: 5, online: true, gewertet: true, elo: 1000, eigene: 600 };
+  verdient('riesentoeter', p);
+  verfehlt('gipfel', { ...p, elo: 5000 });
+  for (const [id, x] of [
+    ['blitzsieg', { zuege: 1 }],
+    ['unberuehrt', { verluste: 0 }],
+    ['bauernaufstand', { bauernzuege: true }],
+    ['bauernarmee', { art: 'armee', nurBauern: true }],
+  ]) {
+    verdient(id, { ...p, ...x });
+    verfehlt(id, { ...p, ...x, vorzeitig: true });
+  }
+  verdient('comeback', { ...p, rueckstand: 2, vorzeitig: true });
+});
+
 test('Weltreise zählt jedes Brett ab 800 Elo, erst alle 15 reichen', () => {
   assert.equal(reiseziel({ sieg: true, art: 'blind', n: 6, elo: 800 }), 'blind-6');
   assert.equal(reiseziel({ sieg: true, art: 'blind', n: 6, elo: 600 }), null);

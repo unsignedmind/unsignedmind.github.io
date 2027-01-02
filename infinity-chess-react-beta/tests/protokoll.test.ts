@@ -102,7 +102,7 @@ test('Codes: vier Zeichen, beim Tippen großzügig', () => {
   for (const x of ['', 'T7K', 'T7K44', 'T0K4', 'TIK4', 'T.K4']) assert.equal(p.liesCode(x), null);
 });
 
-test('Fristen: Uhr erst nach dem ersten eigenen Zug, ohne Limit sieben Tage', () => {
+test('Fristen: Uhr erst nach dem ersten eigenen Zug, ohne Limit ein Tag', () => {
   const s = { ...p.anfangsstand({ art: 'klassisch', n: 5, start: 0 }, 1000), z0: 1 };
   assert.equal(s.dran, 1);
   assert.equal(p.uhrEnde({ zeit: 10 }, s, false), null);
@@ -113,7 +113,10 @@ test('Fristen: Uhr erst nach dem ersten eigenen Zug, ohne Limit sieben Tage', ()
   assert.equal(p.uhrEnde({ zeit: 10 }, t, true), 16_000);
   assert.equal(p.uhrEnde({ zeit: 0 }, t, false), null);
   assert.equal(p.anspruchAb({ zeit: 10 }, t), 71_000);
-  assert.equal(p.anspruchAb({ zeit: 0 }, t), 1000 + 7 * 864e5);
+  assert.equal(p.anspruchAb({ zeit: 0 }, t), 1000 + 86_400_000);
+  const b = { von: 0, n: 9, sieger: 0, grund: 'figuren', am: 1000 } as const;
+  assert.equal(p.gueltigAb({ zeit: 10 }, b), 1000 + 300_000);
+  assert.equal(p.gueltigAb({ zeit: 0 }, b), 1000 + 43_200_000);
 });
 
 test('Elo: gegengleich, begrenzt und nie unter 100', () => {

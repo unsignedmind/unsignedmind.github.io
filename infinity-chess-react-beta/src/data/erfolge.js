@@ -13,8 +13,9 @@ export const GRUPPEN = [
 ];
 
 // gruppe   Platz in GRUPPEN
-// wenn     Bedingung an eine Partie: m aus engine.merkmale, dazu {sieg, art, n, elo des Bots, gewertet, eigene Elo davor}
-// ab       Mindest-Elo des Bots, fehlt sie, zählt jeder
+// wenn     Bedingung an eine Partie: m aus engine.merkmale, dazu {sieg, art, n, elo des Gegners, gewertet, eigene Elo davor,
+//          online, vorzeitig}. Online geben Menschen auf, Bots nie: Was sonst ein Sieg im ersten Zug brächte, verlangt !vorzeitig.
+// ab       Mindest-Elo des Gegners, fehlt sie, zählt jeder
 // stufen   statt ab: je Brettgröße die Mindest-Elo für Bronze, Silber und Gold
 // dauer    statt einer Partie zählt ein Wert, der von selbst wächst: Ziele für Bronze, Silber und Gold oder nur eins, {z} im Text
 export const ERFOLGE = [
@@ -60,7 +61,7 @@ export const ERFOLGE = [
     de: ['Blitzsieg', 'Gewinne auf 5\u00a0×\u00a05 in höchstens 6 Zügen'],
     en: ['Lightning win', 'Win on 5\u00a0×\u00a05 in 6 moves or fewer'],
     ab: 1000,
-    wenn: (p) => p.sieg && p.n === 5 && p.zuege <= 6,
+    wenn: (p) => p.sieg && !p.vorzeitig && p.n === 5 && p.zuege <= 6,
   },
   {
     id: 'bauernarmee',
@@ -69,7 +70,7 @@ export const ERFOLGE = [
     en: ['Pawn army', 'Win in Army mode having bought only pawns'],
     // Gemessen mit Bots als Spieler, nur die Grenze 1400 ist geschätzt
     stufen: { 5: [800, 1000, 1200], 6: [1000, 1200, 1400], 7: [1200, 1400, 1600] },
-    wenn: (p) => p.sieg && p.art === 'armee' && p.nurBauern,
+    wenn: (p) => p.sieg && !p.vorzeitig && p.art === 'armee' && p.nurBauern,
   },
   {
     id: 'reserve',
@@ -85,7 +86,7 @@ export const ERFOLGE = [
     de: ['Bauernaufstand', 'Gewinne in Klassisch und ziehe nur Bauern und die Damen daraus'],
     en: ['Pawn uprising', 'Win in Classic moving only pawns and the queens they become'],
     stufen: { 5: [800, 1000, 1200], 6: [800, 1200, 1600], 7: [800, 1200, 1600] },
-    wenn: (p) => p.sieg && p.art === 'klassisch' && p.bauernzuege,
+    wenn: (p) => p.sieg && !p.vorzeitig && p.art === 'klassisch' && p.bauernzuege,
   },
   {
     id: 'comeback',
@@ -108,7 +109,7 @@ export const ERFOLGE = [
     gruppe: 1,
     de: ['Unberührt', 'Gewinne, ohne eine Figur zu verlieren'],
     en: ['Untouched', 'Win without losing a piece'],
-    wenn: (p) => p.sieg && !p.verluste,
+    wenn: (p) => p.sieg && !p.vorzeitig && !p.verluste,
   },
   {
     id: 'weltreise',
@@ -120,8 +121,8 @@ export const ERFOLGE = [
   {
     id: 'riesentoeter',
     gruppe: 2,
-    de: ['Riesentöter', 'Besiege gewertet einen Bot, der 400 Elo über dir steht'],
-    en: ['Giant slayer', 'Beat a bot 400 Elo above you in a rated game'],
+    de: ['Riesentöter', 'Besiege gewertet einen Gegner, der 400 Elo über dir steht'],
+    en: ['Giant slayer', 'Beat an opponent 400 Elo above you in a rated game'],
     wenn: (p) => p.sieg && p.gewertet && p.eigene !== undefined && p.elo >= p.eigene + 400,
   },
   {
@@ -129,7 +130,7 @@ export const ERFOLGE = [
     gruppe: 2,
     de: ['Gipfel', 'Besiege den stärksten Bot eines Modus'],
     en: ['Summit', 'Beat the strongest bot of a mode'],
-    wenn: (p) => p.sieg && p.elo >= Math.max(...BRETTER.map((n) => botMax(p.art, n))),
+    wenn: (p) => p.sieg && !p.online && p.elo >= Math.max(...BRETTER.map((n) => botMax(p.art, n))),
   },
   {
     id: 'dranbleiber',
@@ -153,13 +154,13 @@ export const erfolg = (id) => ERFOLGE.find((e) => e.id === id);
 export const hatStufen = (e) => !!e.stufen || e.dauer?.length > 1;
 export const hoechste = (e) => (hatStufen(e) ? 3 : 1);
 
-// Mindest-Elo der Stufe 1 bis 3, 0 wenn jeder Bot zählt
+// Mindest-Elo der Stufe 1 bis 3, 0 wenn jeder Gegner zählt
 const grenze = (e, stufe, n) => e.stufen?.[n][stufe - 1] ?? e.ab ?? 0;
 
 // Erreichte Stufe für einen Wert, der von selbst wächst
 export const dauerStufe = (e, wert) => e.dauer.filter((ziel) => wert >= ziel).length;
 
-// Was eine Partie p bringt: je erfüllte Bedingung {id, stufe}. Bei Stufe 0 war der Bot zu schwach, ab nennt die Grenze.
+// Was eine Partie p bringt: je erfüllte Bedingung {id, stufe}. Bei Stufe 0 war der Gegner zu schwach, ab nennt die Grenze.
 // Partien aus der Zeit vor der Elo haben keine, dort zählt nur, was keine Grenze hat.
 export const auswerten = (p) =>
   ERFOLGE.filter((e) => e.wenn?.(p)).map((e) => {

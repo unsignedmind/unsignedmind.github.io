@@ -2,7 +2,7 @@
 // ungespiegelt. Ändert sich hier etwas oder an den Spielregeln der Engine, steigt PROTOKOLL.
 import * as engine from '../engine/index.js';
 import { ANFANGS_ELO, erwartung, FAKTOR, TIEFSTE_ELO } from '../lib/elo.js';
-import { VERLAUF } from '../stand/elo.ts';
+import { VERLAUF } from '../stand/rechnung.ts';
 import type {
   Behauptung,
   Ergebnis,
@@ -17,14 +17,15 @@ export const PROTOKOLL = 1;
 export const kannProtokoll = (v: number): boolean => v === PROTOKOLL;
 
 const SEKUNDE = 1000;
-const TAG = 24 * 60 * 60 * SEKUNDE;
+const STUNDE = 60 * 60 * SEKUNDE;
+const TAG = 24 * STUNDE;
 export const GUELTIG = 7 * TAG; // so lange gilt eine Einladung
 export const LAUFEND_HOECHSTENS = 20; // Partien je Spieler, prüft nur die App
-const ZUGFRIST = 7 * TAG; // ohne Zeitlimit
+const ZUGFRIST = TAG; // ohne Zeitlimit
 const KULANZ = 60 * SEKUNDE; // mit Zeitlimit, auf die Zugzeit obendrauf
 export const VORLAUF = 5 * SEKUNDE; // aufs fertige Brett schauen, vor dem ersten Zug nach dem Aufstellen
-export const BOTPARTIEN = 100; // so viele hebt das Konto auf, die älteste macht Platz
-export const BOTPARTIE_ZEICHEN = 6000; // höchstens, als JSON
+export const BOTPARTIE_ZEICHEN = 20_000; // höchstens je Partie, als JSON
+export const SEITE = 20; // so viele Partien laden Listen auf einmal, nie das ganze Archiv
 
 // ---- Code: vier Zeichen ohne I, L, O, 0 und 1
 const ZEICHEN = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -132,7 +133,7 @@ export const anspruchAb = ({ zeit }: Pick<Kopf, 'zeit'>, s: Stand): number =>
 
 // Ab wann ein behauptetes Ergebnis ohne Bestätigung gilt
 export const gueltigAb = ({ zeit }: Pick<Kopf, 'zeit'>, b: Behauptung): number =>
-  b.am + (zeit ? 5 * 60 * SEKUNDE : 3 * TAG);
+  b.am + (zeit ? 5 * 60 * SEKUNDE : 12 * STUNDE);
 
 // ---- Wertung
 // Gewertet wird je Modus und Brettgröße, Schlüssel wie brettSchluessel in stand/elo.ts, getrennt von der Elo gegen Bots
