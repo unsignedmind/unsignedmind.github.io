@@ -2,6 +2,7 @@ import { L, useSprache, type Sprache } from '../../i18n/sprache.ts';
 import { FASSUNG, version } from '../../lib/fassung.ts';
 import { Tab } from '../../ui/rahmen/Tab.tsx';
 import { Tonschalter } from '../../ui/Tonschalter.tsx';
+import { Kontobereich } from '../anmeldung/Kontobereich.tsx';
 import { zeigeAlleNeuigkeiten } from '../update/neuigkeiten.ts';
 import { UpdateSuche } from '../update/UpdateSuche.tsx';
 import { waehleSprache } from './sprache.ts';
@@ -16,6 +17,7 @@ export function EinstellungenTab() {
   return (
     <Tab route="einstellungen">
       <h1 tabIndex={-1}>{L('Optionen', 'Options')}</h1>
+      <Kontobereich />
       <h2>{L('Sprache', 'Language')}</h2>
       <div id="lang" role="group" aria-label="Sprache / Language">
         {SPRACHEN.map(([kuerzel, name]) => (

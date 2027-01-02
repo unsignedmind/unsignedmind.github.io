@@ -1,7 +1,15 @@
 // Offene Dialoge. Öffnen und Schließen am <dialog> übernimmt ui/Dialog.tsx.
 import { baueLager } from './lager.ts';
 
-export type Dialogname = 'opt' | 'frage' | 'erfolg' | 'neues' | 'inst' | 'onlineopt';
+export type Dialogname =
+  | 'opt'
+  | 'frage'
+  | 'erfolg'
+  | 'neues'
+  | 'inst'
+  | 'onlineopt'
+  | 'passwortneu'
+  | 'kontoloeschen';
 export interface Frage {
   readonly titel: string;
   readonly text: string;

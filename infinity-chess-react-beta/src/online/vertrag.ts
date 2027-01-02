@@ -35,6 +35,7 @@ export interface KontoDienst {
   ladeNutzerNeu(): Promise<Nutzer | null>; // nach dem Klick in der Mail
   meldeAb(): Promise<void>;
   meldeErneutAn(passwort: string | null): Promise<void>; // null: über Google
+  aenderePasswort(altes: string, neues: string): Promise<void>; // meldet mit dem alten erneut an
   istNameFrei(name: string): Promise<boolean>;
   waehleName(name: string): Promise<void>; // legt Name und Profil auf einmal an
   beobachteName(uid: string, f: (name: string | null) => void): Abbestellen;
