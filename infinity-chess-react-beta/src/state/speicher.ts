@@ -15,6 +15,8 @@ export const SCHLUESSEL = {
   sprache: 'infinity-sprache',
   ton: 'infinity-ton',
   neuigkeiten: 'infinity-neuigkeiten',
+  online: 'infinity-online', // Gerät und Anmeldung, siehe stand/geraet.ts
+  buchungen: 'infinity-buchungen', // was noch ins Online-Konto muss
   ersteFassung: 'rundum-schach-1',
 } as const;
 type Schluessel = (typeof SCHLUESSEL)[keyof typeof SCHLUESSEL];

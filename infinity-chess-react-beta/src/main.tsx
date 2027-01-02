@@ -21,16 +21,23 @@ import './styles/dialog.css';
 import './styles/installieren.css';
 import './styles/update.css';
 import './styles/shop.css';
+import './styles/anmeldung.css';
+import './styles/lobby.css';
+import './styles/onlinepartie.css';
 import './styles/react.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { starteAnmeldung } from './features/anmeldung/ablauf.ts';
 import { starteInstallieren } from './features/installieren/installieren.ts';
+import { uebernimmEinladungslink } from './features/lobby/ablauf.ts';
+import { starteOnlinepartien } from './features/onlinepartie/ablauf.ts';
 import { weiter } from './features/partie/ablauf.ts';
 import { zeigeAussehen } from './features/shop/shop.ts';
 import { zeigeNeuigkeiten } from './features/update/neuigkeiten.ts';
 import { starteUpdate } from './features/update/update.ts';
 import { sprache } from './i18n/sprache.ts';
+import { starteAbgleich } from './online/abgleich.ts';
 import { starteRechner } from './rechner/rechner.ts';
 import { geheZu, starteRouter } from './router.ts';
 import { HAKEN } from './routen.tsx';
@@ -52,7 +59,7 @@ function starte() {
   holeErfolgeNach();
   ladeSpielstand();
   starteRouter(HAKEN);
-  geheZu(location.hash.slice(1) || 'menue', true);
+  geheZu(uebernimmEinladungslink() ? 'beitreten' : location.hash.slice(1) || 'menue', true);
   zeigeNeuigkeiten(); // vor weiter(), damit eine Partie mit Zeitlimit wartet
   if (partieLager.lies().partie.da) weiter();
   wurzel.render(
@@ -67,6 +74,10 @@ function starte() {
   starteInstallieren();
   starteUpdate();
   hoereAufAndereTabs();
+  // Zuletzt und ohne darauf zu warten. Firebase lädt nur, wer sich auf diesem Gerät angemeldet hat.
+  starteAnmeldung();
+  starteAbgleich();
+  starteOnlinepartien();
 }
 
 // Nur beim Entwickeln: Spielfeld in vielen Zuständen ohne laufende Partie

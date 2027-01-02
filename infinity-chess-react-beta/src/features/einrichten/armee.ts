@@ -14,6 +14,7 @@ export interface Einkauf {
   readonly fertig: readonly Hand[]; // Armeen, die schon stehen
   readonly h: Hand;
   readonly geld: number;
+  readonly danach?: (h: Hand) => void; // online: bekommt die Armee, statt dass eine Partie beginnt
 }
 export const einkaufLager = baueLager(() => ({ einkauf: null as Einkauf | null }));
 
@@ -41,12 +42,17 @@ export function kassenstand({ o, h, geld }: Einkauf) {
 }
 
 // Beginnt mit dem letzten Einkauf auf diesem Brett, sonst mit dem üblichen Satz
-export function beginneEinkauf(o: Einstellung, q: Seite = 0, fertig: readonly Hand[] = []): void {
+export function beginneEinkauf(
+  o: Einstellung,
+  q: Seite = 0,
+  fertig: readonly Hand[] = [],
+  danach?: Einkauf['danach'],
+): void {
   const geld = budget(o, q);
   const alt = vorliebenLager.lies().v.armeen?.[o.n + '-' + q];
   const satz = engine.SATZ[o.n];
   const h = Array.isArray(alt) && alt.length === satz.length && preis(alt) <= geld ? alt : satz;
-  einkaufLager.setze({ einkauf: { o, q, fertig, h, geld } });
+  einkaufLager.setze({ einkauf: { o, q, fertig, h, geld, danach } });
   geheZu('armee');
   scrollTo(0, 0);
 }
@@ -73,6 +79,10 @@ export function schliesseEinkaufAb(): void {
   if (!einkauf) return;
   const { o, q, h } = einkauf;
   setzeVorlieben({ armeen: { ...vorliebenLager.lies().v.armeen, [o.n + '-' + q]: h } });
+  if (einkauf.danach) {
+    einkaufLager.setze({ einkauf: null });
+    return einkauf.danach(h);
+  }
   const fertig = [...einkauf.fertig, h];
   if (!q && o.sp === 2) return beginneEinkauf(o, 1, fertig);
   if (!q) fertig.push(engine.armee(o.n, budget(o, 1), botStaerke(o)));

@@ -45,7 +45,7 @@ function mitOpfer([hell, dunkel]: Weg, x: number): Weg {
 }
 
 // Blind zu zweit: Nach dem Aufstellen einer Seite wird das Gerät übergeben, nach beiden aufgedeckt
-function deckeNach(vor: Stellung, g: Stellung, sp: 1 | 2): Partie['decke'] {
+function deckeNach(vor: Stellung, g: Stellung, sp: Partie['o']['sp']): Partie['decke'] {
   if (!g.blind || sp !== 2 || !engine.setzen(vor)) return null;
   return !engine.setzen(g) ? 'auf' : g.turn !== vor.turn ? 'gib' : null;
 }

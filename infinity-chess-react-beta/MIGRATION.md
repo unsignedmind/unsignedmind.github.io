@@ -26,7 +26,7 @@ Was sich gegenüber `../infinity-chess/` geändert hat und warum. Wie man damit 
 | Service Worker selbst geschrieben, Cachename mit Prüfsumme des Inhalts              | eine Version lädt ganz oder gar nicht, zwei Releases in einer Minute stören sich nicht |
 | Der Ordnername wählt Name und Vorsätze                                              | die Fassung wird ohne Codeänderung zur Haupt-App                                       |
 
-Laufzeitpakete sind nur React und Embla (Wischen zwischen den Tabs).
+Laufzeitpakete sind nur React, Embla (Wischen zwischen den Tabs) und Firebase, das erst bei Bedarf lädt.
 
 ## Behobene Fehler der alten App
 
@@ -67,7 +67,7 @@ Laufzeitpakete sind nur React und Embla (Wischen zwischen den Tabs).
 
 ## Bewusst nicht gemacht
 
-- Redux, Router- oder Übersetzungsbibliothek, CSS-Module, Workbox, Aufteilen des Bundles: mehr Teile ohne Nutzen bei dieser Größe.
+- Redux, Router- oder Übersetzungsbibliothek, CSS-Module, Workbox, Aufteilen des Bundles (außer Firebase): mehr Teile ohne Nutzen bei dieser Größe.
 - Engine in TypeScript und mehrere Worker: Das Ergebnis der Suche hängt an jeder Zeile und am Zeitlimit.
 - Partie- und Rätselablauf zusammenlegen: Uhr, Blind, Wertung und Zuglimit unterscheiden sich zu sehr.
 - Die laufende Partie zwischen Tabs abgleichen: Wer zuletzt schreibt, gewinnt, wie bisher.

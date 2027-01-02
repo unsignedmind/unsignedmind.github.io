@@ -1,5 +1,17 @@
 // Je Route ihr Verhalten und ihr Bildschirm. Fehlt eine, meldet es TypeScript.
 import type { ComponentType } from 'react';
+import { AnmeldenSchirm } from './features/anmeldung/AnmeldenSchirm.tsx';
+import { RegistrierenSchirm } from './features/anmeldung/RegistrierenSchirm.tsx';
+import { PasswortSchirm } from './features/anmeldung/PasswortSchirm.tsx';
+import { BenutzernameSchirm } from './features/anmeldung/BenutzernameSchirm.tsx';
+import { KontoSchirm } from './features/anmeldung/KontoSchirm.tsx';
+import {
+  anmeldenHaken,
+  benutzernameHaken,
+  kontoHaken,
+  passwortHaken,
+  registrierenHaken,
+} from './features/anmeldung/route.ts';
 import { RegelnBasis } from './features/anleitung/RegelnBasis.tsx';
 import { RegelnFiguren } from './features/anleitung/RegelnFiguren.tsx';
 import { RegelnHilfen } from './features/anleitung/RegelnHilfen.tsx';
@@ -25,6 +37,11 @@ import {
 import { StrategieSchirm } from './features/lernen/StrategieSchirm.tsx';
 import { TrainingSchirm } from './features/lernen/TrainingSchirm.tsx';
 import { UebungSchirm } from './features/lernen/UebungSchirm.tsx';
+import { BeitretenSchirm } from './features/lobby/BeitretenSchirm.tsx';
+import { EinladungSchirm } from './features/lobby/EinladungSchirm.tsx';
+import { beitretenHaken, einladungHaken } from './features/lobby/route.ts';
+import { OnlineSchirm } from './features/onlinepartie/OnlineSchirm.tsx';
+import { onlinepartieHaken } from './features/onlinepartie/route.ts';
 import { menueHaken } from './features/menue/route.ts';
 import { PartieSchirm } from './features/partie/PartieSchirm.tsx';
 import { partieHaken } from './features/partie/route.ts';
@@ -65,6 +82,14 @@ export const HAKEN: Readonly<Record<Route, Routenhaken>> = {
   'regeln-figuren': kapitelHaken,
   'regeln-modi': kapitelHaken,
   'regeln-hilfen': kapitelHaken,
+  anmelden: anmeldenHaken,
+  registrieren: registrierenHaken,
+  passwort: passwortHaken,
+  benutzername: benutzernameHaken,
+  konto: kontoHaken,
+  einladung: einladungHaken,
+  beitreten: beitretenHaken,
+  onlinepartie: onlinepartieHaken,
 };
 
 export const SCHIRME: Readonly<Record<Exclude<Route, Tab>, ComponentType>> = {
@@ -87,4 +112,12 @@ export const SCHIRME: Readonly<Record<Exclude<Route, Tab>, ComponentType>> = {
   'regeln-figuren': RegelnFiguren,
   'regeln-modi': RegelnModi,
   'regeln-hilfen': RegelnHilfen,
+  anmelden: AnmeldenSchirm,
+  registrieren: RegistrierenSchirm,
+  passwort: PasswortSchirm,
+  benutzername: BenutzernameSchirm,
+  konto: KontoSchirm,
+  einladung: EinladungSchirm,
+  beitreten: BeitretenSchirm,
+  onlinepartie: OnlineSchirm,
 };

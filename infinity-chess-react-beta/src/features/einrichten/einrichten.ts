@@ -10,7 +10,7 @@ import { beginneEinkauf, beginnePartie } from './armee.ts';
 // Bleibt beim Verlassen stehen: Wer zurückkommt, findet seine Eingaben wieder
 export interface Formular {
   readonly art: Modus;
-  readonly sp: 1 | 2;
+  readonly sp: Einstellung['sp'];
   readonly n: Groesse;
   readonly elo: number;
   readonly start: Seite;

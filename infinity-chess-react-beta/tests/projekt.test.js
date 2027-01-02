@@ -54,6 +54,7 @@ test('Importe zeigen nur zu tieferen Schichten', () => {
     'state',
     'i18n',
     'stand',
+    'online',
     'router.ts',
     'coach',
     'ui',
@@ -72,9 +73,20 @@ test('Importe zeigen nur zu tieferen Schichten', () => {
     for (const ziel of importe) assert.ok(rang(ziel) <= rang(name), `${name} -> ${ziel}`);
 });
 
+test('Firebase lädt erst bei Bedarf', () => {
+  // Nur online/firebase/ kennt die Pakete, und dorthin führt von außen nur import(…)
+  const innen = (name) => name.startsWith('src/online/firebase/');
+  for (const name of module.keys()) {
+    if (innen(name)) continue;
+    const text = lies(name);
+    assert.doesNotMatch(text, /(from |import\()'@?firebase\//, name);
+    assert.doesNotMatch(text, /^(import|export)\b[^;]*?'[^']*\/firebase\/[^']+'/m, name);
+  }
+});
+
 test('Aktionen laufen ohne React und ohne JSX', () => {
   for (const [name, importe] of module) {
-    if (!/^src\/(features|stand|coach|router)/.test(name) || !name.endsWith('.ts')) continue;
+    if (!/^src\/(features|stand|online|coach|router)/.test(name) || !name.endsWith('.ts')) continue;
     if (/\/use[A-Z]/.test(name)) continue; // eigene Hooks
     assert.ok(!importe.some((z) => z.endsWith('.tsx')), name);
     assert.doesNotMatch(lies(name), /from 'react(-dom)?'/, name);

@@ -4,6 +4,14 @@ import { baueLager } from './lager.ts';
 export type Tab = 'menue' | 'raetsel' | 'shop' | 'profil' | 'einstellungen';
 export type Route =
   | Tab
+  | 'anmelden'
+  | 'registrieren'
+  | 'passwort'
+  | 'benutzername'
+  | 'konto'
+  | 'einladung'
+  | 'beitreten'
+  | 'onlinepartie'
   | 'einrichten'
   | 'armee'
   | 'ware'
@@ -53,6 +61,14 @@ export const ELTERN: Readonly<Record<Route, Route | null>> = {
   'regeln-figuren': 'regeln',
   'regeln-modi': 'regeln',
   'regeln-hilfen': 'regeln',
+  anmelden: 'profil',
+  registrieren: 'anmelden',
+  passwort: 'anmelden',
+  benutzername: 'profil',
+  konto: 'profil',
+  einladung: 'menue',
+  beitreten: 'menue',
+  onlinepartie: 'menue',
 };
 
 export function tiefe(route: Route | ''): number {
@@ -69,9 +85,17 @@ export function wurzel(route: Route): Tab {
 }
 
 // Diese Routen zeigen das Spielfeld
-export const FELD: readonly Route[] = ['partie', 'rueckblick', 'aufgabe'];
+export const FELD: readonly Route[] = ['partie', 'onlinepartie', 'rueckblick', 'aufgabe'];
 // Von der Einrichtung an verschwindet die untere Leiste
-export const OHNE_LEISTE: readonly Route[] = [...FELD, 'einrichten', 'armee', 'uebung', 'lektion'];
+export const OHNE_LEISTE: readonly Route[] = [
+  ...FELD,
+  'einrichten',
+  'armee',
+  'uebung',
+  'lektion',
+  'einladung',
+  'beitreten',
+];
 
 interface Routenstand {
   readonly route: Route | ''; // leer nur vor dem Start

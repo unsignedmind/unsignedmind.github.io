@@ -7,10 +7,18 @@ export type { Lohn } from '../lib/kronen.js';
 export type Modus = 'klassisch' | 'zufall' | 'armee' | 'blind' | 'sonder';
 export type Groesse = 5 | 6 | 7;
 
-// sp Spieler, elo des Bots, level statt Elo in alten Partien, zeit in Sekunden je Zug (0 ohne), hilfe Coach,
+// Nur bei sp 3. Die eigene Seite ist in der App immer 0, siehe online/spiegel.ts.
+export interface Onlineangabe {
+  readonly pid: string;
+  readonly gegner: string; // Benutzername
+  readonly elo?: number; // des Gegners vor der Partie
+  readonly zeit?: boolean; // endete, weil jemand zu lange weg war
+}
+
+// sp 1 Bot, 2 zu zweit an einem Gerät, 3 online, elo des Bots, level statt Elo in alten Partien, zeit in Sekunden je Zug (0 ohne), hilfe Coach,
 // wahl die Wahl beim Einrichten (hilfe ist gewertet immer aus), zoom Rauszoomen erlaubt
 export interface Einstellung {
-  readonly sp: 1 | 2;
+  readonly sp: 1 | 2 | 3;
   readonly art: Modus;
   readonly n: Groesse;
   readonly elo?: number;
@@ -21,6 +29,7 @@ export interface Einstellung {
   readonly hilfe: boolean;
   readonly wahl?: boolean;
   readonly zoom?: boolean;
+  readonly online?: Onlineangabe;
 }
 
 export interface LetzterZug {
@@ -36,6 +45,19 @@ export interface Verlaufseintrag {
   readonly letzt: LetzterZug | null;
   readonly weg: Weg;
 }
+
+// Elo auf einem Brett, gegen Bots und online in derselben Form. s Siege, n Niederlagen, r Remis, verlauf: letzte Werte samt
+// Anfang
+export interface Eloeintrag {
+  readonly elo: number;
+  readonly best: number;
+  readonly s: number;
+  readonly n: number;
+  readonly r: number;
+  readonly verlauf: readonly number[];
+}
+// Je Modus und Brettgröße einer, etwa unter klassisch-5. Fehlende beginnen bei 800.
+export type Elowerte = Readonly<Record<string, Eloeintrag>>;
 
 export interface Stufe {
   readonly id: string;

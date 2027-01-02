@@ -9,9 +9,12 @@ const istListe = (x: unknown, istEintrag: (y: unknown) => boolean): x is unknown
 const istGanz = (x: unknown) => Number.isInteger(x);
 const istSeite = (x: unknown) => x === 0 || x === 1;
 
+const istOnlineangabe = (x: unknown) =>
+  istObjekt(x) && typeof x.pid === 'string' && typeof x.gegner === 'string';
+
 export const istEinstellung = (x: unknown): x is Einstellung =>
   istObjekt(x) &&
-  (x.sp === 1 || x.sp === 2) &&
+  (x.sp === 1 || x.sp === 2 || (x.sp === 3 && istOnlineangabe(x.online))) &&
   MODI.includes(x.art as string) &&
   [5, 6, 7].includes(x.n as number);
 

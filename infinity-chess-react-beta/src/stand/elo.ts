@@ -1,17 +1,8 @@
 import { ANFANGS_ELO, neueElo } from '../lib/elo.js';
 import type { Ergebnis } from '../lib/kronen.js';
 import { baueSpeicherstand, istObjekt, istZahl, SCHLUESSEL } from '../state/speicher.ts';
-import type { Einstellung, Wertung } from '../state/typen.ts';
+import type { Einstellung, Eloeintrag, Elowerte, Wertung } from '../state/typen.ts';
 
-// s Siege, n Niederlagen, r Remis, verlauf: letzte Werte samt Anfang
-interface Eloeintrag {
-  readonly elo: number;
-  readonly best: number;
-  readonly s: number;
-  readonly n: number;
-  readonly r: number;
-  readonly verlauf: readonly number[];
-}
 export type Brettart = Pick<Einstellung, 'art' | 'n'>;
 
 const istEintrag = (x: unknown): boolean =>
@@ -21,20 +12,17 @@ const istEintrag = (x: unknown): boolean =>
   x.verlauf.length > 0 &&
   x.verlauf.every(istZahl);
 
-// Je Modus und Brettgröße ein Eintrag, etwa unter klassisch-5
-export const eloWerte = baueSpeicherstand<Readonly<Record<string, Eloeintrag>>>({
+// Gegen Bots. Online steht in anmeldungLager.werte, eloStand liest auch das.
+export const eloWerte = baueSpeicherstand<Elowerte>({
   schluessel: SCHLUESSEL.elo,
   ersatz: () => ({}),
   pruefe: (x) =>
     istObjekt(x)
-      ? (Object.fromEntries(Object.entries(x).filter(([, e]) => istEintrag(e))) as Record<
-          string,
-          Eloeintrag
-        >)
+      ? (Object.fromEntries(Object.entries(x).filter(([, e]) => istEintrag(e))) as Elowerte)
       : null,
 });
 
-const VERLAUF = 50;
+export const VERLAUF = 50;
 const ANFANG: Eloeintrag = {
   elo: ANFANGS_ELO,
   best: ANFANGS_ELO,
@@ -45,11 +33,11 @@ const ANFANG: Eloeintrag = {
 };
 const PUNKTE = { s: 1, r: 0.5, n: 0 };
 
-const schluessel = ({ art, n }: Brettart) => `${art}-${n}`;
+export const brettSchluessel = ({ art, n }: Brettart) => `${art}-${n}`;
 
 // Eigene Elo auf einem Brett {art, n}
 export const eloStand = (brett: Brettart, werte = eloWerte.lies()): Eloeintrag =>
-  werte[schluessel(brett)] ?? ANFANG;
+  werte[brettSchluessel(brett)] ?? ANFANG;
 
 const nachPartie = (x: Eloeintrag, gegner: number, ausgang: Ergebnis) =>
   neueElo(x.elo, gegner, PUNKTE[ausgang], x.s + x.n + x.r);
@@ -71,7 +59,7 @@ export function werteElo(brett: Brettart, gegner: number, ausgang: Ergebnis): We
     wertung = { vor: alt.elo, nach };
     return {
       ...werte,
-      [schluessel(brett)]: {
+      [brettSchluessel(brett)]: {
         ...alt,
         [ausgang]: alt[ausgang] + 1,
         elo: nach,

@@ -5,4 +5,5 @@ package-lock.json
 /sw.js
 *.webmanifest
 .bau/
+.emulator-*.json
 src/fonts/

@@ -99,6 +99,11 @@ Alle Klänge entstehen mit Web Audio in `src/ui/klaenge.js`, es gibt keine Datei
 Partie geschehen ist, liest `src/engine/merkmale.js` aus der fertigen Partie. Ein neuer Erfolg braucht in
 `tests/erfolge.test.js` eine Partie, die ihn verdient, und eine, die knapp daneben liegt.
 
+## Online
+
+Modell, Abläufe und Einrichtung stehen in [ONLINE.md](ONLINE.md). Die Tests in `tests/emulator/` brauchen Java und laufen mit
+`npm run test:emulator`, nicht mit `npm run check`.
+
 ## Aufbau
 
 ```
@@ -111,6 +116,7 @@ src/                Quellen
   ui/               gemeinsame Komponenten: Rahmen, Spielfeld, Brett, Figuren, Dialog, Ton
   coach/            Tipps und Kommentare, gemeinsam für Partie und Rätsel
   router.ts         Wege zwischen den Bildschirmen
+  online/           Konto und Partien im Netz, Firebase nur in online/firebase/
   stand/            gespeicherte Stände samt Regeln: Kronen, Elo, Statistik, Archiv, Erfolge, Rätsel, Lernen
   i18n/             Deutsch und Englisch
   state/            Lager, Typen, Stellungen und einziger Zugang zum localStorage
