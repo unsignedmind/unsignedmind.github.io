@@ -18,6 +18,7 @@ export function baueBrowser(inhalt: Record<string, unknown> = {}): Browser {
       if (browser.gesperrt) throw new Error('voll');
       browser.speicher.set(k, x);
     },
+    removeItem: (k: string) => void browser.speicher.delete(k),
   };
   Object.assign(globalThis, {
     localStorage,

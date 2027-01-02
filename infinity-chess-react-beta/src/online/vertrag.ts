@@ -116,6 +116,7 @@ export interface PartieDienst {
 export interface Kontostand {
   readonly stand: number; // Kronen, nie unter 0
   readonly letzte: string; // id der letzten Buchung
+  readonly nr: number; // so viele Buchungen gab es, +1 je Buchung
   readonly tag: number; // siege und raetsel gelten für diesen Tag
   readonly siege: number;
   readonly raetsel: number;
@@ -139,18 +140,24 @@ export interface Botpartie {
   readonly am: number;
   readonly d: string; // Archivpartie als JSON
 }
+export interface Buchungsergebnis {
+  readonly ergebnis: 'gebucht' | 'schon' | 'verfallen'; // schon: gab es bereits
+  readonly konto: Kontostand | null; // bestätigter Stand danach
+}
 export interface AbgleichDienst {
+  // Meldet nur Bestätigtes, nie eigene Schreibvorgänge, die noch unterwegs sind
   beobachteKonto(uid: string, f: (k: Kontostand | null) => void): Abbestellen;
   beobachteFortschritt(uid: string, f: (x: Fortschritt) => void): Abbestellen;
-  // schon: gab es bereits. zu-teuer: Der Stand reicht nicht, die Buchung verfällt.
-  // neu rechnet den Stand aus dem frischen alten und läuft bei jedem Versuch erneut.
+  // neu rechnet den Stand aus dem frischen alten und läuft bei jedem Versuch erneut. null: Die Buchung verfällt.
   buche(
     uid: string,
     b: Buchung,
-    neu: (alt: Kontostand | null) => Kontostand,
-  ): Promise<'gebucht' | 'schon' | 'zu-teuer'>;
+    neu: (alt: Kontostand | null) => Kontostand | null,
+  ): Promise<Buchungsergebnis>;
   setzeAuswahl(uid: string, auswahl: NonNullable<Kontostand['auswahl']>): Promise<void>;
   // Nur, was über den Stand auf dem Server hinausgeht
   ergaenzeFortschritt(uid: string, x: Fortschritt): Promise<void>;
-  ladeBotpartien(uid: string): Promise<readonly Botpartie[]>;
+  // Gleiche id, neuer Ausgang nach „Rückgängig“. Ist sie nicht mehr da, geschieht nichts.
+  ersetzeBotpartie(uid: string, p: Botpartie): Promise<void>;
+  ladeBotpartien(uid: string, plaetze: readonly number[]): Promise<readonly Botpartie[]>;
 }

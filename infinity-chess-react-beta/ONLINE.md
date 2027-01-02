@@ -38,7 +38,7 @@ partien/$pid                 Netzpartie                $pid von push()
 verdeckt/$pid/$seite         Verdeckt                  Armee oder Blind-Aufstellung
 
 konto/$uid                   Kontostand                Kronen, Waren, Auswahl, Statistik und Bot-Elo
-buchungen/$uid/$id           {kronen, am}              jede genau einmal
+buchungen/$uid/$id           {kronen, am, nr}          jede genau einmal
 botpartien/$uid/$platz       Botpartie                 Platz 0 bis 99
 fortschritt/$uid             Fortschritt               Erfolge, Reise, Rätsel, Lektionen, Bestwerte
 ```
@@ -142,22 +142,23 @@ laufende Bot-Partie.
 **Zwei Räume auf dem Gerät**: Gast- und Kontostand stehen unter verschiedenen Schlüsseln, der des Kontos mit `@uid` am Ende. Die
 Schlüssel der Gäste ändern sich nicht. `geraet.uid` sagt schon vor dem Laden von Firebase, welcher Raum gilt. So geht es auch
 offline sofort weiter. Abmelden wechselt zurück zum leeren Gast-Stand (A). Was noch aussteht, bleibt im Raum des Kontos und geht
-bei dessen nächster Anmeldung raus.
+bei dessen nächster Anmeldung raus. Steht nichts aus, löscht das Abmelden diesen Raum, `vergissKonto(uid)` löscht ihn immer.
 
 **Buchungen**: Kronen ändern sich nur über Buchungen mit fester Kennung. Ein Vorgang legt `buchungen/$uid/$id` an und schreibt
-`konto/$uid` neu. Die Regeln verlangen: Die Buchung ist neu, `letzte === $id`, `stand` ist der alte plus `kronen` und nicht negativ.
-Wiederholen ist so gefahrlos, und zwei Geräte überschreiben sich nicht. Offene Buchungen liegen in der Reihenfolge ihres Entstehens in
+`konto/$uid` neu. Die Regeln verlangen: Die Buchung ist neu, `letzte === $id`, `nr` ist in Konto und Buchung die alte plus 1 (beim
+ersten Mal 1), `stand` ist der alte plus `kronen` und nicht negativ. Ohne `nr` bliebe bei 0 Kronen unbemerkt, dass aus einem
+veralteten Stand gerechnet wurde, und Statistik oder Elo eines anderen Geräts gingen verloren. Wiederholen ist so gefahrlos, und zwei Geräte überschreiben sich nicht. Offene Buchungen liegen in der Reihenfolge ihres Entstehens in
 `infinity-buchungen@uid`. Angezeigt wird immer der letzte Serverstand mit den offenen Buchungen darauf, gerechnet mit derselben reinen
 Funktion, die auch `buche` bekommt.
 
-| Kennung                 | Wofür                            | Regel                                                                                        |
-| ----------------------- | -------------------------------- | -------------------------------------------------------------------------------------------- |
-| `p-<gerät>-<archiv-id>` | Partie gegen den Bot             | Kronen, Statistik, Bot-Elo                                                                   |
-| `o-<pid>`               | Online-Partie                    | nur mit `ergebnis.wertung` und als Spieler, gleich welches Gerät zuerst bucht                |
-| `r-<Schlüssel>`         | Tagesrätsel, etwa `r-20832-lang` | Schlüssel wie in `stand/raetsel.ts`, auf zwei Geräten also einmal                            |
-| `w-<Ware>`              | Kauf                             | negativ, trägt zugleich `waren/<Ware>` ein. Zwei Geräte kaufen dasselbe: bezahlt wird einmal |
-| `a-<gerät>-<archiv-id>` | Partie nur fürs Archiv           | 0 Kronen: zu zweit, aus dem Rückblick, vom Gast übernommen                                   |
-| `g-<Gast-Kennung>`      | Übernahme des Gast-Stands        | einmal                                                                                       |
+| Kennung                 | Wofür                            | Regel                                                                                                                    |
+| ----------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `p-<gerät>-<Zeitpunkt>` | Partie gegen den Bot             | Kronen, Statistik, Bot-Elo                                                                                               |
+| `o-<pid>`               | Online-Partie                    | nur mit `ergebnis.wertung` und als Spieler, gleich welches Gerät zuerst bucht                                            |
+| `r-<Schlüssel>`         | Tagesrätsel, etwa `r-20832-lang` | Schlüssel wie in `stand/raetsel.ts`, auf zwei Geräten also einmal                                                        |
+| `w-<Ware>`              | Kauf                             | negativ, trägt zugleich `waren/<Ware>` ein. Zwei Geräte kaufen dasselbe: bezahlt wird einmal                             |
+| `a-<gerät>-<archiv-id>` | Partie fürs Archiv               | 0 Kronen, erhöht als einzige `partien`. Auch Bot-Partien: Sie kommen erst nach dem Zählen ins Archiv, zusätzlich zu `p-` |
+| `g-<Gast-Kennung>`      | Übernahme des Gast-Stands        | einmal, trägt die Kronen, die nicht als `r-` rausgehen                                                                   |
 
 - **Kauf ohne Deckung**: Reicht der Stand beim Nachreichen nicht, weil ein anderes Gerät schneller war, verfällt der Kauf. Die Ware
   verschwindet, war sie eingestellt, gilt wieder das Mitgelieferte, und ein Hinweis erklärt es. Gutschriften gehen vor Käufen raus.
@@ -188,13 +189,19 @@ Zuwachs zu, löschen geht nur mit dem ganzen Konto:
 **Erfolge online**: Bis zur Entscheidung des Nutzers zählen nur Bot-Partien. Alles entscheidet `beschreibePartie` in
 `stand/erfolge.ts`. PARTIE ruft trotzdem `pruefePartie` auf, dann genügt dort eine Änderung.
 
-**Erste Anmeldung**: Hat der Gast etwas, wird er zuerst an dieses Konto gebunden (`geraet.gastVon = uid`, auf dem Gerät gespeichert).
-Ab da bekommt ihn kein anderes Konto mehr. Dann gehen Fortschritt, `g`-Buchung und je Partie eine `a`-Buchung raus. Ist alles
-bestätigt, wird der Gast-Stand geleert und bekommt eine neue Kennung. Bricht es vorher ab, läuft dasselbe noch einmal: Jede Kennung
-zählt einmal. Die `g`-Buchung
+**Erste Anmeldung**: Hat der Gast etwas, zieht es sofort auf dem Gerät in den Raum des Kontos um: Fortschritt und alle Buchungen, in
+einem Schreibvorgang. Danach wird der Gast-Stand geleert und bekommt eine neue Kennung, gesendet wird aus dem Raum des Kontos. So kann
+ein Gast nach dem Abmelden nichts ausgeben, was schon gebucht wird. `geraet.gastVon = uid` gilt nur während des Umzugs und bindet ihn
+an dieses Konto. Bricht der Umzug ab, läuft er noch einmal, jede Kennung zählt einmal. Gebucht werden:
 
-- schreibt die Kronen gut, abzüglich derer für Rätsel, die im Konto schon belohnt sind. Dafür merkt sich der Gast ab jetzt, welche
-  Rätsel ihm Kronen brachten. Für ältere ist das nicht mehr festzustellen, sie können einmalig doppelt zählen;
+- je Rätsel, das dem Gast Kronen brachte, eine `r`-Buchung, zusammen höchstens sein Kronenstand. So zählt jedes Rätsel von selbst
+  einmal. Dafür steht in `infinity-raetsel` je belohnter Lösung zusätzlich `kronen`. Für ältere ist das nicht mehr festzustellen, sie
+  können einmalig doppelt zählen;
+- je Partie eine `a`-Buchung;
+- die `g`-Buchung mit den übrigen Kronen.
+
+Die `g`-Buchung
+
 - vereinigt die Waren; was beide hatten, wird nicht erstattet;
 - addiert die Zähler der Statistik, bei Serien gilt die höchste;
 - übernimmt die Bot-Elo nur für Bretter, auf denen das Konto noch keine hat. Sonst bleiben Elo und Verlauf des Kontos, Zähler
