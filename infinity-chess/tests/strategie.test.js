@@ -8,11 +8,11 @@ import { trifft } from '../src/engine/uebung.js';
 // Die Texte hängen an der Sprache und die am Speicher des Browsers
 globalThis.location ??= { pathname: '/infinity-chess/', hash: '' };
 globalThis.localStorage ??= { getItem: () => null, setItem() {}, removeItem() {} };
-const { beginne, ziehe } = await import('../src/features/lernen/halten.js');
+const { beginne, ziehe } = await import('../src/features/lernen/halten.ts');
 const { AUSWAHL, beurteile, entpacke, gemischt, nachZug, schlagAuf } =
-  await import('../src/features/lernen/strategieaufgabe.js');
+  await import('../src/features/lernen/strategieaufgabe.ts');
 const { frageText, richtigText, schlechtText } =
-  await import('../src/features/lernen/strategietext.js');
+  await import('../src/features/lernen/strategietext.ts');
 
 const alle = (art) => STRATEGIEAUFGABEN[art].map((x) => entpacke(art, x));
 const ARTEN = Object.keys(STRATEGIEAUFGABEN).filter((x) => !['vorsprung', 'remis'].includes(x));
@@ -111,11 +111,10 @@ test('Jede Lektion hat genug Aufgaben, und zu allen gibt es Texte', () => {
 
 test('Vorsprung und Remis lassen sich gegen den Bot halten', () => {
   for (const a of [...alle('vorsprung').slice(0, 3), ...alle('remis').slice(0, 3)]) {
-    const s = beginne(a);
+    let s = beginne(a);
     while (!s.ergebnis) {
       const m = engine.beste(s.g, 1, null, 300).liste[0];
-      ziehe(s, m.from);
-      ziehe(s, m.to);
+      s = ziehe(ziehe(s, m.from), m.to);
       assert.ok(s.zuege <= 4);
     }
     assert.equal(s.ergebnis, 'gut');

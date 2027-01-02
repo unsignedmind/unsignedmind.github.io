@@ -1,4 +1,8 @@
 package-lock.json
+# Erzeugt von tools/release.mjs
+/app/
+/index.html
+/sw.js
 *.webmanifest
-fonts/
-src/lib/embla-carousel.js
+.bau/
+src/fonts/

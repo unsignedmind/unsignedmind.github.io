@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
-import { beiNeuemTag } from '../src/lib/zeit.js';
+import { beiNeuemTag } from '../src/lib/zeit.ts';
 
 test('Ein neuer Tag wird bemerkt, auch nach dem Aufwecken, und nur einmal gemeldet', () => {
   mock.timers.enable({ apis: ['Date', 'setInterval'], now: new Date(2026, 11, 31, 23, 59, 50) });

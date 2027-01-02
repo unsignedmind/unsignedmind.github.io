@@ -1,106 +1,72 @@
-// Macht den aktuellen Stand auslieferbar: setzt die Version, listet die Module zum Vorladen in index.html und
-// schreibt Version und Prüfsummen aller Dateien in sw.js. Ohne diesen Schritt bekommen installierte Apps kein Update.
-//   npm run release          neue Version schreiben
-//   npm run release:check    nur prüfen, ob index.html und sw.js zum Stand der Dateien passen
+// Baut die App und legt das Ergebnis neben die Quellen: index.html, sw.js, manifest.webmanifest und app/.
+// GitHub Pages liefert genau diese Dateien aus. Ohne diesen Schritt bekommen installierte Apps kein Update.
+//   npm run release          mit neuer Version bauen und ersetzen
+//   npm run release:check    nur prüfen, ob die eingecheckte Ausgabe zu den Quellen passt
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
+import { ORDNER, WURZEL, fassungVon } from '../fassung.config.js';
+import { baueManifest } from './manifest.mjs';
 
-const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const VERSION = /(id="version">(?:Beta|Version) )([^<]+)/;
-
-// Der Ordnername entscheidet, ob dies die Beta ist. Sie heißt anders und lässt sich neben der App installieren.
-const ORDNER = path.basename(WURZEL);
-const BETA = ORDNER.endsWith('-beta');
-const NAME = BETA ? 'Infinity Chess Beta' : 'Infinity Chess';
-
-const lies = (datei) => readFileSync(path.join(WURZEL, datei));
-const liesText = (datei) => lies(datei).toString('utf8');
-const dateienIn = (ordner, endung) =>
-  readdirSync(path.join(WURZEL, ordner), { recursive: true })
-    .map((datei) => path.posix.join(ordner, datei.split(path.sep).join('/')))
-    .filter((datei) => datei.endsWith(endung))
-    .sort();
-
-function ersetzeAbschnitt(text, start, ende, inhalt) {
-  const i = text.indexOf(start);
-  const j = text.indexOf(ende);
-  if (i < 0 || j < i) throw new Error(`Markierung fehlt: ${start}`);
-  return text.slice(0, i + start.length) + '\n' + inhalt + text.slice(j);
-}
+const BAU = path.join(WURZEL, '.bau');
+// Nur das wird ersetzt, sonst rührt das Release nichts an
+const AUSGABE = ['index.html', 'sw.js', 'manifest.webmanifest', 'app'];
+const VERSION = /(?<=<meta name="version" content=")[^"]*/;
 
 const pruefsumme = (inhalt) => 'sha256-' + createHash('sha256').update(inhalt).digest('base64');
 
-// Alle Module, die der Einstieg über Importe erreicht
-function erreichbareModule(einstieg) {
-  const gefunden = new Set();
-  const besuche = (datei) => {
-    if (gefunden.has(datei)) return;
-    gefunden.add(datei);
-    for (const [, ziel] of liesText(datei).matchAll(/^(?:import|export)\b[^;]*?from '(\.[^']+)'/gm))
-      besuche(path.posix.join(path.posix.dirname(datei), ziel));
-  };
-  besuche(einstieg);
-  return [...gefunden].sort();
-}
-
-// Adresse mit Prüfsumme. Safari behält Module und Stylesheets über das Neuladen hinweg im Arbeitsspeicher und fragt
-// den Service Worker gar nicht erst. Bei gleicher Adresse liefe nach einem Update alter Code in der neuen Seite.
-const mitSumme = (datei) =>
-  `${datei}?v=${createHash('sha256').update(lies(datei)).digest('hex').slice(0, 10)}`;
-
-function baueSeite(version) {
-  const seite = liesText('index.html')
-    .replace(VERSION, `id="version">${BETA ? 'Beta' : 'Version'} ${version}`)
-    .replace(/<title>[^<]*/, `<title>${NAME}`)
-    .replace(/(name="apple-mobile-web-app-title" content=")[^"]*/, `$1${NAME}`)
-    .replace(/(?<=<link rel="stylesheet" href=")([^"?]+)[^"]*/g, (_, datei) => mitSumme(datei))
-    .replace(/(?<=<script type="module" src=")([^"?]+)[^"]*/, (_, datei) => mitSumme(datei));
-  const module = erreichbareModule('src/main.js');
-  // Die Import-Map gibt auch den Importen in den Modulen diese Adressen, sie muss vor dem ersten Modul stehen
-  const karte = JSON.stringify(
-    { imports: Object.fromEntries(module.map((d) => [`./${d}`, `./${mitSumme(d)}`])) },
-    null,
-    2,
-  ).replace(/^/gm, '      ');
-  const links =
-    `    <script type="importmap">\n${karte}\n    </script>\n` +
-    module.map((datei) => `    <link rel="modulepreload" href="${mitSumme(datei)}" />\n`).join('');
-  return ersetzeAbschnitt(
-    seite,
-    '<!-- modulepreload:start -->',
-    '<!-- modulepreload:end -->',
-    links + '    ',
-  );
-}
-
-const baueManifest = () =>
-  liesText('manifest.webmanifest')
-    .replace(/("(?:short_)?name": ")[^"]*/g, `$1${NAME}`)
-    .replace(/("id": ")[^"]*/, `$1/${ORDNER}/`)
-    // Der Verweis auf sich selbst: Nur damit verrät Android der Seite, ob die App installiert ist
-    .replace(/("url": "https:\/\/[^/"]+\/)[^/"]+/, `$1${ORDNER}`);
-
-function baueServiceWorker(version, seite, manifest) {
-  const statisch = [
-    ...readdirSync(WURZEL).filter((datei) => datei.endsWith('.png')),
-    ...dateienIn('fonts', '.woff2'),
-    ...dateienIn('styles', '.css'),
-    ...dateienIn('src', '.js'),
-  ];
-  const eintraege = [
-    ['./', seite],
-    ['manifest.webmanifest', manifest],
-    ...statisch.map((datei) => [datei, lies(datei)]),
-  ]
+// dateien: {Pfad: Inhalt} alles, was offline gebraucht wird, './' ist die Seite
+export function baueServiceWorker(vorlage, { ordner, version, dateien }) {
+  const { cache, alteCaches } = fassungVon(ordner);
+  const liste = Object.entries(dateien)
     .map(([pfad, inhalt]) => `  '${pfad}': '${pruefsumme(inhalt)}',\n`)
     .join('');
-  return ersetzeAbschnitt(
-    liesText('sw.js'),
-    '// release:start',
-    '// release:end',
-    `const VERSION = '${version}';\nconst DATEIEN = {\n${eintraege}};\n`,
+  // Zwei Releases in derselben Minute hätten sonst denselben Cache, und das zweite überschriebe die laufende Version
+  const kennung = createHash('sha256').update(liste).digest('hex').slice(0, 8);
+  const kopf = [
+    `const VERSION = ${JSON.stringify(version)};`,
+    `const VORSATZ = ${JSON.stringify(cache)};`,
+    `const ALTE_VORSAETZE = ${JSON.stringify(alteCaches)};`,
+    `const SPEICHER = ${JSON.stringify(`${cache}${version}-${kennung}`)};`,
+    `const DATEIEN = {\n${liste}};`,
+  ].join('\n');
+  if (!vorlage.includes('// release:liste')) throw new Error('Markierung fehlt in src/sw.js');
+  return vorlage
+    .replace(/^\/\* global .*\n/, '// Erzeugt von tools/release.mjs aus src/sw.js\n')
+    .replace('// release:liste', () => kopf);
+}
+
+const alleDateien = (wurzel, start = '') =>
+  readdirSync(path.join(wurzel, start), { withFileTypes: true })
+    .flatMap((d) => {
+      const pfad = path.posix.join(start, d.name);
+      return d.isDirectory() ? alleDateien(wurzel, pfad) : [pfad];
+    })
+    .sort();
+
+async function baue(version) {
+  process.env.VERSION = version;
+  process.env.NODE_ENV = 'production';
+  const { build } = await import('vite');
+  await build({
+    configFile: path.join(WURZEL, 'vite.config.js'),
+    root: path.join(WURZEL, 'src'),
+    logLevel: 'warn',
+  });
+  writeFileSync(path.join(BAU, 'manifest.webmanifest'), baueManifest(ORDNER));
+  const gebaut = alleDateien(BAU);
+  const fremd = gebaut.filter((d) => !AUSGABE.includes(d.split('/')[0]));
+  if (fremd.length) throw new Error(`Unerwartet im Build: ${fremd.join(', ')}`);
+  if (gebaut.some((d) => path.posix.basename(d).startsWith('_')))
+    throw new Error('Dateien mit führendem Unterstrich liefert GitHub Pages nicht aus.');
+  const lies = (d) => readFileSync(path.join(BAU, d));
+  const dateien = { './': lies('index.html') };
+  for (const d of gebaut) if (d !== 'index.html') dateien[d] = lies(d);
+  const vorlage = readFileSync(path.join(WURZEL, 'src/sw.js'), 'utf8');
+  writeFileSync(
+    path.join(BAU, 'sw.js'),
+    baueServiceWorker(vorlage, { ordner: ORDNER, version, dateien }),
   );
 }
 
@@ -111,21 +77,42 @@ const jetzt = () =>
     timeStyle: 'short',
   });
 
-const nurPruefen = process.argv.includes('--check');
-const version = nurPruefen ? liesText('index.html').match(VERSION)[2] : jetzt();
-const seite = baueSeite(version);
-const dateien = { 'index.html': seite, 'manifest.webmanifest': baueManifest() };
-dateien['sw.js'] = baueServiceWorker(version, seite, dateien['manifest.webmanifest']);
+const ausgabeDateien = (wurzel) =>
+  AUSGABE.filter((d) => existsSync(path.join(wurzel, d))).flatMap((d) =>
+    d === 'app' ? alleDateien(wurzel, d) : [d],
+  );
 
-if (nurPruefen) {
-  const veraltet = Object.keys(dateien).filter((datei) => dateien[datei] !== liesText(datei));
-  if (veraltet.length) {
-    console.error(`Veraltet: ${veraltet.join(', ')}. Bitte \`npm run release\` ausführen.`);
-    process.exit(1);
-  }
+async function pruefe() {
+  const seite = path.join(WURZEL, 'index.html');
+  const version = existsSync(seite) && readFileSync(seite, 'utf8').match(VERSION)?.[0];
+  if (!version) throw new Error('Es gibt noch keine Ausgabe. Bitte `npm run release` ausführen.');
+  await baue(version);
+  const inhalt = (wurzel, d) => {
+    const datei = path.join(wurzel, d);
+    return existsSync(datei) ? readFileSync(datei) : null;
+  };
+  const falsch = [...new Set([...ausgabeDateien(BAU), ...ausgabeDateien(WURZEL)])].filter((d) => {
+    const neu = inhalt(BAU, d);
+    const da = inhalt(WURZEL, d);
+    return !neu || !da || !neu.equals(da);
+  });
+  if (falsch.length)
+    throw new Error(`Veraltet: ${falsch.join(', ')}. Bitte \`npm run release\` ausführen.`);
   console.log(`Version ${version} ist vollständig.`);
-} else {
-  for (const [datei, inhalt] of Object.entries(dateien))
-    writeFileSync(path.join(WURZEL, datei), inhalt);
+}
+
+async function veroeffentliche() {
+  const version = jetzt();
+  await baue(version); // erst nach einem vollständigen Build wird etwas ersetzt
+  rmSync(path.join(WURZEL, 'app'), { recursive: true, force: true });
+  for (const d of AUSGABE) cpSync(path.join(BAU, d), path.join(WURZEL, d), { recursive: true });
   console.log(`Version ${version} geschrieben.`);
 }
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href)
+  try {
+    await (process.argv.includes('--check') ? pruefe() : veroeffentliche());
+  } catch (e) {
+    console.error(e.message);
+    process.exit(1);
+  }
