@@ -1,8 +1,8 @@
 // Elo-Rechnung für den Spieler. Die Werte der Bots stehen fest.
 export const ANFANGS_ELO = 800;
-const TIEFSTE_ELO = 100;
+export const TIEFSTE_ELO = 100;
 const PLATZIERUNG = 10; // so viele Partien zählen am Anfang doppelt
-const FAKTOR = 24; // höchster Gewinn oder Verlust danach
+export const FAKTOR = 24; // höchster Gewinn oder Verlust danach
 
 // Erwartete Punkte gegen einen Gegner: 1 sicherer Sieg, 0 sichere Niederlage
 export const erwartung = (elo, gegner) => 1 / (1 + 10 ** ((gegner - elo) / 400));

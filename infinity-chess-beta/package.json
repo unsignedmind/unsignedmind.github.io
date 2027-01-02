@@ -5,24 +5,44 @@
   "description": "Schach auf einem Brett ohne Rand",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
+    "dev": "vite",
+    "dev:online": "node tools/emulator.mjs dev",
     "start": "node tools/server.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "types": "tsc",
     "test": "node --test",
+    "test:emulator": "node tools/emulator.mjs test",
     "release": "node tools/release.mjs",
+    "release:check": "node tools/release.mjs --check",
     "elo": "node tools/elo.mjs",
     "beta": "node tools/beta.mjs",
-    "release:check": "node tools/release.mjs --check",
-    "check": "npm run lint && npm run format:check && npm test && npm run release:check"
+    "check": "npm run lint && npm run format:check && npm run types && npm test && npm run release:check"
+  },
+  "dependencies": {
+    "embla-carousel": "8.6.0",
+    "firebase": "13.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0",
-    "globals": "^17.15.1",
-    "prettier": "^3.10.3"
+    "@eslint/js": "10.0.1",
+    "@firebase/rules-unit-testing": "6.0.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "firebase-tools": "16.0.1",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6"
   }
 }

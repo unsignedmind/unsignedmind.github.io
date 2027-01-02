@@ -1,4 +1,0 @@
-# Die Prüfsummen in sw.js gelten für LF-Zeilenenden
-* text=auto eol=lf
-*.png binary
-*.woff2 binary

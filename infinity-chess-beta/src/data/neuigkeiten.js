@@ -226,6 +226,17 @@ export const NEUIGKEITEN = [
       'If the coach’s speech bubble covers something, close it with the X. The “Hint” button brings a hint back.',
     ],
   },
+  {
+    nr: 22,
+    de: [
+      'Schneller und zuverlässiger',
+      'Die App startet schneller, und mehrere Fehler sind behoben. Der Tipp in „Remis retten“ rettet jetzt das Remis, und die Knöpfe unter dem Brett bleiben stehen, wenn du den Coach wegklickst.',
+    ],
+    en: [
+      'Faster and more reliable',
+      'The app starts faster, and several bugs are fixed. The hint in “Save a draw” now saves the draw, and the buttons below the board stay in place when you dismiss the coach.',
+    ],
+  },
 ];
 
 export const NEUESTE = Math.max(...NEUIGKEITEN.map((n) => n.nr));

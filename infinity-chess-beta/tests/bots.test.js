@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-globalThis.location = { pathname: '/infinity-chess/' };
-globalThis.localStorage = { getItem: () => null, setItem() {} };
+import { baueBrowser } from './hilfen/browser.ts';
+
+baueBrowser();
 
 const engine = await import('../src/engine/index.js');
 const { BOT_ELO, BOT_MIN, BOT_SCHRITT, botMax } = await import('../src/data/botelo.js');
 const { BOTS, botVon } = await import('../src/data/bots.js');
 const { SPRUECHE } = await import('../src/data/sprueche.js');
-const { ereignis, waehleSpruch } = await import('../src/features/partie/spruch.js');
+const { ereignis, waehleSpruch } = await import('../src/features/partie/spruch.ts');
 
 const MINDESTENS = {
   beginn: 2,

@@ -1,31 +1,36 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
+import { baueBrowser } from './hilfen/browser.ts';
 
-// Archiv und Statistik greifen beim Laden auf Adresse und Speicher zu
-globalThis.location = { pathname: '/infinity-chess/' };
-globalThis.localStorage = { getItem: () => null, setItem() {} };
+baueBrowser();
 
 const engine = await import('../src/engine/index.js');
-const { hatZuege, state } = await import('../src/state/zustand.js');
-const archiv = await import('../src/features/archiv/daten.js');
-const { statistik, zaehle } = await import('../src/features/statistik/daten.js');
-const { eloStand } = await import('../src/features/statistik/elo.js');
+const { hatZuege } = await import('../src/state/abfragen.ts');
+const { aufgegeben, nachZug, remisVereinbart } = await import('../src/state/stellung.ts');
+const { archiv, archiviere, spieleNach } = await import('../src/stand/archiv.ts');
+const { statistik, zaehle } = await import('../src/stand/statistik.ts');
+const { eloStand } = await import('../src/stand/elo.ts');
 
 const O = { sp: 1, art: 'klassisch', n: 5, elo: 800, gewertet: true, start: 0, zeit: 0 };
 
+let partie;
+
 // Stellt eine Partie auf und spielt so viele Züge
 function spiele(zuege) {
-  const { partie } = state;
   while (engine.setzen(partie.g) || zuege-- > 0) {
-    partie.hist.push({ g: engine.kopie(partie.g), letzt: partie.letzt, weg: [[], []] });
-    const m = engine.zuege(partie.g)[0];
-    engine.mach(partie.g, m);
-    partie.letzt = m.from === -2 ? null : m;
+    const { g, letzt, weg, hist } = partie;
+    const m = engine.zuege(g)[0];
+    partie = {
+      ...partie,
+      hist: [...hist, { g, letzt, weg }],
+      g: nachZug(g, m),
+      letzt: m.from === -2 ? null : m,
+    };
   }
 }
 
 beforeEach(() => {
-  state.partie = {
+  partie = {
     g: engine.neu({ n: 5 }),
     o: O,
     hist: [],
@@ -55,53 +60,53 @@ test('Eine Kopie und der gespeicherte Stand behalten die Aufgabe', () => {
 
 test('Das Archiv spielt eine aufgegebene Partie bis zur Aufgabe nach', () => {
   spiele(2);
-  engine.gibAuf(state.partie.g, 0);
-  archiv.archiviere();
-  const p = JSON.parse(JSON.stringify(archiv.partien[0])),
-    q = archiv.spieleNach(p);
+  partie = { ...partie, g: aufgegeben(partie.g, 0) };
+  partie = archiviere(partie);
+  const p = JSON.parse(JSON.stringify(archiv.lies()[0])),
+    q = spieleNach(p);
   assert.equal(p.z.length, 2);
-  assert.deepEqual(q.g.b, state.partie.g.b);
+  assert.deepEqual(q.g.b, partie.g.b);
   assert.deepEqual(engine.ende(q.g), { sieger: 1, grund: 'aufgabe' });
   assert.ok(q.hist.every((h) => !engine.ende(h.g)));
   // Einträge aus der Zeit davor haben das Feld nicht
   delete p.auf;
-  assert.equal(engine.ende(archiv.spieleNach(p).g), null);
+  assert.equal(engine.ende(spieleNach(p).g), null);
 });
 
 test('Ohne Zug nach dem Aufstellen kommt eine Aufgabe nicht ins Archiv', () => {
-  const vorher = archiv.partien.length;
+  const vorher = archiv.lies().length;
   spiele(0);
-  engine.gibAuf(state.partie.g, 0);
-  archiv.archiviere();
-  assert.equal(archiv.partien.length, vorher);
-  assert.equal(hatZuege(state.partie), false);
+  partie = { ...partie, g: aufgegeben(partie.g, 0) };
+  partie = archiviere(partie);
+  assert.equal(archiv.lies().length, vorher);
+  assert.equal(hatZuege(partie), false);
 });
 
 test('Eine aufgegebene gewertete Partie kostet genau einmal Elo', () => {
   const vor = eloStand(O).elo;
   spiele(2);
-  engine.gibAuf(state.partie.g, 0);
-  zaehle();
+  partie = { ...partie, g: aufgegeben(partie.g, 0) };
+  partie = zaehle(partie);
   const { elo, n } = eloStand(O);
   assert.ok(elo < vor);
   assert.equal(n, 1);
-  assert.equal(state.partie.kronen, null);
-  zaehle();
-  assert.deepEqual([eloStand(O).elo, eloStand(O).n, statistik.elo.n], [elo, 1, 1]);
+  assert.equal(partie.kronen, null);
+  partie = zaehle(partie);
+  assert.deepEqual([eloStand(O).elo, eloStand(O).n, statistik.lies().elo.n], [elo, 1, 1]);
 });
 
 test('Ein vereinbartes Remis gilt als Remis und übersteht Kopie und Archiv', () => {
   spiele(2);
-  engine.einigeRemis(state.partie.g);
+  partie = { ...partie, g: remisVereinbart(partie.g) };
   const remis = { sieger: -1, grund: 'einigung' };
-  assert.deepEqual(engine.ende(engine.kopie(state.partie.g)), remis);
-  archiv.archiviere();
-  const p = JSON.parse(JSON.stringify(archiv.partien[0]));
+  assert.deepEqual(engine.ende(engine.kopie(partie.g)), remis);
+  partie = archiviere(partie);
+  const p = JSON.parse(JSON.stringify(archiv.lies()[0]));
   assert.equal(p.s, -1);
-  assert.deepEqual(engine.ende(archiv.spieleNach(p).g), remis);
+  assert.deepEqual(engine.ende(spieleNach(p).g), remis);
   const vorher = eloStand(O).r;
-  zaehle();
-  zaehle();
+  partie = zaehle(partie);
+  partie = zaehle(partie);
   assert.equal(eloStand(O).r, vorher + 1);
 });
 

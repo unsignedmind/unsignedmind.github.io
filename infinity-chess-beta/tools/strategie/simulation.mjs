@@ -5,7 +5,7 @@ import { erzeugeZuege, fuehreAus, kopie, zahl, setzen } from '../../src/engine/r
 import { bewerteZug, setzeFrist } from '../../src/engine/suche.js';
 import { weglauf } from '../../src/engine/wege.js';
 import { mische } from '../../src/lib/zufall.js';
-import { zufallsstart } from '../../src/features/partie/zufallsstart.js';
+import { zufallsstart } from '../../src/data/zufallsstart.js';
 const [aus, sek, ...exps] = process.argv.slice(2);
 const V = [0, 1, 2, 2, 2.2, 4];
 const vor = (g, p) => g.max[1 - p] - zahl(g, 1 - p) - (g.max[p] - zahl(g, p));

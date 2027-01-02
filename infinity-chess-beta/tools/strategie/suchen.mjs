@@ -4,7 +4,7 @@
 // Immer spielt der Nutzer Hell.
 // Die Ausgabe ist nur eine Vorauswahl, benoten.mjs macht daraus die Aufgaben der App.
 import * as engine from '../../src/engine/index.js';
-import { zufallsstart } from '../../src/features/partie/zufallsstart.js';
+import { zufallsstart } from '../../src/data/zufallsstart.js';
 
 const N = 5;
 const WERT = [0, 120, 230, 230, 240, 400];

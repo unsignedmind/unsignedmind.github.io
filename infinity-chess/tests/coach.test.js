@@ -6,9 +6,9 @@ import * as engine from '../src/engine/index.js';
 // Die Texte brauchen nur diese beiden Teile des Browsers
 globalThis.location ??= new URL('http://localhost/');
 globalThis.localStorage ??= { getItem: () => null, setItem() {} };
-const { waehleSprache } = await import('../src/i18n/sprache.js');
-const { kommentar, tadelImRaetsel, tippText } = await import('../src/features/coach/text.js');
-const { findeWende, istVerloren } = await import('../src/features/coach/wende.js');
+const { setzeSprache } = await import('../src/i18n/sprache.ts');
+const { kommentar, tadelImRaetsel, tippText } = await import('../src/coach/text.ts');
+const { findeWende, istVerloren } = await import('../src/coach/wende.ts');
 
 const raetsel = (text) => engine.stellung(engine.feld(5), engine.liesFiguren(text));
 const heil = (t) => {
@@ -31,14 +31,14 @@ test('Jedes Rätsel in 2 und 3 Zügen bekommt alle drei Stufen und eine echte Wi
       engine.mach(h, r.statt.m);
       assert.equal(engine.raetselantwort(h, n - 1).ok, false, text);
       for (const sprache of ['de', 'en']) {
-        waehleSprache(sprache);
+        setzeSprache(sprache);
         for (const stufe of [1, 2, 3]) heil(tippText(g, { ...r, stufe }, n));
       }
     }
 });
 
 test('Das Beispiel aus dem ersten Rätsel erklärt Zug und Gegenzug', () => {
-  waehleSprache('de');
+  setzeSprache('de');
   const g = raetsel(RAETSEL[2][0]);
   const r = engine.rate(g, 2);
   assert.equal(
@@ -57,7 +57,7 @@ test('Das Beispiel aus dem ersten Rätsel erklärt Zug und Gegenzug', () => {
 });
 
 test('In der ganzen Partie passen Tipp und Kommentar zur Bewertung', () => {
-  waehleSprache('de');
+  setzeSprache('de');
   for (const text of RAETSEL.partie.slice(0, 12)) {
     const g = raetsel(text);
     const vorher = structuredClone(g);
@@ -84,7 +84,7 @@ test('Die Suche des Coaches findet jeden erzwungenen Sieg in 3 Zügen und lässt
 });
 
 test('In verlorener Stellung sagt der Coach es, statt einen Denkanstoß zu geben', () => {
-  waehleSprache('de');
+  setzeSprache('de');
   // Aus einem Rätsel in 2 Zügen den richtigen Zug machen: Danach ist Dunkel am Zug und verloren
   const g = raetsel(RAETSEL[2][0]);
   engine.mach(g, engine.loesungen(g, 2)[0]);

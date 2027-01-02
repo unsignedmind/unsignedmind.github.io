@@ -59,7 +59,7 @@ test('Jedes Figurenset im Shop hat fünf verschiedene Formen, und jedes gezeichn
 });
 
 test('Ohne Kauf gelten genau die Farben aus dem Stylesheet', () => {
-  const css = readFileSync(path.join(import.meta.dirname, '../styles/grundlage.css'), 'utf8');
+  const css = readFileSync(path.join(import.meta.dirname, '../src/styles/grundlage.css'), 'utf8');
   for (const [art, id] of Object.entries(DABEI))
     for (const [name, wert] of Object.entries(findeWare(art, id).farben ?? {}))
       assert.equal(css.match(new RegExp(`--${name}: ([^;]+);`))?.[1], wert, name);

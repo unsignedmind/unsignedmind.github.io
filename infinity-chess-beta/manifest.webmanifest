@@ -1,20 +1,36 @@
 {
-  "name": "Infinity Chess Beta",
-  "short_name": "Infinity Chess Beta",
+  "name": "Infinity Chess",
+  "short_name": "Infinity Chess",
   "description": "Schach auf einem Brett ohne Rand",
   "lang": "de",
-  "id": "/infinity-chess-beta/",
+  "id": "/infinity-chess/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#4a0d2e",
   "theme_color": "#4a0d2e",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "related_applications": [
-    { "platform": "webapp", "url": "https://unsignedmind.github.io/infinity-chess-beta/manifest.webmanifest" }
+    {
+      "platform": "webapp",
+      "url": "https://unsignedmind.github.io/infinity-chess/manifest.webmanifest"
+    }
   ]
 }
